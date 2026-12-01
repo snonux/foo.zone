@@ -63,7 +63,7 @@ Stuff I'm planning to get to next:
 
 [@snonux@fosstodon.org - Me at Mastodon](https://fosstodon.org/@snonux)  
 [My LinkedIn profile](https://www.linkedin.com/in/paul-buetow-b4857270/)  
-[United Discord Server as Paul - Ask me for an invite if required](Leetcoders)  
+[Leetcoders United Discord Server as snonux (display name Paul) - Ask me for an invite if required](https://discord.com)  
 
 ## Books I've read
 
