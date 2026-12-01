@@ -2,7 +2,7 @@
 
 > Published at 2026-12-02T00:00:00+02:00
 
-I've released I/O Riot NG 1.3.1. The biggest change since 1.1.0 is the range of syscalls it can trace: networking, memory, scheduling and more now sit alongside filesystem calls. There are also new controls for busy traces, and a lot of fixes to how events are named, counted and recorded. Since the feature work, a full-tree bug hunt went through the tracer, the statistics engine and the terminal, and a new build gate keeps large binary blobs out of the repository.
+I've released I/O Riot NG 1.3.1. The biggest change since 1.1.0 is the range of syscalls it can trace: networking, memory, scheduling and more now sit alongside filesystem calls. There are also new controls for busy traces, and a lot of fixes to how events are named, counted and recorded. Since the feature work, a full-tree bug hunt went through the tracer, the statistics engine and the terminal.
 
 If you haven't seen it before, ior is my Linux syscall tracer with a terminal dashboard and live flamegraphs. It uses eBPF to collect events from the kernel. The earlier posts walk through the dashboard; this one covers what's changed since the May release.
 
