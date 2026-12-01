@@ -1,11 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <updated>2026-11-17T22:23:54+02:00</updated>
+    <updated>2026-12-01T10:18:54+02:00</updated>
     <title>foo.zone feed</title>
     <subtitle>To be in the .zone!</subtitle>
     <link href="gemini://foo.zone/gemfeed/atom.xml" rel="self" />
     <link href="gemini://foo.zone/" />
     <id>gemini://foo.zone/</id>
+    <entry>
+        <title>I/O Riot NG 1.3.1: beyond file I/O</title>
+        <link href="gemini://foo.zone/gemfeed/2026-12-02-ior-ng-1.3.1-beyond-file-io.gmi" />
+        <id>gemini://foo.zone/gemfeed/2026-12-02-ior-ng-1.3.1-beyond-file-io.gmi</id>
+        <updated>2026-12-02T00:00:00+02:00</updated>
+        <author>
+            <name>Paul Buetow aka snonux</name>
+            <email>paul@dev.buetow.org</email>
+        </author>
+        <summary>I've released I/O Riot NG 1.3.1. The biggest change since 1.1.0 is the range of syscalls it can trace: networking, memory, scheduling and more now sit alongside filesystem calls. There are also new controls for busy traces, and a lot of fixes to how events are named, counted and recorded. Since the feature work, a full-tree bug hunt went through the tracer, the statistics engine and the terminal, and a new build gate keeps large binary blobs out of the repository.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <h1 style='display: inline' id='io-riot-ng-131-beyond-file-io'>I/O Riot NG 1.3.1: beyond file I/O</h1><br />
+<br />
+<span class='quote'>Published at 2026-12-02T00:00:00+02:00</span><br />
+<br />
+<span>I&#39;ve released I/O Riot NG 1.3.1. The biggest change since 1.1.0 is the range of syscalls it can trace: networking, memory, scheduling and more now sit alongside filesystem calls. There are also new controls for busy traces, and a lot of fixes to how events are named, counted and recorded. Since the feature work, a full-tree bug hunt went through the tracer, the statistics engine and the terminal, and a new build gate keeps large binary blobs out of the repository.</span><br />
+<br />
+<span>If you haven&#39;t seen it before, ior is my Linux syscall tracer with a terminal dashboard and live flamegraphs. It uses eBPF to collect events from the kernel. The earlier posts walk through the dashboard; this one covers what&#39;s changed since the May release.</span><br />
+<br />
+<a class='textlink' href='https://ebpf.io/'>What is eBPF?</a><br />
+<a class='textlink' href='https://github.com/snonux/ior/tree/v1.3.1'>I/O Riot NG v1.3.1 source</a><br />
+<br />
+<a href='./ior-ng-1.3.1/00-hero-flamegraph.png'><img alt='The live flamegraph dashboard' title='The live flamegraph dashboard' src='./ior-ng-1.3.1/00-hero-flamegraph.png' /></a><br />
+<br />
+<h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
+<br />
+<ul>
+<li><a href='#io-riot-ng-131-beyond-file-io'>I/O Riot NG 1.3.1: beyond file I/O</a></li>
+<li>⇢ <a href='#more-than-file-io'>More than file I/O</a></li>
+<li>⇢ <a href='#change-the-trace-while-it-runs'>Change the trace while it runs</a></li>
+<li>⇢ <a href='#when-every-event-is-too-much'>When every event is too much</a></li>
+<li>⇢ <a href='#getting-the-attribution-right'>Getting the attribution right</a></li>
+<li>⇢ <a href='#longer-sessions-and-safer-recordings'>Longer sessions and safer recordings</a></li>
+<li>⇢ <a href='#a-full-tree-bug-hunt'>A full-tree bug hunt</a></li>
+<li>⇢ <a href='#try-it'>Try it</a></li>
+</ul><br />
+<h2 style='display: inline' id='more-than-file-io'>More than file I/O</h2><br />
+<br />
+<span>Syscalls are now grouped into 12 families: FS, Network, Memory, Signals, Sched, IPC, Time, Process, Security, Polling, AIO and Misc. Filesystem tracing remains the default. You choose the others when you need them, rather than attaching everything at startup.</span><br />
+<br />
+<span>For example, this opens a trace with filesystem and network probes:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior -trace-families FS</span><span style="color: #292c29">,</span><span style="color: #292c29">Network</span>
+</pre>
+<br />
+<span>Or look at time and polling calls:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior -trace-families Time</span><span style="color: #292c29">,</span><span style="color: #292c29">Polling</span>
+</pre>
+<br />
+<span>You can also select individual syscalls or kinds of syscall, and exclude matches. That&#39;s useful when one noisy call is getting in the way of the question you&#39;re trying to answer.</span><br />
+<br />
+<a href='./ior-ng-1.3.1/15-cli-families.gif'><img alt='Choosing families, kinds and individual syscalls from the command line' title='Choosing families, kinds and individual syscalls from the command line' src='./ior-ng-1.3.1/15-cli-families.gif' /></a><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ior/blob/v1.3.1/docs/syscalls.md'>Syscall families and selection flags</a><br />
+<br />
+<h2 style='display: inline' id='change-the-trace-while-it-runs'>Change the trace while it runs</h2><br />
+<br />
+<span>You don&#39;t have to settle on the right probes before opening the dashboard. Press <span class='inlinecode'>O</span> to open the probes dialog, then <span class='inlinecode'>Tab</span> for its Families view. Space attaches or detaches the selected family. The Syscalls view gives you the same control over individual calls.</span><br />
+<br />
+<span>Family changes run in the background with progress shown. If your kernel doesn&#39;t offer a call&#39;s tracepoint (the hook in the kernel ior attaches to), ior reports it and continues with the others. Your selection also survives a trace restart when you change the target or filters.</span><br />
+<br />
+<a href='./ior-ng-1.3.1/16-probes-families.gif'><img alt='Attaching and detaching Network probes from the dashboard' title='Attaching and detaching Network probes from the dashboard' src='./ior-ng-1.3.1/16-probes-families.gif' /></a><br />
+<br />
+<span>One distinction worth remembering: <span class='inlinecode'>[</span> and <span class='inlinecode'>]</span> change which family the dashboard displays. They don&#39;t attach additional probes. Use the probes dialog to change what gets collected.</span><br />
+<br />
+<h2 style='display: inline' id='when-every-event-is-too-much'>When every event is too much</h2><br />
+<br />
+<span>Sampling happens in the kernel. The BPF program still sees every call, it just pushes every Nth one into the ring buffer (the queue the kernel fills with events and ior empties) and counts the rest.</span><br />
+<br />
+<span>The rate is 1 for every call, N for one in N, and 0 for none at all (counting only; the TUI supports 0, the file-output modes -plain, -flamegraph and -parquet bump a family rate of 0 back to 1 because they have nowhere to keep the counts). This traces filesystem calls and keeps one in ten of them in the event stream:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior -trace-families FS -syscall-sampling-families </span><span style="color: #292c29">FS</span><span style="color: #292c29">=</span><span style="color: #6b5138">10</span>
+</pre>
+<br />
+<span><span class='inlinecode'>-trace-families FS</span> is the default anyway; I only spell it out because it goes with the sampling flag.</span><br />
+<br />
+<span>A busy trace, say a database doing hundreds of thousands of reads per second, otherwise floods the ring buffer and the terminal with single events. What you still see is real, though: every row is a real call with its real duration.</span><br />
+<br />
+<span><span class='inlinecode'>futex*</span> (the syscalls locks are built on) and <span class='inlinecode'>clock_gettime</span> are rate 0 by default once their probes are attached. They say something in aggregate, a row per call would just drown the stream.</span><br />
+<br />
+<a href='./ior-ng-1.3.1/17-sampling.gif'><img alt='Sampling controls, syscall counts and the Latency + Gaps view' title='Sampling controls, syscall counts and the Latency + Gaps view' src='./ior-ng-1.3.1/17-sampling.gif' /></a><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ior/blob/v1.3.1/docs/output.md'>Output formats and sampling details</a><br />
+<br />
+<h2 style='display: inline' id='getting-the-attribution-right'>Getting the attribution right</h2><br />
+<br />
+<span>A file descriptor number is reused. A process forks, closes a descriptor, opens another file, or replaces itself with a new executable. Keeping the correct filename attached to each event through all of that takes more care than simply remembering the last name seen for a number.</span><br />
+<br />
+<span>This release includes fixes around descriptor reuse, fork and exec, and relative paths. When the tracer cannot establish a name, it leaves that uncertainty visible.</span><br />
+<br />
+<span>Interrupted syscalls have had similar attention. A signal can interrupt a syscall midway, and the kernel restarts it, so the same call would show up in fragments. ior traces the start and the stop of each call and can fold the fragments back into one event, but refuses the fold when missing records make the pairing uncertain. Kernel ring-buffer drops and skipped probe runs are reported too. Warnings are accessible from the Stream tab, so you can inspect them during a session.</span><br />
+<br />
+<span>There are many other smaller improvements like this along these lines in this release.</span><br />
+<br />
+<a href='./ior-ng-1.3.1/18-stream-warnings.gif'><img alt='Opening a Stream warning to read its full message' title='Opening a Stream warning to read its full message' src='./ior-ng-1.3.1/18-stream-warnings.gif' /></a><br />
+<br />
+<h2 style='display: inline' id='longer-sessions-and-safer-recordings'>Longer sessions and safer recordings</h2><br />
+<br />
+<span>The live flamegraph now bounds the size of its trie (the internal data structure the flamegraph is built from). When it reaches the limit, it combines the smallest subtrees into an <span class='inlinecode'>[other;]</span> bucket, preserving totals while losing some detail about where those totals came from. Drawing the screen works on a snapshot of that trie, and it now prunes the parts that wouldn&#39;t be visible anyway before walking it. That makes large traces cheaper to refresh, although the compaction still briefly pauses the reading of new events.</span><br />
+<br />
+<span>Recording and export paths have received plenty of attention as well. Automatically named exports avoid collisions, and native recording reads now reject truncated or corrupt compressed data and unexpected trailing payloads. A damaged file should produce an error rather than appear to load successfully. Parquet recordings and atomic exports also fsync before publishing now, so a crash can&#39;t leave a half-written file behind.</span><br />
+<br />
+<span>Headless traces selected by PID or TID stop when their target exits. And the command-line parser now rejects stray positional arguments: a typo before <span class='inlinecode'>-pid</span> can no longer silently leave the following flag unused.</span><br />
+<br />
+<span>There are smaller terminal fixes throughout: resize handling, narrow layouts, Unicode input, search feedback and flamegraph refreshes when switching tabs. These don&#39;t make for exciting screenshots, but they matter while using the tool.</span><br />
+<br />
+<h2 style='display: inline' id='a-full-tree-bug-hunt'>A full-tree bug hunt</h2><br />
+<br />
+<span>The bug hunt behind this release went through the whole tree. The gist: statistics could come out wrong right after a reset or a filter change, when old counts leaked into the fresh numbers, and a filter for a process the kernel programs didn&#39;t cover silently missed rows. Both are fixed.</span><br />
+<br />
+<span>The terminal got its share: the Files tab&#39;s treemap and its sibling views behave in narrow terminals again, the flamegraph keeps its zoom when the view changes, and search and auto-scroll behave. Under the hood, looking up process names and pairing the start and the end of each syscall got cheaper.</span><br />
+<br />
+<span>And a new build gate fails the test suite when a large binary blob enters the repository. History once held a couple of such dumps; this keeps fresh clones small.</span><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ior/compare/v1.2.0...v1.3.1'>Everything since v1.2.0</a><br />
+<br />
+<h2 style='display: inline' id='try-it'>Try it</h2><br />
+<br />
+<span>The source is tagged <span class='inlinecode'>v1.3.1</span> on both GitHub and Forgejo. The documented container build produces the binary:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/ior</span><span style="color: #292c29">.</span><span style="color: #292c29">git</span>
+<span style="color: #292c29">cd ior</span>
+<span style="color: #292c29">git checkout v1</span><span style="color: #292c29">.</span><span style="color: #6b5138">3.1</span>
+<span style="color: #292c29">.</span><span style="color: #292c29">/scripts/build-with-docker</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
+<span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior</span>
+</pre>
+<br />
+<span>You&#39;ll need Docker for that build, and a Linux/amd64 host with kernel BTF support to run the tracer (on most current distros the file /sys/kernel/btf/vmlinux simply exists). The README has the native build instructions too.</span><br />
+<br />
+<span>The tutorial now has 18 animated examples, including family selection, sampling and Stream warnings. That&#39;s probably the quickest way to see the new controls before tracing a process yourself.</span><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ior/blob/v1.3.1/README.md'>Build and usage instructions</a><br />
+<a class='textlink' href='https://github.com/snonux/ior/blob/v1.3.1/docs/tutorial/tutorial.md'>Illustrated tutorial</a><br />
+<a class='textlink' href='https://github.com/snonux/ior/compare/v1.1.0...v1.3.1'>Full changes since v1.1.0</a><br />
+<a class='textlink' href='https://code.f3s.buetow.org/snonux/ior'>Forgejo mirror</a><br />
+<br />
+<span>Other related posts:</span><br />
+<br />
+<a class='textlink' href='./2026-12-02-ior-ng-1.3.1-beyond-file-io.html'>2026-12-02 I/O Riot NG 1.3.1: beyond file I/O (You are currently reading this)</a><br />
+<a class='textlink' href='./2026-05-17-unveiling-ior-ng-part-3.html'>2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood</a><br />
+<a class='textlink' href='./2026-05-11-unveiling-ior-ng-part-2.html'>2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere</a><br />
+<a class='textlink' href='./2026-05-08-unveiling-ior-ng-part-1.html'>2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour</a><br />
+<a class='textlink' href='./2018-06-01-realistic-load-testing-with-ioriot-for-linux.html'>2018-06-01 Realistic load testing with I/O Riot for Linux</a><br />
+<br />
+<span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
+<br />
+<a class='textlink' href='../'>Back to the main site</a><br />
+            </div>
+        </content>
+    </entry>
     <entry>
         <title>f3s: Kubernetes with FreeBSD - Part 11: Remote control with f3sctl and RESTForge</title>
         <link href="gemini://foo.zone/gemfeed/2026-11-01-f3s-kubernetes-with-freebsd-part-11.gmi" />
@@ -4055,14 +4223,14 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #25231f">clickhouse </span><span style="font-weight: bold"><span style="color: #7b2934">local</span></span><span style="color: #25231f"> --query </span><span style="color: #3e5d36">"</span>
-<span style="color: #3e5d36">  SELECT comm, syscall, count() AS n,</span>
-<span style="color: #3e5d36">         formatReadableSize(sum(bytes)) AS total</span>
-<span style="color: #3e5d36">  FROM file('trace.parquet', Parquet)</span>
-<span style="color: #3e5d36">  GROUP BY comm, syscall</span>
-<span style="color: #3e5d36">  ORDER BY n DESC</span>
-<span style="color: #3e5d36">  LIMIT 10</span>
-<span style="color: #3e5d36">"</span><span style="color: #25231f"> --format PrettyCompactNoEscapes</span>
+<pre><span style="color: #292c29">clickhouse </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> --query </span><span style="color: #6b5138">"</span>
+<span style="color: #6b5138">  SELECT comm, syscall, count() AS n,</span>
+<span style="color: #6b5138">         formatReadableSize(sum(bytes)) AS total</span>
+<span style="color: #6b5138">  FROM file('trace.parquet', Parquet)</span>
+<span style="color: #6b5138">  GROUP BY comm, syscall</span>
+<span style="color: #6b5138">  ORDER BY n DESC</span>
+<span style="color: #6b5138">  LIMIT 10</span>
+<span style="color: #6b5138">"</span><span style="color: #292c29"> --format PrettyCompactNoEscapes</span>
 </pre>
 <br />
 <pre>
@@ -4086,15 +4254,15 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #25231f">clickhouse </span><span style="font-weight: bold"><span style="color: #7b2934">local</span></span><span style="color: #25231f"> --query </span><span style="color: #3e5d36">"</span>
-<span style="color: #3e5d36">  SELECT syscall, count() AS n,</span>
-<span style="color: #3e5d36">         round(quantile(0.5)(latency_ns)/1000,  1) AS p50_us,</span>
-<span style="color: #3e5d36">         round(quantile(0.99)(latency_ns)/1000, 1) AS p99_us</span>
-<span style="color: #3e5d36">  FROM file('trace.parquet', Parquet)</span>
-<span style="color: #3e5d36">  WHERE is_error = 1</span>
-<span style="color: #3e5d36">  GROUP BY syscall</span>
-<span style="color: #3e5d36">  ORDER BY p99_us DESC</span>
-<span style="color: #3e5d36">"</span><span style="color: #25231f"> --format PrettyCompactNoEscapes</span>
+<pre><span style="color: #292c29">clickhouse </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> --query </span><span style="color: #6b5138">"</span>
+<span style="color: #6b5138">  SELECT syscall, count() AS n,</span>
+<span style="color: #6b5138">         round(quantile(0.5)(latency_ns)/1000,  1) AS p50_us,</span>
+<span style="color: #6b5138">         round(quantile(0.99)(latency_ns)/1000, 1) AS p99_us</span>
+<span style="color: #6b5138">  FROM file('trace.parquet', Parquet)</span>
+<span style="color: #6b5138">  WHERE is_error = 1</span>
+<span style="color: #6b5138">  GROUP BY syscall</span>
+<span style="color: #6b5138">  ORDER BY p99_us DESC</span>
+<span style="color: #6b5138">"</span><span style="color: #292c29"> --format PrettyCompactNoEscapes</span>
 </pre>
 <br />
 <pre>
@@ -4128,7 +4296,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #25231f">sudo ior -plain -duration </span><span style="color: #8a450c">15</span><span style="color: #25231f"> </span><span style="color: #765924">&gt;</span><span style="color: #25231f"> iotrace</span><span style="color: #765924">.</span><span style="color: #25231f">csv</span>
+<pre><span style="color: #292c29">sudo ior -plain -duration </span><span style="color: #6b5138">15</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> iotrace</span><span style="color: #292c29">.</span><span style="color: #292c29">csv</span>
 </pre>
 <br />
 <span>The CSV has a one-line ASCII banner at the top followed by the column header <span class='inlinecode'>durationToPrevNs,durationNs,comm,pid.tid,name,ret,notice,file</span> and one row per syscall. (Inside the row the <span class='inlinecode'>comm@pid.tid</span>, <span class='inlinecode'>name=&gt;ret</span> and <span class='inlinecode'>file%(fd,flags)</span> sub-encodings keep the column count low; any half-decent assistant will figure those out unprompted.)</span><br />
@@ -4204,6 +4372,7 @@ NOTHING SUSPICIOUS — no unexpected processes, no surprise paths outside /proc,
 <br />
 <span>Other related posts are:</span><br />
 <br />
+<a class='textlink' href='./2026-12-02-ior-ng-1.3.1-beyond-file-io.html'>2026-12-02 I/O Riot NG 1.3.1: beyond file I/O</a><br />
 <a class='textlink' href='./2026-05-17-unveiling-ior-ng-part-3.html'>2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood (You are currently reading this)</a><br />
 <a class='textlink' href='./2026-05-11-unveiling-ior-ng-part-2.html'>2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere</a><br />
 <a class='textlink' href='./2026-05-08-unveiling-ior-ng-part-1.html'>2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour</a><br />
@@ -4262,9 +4431,9 @@ NOTHING SUSPICIOUS — no unexpected processes, no surprise paths outside /proc,
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #25231f">git clone https</span><span style="color: #765924">:</span><span style="color: #25231f">//github</span><span style="color: #765924">.</span><span style="color: #25231f">com/snonux/ior </span><span style="color: #765924">~</span><span style="color: #25231f">/git/ior</span>
-<span style="color: #25231f">cd </span><span style="color: #765924">~</span><span style="color: #25231f">/git/ior</span>
-<span style="color: #25231f">mage buildDocker</span>
+<pre><span style="color: #292c29">git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/ior </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/ior</span>
+<span style="color: #292c29">cd </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/ior</span>
+<span style="color: #292c29">mage buildDocker</span>
 </pre>
 <br />
 <span>First run builds a Rocky Linux 9 builder image (~15–20 minutes). Subsequent runs reuse the cached image and finish in under a minute. The resulting static binary is <span class='inlinecode'>./ior</span>. That&#39;s the officially supported install path, and it&#39;s the right one for anyone who just wants to run <span class='inlinecode'>ior</span> without living in its build system.</span><br />
@@ -4287,58 +4456,58 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #685f50"># 1) Enable repos and install build dependencies. CRB ships zlib-static / glibc-static.</span></span>
-<span style="color: #25231f">sudo dnf config-manager --set-enabled crb</span>
-<span style="color: #25231f">sudo dnf install -y epel-release</span>
-<span style="color: #25231f">sudo dnf install -y gcc clang bpftool elfutils-libelf-devel zlib-static </span><span style="color: #765924">\</span>
-<span style="color: #25231f">    glibc-static libzstd-devel git make cmake wget rpmdevtools strace bpftrace</span>
-<span style="color: #25231f">sudo dnf builddep -y elfutils</span>
+<pre><span style="font-style: italic"><span style="color: #636760"># 1) Enable repos and install build dependencies. CRB ships zlib-static / glibc-static.</span></span>
+<span style="color: #292c29">sudo dnf config-manager --set-enabled crb</span>
+<span style="color: #292c29">sudo dnf install -y epel-release</span>
+<span style="color: #292c29">sudo dnf install -y gcc clang bpftool elfutils-libelf-devel zlib-static </span><span style="color: #292c29">\</span>
+<span style="color: #292c29">    glibc-static libzstd-devel git make cmake wget rpmdevtools strace bpftrace</span>
+<span style="color: #292c29">sudo dnf builddep -y elfutils</span>
 
-<span style="font-style: italic"><span style="color: #685f50"># 2) Install Go 1.26 from go.dev. Rocky 9 ships only Go 1.25.x, ior needs 1.26+.</span></span>
-<span style="color: #25231f">cd /tmp</span>
-<span style="color: #25231f">wget -q https</span><span style="color: #765924">:</span><span style="color: #25231f">//go</span><span style="color: #765924">.</span><span style="color: #25231f">dev/dl/go</span><span style="color: #8a450c">1.26</span><span style="color: #765924">.</span><span style="color: #8a450c">2</span><span style="color: #765924">.</span><span style="color: #25231f">linux-amd</span><span style="color: #8a450c">64</span><span style="color: #765924">.</span><span style="color: #25231f">tar</span><span style="color: #765924">.</span><span style="color: #25231f">gz</span>
-<span style="color: #25231f">sudo tar -C /usr/local -xf go1</span><span style="color: #765924">.</span><span style="color: #8a450c">26.2</span><span style="color: #765924">.</span><span style="color: #25231f">linux-amd</span><span style="color: #8a450c">64</span><span style="color: #765924">.</span><span style="color: #25231f">tar</span><span style="color: #765924">.</span><span style="color: #25231f">gz</span>
-<span style="color: #25231f">echo </span><span style="color: #3e5d36">'export PATH=/usr/local/go/bin:$HOME/go/bin:$PATH'</span><span style="color: #25231f"> </span><span style="color: #765924">|</span><span style="color: #25231f"> sudo tee /etc/profile</span><span style="color: #765924">.</span><span style="color: #25231f">d/go</span><span style="color: #765924">.</span><span style="color: #25231f">sh</span>
-<span style="font-weight: bold"><span style="color: #7b2934">source</span></span><span style="color: #25231f"> /etc/profile</span><span style="color: #765924">.</span><span style="color: #25231f">d/go</span><span style="color: #765924">.</span><span style="color: #25231f">sh</span>
+<span style="font-style: italic"><span style="color: #636760"># 2) Install Go 1.26 from go.dev. Rocky 9 ships only Go 1.25.x, ior needs 1.26+.</span></span>
+<span style="color: #292c29">cd /tmp</span>
+<span style="color: #292c29">wget -q https</span><span style="color: #292c29">:</span><span style="color: #292c29">//go</span><span style="color: #292c29">.</span><span style="color: #292c29">dev/dl/go</span><span style="color: #6b5138">1.26</span><span style="color: #292c29">.</span><span style="color: #6b5138">2</span><span style="color: #292c29">.</span><span style="color: #292c29">linux-amd</span><span style="color: #6b5138">64</span><span style="color: #292c29">.</span><span style="color: #292c29">tar</span><span style="color: #292c29">.</span><span style="color: #292c29">gz</span>
+<span style="color: #292c29">sudo tar -C /usr/local -xf go1</span><span style="color: #292c29">.</span><span style="color: #6b5138">26.2</span><span style="color: #292c29">.</span><span style="color: #292c29">linux-amd</span><span style="color: #6b5138">64</span><span style="color: #292c29">.</span><span style="color: #292c29">tar</span><span style="color: #292c29">.</span><span style="color: #292c29">gz</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">'export PATH=/usr/local/go/bin:$HOME/go/bin:$PATH'</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> sudo tee /etc/profile</span><span style="color: #292c29">.</span><span style="color: #292c29">d/go</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
+<span style="font-weight: bold"><span style="color: #38604f">source</span></span><span style="color: #292c29"> /etc/profile</span><span style="color: #292c29">.</span><span style="color: #292c29">d/go</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
 
-<span style="font-style: italic"><span style="color: #685f50"># 3) Build libelf.a from the elfutils source RPM.</span></span>
-<span style="color: #25231f">mkdir -p </span><span style="color: #765924">~</span><span style="color: #25231f">/src </span><span style="color: #765924">&amp;&amp;</span><span style="color: #25231f"> cd </span><span style="color: #765924">~</span>
-<span style="color: #25231f">dnf download --source elfutils-libelf</span>
-<span style="color: #25231f">rpm -ivh elfutils-</span><span style="color: #765924">*.</span><span style="color: #25231f">src</span><span style="color: #765924">.</span><span style="color: #25231f">rpm</span>
-<span style="color: #25231f">tar -C </span><span style="color: #765924">~</span><span style="color: #25231f">/src -xjf rpmbuild/SOURCES/elfutils-</span><span style="color: #765924">*.</span><span style="color: #25231f">tar</span><span style="color: #765924">.</span><span style="color: #25231f">bz2</span>
-<span style="color: #25231f">cd </span><span style="color: #765924">~</span><span style="color: #25231f">/src/elfutils-</span><span style="color: #765924">*</span>
-<span style="color: #765924">.</span><span style="color: #25231f">/configure --enable-deterministic-archives --disable-debuginfod --disable-libdebuginfod</span>
-<span style="color: #25231f">make -C lib -j</span><span style="color: #6d3c6d">$(nproc)</span>
-<span style="color: #25231f">make -C libelf -j</span><span style="color: #6d3c6d">$(nproc)</span>
-<span style="color: #25231f">sudo cp -v libelf/libelf</span><span style="color: #765924">.</span><span style="color: #25231f">a /usr/lib</span><span style="color: #8a450c">64</span><span style="color: #765924">/</span>
+<span style="font-style: italic"><span style="color: #636760"># 3) Build libelf.a from the elfutils source RPM.</span></span>
+<span style="color: #292c29">mkdir -p </span><span style="color: #292c29">~</span><span style="color: #292c29">/src </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> cd </span><span style="color: #292c29">~</span>
+<span style="color: #292c29">dnf download --source elfutils-libelf</span>
+<span style="color: #292c29">rpm -ivh elfutils-</span><span style="color: #292c29">*.</span><span style="color: #292c29">src</span><span style="color: #292c29">.</span><span style="color: #292c29">rpm</span>
+<span style="color: #292c29">tar -C </span><span style="color: #292c29">~</span><span style="color: #292c29">/src -xjf rpmbuild/SOURCES/elfutils-</span><span style="color: #292c29">*.</span><span style="color: #292c29">tar</span><span style="color: #292c29">.</span><span style="color: #292c29">bz2</span>
+<span style="color: #292c29">cd </span><span style="color: #292c29">~</span><span style="color: #292c29">/src/elfutils-</span><span style="color: #292c29">*</span>
+<span style="color: #292c29">.</span><span style="color: #292c29">/configure --enable-deterministic-archives --disable-debuginfod --disable-libdebuginfod</span>
+<span style="color: #292c29">make -C lib -j</span><span style="color: #292c29">$(nproc)</span>
+<span style="color: #292c29">make -C libelf -j</span><span style="color: #292c29">$(nproc)</span>
+<span style="color: #292c29">sudo cp -v libelf/libelf</span><span style="color: #292c29">.</span><span style="color: #292c29">a /usr/lib</span><span style="color: #6b5138">64</span><span style="color: #292c29">/</span>
 
-<span style="font-style: italic"><span style="color: #685f50"># 4) Build libzstd.a from upstream (libzstd-devel doesn't ship the static archive).</span></span>
-<span style="color: #25231f">cd /tmp</span>
-<span style="color: #25231f">wget -q https</span><span style="color: #765924">:</span><span style="color: #25231f">//github</span><span style="color: #765924">.</span><span style="color: #25231f">com/facebook/zstd/releases/download/v</span><span style="color: #8a450c">1.5</span><span style="color: #765924">.</span><span style="color: #8a450c">5</span><span style="color: #25231f">/zstd-</span><span style="color: #8a450c">1.5</span><span style="color: #765924">.</span><span style="color: #8a450c">5</span><span style="color: #765924">.</span><span style="color: #25231f">tar</span><span style="color: #765924">.</span><span style="color: #25231f">gz</span>
-<span style="color: #25231f">tar xzf zstd-</span><span style="color: #8a450c">1.5</span><span style="color: #765924">.</span><span style="color: #8a450c">5</span><span style="color: #765924">.</span><span style="color: #25231f">tar</span><span style="color: #765924">.</span><span style="color: #25231f">gz</span>
-<span style="color: #25231f">make -C zstd-</span><span style="color: #8a450c">1.5</span><span style="color: #765924">.</span><span style="color: #8a450c">5</span><span style="color: #25231f">/lib -j</span><span style="color: #6d3c6d">$(nproc)</span><span style="color: #25231f"> libzstd</span><span style="color: #765924">.</span><span style="color: #25231f">a</span>
-<span style="color: #25231f">sudo cp -v zstd-</span><span style="color: #8a450c">1.5</span><span style="color: #765924">.</span><span style="color: #8a450c">5</span><span style="color: #25231f">/lib/libzstd</span><span style="color: #765924">.</span><span style="color: #25231f">a /usr/lib</span><span style="color: #8a450c">64</span><span style="color: #765924">/</span>
+<span style="font-style: italic"><span style="color: #636760"># 4) Build libzstd.a from upstream (libzstd-devel doesn't ship the static archive).</span></span>
+<span style="color: #292c29">cd /tmp</span>
+<span style="color: #292c29">wget -q https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/facebook/zstd/releases/download/v</span><span style="color: #6b5138">1.5</span><span style="color: #292c29">.</span><span style="color: #6b5138">5</span><span style="color: #292c29">/zstd-</span><span style="color: #6b5138">1.5</span><span style="color: #292c29">.</span><span style="color: #6b5138">5</span><span style="color: #292c29">.</span><span style="color: #292c29">tar</span><span style="color: #292c29">.</span><span style="color: #292c29">gz</span>
+<span style="color: #292c29">tar xzf zstd-</span><span style="color: #6b5138">1.5</span><span style="color: #292c29">.</span><span style="color: #6b5138">5</span><span style="color: #292c29">.</span><span style="color: #292c29">tar</span><span style="color: #292c29">.</span><span style="color: #292c29">gz</span>
+<span style="color: #292c29">make -C zstd-</span><span style="color: #6b5138">1.5</span><span style="color: #292c29">.</span><span style="color: #6b5138">5</span><span style="color: #292c29">/lib -j</span><span style="color: #292c29">$(nproc)</span><span style="color: #292c29"> libzstd</span><span style="color: #292c29">.</span><span style="color: #292c29">a</span>
+<span style="color: #292c29">sudo cp -v zstd-</span><span style="color: #6b5138">1.5</span><span style="color: #292c29">.</span><span style="color: #6b5138">5</span><span style="color: #292c29">/lib/libzstd</span><span style="color: #292c29">.</span><span style="color: #292c29">a /usr/lib</span><span style="color: #6b5138">64</span><span style="color: #292c29">/</span>
 
-<span style="font-style: italic"><span style="color: #685f50"># 5) Clone ior + libbpfgo, pin libbpfgo, build the static libbpf archive, install mage.</span></span>
-<span style="color: #25231f">mkdir -p </span><span style="color: #765924">~</span><span style="color: #25231f">/git</span>
-<span style="color: #25231f">git clone https</span><span style="color: #765924">:</span><span style="color: #25231f">//github</span><span style="color: #765924">.</span><span style="color: #25231f">com/snonux/ior </span><span style="color: #765924">~</span><span style="color: #25231f">/git/ior</span>
-<span style="color: #25231f">git clone https</span><span style="color: #765924">:</span><span style="color: #25231f">//github</span><span style="color: #765924">.</span><span style="color: #25231f">com/aquasecurity/libbpfgo </span><span style="color: #765924">~</span><span style="color: #25231f">/git/libbpfgo</span>
-<span style="color: #25231f">git -C </span><span style="color: #765924">~</span><span style="color: #25231f">/git/libbpfgo checkout v0</span><span style="color: #765924">.</span><span style="color: #8a450c">9.2</span><span style="color: #25231f">-libbpf-</span><span style="color: #8a450c">1.5</span><span style="color: #765924">.</span><span style="color: #8a450c">1</span>
-<span style="color: #25231f">git -C </span><span style="color: #765924">~</span><span style="color: #25231f">/git/libbpfgo submodule update --init --recursive</span>
-<span style="color: #25231f">make -C </span><span style="color: #765924">~</span><span style="color: #25231f">/git/libbpfgo libbpfgo-static</span>
-<span style="color: #25231f">go install github</span><span style="color: #765924">.</span><span style="color: #25231f">com/magefile/mage@latest</span>
+<span style="font-style: italic"><span style="color: #636760"># 5) Clone ior + libbpfgo, pin libbpfgo, build the static libbpf archive, install mage.</span></span>
+<span style="color: #292c29">mkdir -p </span><span style="color: #292c29">~</span><span style="color: #292c29">/git</span>
+<span style="color: #292c29">git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/ior </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/ior</span>
+<span style="color: #292c29">git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/aquasecurity/libbpfgo </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/libbpfgo</span>
+<span style="color: #292c29">git -C </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/libbpfgo checkout v0</span><span style="color: #292c29">.</span><span style="color: #6b5138">9.2</span><span style="color: #292c29">-libbpf-</span><span style="color: #6b5138">1.5</span><span style="color: #292c29">.</span><span style="color: #6b5138">1</span>
+<span style="color: #292c29">git -C </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/libbpfgo submodule update --init --recursive</span>
+<span style="color: #292c29">make -C </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/libbpfgo libbpfgo-static</span>
+<span style="color: #292c29">go install github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/magefile/mage@latest</span>
 
-<span style="font-style: italic"><span style="color: #685f50"># 6) Generate the syscall-coverage handlers against THIS kernel and build.</span></span>
-<span style="font-style: italic"><span style="color: #685f50"># IOR_FORCE_GENERATE bypasses the strict diff against the committed audit file</span></span>
-<span style="font-style: italic"><span style="color: #685f50"># (the committed audit was generated against a different kernel build, and the</span></span>
-<span style="font-style: italic"><span style="color: #685f50"># generator's safeguard would otherwise refuse to overwrite it).</span></span>
-<span style="color: #25231f">cd </span><span style="color: #765924">~</span><span style="color: #25231f">/git/ior</span>
-<span style="color: #25231f">env </span><span style="color: #6d3c6d">IOR_FORCE_GENERATE</span><span style="color: #765924">=</span><span style="color: #8a450c">1</span><span style="color: #25231f"> </span><span style="color: #6d3c6d">GOTOOLCHAIN</span><span style="color: #765924">=</span><span style="color: #25231f">auto mage generate</span>
-<span style="font-style: italic"><span style="color: #685f50"># GOTOOLCHAIN=auto only required for an older version than 1.26 of GO.</span></span>
-<span style="color: #25231f">env </span><span style="color: #6d3c6d">GOTOOLCHAIN</span><span style="color: #765924">=</span><span style="color: #25231f">auto mage all</span>
+<span style="font-style: italic"><span style="color: #636760"># 6) Generate the syscall-coverage handlers against THIS kernel and build.</span></span>
+<span style="font-style: italic"><span style="color: #636760"># IOR_FORCE_GENERATE bypasses the strict diff against the committed audit file</span></span>
+<span style="font-style: italic"><span style="color: #636760"># (the committed audit was generated against a different kernel build, and the</span></span>
+<span style="font-style: italic"><span style="color: #636760"># generator's safeguard would otherwise refuse to overwrite it).</span></span>
+<span style="color: #292c29">cd </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/ior</span>
+<span style="color: #292c29">env </span><span style="color: #292c29">IOR_FORCE_GENERATE</span><span style="color: #292c29">=</span><span style="color: #6b5138">1</span><span style="color: #292c29"> </span><span style="color: #292c29">GOTOOLCHAIN</span><span style="color: #292c29">=</span><span style="color: #292c29">auto mage generate</span>
+<span style="font-style: italic"><span style="color: #636760"># GOTOOLCHAIN=auto only required for an older version than 1.26 of GO.</span></span>
+<span style="color: #292c29">env </span><span style="color: #292c29">GOTOOLCHAIN</span><span style="color: #292c29">=</span><span style="color: #292c29">auto mage all</span>
 
-<span style="font-style: italic"><span style="color: #685f50"># 7) Smoke test.</span></span>
-<span style="color: #25231f">sudo </span><span style="color: #765924">.</span><span style="color: #25231f">/ior -plain -duration </span><span style="color: #8a450c">5</span>
+<span style="font-style: italic"><span style="color: #636760"># 7) Smoke test.</span></span>
+<span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior -plain -duration </span><span style="color: #6b5138">5</span>
 </pre>
 <br />
 <span>If you see <span class='inlinecode'>Probing for 5s</span> followed by CSV rows, the build is good. <span class='inlinecode'>mage buildDocker</span> runs all of this inside a container and hands you back just the final binary — the 15-minute first-run cost buys you never having to think about any of the above again.</span><br />
@@ -4503,6 +4672,7 @@ Old I/O Riot (Systemtap)                 New ior (libbpf + CO-RE)
 <br />
 <span>Other related posts are:</span><br />
 <br />
+<a class='textlink' href='./2026-12-02-ior-ng-1.3.1-beyond-file-io.html'>2026-12-02 I/O Riot NG 1.3.1: beyond file I/O</a><br />
 <a class='textlink' href='./2026-05-17-unveiling-ior-ng-part-3.html'>2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood</a><br />
 <a class='textlink' href='./2026-05-11-unveiling-ior-ng-part-2.html'>2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere (You are currently reading this)</a><br />
 <a class='textlink' href='./2026-05-08-unveiling-ior-ng-part-1.html'>2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour</a><br />
@@ -4548,12 +4718,12 @@ Old I/O Riot (Systemtap)                 New ior (libbpf + CO-RE)
 <li>⇢ <a href='#what-it-does'>What it does</a></li>
 <li>⇢ <a href='#first-launch'>First launch</a></li>
 <li>⇢ <a href='#the-seven-tabs-in-30-seconds-each'>The seven tabs, in 30 seconds each</a></li>
-<li>⇢ ⇢ <a href='#2-overview'><span class='inlinecode'>2</span> Overview</a></li>
-<li>⇢ ⇢ <a href='#3-syscalls'><span class='inlinecode'>3</span> Syscalls</a></li>
-<li>⇢ ⇢ <a href='#4-files'><span class='inlinecode'>4</span> Files</a></li>
-<li>⇢ ⇢ <a href='#5-processes'><span class='inlinecode'>5</span> Processes</a></li>
-<li>⇢ ⇢ <a href='#6-latency--gaps'><span class='inlinecode'>6</span> Latency + Gaps</a></li>
-<li>⇢ ⇢ <a href='#7-stream'><span class='inlinecode'>7</span> Stream</a></li>
+<li>⇢ ⇢ <a href='#heading-2-overview'><span class='inlinecode'>2</span> Overview</a></li>
+<li>⇢ ⇢ <a href='#heading-3-syscalls'><span class='inlinecode'>3</span> Syscalls</a></li>
+<li>⇢ ⇢ <a href='#heading-4-files'><span class='inlinecode'>4</span> Files</a></li>
+<li>⇢ ⇢ <a href='#heading-5-processes'><span class='inlinecode'>5</span> Processes</a></li>
+<li>⇢ ⇢ <a href='#heading-6-latency--gaps'><span class='inlinecode'>6</span> Latency + Gaps</a></li>
+<li>⇢ ⇢ <a href='#heading-7-stream'><span class='inlinecode'>7</span> Stream</a></li>
 <li>⇢ <a href='#the-stream-tab-is-the-good-one'>The Stream tab is the good one</a></li>
 <li>⇢ <a href='#filtering-more-thoroughly'>Filtering, more thoroughly</a></li>
 <li>⇢ <a href='#recording'>Recording</a></li>
@@ -4574,7 +4744,7 @@ Old I/O Riot (Systemtap)                 New ior (libbpf + CO-RE)
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">sudo </font><font color="#cb7676">.</font><font color="#dbd7ca">/ior</font>
+<pre><span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior</span>
 </pre>
 <br />
 <span>You land on the PID picker. The default selection is "All PIDs", so Enter just dumps you straight at the dashboard.</span><br />
@@ -4637,31 +4807,31 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>The number keys jump between tabs. <span class='inlinecode'>tab</span> and <span class='inlinecode'>shift+tab</span> step.</span><br />
 <br />
-<h3 style='display: inline' id='2-overview'><span class='inlinecode'>2</span> Overview</h3><br />
+<h3 style='display: inline' id='heading-2-overview'><span class='inlinecode'>2</span> Overview</h3><br />
 <br />
 <span>A sparkline plus the top syscalls and top paths — the at-a-glance view, useful as a "what&#39;s happening right now?" landing tab when you don&#39;t yet know what you&#39;re looking for.</span><br />
 <br />
 <a href='./unveiling-ior-ng/02-overview-tab.gif'><img alt='Overview tab' title='Overview tab' src='./unveiling-ior-ng/02-overview-tab.gif' /></a><br />
 <br />
-<h3 style='display: inline' id='3-syscalls'><span class='inlinecode'>3</span> Syscalls</h3><br />
+<h3 style='display: inline' id='heading-3-syscalls'><span class='inlinecode'>3</span> Syscalls</h3><br />
 <br />
 <span>A sortable table of every syscall <span class='inlinecode'>ior</span> knows about, with rate, average latency, p95/p99, total bytes, and error count. <span class='inlinecode'>s</span> sorts by the selected column, <span class='inlinecode'>S</span> reverses. The most useful column when something&#39;s wrong is usually p99 — it&#39;s where you see the long-tail outlier syscall types.</span><br />
 <br />
 <a href='./unveiling-ior-ng/03-syscalls-tab.gif'><img alt='Syscalls table with sort + reverse-sort' title='Syscalls table with sort + reverse-sort' src='./unveiling-ior-ng/03-syscalls-tab.gif' /></a><br />
 <br />
-<h3 style='display: inline' id='4-files'><span class='inlinecode'>4</span> Files</h3><br />
+<h3 style='display: inline' id='heading-4-files'><span class='inlinecode'>4</span> Files</h3><br />
 <br />
 <span>Same shape as Syscalls but rows are file paths. The interesting key here is <span class='inlinecode'>d</span>: it rolls per-file rows up into their parent directory. Essential when you&#39;ve got a process touching ten thousand files in <span class='inlinecode'>/usr/share/</span> — without it the table is unreadable noise.</span><br />
 <br />
 <a href='./unveiling-ior-ng/04-files-tab.gif'><img alt='Directory grouping toggle' title='Directory grouping toggle' src='./unveiling-ior-ng/04-files-tab.gif' /></a><br />
 <br />
-<h3 style='display: inline' id='5-processes'><span class='inlinecode'>5</span> Processes</h3><br />
+<h3 style='display: inline' id='heading-5-processes'><span class='inlinecode'>5</span> Processes</h3><br />
 <br />
 <span>Same shape again, but rows are processes / comms. Best paired with the Stream tab — once you spot a culprit comm here, push it to the global filter with <span class='inlinecode'>Enter</span> and the rest of the dashboard is scoped to that process.</span><br />
 <br />
 <a href='./unveiling-ior-ng/05-processes-tab.gif'><img alt='Processes tab' title='Processes tab' src='./unveiling-ior-ng/05-processes-tab.gif' /></a><br />
 <br />
-<h3 style='display: inline' id='6-latency--gaps'><span class='inlinecode'>6</span> Latency + Gaps</h3><br />
+<h3 style='display: inline' id='heading-6-latency--gaps'><span class='inlinecode'>6</span> Latency + Gaps</h3><br />
 <br />
 <span>Two histograms side by side: how long each syscall took (latency), and the wall-clock interval between syscalls on the same thread (gap). Latency tells you "is the kernel slow"; gap tells you "what is the program doing between two kernel calls".</span><br />
 <br />
@@ -4671,7 +4841,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <a href='./unveiling-ior-ng/06-latency-gaps-tab.gif'><img alt='Latency + gap histograms' title='Latency + gap histograms' src='./unveiling-ior-ng/06-latency-gaps-tab.gif' /></a><br />
 <br />
-<h3 style='display: inline' id='7-stream'><span class='inlinecode'>7</span> Stream</h3><br />
+<h3 style='display: inline' id='heading-7-stream'><span class='inlinecode'>7</span> Stream</h3><br />
 <br />
 <span>The live tail — every event as it happens, in a row-per-event ring buffer. This is where you spend most of your time when something&#39;s actually broken. The whole next section is about it.</span><br />
 <br />
@@ -4766,6 +4936,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>Other related posts are:</span><br />
 <br />
+<a class='textlink' href='./2026-12-02-ior-ng-1.3.1-beyond-file-io.html'>2026-12-02 I/O Riot NG 1.3.1: beyond file I/O</a><br />
 <a class='textlink' href='./2026-05-17-unveiling-ior-ng-part-3.html'>2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood</a><br />
 <a class='textlink' href='./2026-05-11-unveiling-ior-ng-part-2.html'>2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere</a><br />
 <a class='textlink' href='./2026-05-08-unveiling-ior-ng-part-1.html'>2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour (You are currently reading this)</a><br />
@@ -19664,411 +19835,6 @@ http://www.gnu.org/software/src-highlite -->
 <a class='textlink' href='./2016-04-09-jails-and-zfs-on-freebsd-with-puppet.html'>2016-04-09 Jails and ZFS with Puppet on FreeBSD</a><br />
 <br />
 <span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span></span><br />
-<br />
-<a class='textlink' href='../'>Back to the main site</a><br />
-            </div>
-        </content>
-    </entry>
-    <entry>
-        <title>Terminal multiplexing with `tmux` - Fish edition</title>
-        <link href="gemini://foo.zone/gemfeed/2025-05-02-terminal-multiplexing-with-tmux-fish-edition.gmi" />
-        <id>gemini://foo.zone/gemfeed/2025-05-02-terminal-multiplexing-with-tmux-fish-edition.gmi</id>
-        <updated>2025-05-02T00:09:23+03:00</updated>
-        <author>
-            <name>Paul Buetow aka snonux</name>
-            <email>paul@dev.buetow.org</email>
-        </author>
-        <summary>This is the Fish shell edition of the same post (but for Z-Shell) of mine from last year:</summary>
-        <content type="xhtml">
-            <div xmlns="http://www.w3.org/1999/xhtml">
-                <h1 style='display: inline' id='terminal-multiplexing-with-tmux---fish-edition'>Terminal multiplexing with <span class='inlinecode'>tmux</span> - Fish edition</h1><br />
-<br />
-<span class='quote'>Published at 2025-05-02T00:09:23+03:00</span><br />
-<br />
-<span>This is the Fish shell edition of the same post (but for Z-Shell) of mine from last year:</span><br />
-<br />
-<a class='textlink' href='./2024-06-23-terminal-multiplexing-with-tmux.html'>./2024-06-23-terminal-multiplexing-with-tmux.html</a><br />
-<br />
-<span>Tmux (Terminal Multiplexer) runs multiple terminal sessions within a single window. It manages sessions, windows and panes, keeps your workspace around when you disconnect, and is very configurable.</span><br />
-<br />
-<a class='textlink' href='https://github.com/tmux/tmux/wiki'>https://github.com/tmux/tmux/wiki</a><br />
-<br />
-<pre>
-            _______                           s
-           |.-----.|                           s
-           || Tmux||                          s
-           ||_.-._||       |\   \\\\__     o          s
-           `--)-(--`       | \_/    o \    o          s
-          __[=== o]__      &gt; _   (( &lt;_  oo            s
-         |:::::::::::|\    | / \__+___/               s
-   jgs   `-=========-`()   |/     |/                  s
-       mod. by Paul B.
-</pre>
-<br />
-<h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
-<br />
-<ul>
-<li><a href='#terminal-multiplexing-with-tmux---fish-edition'>Terminal multiplexing with <span class='inlinecode'>tmux</span> - Fish edition</a></li>
-<li>⇢ <a href='#before-continuing'>Before continuing...</a></li>
-<li>⇢ <a href='#shell-aliases'>Shell aliases</a></li>
-<li>⇢ <a href='#the-tn-alias---creating-a-new-session'>The <span class='inlinecode'>tn</span> alias - Creating a new session</a></li>
-<li>⇢ ⇢ <a href='#cleaning-up-default-sessions-automatically'>Cleaning up default sessions automatically</a></li>
-<li>⇢ ⇢ <a href='#renaming-sessions'>Renaming sessions</a></li>
-<li>⇢ <a href='#the-ta-alias---attaching-to-a-session'>The <span class='inlinecode'>ta</span> alias - Attaching to a session</a></li>
-<li>⇢ <a href='#the-tr-alias---for-a-nested-remote-session'>The <span class='inlinecode'>tr</span> alias - For a nested remote session</a></li>
-<li>⇢ ⇢ <a href='#change-of-the-tmux-prefix-for-better-nesting'>Change of the Tmux prefix for better nesting</a></li>
-<li>⇢ <a href='#the-ts-alias---searching-sessions-with-fuzzy-finder'>The <span class='inlinecode'>ts</span> alias - Searching sessions with fuzzy finder</a></li>
-<li>⇢ <a href='#the-tssh-alias---cluster-ssh-replacement'>The <span class='inlinecode'>tssh</span> alias - Cluster SSH replacement</a></li>
-<li>⇢ ⇢ <a href='#the-tmuxtsshfromargument-helper'>The <span class='inlinecode'>tmux::tssh_from_argument</span> helper</a></li>
-<li>⇢ ⇢ <a href='#the-tmuxtsshfromfile-helper'>The <span class='inlinecode'>tmux::tssh_from_file</span> helper</a></li>
-<li>⇢ ⇢ <a href='#tssh-examples'><span class='inlinecode'>tssh</span> examples</a></li>
-<li>⇢ ⇢ <a href='#common-tmux-commands-i-use-in-tssh'>Common Tmux commands I use in <span class='inlinecode'>tssh</span></a></li>
-<li>⇢ <a href='#copy-and-paste-workflow'>Copy and paste workflow</a></li>
-<li>⇢ <a href='#tmux-configurations'>Tmux configurations</a></li>
-</ul><br />
-<h2 style='display: inline' id='before-continuing'>Before continuing...</h2><br />
-<br />
-<span>Before continuing to read this post, I encourage you to get familiar with Tmux first (unless you already know the basics). You can go through the official getting started guide:</span><br />
-<br />
-<a class='textlink' href='https://github.com/tmux/tmux/wiki/Getting-Started'>https://github.com/tmux/tmux/wiki/Getting-Started</a><br />
-<br />
-<span>I can also recommend this book (this is the book I got started with with Tmux):</span><br />
-<br />
-<a class='textlink' href='https://pragprog.com/titles/bhtmux2/tmux-2/'>https://pragprog.com/titles/bhtmux2/tmux-2/</a><br />
-<br />
-<span>Over the years, I have built a couple of shell helper functions to optimize my workflows. Tmux is extensively integrated into my daily workflows (personal and work). I had colleagues asking me about my Tmux config and helper scripts for Tmux several times. It would be neat to blog about it so that everyone interested in it can make a copy of my configuration and scripts.</span><br />
-<br />
-<span>The configuration and scripts in this blog post are only the non-work-specific parts. There are more helper scripts, which I only use for work (and aren&#39;t really useful outside of work due to the way servers and clusters are structured there).</span><br />
-<br />
-<span>Tmux is highly configurable, and I think I am only scratching the surface of what is possible with it. Nevertheless, it may still be useful for you. I also love that Tmux is part of the OpenBSD base system!</span><br />
-<br />
-<h2 style='display: inline' id='shell-aliases'>Shell aliases</h2><br />
-<br />
-<span>Since last week, I am playing a bit with the Fish shell. As a result, I also converted all my tmux helper scripts (mentioned in this blog post) from Z-Shell to Fish.</span><br />
-<br />
-<a class='textlink' href='https://fishshell.com'>https://fishshell.com</a><br />
-<br />
-<span>For the most common Tmux commands I use, I have created the following shell aliases:</span><br />
-<br />
-<pre>
-alias tn &#39;tmux::new&#39;
-alias ta &#39;tmux::attach&#39;
-alias tx &#39;tmux::remote&#39;
-alias ts &#39;tmux::search&#39;
-alias tssh &#39;tmux::cluster_ssh&#39;
-alias tm tmux
-alias tl &#39;tmux list-sessions&#39;
-alias foo &#39;tmux::new foo&#39;
-alias bar &#39;tmux::new bar&#39;
-alias baz &#39;tmux::new baz&#39;
-</pre>
-<br />
-<span>Note all <span class='inlinecode'>tmux::...</span>; those are custom shell functions doing certain things, and they aren&#39;t part of the Tmux distribution. But let&#39;s run through every aliases one by one. </span><br />
-<br />
-<span>The first two are pretty straightforward. <span class='inlinecode'>tm</span> is simply a shorthand for <span class='inlinecode'>tmux</span>, so I have to type less, and <span class='inlinecode'>tl</span> lists all Tmux sessions that are currently open. No magic here.</span><br />
-<br />
-<h2 style='display: inline' id='the-tn-alias---creating-a-new-session'>The <span class='inlinecode'>tn</span> alias - Creating a new session</h2><br />
-<br />
-<span>The <span class='inlinecode'>tn</span> alias is referencing this function:</span><br />
-<br />
-<pre>
-# Create new session and if alread exists attach to it
-function tmux::new
-    set -l session $argv[1]
-    _tmux::cleanup_default
-    if test -z "$session"
-        tmux::new (string join "" T (date +%s))
-    else
-        tmux new-session -d -s $session
-        tmux -2 attach-session -t $session || tmux -2 switch-client -t $session
-    end
-end
-</pre>
-<br />
-<span>There is a lot going on here. Let&#39;s have a detailed look at what it is doing. </span><br />
-<br />
-<span>First, a Tmux session name can be passed to the function as a first argument. That session name is only optional. Without it, Tmux will select a session named <span class='inlinecode'>(string join "" T (date +%s))</span> as a default. Which is T followed by the UNIX epoch, e.g. <span class='inlinecode'>T1717133796</span>.</span><br />
-<br />
-<h3 style='display: inline' id='cleaning-up-default-sessions-automatically'>Cleaning up default sessions automatically</h3><br />
-<br />
-<span>Note also the call to <span class='inlinecode'>_tmux::cleanup_default</span>; it would clean up all already opened default sessions if they aren&#39;t attached. Those sessions were only temporary, and I had too many flying around after a while. So, I decided to auto-delete the sessions if they weren&#39;t attached. If I want to keep sessions around, I will rename them with the Tmux command <span class='inlinecode'>prefix-key $</span>. This is the cleanup function:</span><br />
-<br />
-<pre>
-function _tmux::cleanup_default
-    tmux list-sessions | string match -r &#39;^T.*: &#39; | string match -v -r attached | string split &#39;:&#39; | while read -l s
-        echo "Killing $s"
-        tmux kill-session -t "$s"
-    end
-end
-</pre>
-<br />
-<span>The cleanup function kills all open Tmux sessions that haven&#39;t been renamed yet, but only if they aren&#39;t attached (e.g., don&#39;t run in the foreground in any terminal). That keeps my session list tidy. </span><br />
-<br />
-<h3 style='display: inline' id='renaming-sessions'>Renaming sessions</h3><br />
-<br />
-<span>Whenever I am in a temporary session (named <span class='inlinecode'>T....</span>), I may decide that I want to keep this session around. I have to rename the session to prevent the cleanup function from doing its thing. That&#39;s, as mentioned already, easily accomplished with the standard <span class='inlinecode'>prefix-key $</span> Tmux command.</span><br />
-<br />
-<h2 style='display: inline' id='the-ta-alias---attaching-to-a-session'>The <span class='inlinecode'>ta</span> alias - Attaching to a session</h2><br />
-<br />
-<span>This alias refers to the following function, which tries to attach to an already-running Tmux session.</span><br />
-<br />
-<pre>
-function tmux::attach
-    set -l session $argv[1]
-    if test -z "$session"
-        tmux attach-session || tmux::new
-    else
-        tmux attach-session -t $session || tmux::new $session
-    end
-end
-</pre>
-<br />
-<span>If no session is specified (as the argument of the function), it will try to attach to the first open session. If no Tmux server is running, it will create a new one with <span class='inlinecode'>tmux::new</span>. Otherwise, with a session name given as the argument, it will attach to it. If unsuccessful (e.g., the session doesn&#39;t exist), it will be created and attached to.</span><br />
-<br />
-<h2 style='display: inline' id='the-tr-alias---for-a-nested-remote-session'>The <span class='inlinecode'>tr</span> alias - For a nested remote session</h2><br />
-<br />
-<span>This SSHs into the remote server specified and then, remotely on the server itself, starts a nested Tmux session. So we have one Tmux session on the local computer and, inside of it, an SSH connection to a remote server with a Tmux session running again. The benefit of this is that, in case my network connection breaks down, the next time I connect, I can continue my work on the remote server exactly where I left off. The session name is the name of the server being SSHed into. If a session like this already exists, it simply attaches to it.</span><br />
-<br />
-<pre>
-function tmux::remote
-    set -l server $argv[1]
-    tmux new -s $server "ssh -A -t $server &#39;tmux attach-session || tmux&#39;" || tmux attach-session -d -t $server
-end
-</pre>
-<br />
-<h3 style='display: inline' id='change-of-the-tmux-prefix-for-better-nesting'>Change of the Tmux prefix for better nesting</h3><br />
-<br />
-<span>To make nested Tmux sessions work smoothly, one must change the Tmux prefix key locally or remotely. By default, the Tmux prefix key is <span class='inlinecode'>Ctrl-b</span>, so <span class='inlinecode'>Ctrl-b $</span>, for example, renames the current session. To change the prefix key from the standard <span class='inlinecode'>Ctrl-b</span> to, for example, <span class='inlinecode'>Ctrl-g</span>, you must add this to the <span class='inlinecode'>tmux.conf</span>:</span><br />
-<br />
-<pre>
-set-option -g prefix C-g
-</pre>
-<br />
-<span>This way, when I want to rename the remote Tmux session, I have to use <span class='inlinecode'>Ctrl-g $</span>, and when I want to rename the local Tmux session, I still have to use <span class='inlinecode'>Ctrl-b $</span>. In my case, I have this deployed to all remote servers through a configuration management system (out of scope for this blog post).</span><br />
-<br />
-<span>There might also be another way around this (without reconfiguring the prefix key), but that is cumbersome to use, as far as I remember. </span><br />
-<br />
-<h2 style='display: inline' id='the-ts-alias---searching-sessions-with-fuzzy-finder'>The <span class='inlinecode'>ts</span> alias - Searching sessions with fuzzy finder</h2><br />
-<br />
-<span>Despite the fact that with <span class='inlinecode'>_tmux::cleanup_default</span>, I don&#39;t leave a huge mess with trillions of Tmux sessions flying around all the time, at times, it can become challenging to find exactly the session I am currently interested in. After a busy workday, I often end up with around twenty sessions on my laptop. This is where fuzzy searching for session names comes in handy, as I often don&#39;t remember the exact session names.</span><br />
-<br />
-<!-- Generator: GNU source-highlight 3.1.9
-by Lorenzo Bettini
-http://www.lorenzobettini.it
-http://www.gnu.org/software/src-highlite -->
-<pre><font color="#5da994">function tmux</font><font color="#cb7676">::</font><font color="#dbd7ca">search</font>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">set</font></b><font color="#dbd7ca"> -l session </font><font color="#cb7676">(</font><font color="#dbd7ca">tmux list-sessions </font><font color="#cb7676">|</font><font color="#dbd7ca"> fzf </font><font color="#cb7676">|</font><font color="#dbd7ca"> cut -d</font><font color="#cb7676">:</font><font color="#dbd7ca"> -f</font><font color="#bd976a">1</font><font color="#cb7676">)</font>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">if</font></b><font color="#dbd7ca"> </font><b><font color="#4d9375">test</font></b><font color="#dbd7ca"> -z </font><font color="#bd976a">"$TMUX"</font>
-<font color="#dbd7ca">        tmux attach-session -t </font><font color="#bd976a">$session</font>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">else</font></b>
-<font color="#dbd7ca">        tmux switch -t </font><font color="#bd976a">$session</font>
-<font color="#dbd7ca">    end</font>
-<font color="#dbd7ca">end</font>
-</pre>
-<br />
-<span>All it does is list all currently open sessions in <span class='inlinecode'>fzf</span>, where one of them can be searched and selected through fuzzy find, and then either switch (if already inside a session) to the other session or attach to the other session (if not yet in Tmux).</span><br />
-<br />
-<span>You must install the <span class='inlinecode'>fzf</span> command on your computer for this to work. This is how it looks like:</span><br />
-<br />
-<a href='./terminal-multiplexing-with-tmux/tmux-session-fzf.png'><img alt='Tmux session fuzzy finder' title='Tmux session fuzzy finder' src='./terminal-multiplexing-with-tmux/tmux-session-fzf.png' /></a><br />
-<br />
-<h2 style='display: inline' id='the-tssh-alias---cluster-ssh-replacement'>The <span class='inlinecode'>tssh</span> alias - Cluster SSH replacement</h2><br />
-<br />
-<span>Before I used Tmux, I was a heavy user of ClusterSSH, which allowed me to log in to multiple servers at once in a single terminal window and type and run commands on all of them in parallel.</span><br />
-<br />
-<a class='textlink' href='https://github.com/duncs/clusterssh'>https://github.com/duncs/clusterssh</a><br />
-<br />
-<span>However, since I started using Tmux, I retired ClusterSSH, as it came with the benefit that Tmux only needs to be run in the terminal, whereas ClusterSSH spawned terminal windows, which aren&#39;t easily portable (e.g., from a Linux desktop to macOS). The <span class='inlinecode'>tmux::cluster_ssh</span> function can have N arguments, where:</span><br />
-<br />
-<ul>
-<li>...the first argument will be the session name (see <span class='inlinecode'>tmux::tssh_from_argument</span> helper function), and all remaining arguments will be server hostnames/FQDNs to connect to simultaneously.</li>
-<li>...or, the first argument is a file name, and the file contains a list of hostnames/FQDNs (see <span class='inlinecode'>tmux::ssh_from_file</span> helper function)</li>
-</ul><br />
-<span>This is the function definition behind the <span class='inlinecode'>tssh</span> alias:</span><br />
-<span> </span><br />
-<pre>
-function tmux::cluster_ssh
-    if test -f "$argv[1]"
-        tmux::tssh_from_file $argv[1]
-        return
-    end
-    tmux::tssh_from_argument $argv
-end
-</pre>
-<br />
-<span>This function is just a wrapper around the more complex <span class='inlinecode'>tmux::tssh_from_file</span> and <span class='inlinecode'>tmux::tssh_from_argument</span> functions, as you have learned already. Most of the magic happens there.</span><br />
-<br />
-<h3 style='display: inline' id='the-tmuxtsshfromargument-helper'>The <span class='inlinecode'>tmux::tssh_from_argument</span> helper</h3><br />
-<br />
-<span>This is the most magic helper function we will cover in this post. It looks like this:</span><br />
-<br />
-<pre>
-function tmux::tssh_from_argument
-    set -l session $argv[1]
-    set first_server_or_container $argv[2]
-    set remaining_servers $argv[3..-1]
-    if test -z "$first_server_or_container"
-        set first_server_or_container $session
-    end
-
-    tmux new-session -d -s $session (_tmux::connect_command "$first_server_or_container")
-    if not tmux list-session | grep "^$session:"
-        echo "Could not create session $session"
-        return 2
-    end
-    for server_or_container in $remaining_servers
-        tmux split-window -t $session "tmux select-layout tiled; $(_tmux::connect_command "$server_or_container")"
-    end
-    tmux setw -t $session synchronize-panes on
-    tmux -2 attach-session -t $session || tmux -2 switch-client -t $session
-end
-</pre>
-<br />
-<span>It expects at least two arguments. The first argument is the session name to create for the clustered SSH session. All other arguments are server hostnames or FQDNs to which to connect. The first one is used to make the initial session. All remaining ones are added to that session with <span class='inlinecode'>tmux split-window -t $session...</span>. At the end, we enable synchronized panes by default, so whenever you type, the commands will be sent to every SSH connection, thus allowing the neat ClusterSSH feature to run commands on multiple servers simultaneously. Once done, we attach (or switch, if already in Tmux) to it.</span><br />
-<br />
-<span>Sometimes, I don&#39;t want the synchronized panes behavior and want to switch it off temporarily. I can do that with <span class='inlinecode'>prefix-key p</span> and <span class='inlinecode'>prefix-key P</span> after adding the following to my local <span class='inlinecode'>tmux.conf</span>:</span><br />
-<br />
-<pre>
-bind-key p setw synchronize-panes off
-bind-key P setw synchronize-panes on
-</pre>
-<br />
-<h3 style='display: inline' id='the-tmuxtsshfromfile-helper'>The <span class='inlinecode'>tmux::tssh_from_file</span> helper</h3><br />
-<br />
-<span>This one sets the session name to the file name and then reads a list of servers from that file, passing the list of servers to <span class='inlinecode'>tmux::tssh_from_argument</span> as the arguments. So, this is a neat little wrapper that also enables me to open clustered SSH sessions from an input file.</span><br />
-<br />
-<pre>
-function tmux::tssh_from_file
-    set -l serverlist $argv[1]
-    set -l session (basename $serverlist | cut -d. -f1)
-    tmux::tssh_from_argument $session (awk &#39;{ print $1 }&#39; $serverlist | sed &#39;s/.lan./.lan/g&#39;)
-end
-</pre>
-<br />
-<h3 style='display: inline' id='tssh-examples'><span class='inlinecode'>tssh</span> examples</h3><br />
-<br />
-<span>To open a new session named <span class='inlinecode'>fish</span> and log in to 4 remote hosts, run this command (Note that it is also possible to specify the remote user):</span><br />
-<br />
-<pre>
-$ tssh fish blowfish.buetow.org fishfinger.buetow.org \
-    fishbone.buetow.org user@octopus.buetow.org
-</pre>
-<br />
-<span>To open a new session named <span class='inlinecode'>manyservers</span>, put many servers (one FQDN per line) into a file called <span class='inlinecode'>manyservers.txt</span> and simply run:</span><br />
-<br />
-<pre>
-$ tssh manyservers.txt
-</pre>
-<br />
-<h3 style='display: inline' id='common-tmux-commands-i-use-in-tssh'>Common Tmux commands I use in <span class='inlinecode'>tssh</span></h3><br />
-<br />
-<span>These are default Tmux commands that I make heavy use of in a <span class='inlinecode'>tssh</span> session:</span><br />
-<br />
-<ul>
-<li>Press <span class='inlinecode'>prefix-key DIRECTION</span> to switch panes. DIRECTION is by default any of the arrow keys, but I also configured Vi keybindings.</li>
-<li>Press <span class='inlinecode'>prefix-key &lt;space&gt;</span> to change the pane layout (can be pressed multiple times to cycle through them).</li>
-<li>Press <span class='inlinecode'>prefix-key z</span> to zoom in and out of the current active pane.</li>
-</ul><br />
-<h2 style='display: inline' id='copy-and-paste-workflow'>Copy and paste workflow</h2><br />
-<br />
-<span>As you will see later in this blog post, I have configured a history limit of 1 million items in Tmux so that I can scroll back quite far. One main workflow of mine is to search for text in the Tmux history, select and copy it, and then switch to another window or session and paste it there (e.g., into my text editor to do something with it).</span><br />
-<br />
-<span>This works by pressing <span class='inlinecode'>prefix-key [</span> to enter Tmux copy mode. From there, I can browse the Tmux history of the current window using either the arrow keys or vi-like navigation (see vi configuration later in this blog post) and the Pg-Dn and Pg-Up keys.</span><br />
-<br />
-<span>I often search the history backwards with <span class='inlinecode'>prefix-key [</span> followed by a <span class='inlinecode'>?</span>, which opens the Tmux history search prompt.</span><br />
-<br />
-<span>Once I have identified the terminal text to be copied, I enter visual select mode with <span class='inlinecode'>v</span>, highlight all the text to be copied (using arrow keys or Vi motions), and press <span class='inlinecode'>y</span> to yank it (sorry if this all sounds a bit complicated, but Vim/NeoVim users will know this, as it is pretty much how you do it there as well).</span><br />
-<br />
-<span>For <span class='inlinecode'>v</span> and <span class='inlinecode'>y</span> to work, the following has to be added to the Tmux configuration file: </span><br />
-<br />
-<pre>
-bind-key -T copy-mode-vi &#39;v&#39; send -X begin-selection
-bind-key -T copy-mode-vi &#39;y&#39; send -X copy-selection-and-cancel
-</pre>
-<br />
-<span>Once the text is yanked, I switch to another Tmux window or session where, for example, a text editor is running and paste the yanked text from Tmux into the editor with <span class='inlinecode'>prefix-key ]</span>. Note that when pasting into a modal text editor like Vi or Helix, you would first need to enter insert mode before <span class='inlinecode'>prefix-key ]</span> would paste anything.</span><br />
-<br />
-<h2 style='display: inline' id='tmux-configurations'>Tmux configurations</h2><br />
-<br />
-<span>Some features I have configured directly in Tmux don&#39;t require an external shell alias to function correctly. Let&#39;s walk line by line through my local <span class='inlinecode'>~/.config/tmux/tmux.conf</span>:</span><br />
-<br />
-<pre>
-source ~/.config/tmux/tmux.local.conf
-
-set-option -g allow-rename off
-set-option -g history-limit 100000
-set-option -g status-bg &#39;#444444&#39;
-set-option -g status-fg &#39;#ffa500&#39;
-set-option -s escape-time 0
-</pre>
-<br />
-<span>There&#39;s yet to be much magic happening here. I source a <span class='inlinecode'>tmux.local.conf</span>, which I sometimes use to override the default configuration that comes from the configuration management system. But it is mostly just an empty file, so it doesn&#39;t throw any errors on Tmux startup when I don&#39;t use it.</span><br />
-<br />
-<span>I work with many terminal outputs, which I also like to search within Tmux. So, I added a large enough <span class='inlinecode'>history-limit</span>, enabling me to search backwards in Tmux for any output up to a million lines of text.</span><br />
-<br />
-<span>Besides changing some colours (personal taste), I also set <span class='inlinecode'>escape-time</span> to <span class='inlinecode'>0</span>, which is just a workaround. Otherwise, my Helix text editor&#39;s <span class='inlinecode'>ESC</span> key would take ages to trigger within Tmux. I am trying to remember the gory details. You can leave it out; if everything works fine for you, leave it out.</span><br />
-<br />
-<span>The next lines in the configuration file are:</span><br />
-<br />
-<pre>
-set-window-option -g mode-keys vi
-bind-key -T copy-mode-vi &#39;v&#39; send -X begin-selection
-bind-key -T copy-mode-vi &#39;y&#39; send -X copy-selection-and-cancel
-</pre>
-<br />
-<span>I navigate within Tmux using Vi keybindings, so the <span class='inlinecode'>mode-keys</span> is set to <span class='inlinecode'>vi</span>. I use the Helix modal text editor, which is close enough to Vi bindings for simple navigation to feel "native" to me. (By the way, I have been a long-time Vim and NeoVim user, but I eventually switched to Helix. It&#39;s off-topic here, but it may be worth another blog post once.)</span><br />
-<br />
-<span>The two <span class='inlinecode'>bind-key</span> commands make it so that I can use <span class='inlinecode'>v</span> and <span class='inlinecode'>y</span> in copy mode, which feels more Vi-like (as already discussed earlier in this post).</span><br />
-<br />
-<span>The next set of lines in the configuration file are:</span><br />
-<br />
-<pre>
-bind-key h select-pane -L
-bind-key j select-pane -D
-bind-key k select-pane -U
-bind-key l select-pane -R
-
-bind-key H resize-pane -L 5
-bind-key J resize-pane -D 5
-bind-key K resize-pane -U 5
-bind-key L resize-pane -R 5
-</pre>
-<br />
-<span>These allow me to use <span class='inlinecode'>prefix-key h</span>, <span class='inlinecode'>prefix-key j</span>, <span class='inlinecode'>prefix-key k</span>, and <span class='inlinecode'>prefix-key l</span> for switching panes and <span class='inlinecode'>prefix-key H</span>, <span class='inlinecode'>prefix-key J</span>, <span class='inlinecode'>prefix-key K</span>, and <span class='inlinecode'>prefix-key L</span> for resizing the panes. If you don&#39;t know Vi/Vim/NeoVim, the letters <span class='inlinecode'>hjkl</span> are commonly used there for left, down, up, and right, which is also the same for Helix, by the way.</span><br />
-<br />
-<span>The next set of lines in the configuration file are:</span><br />
-<br />
-<pre>
-bind-key c new-window -c &#39;#{pane_current_path}&#39;
-bind-key F new-window -n "session-switcher" "tmux list-sessions | fzf | cut -d: -f1 | xargs tmux switch-client -t"
-bind-key T choose-tree
-</pre>
-<br />
-<span>The first one is that any new window starts in the current directory. The second one is more interesting. I list all open sessions in the fuzzy finder. I rely heavily on this during my daily workflow to switch between various sessions depending on the task. E.g. from a remote cluster SSH session to a local code editor. </span><br />
-<br />
-<span>The third one, <span class='inlinecode'>choose-tree</span>, opens a tree view in Tmux listing all sessions and windows. This one is handy to get a better overview of what is currently running in any local Tmux session. It looks like this (it also allows me to press a hotkey to switch to a particular Tmux window):</span><br />
-<br />
-<a href='./terminal-multiplexing-with-tmux/tmux-tree-view.png'><img alt='Tmux sessiont tree view' title='Tmux sessiont tree view' src='./terminal-multiplexing-with-tmux/tmux-tree-view.png' /></a><br />
-<br />
-<span>The last remaining lines in my configuration file are:</span><br />
-<span>  </span><br />
-<pre>
-bind-key p setw synchronize-panes off
-bind-key P setw synchronize-panes on
-bind-key r source-file ~/.config/tmux/tmux.conf \; display-message "tmux.conf reloaded"
-</pre>
-<br />
-<span>We discussed <span class='inlinecode'>synchronized panes</span> earlier. I use it all the time in clustered SSH sessions. When enabled, all panes (remote SSH sessions) receive the same keystrokes. Very useful when you want to run the same commands on many servers at once, e.g. restarting a service everywhere or running <span class='inlinecode'>htop</span> on all of them.</span><br />
-<br />
-<span>The last one reloads my Tmux configuration on the fly.</span><br />
-<br />
-<span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
-<br />
-<span>Other related posts are:</span><br />
-<br />
-<a class='textlink' href='./2026-02-02-tmux-popup-editor-for-cursor-agent-prompts.html'>2026-02-02 A tmux popup editor for Cursor Agent CLI prompts</a><br />
-<a class='textlink' href='./2025-05-02-terminal-multiplexing-with-tmux-fish-edition.html'>2025-05-02 Terminal multiplexing with <span class='inlinecode'>tmux</span> - Fish edition (You are currently reading this)</a><br />
-<a class='textlink' href='./2024-06-23-terminal-multiplexing-with-tmux.html'>2024-06-23 Terminal multiplexing with <span class='inlinecode'>tmux</span> - Z-Shell edition</a><br />
 <br />
 <a class='textlink' href='../'>Back to the main site</a><br />
             </div>
