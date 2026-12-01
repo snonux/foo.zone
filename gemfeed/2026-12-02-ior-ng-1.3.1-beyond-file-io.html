@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>I/O Riot NG 1.2.0: beyond file I/O</title>
+<title>I/O Riot NG 1.3.1: beyond file I/O</title>
 <link rel="shortcut icon" type="image/gif" href="/favicon.ico" />
 <link rel="stylesheet" href="../style.css" />
 </head>
@@ -13,33 +13,36 @@
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
-<a href="https://github.com/snonux/foo.zone/blob/content-md/gemfeed/DRAFT-ior-ng-1.2.0.md">Markdown</a>
-<a href="gemini://foo.zone/gemfeed/DRAFT-ior-ng-1.2.0.gmi">Gemini</a>
+<a href="https://github.com/snonux/foo.zone/blob/content-md/gemfeed/2026-12-02-ior-ng-1.3.1-beyond-file-io.md">Markdown</a>
+<a href="gemini://foo.zone/gemfeed/2026-12-02-ior-ng-1.3.1-beyond-file-io.gmi">Gemini</a>
 <a href="https://snonux.foo">Microblog</a>
 <a href="https://irregular.ninja">Street photography</a>
 </div>
 </div>
 <div class="focused-content">
-<h1 style='display: inline' id='io-riot-ng-120-beyond-file-io'>I/O Riot NG 1.2.0: beyond file I/O</h1><br />
+<h1 style='display: inline' id='io-riot-ng-131-beyond-file-io'>I/O Riot NG 1.3.1: beyond file I/O</h1><br />
 <br />
-<span>I&#39;ve released I/O Riot NG 1.2.0. The biggest change since 1.1.0 is the range of syscalls it can trace: networking, memory, scheduling and more now sit alongside filesystem calls. There are also new controls for busy traces, and a lot of fixes to how events are named, counted and recorded.</span><br />
+<span class='quote'>Published at 2026-12-02T00:00:00+02:00</span><br />
+<br />
+<span>I&#39;ve released I/O Riot NG 1.3.1. The biggest change since 1.1.0 is the range of syscalls it can trace: networking, memory, scheduling and more now sit alongside filesystem calls. There are also new controls for busy traces, and a lot of fixes to how events are named, counted and recorded. Since the feature work, a full-tree bug hunt went through the tracer, the statistics engine and the terminal, and a new build gate keeps large binary blobs out of the repository.</span><br />
 <br />
 <span>If you haven&#39;t seen it before, ior is my Linux syscall tracer with a terminal dashboard and live flamegraphs. It uses eBPF to collect events from the kernel. The earlier posts walk through the dashboard; this one covers what&#39;s changed since the May release.</span><br />
 <br />
 <a class='textlink' href='https://ebpf.io/'>What is eBPF?</a><br />
-<a class='textlink' href='https://github.com/snonux/ior/tree/v1.2.0'>I/O Riot NG v1.2.0 source</a><br />
+<a class='textlink' href='https://github.com/snonux/ior/tree/v1.3.1'>I/O Riot NG v1.3.1 source</a><br />
 <br />
-<a href='./ior-ng-1.2.0/00-hero-flamegraph.png'><img alt='The live flamegraph dashboard' title='The live flamegraph dashboard' src='./ior-ng-1.2.0/00-hero-flamegraph.png' /></a><br />
+<a href='./ior-ng-1.3.1/00-hero-flamegraph.png'><img alt='The live flamegraph dashboard' title='The live flamegraph dashboard' src='./ior-ng-1.3.1/00-hero-flamegraph.png' /></a><br />
 <br />
 <h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
 <br />
 <ul>
-<li><a href='#io-riot-ng-120-beyond-file-io'>I/O Riot NG 1.2.0: beyond file I/O</a></li>
+<li><a href='#io-riot-ng-131-beyond-file-io'>I/O Riot NG 1.3.1: beyond file I/O</a></li>
 <li>⇢ <a href='#more-than-file-io'>More than file I/O</a></li>
 <li>⇢ <a href='#change-the-trace-while-it-runs'>Change the trace while it runs</a></li>
 <li>⇢ <a href='#when-every-event-is-too-much'>When every event is too much</a></li>
 <li>⇢ <a href='#getting-the-attribution-right'>Getting the attribution right</a></li>
 <li>⇢ <a href='#longer-sessions-and-safer-recordings'>Longer sessions and safer recordings</a></li>
+<li>⇢ <a href='#a-full-tree-bug-hunt'>A full-tree bug hunt</a></li>
 <li>⇢ <a href='#try-it'>Try it</a></li>
 </ul><br />
 <h2 style='display: inline' id='more-than-file-io'>More than file I/O</h2><br />
@@ -66,23 +69,25 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>You can also select individual syscalls or kinds of syscall, and exclude matches. That&#39;s useful when one noisy call is getting in the way of the question you&#39;re trying to answer.</span><br />
 <br />
-<a href='./ior-ng-1.2.0/15-cli-families.gif'><img alt='Choosing families, kinds and individual syscalls from the command line' title='Choosing families, kinds and individual syscalls from the command line' src='./ior-ng-1.2.0/15-cli-families.gif' /></a><br />
+<a href='./ior-ng-1.3.1/15-cli-families.gif'><img alt='Choosing families, kinds and individual syscalls from the command line' title='Choosing families, kinds and individual syscalls from the command line' src='./ior-ng-1.3.1/15-cli-families.gif' /></a><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/ior/blob/v1.2.0/docs/syscalls.md'>Syscall families and selection flags</a><br />
+<a class='textlink' href='https://github.com/snonux/ior/blob/v1.3.1/docs/syscalls.md'>Syscall families and selection flags</a><br />
 <br />
 <h2 style='display: inline' id='change-the-trace-while-it-runs'>Change the trace while it runs</h2><br />
 <br />
 <span>You don&#39;t have to settle on the right probes before opening the dashboard. Press <span class='inlinecode'>O</span> to open the probes dialog, then <span class='inlinecode'>Tab</span> for its Families view. Space attaches or detaches the selected family. The Syscalls view gives you the same control over individual calls.</span><br />
 <br />
-<span>Family changes run in the background with progress shown. If your kernel lacks a tracepoint, ior reports it and continues with the others. Your selection also survives a trace restart when you change the target or filters.</span><br />
+<span>Family changes run in the background with progress shown. If your kernel doesn&#39;t offer a call&#39;s tracepoint (the hook in the kernel ior attaches to), ior reports it and continues with the others. Your selection also survives a trace restart when you change the target or filters.</span><br />
 <br />
-<a href='./ior-ng-1.2.0/16-probes-families.gif'><img alt='Attaching and detaching Network probes from the dashboard' title='Attaching and detaching Network probes from the dashboard' src='./ior-ng-1.2.0/16-probes-families.gif' /></a><br />
+<a href='./ior-ng-1.3.1/16-probes-families.gif'><img alt='Attaching and detaching Network probes from the dashboard' title='Attaching and detaching Network probes from the dashboard' src='./ior-ng-1.3.1/16-probes-families.gif' /></a><br />
 <br />
 <span>One distinction worth remembering: <span class='inlinecode'>[</span> and <span class='inlinecode'>]</span> change which family the dashboard displays. They don&#39;t attach additional probes. Use the probes dialog to change what gets collected.</span><br />
 <br />
 <h2 style='display: inline' id='when-every-event-is-too-much'>When every event is too much</h2><br />
 <br />
-<span>Sampling can now be configured by family or individual syscall. A rate of 1 keeps every call, while N means one in N. For example, this keeps one in ten filesystem calls in the event stream:</span><br />
+<span>Sampling happens in the kernel. The BPF program still sees every call, it just pushes every Nth one into the ring buffer (the queue the kernel fills with events and ior empties) and counts the rest.</span><br />
+<br />
+<span>The rate is 1 for every call, N for one in N, and 0 for none at all (counting only; the TUI supports 0, the file-output modes -plain, -flamegraph and -parquet bump a family rate of 0 back to 1 because they have nowhere to keep the counts). This traces filesystem calls and keeps one in ten of them in the event stream:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -91,13 +96,15 @@ http://www.gnu.org/software/src-highlite -->
 <pre><span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior -trace-families FS -syscall-sampling-families </span><span style="color: #292c29">FS</span><span style="color: #292c29">=</span><span style="color: #6b5138">10</span>
 </pre>
 <br />
-<span>The TUI also supports rate 0: count the calls without emitting individual rows. That&#39;s the default for <span class='inlinecode'>futex*</span> and <span class='inlinecode'>clock_gettime</span> once their probes are attached. These calls can be useful in aggregate without filling the stream with rows.</span><br />
+<span><span class='inlinecode'>-trace-families FS</span> is the default anyway; I only spell it out because it goes with the sampling flag.</span><br />
 <br />
-<span>Sampling needs to be visible in the output. Recordings carry sampling metadata, and the end-of-run statistics include the calls the kernel counted without emitting. Those totals are exact only when the run supports that claim. Loss makes them lower bounds; filters the counters cannot apply make them unavailable. Gaps between sampled rows are gaps between emitted calls, not proof that nothing happened in between.</span><br />
+<span>A busy trace, say a database doing hundreds of thousands of reads per second, otherwise floods the ring buffer and the terminal with single events. What you still see is real, though: every row is a real call with its real duration.</span><br />
 <br />
-<a href='./ior-ng-1.2.0/17-sampling.gif'><img alt='Sampling controls, syscall counts and the Latency + Gaps view' title='Sampling controls, syscall counts and the Latency + Gaps view' src='./ior-ng-1.2.0/17-sampling.gif' /></a><br />
+<span><span class='inlinecode'>futex*</span> (the syscalls locks are built on) and <span class='inlinecode'>clock_gettime</span> are rate 0 by default once their probes are attached. They say something in aggregate, a row per call would just drown the stream.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/ior/blob/v1.2.0/docs/output.md'>Output formats and sampling details</a><br />
+<a href='./ior-ng-1.3.1/17-sampling.gif'><img alt='Sampling controls, syscall counts and the Latency + Gaps view' title='Sampling controls, syscall counts and the Latency + Gaps view' src='./ior-ng-1.3.1/17-sampling.gif' /></a><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ior/blob/v1.3.1/docs/output.md'>Output formats and sampling details</a><br />
 <br />
 <h2 style='display: inline' id='getting-the-attribution-right'>Getting the attribution right</h2><br />
 <br />
@@ -105,23 +112,35 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>This release includes fixes around descriptor reuse, fork and exec, and relative paths. When the tracer cannot establish a name, it leaves that uncertainty visible.</span><br />
 <br />
-<span>Interrupted syscalls have had similar attention. ior can fold restarted calls together, but refuses the fold when missing records make the pairing uncertain. Kernel ring-buffer drops and skipped probe runs are reported too. Warnings are accessible from the Stream tab, so you can inspect them during a session.</span><br />
+<span>Interrupted syscalls have had similar attention. A signal can interrupt a syscall midway, and the kernel restarts it, so the same call would show up in fragments. ior traces the start and the stop of each call and can fold the fragments back into one event, but refuses the fold when missing records make the pairing uncertain. Kernel ring-buffer drops and skipped probe runs are reported too. Warnings are accessible from the Stream tab, so you can inspect them during a session.</span><br />
 <br />
-<a href='./ior-ng-1.2.0/18-stream-warnings.gif'><img alt='Opening a Stream warning to read its full message' title='Opening a Stream warning to read its full message' src='./ior-ng-1.2.0/18-stream-warnings.gif' /></a><br />
+<span>There are many other smaller improvements like this along these lines in this release.</span><br />
+<br />
+<a href='./ior-ng-1.3.1/18-stream-warnings.gif'><img alt='Opening a Stream warning to read its full message' title='Opening a Stream warning to read its full message' src='./ior-ng-1.3.1/18-stream-warnings.gif' /></a><br />
 <br />
 <h2 style='display: inline' id='longer-sessions-and-safer-recordings'>Longer sessions and safer recordings</h2><br />
 <br />
-<span>The live flamegraph now bounds its trie size. When it reaches the limit, it combines selected subtrees into an <span class='inlinecode'>[other;]</span> bucket, preserving totals while losing some detail about where those totals came from. Snapshot work is also reduced by pruning before traversing hidden subtrees. This makes large traces cheaper to refresh, although compaction still pauses ingestion briefly.</span><br />
+<span>The live flamegraph now bounds the size of its trie (the internal data structure the flamegraph is built from). When it reaches the limit, it combines the smallest subtrees into an <span class='inlinecode'>[other;]</span> bucket, preserving totals while losing some detail about where those totals came from. Drawing the screen works on a snapshot of that trie, and it now prunes the parts that wouldn&#39;t be visible anyway before walking it. That makes large traces cheaper to refresh, although the compaction still briefly pauses the reading of new events.</span><br />
 <br />
-<span>Recording and export paths have received plenty of attention as well. Automatically named exports avoid collisions, and native recording reads now reject truncated or corrupt compressed data and unexpected trailing payloads. A damaged file should produce an error rather than appear to load successfully.</span><br />
+<span>Recording and export paths have received plenty of attention as well. Automatically named exports avoid collisions, and native recording reads now reject truncated or corrupt compressed data and unexpected trailing payloads. A damaged file should produce an error rather than appear to load successfully. Parquet recordings and atomic exports also fsync before publishing now, so a crash can&#39;t leave a half-written file behind.</span><br />
 <br />
 <span>Headless traces selected by PID or TID stop when their target exits. And the command-line parser now rejects stray positional arguments: a typo before <span class='inlinecode'>-pid</span> can no longer silently leave the following flag unused.</span><br />
 <br />
 <span>There are smaller terminal fixes throughout: resize handling, narrow layouts, Unicode input, search feedback and flamegraph refreshes when switching tabs. These don&#39;t make for exciting screenshots, but they matter while using the tool.</span><br />
 <br />
+<h2 style='display: inline' id='a-full-tree-bug-hunt'>A full-tree bug hunt</h2><br />
+<br />
+<span>The bug hunt behind this release went through the whole tree. The gist: statistics could come out wrong right after a reset or a filter change, when old counts leaked into the fresh numbers, and a filter for a process the kernel programs didn&#39;t cover silently missed rows. Both are fixed.</span><br />
+<br />
+<span>The terminal got its share: the Files tab&#39;s treemap and its sibling views behave in narrow terminals again, the flamegraph keeps its zoom when the view changes, and search and auto-scroll behave. Under the hood, looking up process names and pairing the start and the end of each syscall got cheaper.</span><br />
+<br />
+<span>And a new build gate fails the test suite when a large binary blob enters the repository. History once held a couple of such dumps; this keeps fresh clones small.</span><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ior/compare/v1.2.0...v1.3.1'>Everything since v1.2.0</a><br />
+<br />
 <h2 style='display: inline' id='try-it'>Try it</h2><br />
 <br />
-<span>The source is tagged <span class='inlinecode'>v1.2.0</span> on both GitHub and Forgejo. The documented container build produces the binary:</span><br />
+<span>The source is tagged <span class='inlinecode'>v1.3.1</span> on both GitHub and Forgejo. The documented container build produces the binary:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -129,22 +148,23 @@ http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
 <pre><span style="color: #292c29">git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/ior</span><span style="color: #292c29">.</span><span style="color: #292c29">git</span>
 <span style="color: #292c29">cd ior</span>
-<span style="color: #292c29">git checkout v1</span><span style="color: #292c29">.</span><span style="color: #6b5138">2.0</span>
+<span style="color: #292c29">git checkout v1</span><span style="color: #292c29">.</span><span style="color: #6b5138">3.1</span>
 <span style="color: #292c29">.</span><span style="color: #292c29">/scripts/build-with-docker</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
 <span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior</span>
 </pre>
 <br />
-<span>You&#39;ll need Docker for that build, and a Linux/amd64 host with kernel BTF support to run the tracer. The README has the native build instructions too.</span><br />
+<span>You&#39;ll need Docker for that build, and a Linux/amd64 host with kernel BTF support to run the tracer (on most current distros the file /sys/kernel/btf/vmlinux simply exists). The README has the native build instructions too.</span><br />
 <br />
 <span>The tutorial now has 18 animated examples, including family selection, sampling and Stream warnings. That&#39;s probably the quickest way to see the new controls before tracing a process yourself.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/ior/blob/v1.2.0/README.md'>Build and usage instructions</a><br />
-<a class='textlink' href='https://github.com/snonux/ior/blob/v1.2.0/docs/tutorial/tutorial.md'>Illustrated tutorial</a><br />
-<a class='textlink' href='https://github.com/snonux/ior/compare/v1.1.0...v1.2.0'>Full changes since v1.1.0</a><br />
+<a class='textlink' href='https://github.com/snonux/ior/blob/v1.3.1/README.md'>Build and usage instructions</a><br />
+<a class='textlink' href='https://github.com/snonux/ior/blob/v1.3.1/docs/tutorial/tutorial.md'>Illustrated tutorial</a><br />
+<a class='textlink' href='https://github.com/snonux/ior/compare/v1.1.0...v1.3.1'>Full changes since v1.1.0</a><br />
 <a class='textlink' href='https://code.f3s.buetow.org/snonux/ior'>Forgejo mirror</a><br />
 <br />
 <span>Other related posts:</span><br />
 <br />
+<a class='textlink' href='./2026-12-02-ior-ng-1.3.1-beyond-file-io.html'>2026-12-02 I/O Riot NG 1.3.1: beyond file I/O (You are currently reading this)</a><br />
 <a class='textlink' href='./2026-05-17-unveiling-ior-ng-part-3.html'>2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood</a><br />
 <a class='textlink' href='./2026-05-11-unveiling-ior-ng-part-2.html'>2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere</a><br />
 <a class='textlink' href='./2026-05-08-unveiling-ior-ng-part-1.html'>2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour</a><br />
