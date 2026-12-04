@@ -139,7 +139,7 @@ These are the 30-day reports generated (already linked earlier in this post, but
 
 The complete source lives on GitHub here:
 
-=> https://github.com/snonux/foostats Foostats on GitHub
+=> https://git.buetow.org/foostats Foostats on GitHub
 
 Now let's go to some new Perl features:
 

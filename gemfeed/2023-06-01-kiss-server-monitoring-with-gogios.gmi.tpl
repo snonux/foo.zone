@@ -8,7 +8,7 @@ Gogios is a minimalistic and easy-to-use monitoring tool I programmed in Google 
 
 It runs standard Nagios check plugins and is meant for a handful of hosts. In theory, Gogios scales to a couple of thousand checks, though. You can clone it from GitHub here:
 
-=> https://github.com/snonux/gogios
+=> https://git.buetow.org/gogios
 
 => ./kiss-server-monitoring-with-gogios/gogios-small.png Gogios logo
 
@@ -86,7 +86,7 @@ This document is primarily written for OpenBSD, but applying the corresponding s
 To compile and install Gogios on OpenBSD, follow these steps:
 
 ```shell
-git clone https://github.com/snonux/gogios.git
+git clone https://git.buetow.org/gogios.git
 cd gogios
 go build -o gogios cmd/gogios/main.go
 doas cp gogios /usr/local/bin/gogios

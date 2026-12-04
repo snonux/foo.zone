@@ -42,7 +42,7 @@ The main motivation was a question I wanted to answer before spending money: sho
 
 A few months in, the setup has grown into a small toolchain I call `hypr`. One Ruby script manages the whole lifecycle (create the VM, open a WireGuard tunnel, start vLLM with the model of choice), and I can run two VMs at the same time, each with its own model and its own pi coding agent in a tmux pane. For example, Qwen3.8 27B works on one project in pane 0 while Gemma 4 31B works on another in pane 1, and can get a 2nd opinion from a different model this way. But often, I simply only run Qwen3.8 on only one VM without the second since that's enough for most of my uses since that model is now soo good that it can do both: Coding and has a lot of good general knowledge. So there is no need anymore to have two models running side-by-side.
 
-=> https://github.com/snonux/hypr hypr on GitHub
+=> https://git.buetow.org/hypr hypr on GitHub
 => https://pi.dev Pi coding agent
 
 ## The setup at a glance
@@ -383,7 +383,7 @@ I'd keep my cloud subscriptions either way. In my daily work, Opus 5.5 handles t
 
 The provisioner, model presets and pi extensions are all here:
 
-=> https://github.com/snonux/hypr hypr on GitHub
+=> https://git.buetow.org/hypr hypr on GitHub
 
 Read the next post of this series:
 

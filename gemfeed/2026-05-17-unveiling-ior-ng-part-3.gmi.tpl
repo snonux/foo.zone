@@ -6,7 +6,7 @@ This is the third and final post in the series. Part 1 is the demo-driven tour: 
 
 => ./unveiling-ior-ng/00-hero-flamegraph.png Live flamegraph
 
-=> https://github.com/snonux/ior I/O Riot NG on GitHub
+=> https://git.buetow.org/ior I/O Riot NG on GitHub
 
 << template::inline::index unveiling-ior-ng
 
@@ -205,7 +205,7 @@ One v1.1.0 change is directly relevant to the syscall-coverage story above: prob
 
 That's the bottom of the stack. Part 1 has the demo-driven tour with all the GIFs, Part 2 the install and portability story.
 
-=> https://github.com/snonux/ior Source on GitHub
+=> https://git.buetow.org/ior Source on GitHub
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
 

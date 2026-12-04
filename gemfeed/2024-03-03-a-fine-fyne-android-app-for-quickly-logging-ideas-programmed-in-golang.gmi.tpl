@@ -14,7 +14,7 @@ I have tried many note apps for my Android (I use GrapheneOS) phone. Most of the
 
 Quick logger is a small GUI Android app (well, cross-platform, thanks to Fyne) I wrote in Go with the Fyne framework. With Fyne, the app can be compiled easily into an Android APK. As of this writing, this app's whole Go source code is only 75 lines short!! It lets me quickly log my thoughts as plain text files on my Android phone. No fancy file formats. Just plain text!
 
-=> https://github.com/snonux/quicklogger
+=> https://git.buetow.org/quicklogger
 => https://fyne.io
 => https://go.dev
 

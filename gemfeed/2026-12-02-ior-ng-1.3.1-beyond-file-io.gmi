@@ -7,7 +7,7 @@ I've released I/O Riot NG 1.3.1. The biggest change since 1.1.0 is the range of 
 If you haven't seen it before, ior is my Linux syscall tracer with a terminal dashboard and live flamegraphs. It uses eBPF to collect events from the kernel. The earlier posts walk through the dashboard; this one covers what's changed since the May release.
 
 => https://ebpf.io/ What is eBPF?
-=> https://github.com/snonux/ior/tree/v1.3.1 I/O Riot NG v1.3.1 source
+=> https://git.buetow.org/ior/tree/v1.3.1 I/O Riot NG v1.3.1 source
 
 => ./ior-ng-1.3.1/00-hero-flamegraph.png The live flamegraph dashboard
 
@@ -42,7 +42,7 @@ You can also select individual syscalls or kinds of syscall, and exclude matches
 
 => ./ior-ng-1.3.1/15-cli-families.gif Choosing families, kinds and individual syscalls from the command line
 
-=> https://github.com/snonux/ior/blob/v1.3.1/docs/syscalls.md Syscall families and selection flags
+=> https://git.buetow.org/ior/blob/v1.3.1/docs/syscalls.md Syscall families and selection flags
 
 ## Change the trace while it runs
 
@@ -72,7 +72,7 @@ A busy trace, say a database doing hundreds of thousands of reads per second, ot
 
 => ./ior-ng-1.3.1/17-sampling.gif Sampling controls, syscall counts and the Latency + Gaps view
 
-=> https://github.com/snonux/ior/blob/v1.3.1/docs/output.md Output formats and sampling details
+=> https://git.buetow.org/ior/blob/v1.3.1/docs/output.md Output formats and sampling details
 
 ## Getting the attribution right
 
@@ -104,14 +104,14 @@ The terminal got its share: the Files tab's treemap and its sibling views behave
 
 And a new build gate fails the test suite when a large binary blob enters the repository. History once held a couple of such dumps; this keeps fresh clones small.
 
-=> https://github.com/snonux/ior/compare/v1.2.0...v1.3.1 Everything since v1.2.0
+=> https://git.buetow.org/ior/compare/v1.2.0...v1.3.1 Everything since v1.2.0
 
 ## Try it
 
 The source is tagged `v1.3.1` on both GitHub and Forgejo. The documented container build produces the binary:
 
 ```sh
-git clone https://github.com/snonux/ior.git
+git clone https://git.buetow.org/ior.git
 cd ior
 git checkout v1.3.1
 ./scripts/build-with-docker.sh
@@ -122,9 +122,9 @@ You'll need Docker for that build, and a Linux/amd64 host with kernel BTF suppor
 
 The tutorial now has 18 animated examples, including family selection, sampling and Stream warnings. That's probably the quickest way to see the new controls before tracing a process yourself.
 
-=> https://github.com/snonux/ior/blob/v1.3.1/README.md Build and usage instructions
-=> https://github.com/snonux/ior/blob/v1.3.1/docs/tutorial/tutorial.md Illustrated tutorial
-=> https://github.com/snonux/ior/compare/v1.1.0...v1.3.1 Full changes since v1.1.0
+=> https://git.buetow.org/ior/blob/v1.3.1/README.md Build and usage instructions
+=> https://git.buetow.org/ior/blob/v1.3.1/docs/tutorial/tutorial.md Illustrated tutorial
+=> https://git.buetow.org/ior/compare/v1.1.0...v1.3.1 Full changes since v1.1.0
 => https://code.f3s.buetow.org/snonux/ior Forgejo mirror
 
 Other related posts:

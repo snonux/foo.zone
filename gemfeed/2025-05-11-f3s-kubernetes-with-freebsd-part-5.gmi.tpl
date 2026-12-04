@@ -430,14 +430,14 @@ Writing the `wg0.conf` for every peer by hand is cumbersome. Every peer needs it
 
 I have written a Ruby script `wireguardmeshgenerator.rb` to do this for our purposes:
 
-=> https://github.com/snonux/wireguardmeshgenerator
+=> https://git.buetow.org/wireguardmeshgenerator
 
 I use Fedora Linux as my main driver on my personal Laptop, so the script was developed and tested only on Fedora Linux. However, it should also work on other Linux and Unix-like systems.
 
 To set up the mesh generator on Fedora Linux, we run the following:
 
 ```sh
-> git clone https://github.com/snonux/wireguardmeshgenerator
+> git clone https://git.buetow.org/wireguardmeshgenerator
 > cd ./wireguardmeshgenerator
 > bundle install
 > sudo dnf install -y wireguard-tools

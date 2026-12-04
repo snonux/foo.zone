@@ -195,7 +195,7 @@ The authorative nameserver for my domains runs on both VMs, and both are configu
 
 Check out the whole script here:
 
-=> https://github.com/snonux/conf/blob/master/frontends/scripts/dns-failover.ksh dns-failover.ksh
+=> https://git.buetow.org/conf/blob/master/frontends/scripts/dns-failover.ksh dns-failover.ksh
 
 ### Fairly cheap and geo-redundant
 
@@ -254,7 +254,7 @@ The ACME automation is yet another daily CRON script `/usr/local/bin/acme.sh`. I
 
 Let's encrypt certificates usually expire after 3 months, so a weekly failover of my VMs is plenty.
 
-=> https://github.com/snonux/conf/blob/master/frontends/scripts/acme.sh.tpl `acme.sh.tpl` - Rex template for the `acme.sh` script of mine.
+=> https://git.buetow.org/conf/blob/master/frontends/scripts/acme.sh.tpl `acme.sh.tpl` - Rex template for the `acme.sh` script of mine.
 => https://man.OpenBSD.org/acme-client.1
 => ./2022-07-30-lets-encrypt-with-openbsd-and-rex.gmi Let's Encrypt with OpenBSD and Rex
 
@@ -262,7 +262,7 @@ Let's encrypt certificates usually expire after 3 months, so a weekly failover o
 
 CRON is sending me an E-Mail whenever a failover is performed (or whenever a failover failed). Furthermore, I am monitoring my DNS servers and hosts through Gogios, the monitoring system I have developed. 
 
-=> https://github.com/snonux/gogios
+=> https://git.buetow.org/gogios
 => ./2023-06-01-kiss-server-monitoring-with-gogios.gmi KISS server monitoring with Gogios
 
 Gogios, as I developed it by myself, isn't part of the OpenBSD base system. 
@@ -272,7 +272,7 @@ Gogios, as I developed it by myself, isn't part of the OpenBSD base system.
 I use Rexify, a friendly configuration management system that allows automatic deployment and configuration.
 
 => https://www.rexify.org
-=> https://github.com/snonux/conf/tree/master/frontends github.com/snonux/conf/frontends
+=> https://git.buetow.org/conf/tree/master/frontends git.buetow.org/conf/frontends
 
 Rex isn't part of the OpenBSD base system, but I didn't need to install any external software on OpenBSD either as Rex is invoked from my Laptop!
 
@@ -284,7 +284,7 @@ Other high-available services running on my OpenBSD VMs are my MTAs for mail for
 
 As a password manager, I use `geheim`, a command-line tool I wrote in Ruby with encrypted files in a git repository (I even have it installed in Termux on my Phone). For HA reasons, I simply updated the client code so that it always synchronises the database with both servers when I run the `sync` command there. 
 
-=> https://github.com/snonux/geheim
+=> https://git.buetow.org/geheim
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
 

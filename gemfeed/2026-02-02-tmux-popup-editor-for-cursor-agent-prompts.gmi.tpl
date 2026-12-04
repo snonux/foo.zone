@@ -64,7 +64,7 @@ And here is the full script. It is a bit ugly since it's shell (written with Cur
 
 > Update 2026-02-08: I've since integrated this into my hexai project, with proper multi-agent support for Cursor Agent, Claude Code CLI, and Ampcode (plus unit tests and config files). Still experimental, but it's more robust than this shell script. See the hexai-tmux-edit command for details.
 
-=> https://github.com/snonux/hexai
+=> https://git.buetow.org/hexai
 
 ```bash
 #!/usr/bin/env bash
@@ -331,7 +331,7 @@ One caveat: different agents draw different prompt UIs, so the capture logic dep
 
 If I get a chance, I'll clean it up and rewrite it in Go (and release it properly or include it into Hexai, another AI related tool of mine, of which I haven't blogged about yet). For now, I am happy with this little hack. It already feels like a native editing workflow for Cursor Agent prompts.
 
-=> https://github.com/snonux/hexai
+=> https://git.buetow.org/hexai
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
 

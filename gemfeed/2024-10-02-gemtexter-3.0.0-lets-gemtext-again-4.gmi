@@ -4,7 +4,7 @@
 
 I proudly announce that I've released Gemtexter version `3.0.0`. What is Gemtexter? It's my minimalist static site generator for Gemini Gemtext, HTML and Markdown, written in GNU Bash.
 
-=> https://github.com/snonux/gemtexter
+=> https://git.buetow.org/gemtexter
 
 ```
 -=[ typewriters ]=-  1/98
