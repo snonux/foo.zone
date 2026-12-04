@@ -51,11 +51,11 @@ My three FreeBSD mini-PCs, `f0`, `f1` and `f2`, each run a Rocky Linux virtual m
 
 The control service can't live inside the cluster: shutting down the cluster would shut down the only way to wake it again. So it runs on `pi0` and `pi1`, my two always-on Raspberry Pis running NetBSD. They already serve static sites with bozohttpd, NetBSD's small web server. It can run f3sctl as a CGI program too, starting it for each API request.
 
-[f3sctl source code](https://github.com/snonux/f3sctl)  
+[f3sctl source code](https://git.buetow.org/f3sctl)  
 
 I use `earth`, my main Fedora laptop, to run the f3sctl command-line interface or browse the same API with RESTForge, another tool I wrote. RESTForge also has Android and Pebble OS apps. More on those below.
 
-[RESTForge source code](https://github.com/snonux/restforge)  
+[RESTForge source code](https://git.buetow.org/restforge)  
 
 ## From the internet to the rack
 
@@ -107,7 +107,7 @@ On earth, the per-user configuration is `~/.config/f3sctl.json`. For example, wi
 
 The API key travels in the `X-API-Key` header. Putting it in the URL would also put it in access logs, so the API doesn't accept that. Each client can have its own key; both Pis must accept the same set because either one may receive a request.
 
-[The full key management runbook](https://github.com/snonux/f3sctl/blob/main/docs/API-KEYS.md)  
+[The full key management runbook](https://git.buetow.org/f3sctl/blob/main/docs/API-KEYS.md)  
 
 ## What it can control now
 
@@ -159,7 +159,7 @@ The API exposes the current or last power job, including its ID, progress and ou
 
 The interesting part of `power off` is what happens before the hosts disappear. Kubernetes uses storage exported by the FreeBSD machines, so shutting them down in an arbitrary order is asking for stuck NFS (Network File System) clients. NFS is one of the pain points in my setup. I hope to replace it with my own filesystem one day; HomelabFS is an early attempt at that.
 
-[HomelabFS on GitHub](https://github.com/snonux/homelabfs)  
+[HomelabFS on GitHub](https://git.buetow.org/homelabfs)  
 
 The shutdown procedure first checks local NFS mounts and unmounts them, refusing to continue if they are stuck. It then unloads the removable `zusb` backup pool wherever it is imported, allowing its snapshot, clean export and disk spin-down to finish before losing power. Gogios gets muted before the hosts go away.
 
@@ -238,7 +238,7 @@ restforge --backend f3s get --output json
 
 `restforge act` invokes a server-advertised action, with `--yes` providing confirmation for a state-changing request. For scripting a known homelab operation I can keep using f3sctl; for exploring what an API currently offers, RESTForge gives me a menu.
 
-[RESTForge terminal client and usage](https://github.com/snonux/restforge/tree/main/cli)  
+[RESTForge terminal client and usage](https://git.buetow.org/restforge/tree/main/cli)  
 
 ### On Android
 
@@ -248,8 +248,8 @@ The Android version is written in Flutter. I add the backend URL and key in its 
 
 Here the app is showing the real host power and AC menus, including the full power-cycle action added for the second Shelly plug. These captures only browse the available controls; no power action was submitted to take them. Selecting an action opens its confirmation prompt. Once confirmed, the app follows the job and refreshes the document to find out what changed.
 
-[RESTForge Android app](https://github.com/snonux/restforge/tree/main/flutter)  
-[My F-Droid repository, including RESTForge](https://github.com/snonux/fdroid)  
+[RESTForge Android app](https://git.buetow.org/restforge/tree/main/flutter)  
+[My F-Droid repository, including RESTForge](https://git.buetow.org/fdroid)  
 
 ### From a Pebble OS watch
 
@@ -262,7 +262,7 @@ The watch doesn't make the HTTP requests itself. PebbleKit JavaScript in the pho
 
 Backend configuration lives in the Pebble phone app's settings for RESTForge. Pointing it at f3sctl therefore gives the watch the same power and monitoring menus without teaching the watch anything about FreeBSD or Kubernetes. The phone needs to be connected for this to work; the standalone RESTForge Android app isn't the bridge used by the watch.
 
-[RESTForge Pebble OS app](https://github.com/snonux/restforge/tree/main/pebble)  
+[RESTForge Pebble OS app](https://git.buetow.org/restforge/tree/main/pebble)  
 [RESTForge in the Pebble Appstore](https://apps.repebble.com/restforge_931683527605431e96bf2772)  
 
 A watch button is a funny place for a FreeBSD shutdown to begin. The request still goes through the always-on Pis, and f3sctl waits for the guests, storage and hosts in the right order. That's where most of the work went.

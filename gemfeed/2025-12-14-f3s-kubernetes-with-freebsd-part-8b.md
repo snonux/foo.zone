@@ -463,9 +463,9 @@ If storage fills up, you can reduce retention to 72h, add sampling in Alloy, or 
 
 All config files are on GitHub:
 
-[Tempo configuration](https://github.com/snonux/conf/tree/master/f3s/tempo)  
-[Alloy configuration (updated for traces)](https://github.com/snonux/conf/tree/master/f3s/loki)  
-[Demo tracing application](https://github.com/snonux/conf/tree/master/f3s/tracing-demo)  
+[Tempo configuration](https://git.buetow.org/conf/tree/master/f3s/tempo)  
+[Alloy configuration (updated for traces)](https://git.buetow.org/conf/tree/master/f3s/loki)  
+[Demo tracing application](https://git.buetow.org/conf/tree/master/f3s/tracing-demo)  
 
 Read the next post of this series:
 

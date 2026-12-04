@@ -78,7 +78,7 @@ ArgoCD manages everything else via GitOps, but ArgoCD itself needs a bootstrap. 
 
 The installation lives in the config repo:
 
-[github.com/snonux/conf/f3s/argocd](https://github.com/snonux/conf/tree/master/f3s/argocd)  
+[git.buetow.org/conf/f3s/argocd](https://git.buetow.org/conf/tree/master/f3s/argocd)  
 
 I deployed it using Helm via a Justfile:
 
@@ -166,7 +166,7 @@ The ingress exposes both a WAN and LAN endpoint:
 
 I didn't want ArgoCD pulling from GitHub over the internet every time it checks for changes. If GitHub is down (or my internet is), the cluster can't reconcile. So I set up a Git server inside the cluster itself.
 
-[github.com/snonux/conf/f3s/git-server (at 190473b)](https://github.com/snonux/conf/tree/190473b/f3s/git-server)  
+[git.buetow.org/conf/f3s/git-server (at 190473b)](https://git.buetow.org/conf/tree/190473b/f3s/git-server)  
 
 The git-server runs as a single pod in the `cicd` namespace with two containers sharing a PVC:
 
@@ -186,7 +186,7 @@ There's a chicken-and-egg situation here. The git-server's own ArgoCD Applicatio
 ```yaml
 # argocd-apps/cicd/git-server.yaml
 source:
-  repoURL: https://github.com/snonux/conf.git
+  repoURL: https://git.buetow.org/conf.git
   targetRevision: master
   path: f3s/git-server/helm-chart
 ```
@@ -557,11 +557,11 @@ The migration took a couple of days, doing one or two apps at a time. Now all 30
 
 All the config lives here:
 
-[github.com/snonux/conf/f3s](https://github.com/snonux/conf/tree/master/f3s)  
+[git.buetow.org/conf/f3s](https://git.buetow.org/conf/tree/master/f3s)  
 
 ArgoCD Application manifests organized by namespace:
 
-[github.com/snonux/conf/f3s/argocd-apps](https://github.com/snonux/conf/tree/master/f3s/argocd-apps)  
+[git.buetow.org/conf/f3s/argocd-apps](https://git.buetow.org/conf/tree/master/f3s/argocd-apps)  
 
 I won't go back to running Helm commands by hand.
 

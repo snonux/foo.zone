@@ -6,7 +6,7 @@ This is the third and final post in the series. Part 1 is the demo-driven tour: 
 
 [![Live flamegraph](./unveiling-ior-ng/00-hero-flamegraph.png "Live flamegraph")](./unveiling-ior-ng/00-hero-flamegraph.png)  
 
-[I/O Riot NG on GitHub](https://github.com/snonux/ior)  
+[I/O Riot NG on GitHub](https://git.buetow.org/ior)  
 
 [2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour](./2026-05-08-unveiling-ior-ng-part-1.md)  
 [2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere](./2026-05-11-unveiling-ior-ng-part-2.md)  
@@ -217,7 +217,7 @@ One v1.1.0 change is directly relevant to the syscall-coverage story above: prob
 
 That's the bottom of the stack. Part 1 has the demo-driven tour with all the GIFs, Part 2 the install and portability story.
 
-[Source on GitHub](https://github.com/snonux/ior)  
+[Source on GitHub](https://git.buetow.org/ior)  
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
 

@@ -262,7 +262,7 @@ It's good enough that I built a real project on it and keep using it every day. 
 
 That was the harness side of my setup. The pi extensions, together with the provisioner and the model presets from part 1, are all here:
 
-[hypr on GitHub](https://github.com/snonux/hypr)  
+[hypr on GitHub](https://git.buetow.org/hypr)  
 
 Read the previous post of this series:
 

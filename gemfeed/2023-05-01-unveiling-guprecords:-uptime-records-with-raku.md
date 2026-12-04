@@ -35,8 +35,8 @@ So I wrote `guprecords.raku`, a Raku script which merges the uptime stats of all
 
 Guprecords stands for global uptime records. The code is here:
 
-[Guprecords (Raku)](https://github.com/snonux/guprecords)  
-[Goprecords (Go)](https://github.com/snonux/goprecords)  
+[Guprecords (Raku)](https://git.buetow.org/guprecords)  
+[Goprecords (Go)](https://git.buetow.org/goprecords)  
 [The Raku Programming Language](https://raku.org)  
 [The Go Programming Language](https://go.dev)  
 

@@ -50,8 +50,8 @@ My always-with-me note taker and e-ink reader. I use it purely offline — no cl
 
 My favourite watch right now. It runs entirely on open-source software (PebbleOS), which means I can build any app I want for it — I've already made two: FastForge for intermittent fasting tracking, and RESTForge for calling self-describing Siren REST backends.
 
-[FastForge on GitHub](https://github.com/snonux/fastforge)  
-[RESTForge on GitHub](https://github.com/snonux/restforge)  
+[FastForge on GitHub](https://git.buetow.org/fastforge)  
+[RESTForge on GitHub](https://git.buetow.org/restforge)  
 
 ## Desk audio rack
 

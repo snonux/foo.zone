@@ -10,8 +10,8 @@ Hexai has been an undercover pet project of mine since around mid-last year. As 
 
 > Update 2026-10-15: I've added a few animations from the Hexai guide below. They run the real tools, with canned LLM replies from a local fixture. The `demo-fast` model name in the recordings is just for the demos.
 
-[Hexai source code](https://github.com/snonux/hexai)  
-[Hexai guide with more examples and animations](https://github.com/snonux/hexai/blob/main/docs/guide/index.md)  
+[Hexai source code](https://git.buetow.org/hexai)  
+[Hexai guide with more examples and animations](https://git.buetow.org/hexai/blob/main/docs/guide/index.md)  
 [Helix editor](https://helix-editor.com)  
 
 [![Hexai logo](./unveiling-hexai/01-logo.png "Hexai logo")](./unveiling-hexai/01-logo.png)  
@@ -45,10 +45,10 @@ These are opinionated tools. They reflect how I work: Helix inside tmux, a termi
 The easiest way is to install the binaries with `go install`. Each binary is a separate `cmd/` package:
 
 ```sh
-go install github.com/snonux/hexai/cmd/hexai@latest
-go install github.com/snonux/hexai/cmd/hexai-lsp-server@latest
-go install github.com/snonux/hexai/cmd/hexai-tmux-action@latest
-go install github.com/snonux/hexai/cmd/ask@latest
+go install git.buetow.org/hexai/cmd/hexai@latest
+go install git.buetow.org/hexai/cmd/hexai-lsp-server@latest
+go install git.buetow.org/hexai/cmd/hexai-tmux-action@latest
+go install git.buetow.org/hexai/cmd/ask@latest
 ```
 
 If you prefer to build from a checkout, Hexai uses Mage:
@@ -331,8 +331,8 @@ Tags:        agent
 
 This is where it becomes useful for agentic coding. There is an agent skill and a slash command built on top of `ask`: the `agent-task-management` skill knows how to read and update the `ask` task list, and the `/work-on-tasks` command uses that skill to work through a whole backlog on its own: pick the next actionable task, hand it to a fresh sub-agent, mark it done, and continue until nothing actionable is left. That is pretty useful after a planning session where you created a bunch of tasks with their proper dependencies set: point the agent at the project, run `/work-on-tasks`, and it chews through the queue one task at a time.
 
-[agent-task-management skill](https://github.com/snonux/dotfiles/tree/master/prompts/skills/agent-task-management)  
-[/work-on-tasks command](https://github.com/snonux/dotfiles/blob/master/prompts/commands/work-on-tasks.md)  
+[agent-task-management skill](https://git.buetow.org/dotfiles/tree/master/prompts/skills/agent-task-management)  
+[/work-on-tasks command](https://git.buetow.org/dotfiles/blob/master/prompts/commands/work-on-tasks.md)  
 
 ## Running multiple providers side by side
 

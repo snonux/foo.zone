@@ -4,7 +4,7 @@
 
 This is the third and final blog post of the Distributed Systems Simulator series. This part covers advanced simulation examples, the Raft consensus protocol, and the extensible Protocol API.
 
-[ds-sim on GitHub (modernized, English-translated version)](https://github.com/snonux/ds-sim)  
+[ds-sim on GitHub (modernized, English-translated version)](https://git.buetow.org/ds-sim)  
 
 These are all the posts of this series:
 
@@ -213,8 +213,8 @@ public class VSReliableMulticastProtocol extends VSAbstractProtocol {
 
 For the record: the 2008 VS-Sim was 61 source files and roughly 15,710 lines of Java 6 across 12 packages; the modernized ds-sim is 146 files (117 main + 29 test) and roughly 27,900 lines (22,400 main + 5,500 test) across 19 packages, plus 208 unit tests, 12 built-in protocols, and 269 configurable settings.
 
-[ds-sim source code on GitHub](https://github.com/snonux/ds-sim)  
-[vs-sim source code on GitHub (original German version, 2008)](https://github.com/snonux/vs-sim)  
+[ds-sim source code on GitHub](https://git.buetow.org/ds-sim)  
+[vs-sim source code on GitHub (original German version, 2008)](https://git.buetow.org/vs-sim)  
 
 Other related posts are:
 

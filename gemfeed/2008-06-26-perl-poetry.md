@@ -167,7 +167,7 @@ This is perl, v5.8.8 built for i386-freebsd-64int
 
 Did you like what you saw? Have a look at GitHub to see my other poems too:
 
-[https://github.com/snonux/perl-poetry](https://github.com/snonux/perl-poetry)  
+[https://git.buetow.org/perl-poetry](https://git.buetow.org/perl-poetry)  
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
 
