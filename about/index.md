@@ -61,6 +61,7 @@ Stuff I'm planning to get to next:
 
 ## Social Media and Communities
 
+[@snonux.foo](https://bsky.app/profile/snonux.foo)  
 [@snonux@fosstodon.org - Me at Mastodon](https://fosstodon.org/@snonux)  
 [My LinkedIn profile](https://www.linkedin.com/in/paul-buetow-b4857270/)  
 [Leetcoders United Discord Server as snonux (display name Paul) - Ask me for an invite if required](https://discord.com)  
