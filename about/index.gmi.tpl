@@ -41,7 +41,7 @@ Stuff I'm planning to get to next:
 
 ## Social Media and Communities
 
-=> https://snonux.bsky.social snonux@snonux.bsky.social
+=> https://snonux.bsky.social @snonux.foo
 => https://fosstodon.org/@snonux @snonux@fosstodon.org - Me at Mastodon
 => https://www.linkedin.com/in/paul-buetow-b4857270/ My LinkedIn profile
 => https://discord.com Leetcoders United Discord Server as snonux (display name Paul) - Ask me for an invite if required
