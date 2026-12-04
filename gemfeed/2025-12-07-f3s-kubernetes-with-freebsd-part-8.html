@@ -15,7 +15,7 @@
 <a href="https://foo.zone/about/index.html">About</a>
 <a href="https://github.com/snonux/foo.zone/blob/content-md/gemfeed/2025-12-07-f3s-kubernetes-with-freebsd-part-8.md">Markdown</a>
 <a href="gemini://foo.zone/gemfeed/2025-12-07-f3s-kubernetes-with-freebsd-part-8.gmi">Gemini</a>
-<a href="https://snonux.foo">Microblog</a>
+<a href="https://snonux.foo">snonux.foo</a>
 <a href="https://irregular.ninja">Street photography</a>
 </div>
 </div>
@@ -98,7 +98,7 @@
 <br />
 <span>All manifests for the f3s stack live in my configuration repository:</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/conf/tree/master/f3s'>github.com/snonux/conf/f3s</a><br />
+<a class='textlink' href='https://git.buetow.org/conf/tree/master/f3s'>git.buetow.org/conf/f3s</a><br />
 <br />
 <h2 style='display: inline' id='important-note-gitops-migration'>Important Note: GitOps Migration</h2><br />
 <br />
@@ -110,7 +110,7 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">$ git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/conf</span><span style="color: #292c29">.</span><span style="color: #292c29">git</span>
+<pre><span style="color: #292c29">$ git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/conf</span><span style="color: #292c29">.</span><span style="color: #292c29">git</span>
 <span style="color: #292c29">$ cd conf</span>
 <span style="color: #292c29">$ git checkout 15a86f3  </span><span style="font-style: italic"><span style="color: #636760"># Last commit before ArgoCD migration</span></span>
 <span style="color: #292c29">$ cd f3s/prometheus</span><span style="color: #292c29">/</span>
@@ -185,7 +185,7 @@ http://www.gnu.org/software/src-highlite -->
 <span>The configuration repository contains a <span class='inlinecode'>Justfile</span> that automates the deployment. <span class='inlinecode'>just</span> is a handy command runner—think of it as a simpler, more modern alternative to <span class='inlinecode'>make</span>. I use it throughout the f3s repository to wrap repetitive Helm and kubectl commands:</span><br />
 <br />
 <a class='textlink' href='https://github.com/casey/just'>just - A handy way to save and run project-specific commands</a><br />
-<a class='textlink' href='https://github.com/snonux/conf/tree/master/f3s/prometheus'>github.com/snonux/conf/f3s/prometheus</a><br />
+<a class='textlink' href='https://git.buetow.org/conf/tree/master/f3s/prometheus'>git.buetow.org/conf/f3s/prometheus</a><br />
 <br />
 <span>To install everything:</span><br />
 <br />
@@ -265,7 +265,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>The full <span class='inlinecode'>persistence-values.yaml</span> and all other Prometheus configuration files are available on GitHub:</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/conf/tree/master/f3s/prometheus'>github.com/snonux/conf/f3s/prometheus</a><br />
+<a class='textlink' href='https://git.buetow.org/conf/tree/master/f3s/prometheus'>git.buetow.org/conf/f3s/prometheus</a><br />
 <br />
 <span>The persistent volume definitions bind to specific paths on the NFS share using <span class='inlinecode'>hostPath</span> volumes—the same pattern used for other services in Part 7:</span><br />
 <br />
@@ -315,7 +315,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>The Loki configuration also lives in the repository:</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/conf/tree/master/f3s/loki'>github.com/snonux/conf/f3s/loki</a><br />
+<a class='textlink' href='https://git.buetow.org/conf/tree/master/f3s/loki'>git.buetow.org/conf/f3s/loki</a><br />
 <br />
 <span>To install:</span><br />
 <br />
@@ -675,7 +675,7 @@ spec:
 <br />
 <span>This file is saved as <span class='inlinecode'>freebsd-recording-rules.yaml</span> and applied as part of the Prometheus installation. The <span class='inlinecode'>os="freebsd"</span> label (set in the scrape config) ensures these rules only apply to FreeBSD hosts. After applying, the memory panels in the Node Exporter dashboards populate correctly for FreeBSD.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/conf/blob/master/f3s/prometheus/freebsd-recording-rules.yaml'>freebsd-recording-rules.yaml on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/conf/blob/master/f3s/prometheus/freebsd-recording-rules.yaml'>freebsd-recording-rules.yaml on GitHub</a><br />
 <br />
 <h3 style='display: inline' id='disk-io-metrics-limitation'>Disk I/O metrics limitation</h3><br />
 <br />
@@ -918,8 +918,8 @@ zfs_pool_free_bytes{pool="zdata"} 3.48809678848e+11
 <br />
 <span>All ZFS-related configuration files are available on GitHub:</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/conf/blob/master/f3s/prometheus/zfs-recording-rules.yaml'>zfs-recording-rules.yaml on GitHub</a><br />
-<a class='textlink' href='https://github.com/snonux/conf/blob/master/f3s/prometheus/zfs-dashboards.yaml'>zfs-dashboards.yaml on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/conf/blob/master/f3s/prometheus/zfs-recording-rules.yaml'>zfs-recording-rules.yaml on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/conf/blob/master/f3s/prometheus/zfs-dashboards.yaml'>zfs-dashboards.yaml on GitHub</a><br />
 <br />
 <h2 style='display: inline' id='monitoring-external-openbsd-hosts'>Monitoring external OpenBSD hosts</h2><br />
 <br />
@@ -1042,7 +1042,7 @@ spec:
 <br />
 <span>This file is saved as <span class='inlinecode'>openbsd-recording-rules.yaml</span> and applied alongside the FreeBSD rules. Note that OpenBSD doesn&#39;t expose a buffer memory metric, so that rule is omitted.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/conf/blob/master/f3s/prometheus/openbsd-recording-rules.yaml'>openbsd-recording-rules.yaml on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/conf/blob/master/f3s/prometheus/openbsd-recording-rules.yaml'>openbsd-recording-rules.yaml on GitHub</a><br />
 <br />
 <span>After running <span class='inlinecode'>just upgrade</span>, the OpenBSD hosts appear in Prometheus targets and the Node Exporter dashboards.</span><br />
 <br />
@@ -1054,8 +1054,8 @@ spec:
 <br />
 <span>All configuration files are available on GitHub:</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/conf/tree/master/f3s/prometheus'>Prometheus, Grafana, and recording rules configuration</a><br />
-<a class='textlink' href='https://github.com/snonux/conf/tree/master/f3s/loki'>Loki and Alloy configuration</a><br />
+<a class='textlink' href='https://git.buetow.org/conf/tree/master/f3s/prometheus'>Prometheus, Grafana, and recording rules configuration</a><br />
+<a class='textlink' href='https://git.buetow.org/conf/tree/master/f3s/loki'>Loki and Alloy configuration</a><br />
 <br />
 <span>Read the next post of this series:</span><br />
 <br />

@@ -15,7 +15,7 @@
 <a href="https://foo.zone/about/index.html">About</a>
 <a href="https://github.com/snonux/foo.zone/blob/content-md/about/showcase.md">Markdown</a>
 <a href="gemini://foo.zone/about/showcase.gmi">Gemini</a>
-<a href="https://snonux.foo">Microblog</a>
+<a href="https://snonux.foo">snonux.foo</a>
 <a href="https://irregular.ninja">Street photography</a>
 </div>
 </div>
@@ -155,7 +155,7 @@
 <br />
 <span>It&#39;s implemented on top of gonf, a Go configuration-management library (pinned in <span class='inlinecode'>go.mod</span>), with this repo holding only the recipes: a typed central inventory (<span class='inlinecode'>gonf/cluster/cluster.go</span>) maps each host to a cluster with per-host data like SSH target, privilege method, and schedules; tasks are registered per host group with prefixes and dependencies (<span class='inlinecode'>Needs</span>), so an aggregate like <span class='inlinecode'>./gonf.sh cluster frontends frontends</span> runs the whole group in dependency order. DRY helpers (<span class='inlinecode'>RegisterGroup</span>, <span class='inlinecode'>WithShellVars</span>, <span class='inlinecode'>EachHost</span>) keep recipes small, services restart via <span class='inlinecode'>OnChange</span> hooks when configs converge, and secrets resolve from a KeePass/foostore vault with local-file fallback. Beyond OS config, <span class='inlinecode'>f3s/</span> covers the Kubernetes side — k3s apps managed GitOps-style through ArgoCD with Helm charts for the Prometheus/Loki/Tempo monitoring stack, Forgejo, cert-manager, a private registry, Pi-hole, and media workloads like Immich and Navidrome — while <span class='inlinecode'>packages/</span> builds and uploads custom signed packages (gogios, f3sctl, DTail) to a private package repo, and most app directories share a common Justfile for ops shortcuts (status, logs, port-forward, ArgoCD sync/restart).</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/conf'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/conf'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -182,7 +182,7 @@
 <br />
 <span>Architecturally, it splits into two roles: read-only, metadata-only eBPF tracers on target hosts (never recording file or socket payloads), and <span class='inlinecode'>iormeshctl</span>, a controller that runs on any laptop (Linux or macOS, no eBPF) which enrolls and tears down servers over SSH, pushes signed tracer binaries, collects traces via rsync, and builds and renders the complete mesh locally. Mesh expansion is controller-driven and gated by an allowlist, signed binaries, and hop limits; tracers never deploy themselves, never connect out, and expose no management sockets — control flows only through the operator&#39;s SSH key (or <span class='inlinecode'>kubectl exec</span> in the later Kubernetes mode). A companion to <span class='inlinecode'>ior</span>, it&#39;s currently an early-stage PoC organized around milestones M0–M7, with a Java test workload and a BPF build lifted from ior, and it validates everything against its own traceable workload before any real app is instrumented.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/iormesh'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/iormesh'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -209,7 +209,7 @@
 <br />
 <span>Implementation is built around a Go core running on FreeBSD hosts with local ZFS storage, coordinating ownership via etcd (kept outside the per-operation I/O path) and replicating over an existing WireGuard mesh. Kubernetes pods running in Rocky Linux bhyve VMs access volumes through a 9p path: guest kernel 9p client → virtio-9p → a HomelabFS FUSE mount on the FreeBSD host → local ZFS plus peer replication. Failover promotes a replica when a pod moves, but blocks I/O until fencing, authoritative recovery, and synchronous-partner readiness complete, with an explicit emergency mode for single-node operation. The access-path components (native FUSE/ZFS on FreeBSD guests and the Rocky 9p/FUSE stack) have passed proof-of-concept validation, but the distributed protocol, failover, and fault-injection testing remain to be built.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/homelabfs'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/homelabfs'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -232,7 +232,7 @@
 <br />
 <span>The architecture is task-based: each <span class='inlinecode'>home_*</span>, <span class='inlinecode'>pkg_*</span>, and <span class='inlinecode'>system_*</span> task is a gonf recipe guarded by OS profile and hostname checks (e.g., <span class='inlinecode'>pkg_fedora</span> runs only on Fedora, <span class='inlinecode'>system_wireguard</span> only on specific hosts). Guards are serializable and evaluated on the destination, so pushed plans adapt to the target machine automatically. Unprivileged tasks mostly symlink or copy files into <span class='inlinecode'>$HOME</span>, while privileged tasks handle system-level state like package installation, WireGuard units, <span class='inlinecode'>/etc/hosts</span> blocks, and login shells — all idempotently and without touching unrelated host configuration. Layout is one directory per tool, with dated notes and runbooks kept alongside the configs.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/dotfiles'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/dotfiles'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -259,7 +259,7 @@
 <br />
 <span>The project is structured as a monorepo with two components: a Go server (<span class='inlinecode'>player-server/</span>) that owns the web UI, media library, playback APIs, accounts, and storage, and a Flutter Android client (<span class='inlinecode'>player-android/</span>) that consumes the same REST API documented in the server&#39;s docs. Builds use Mage on the server side and standard Flutter tooling for Android. Releases are tightly coupled across platforms—server and Android share a single version tag, with a GitHub Actions workflow that verifies version parity and publishes signed APKs (targeting F-Droid) alongside a Linux server bundle containing the binary and web UI.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/player'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/player'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -286,7 +286,7 @@
 <br />
 <span>Architecturally, it acts as a rich wrapper around the <span class='inlinecode'>task</span> CLI rather than reimplementing Taskwarrior&#39;s logic: hotkeys are translated into Taskwarrior commands, and the Bubble Tea table refreshes automatically after each action to stay current. Notable features include an inline command prompt (<span class='inlinecode'>:</span> and <span class='inlinecode'>;</span>) supporting tab completion and popping out into <span class='inlinecode'>$EDITOR</span>, fully configurable hotkey bindings via command-line flags, compact and "ultra" views, configurable auto-refresh intervals, a dimmed completed-tasks window, theming (including a "disco mode" that randomizes themes), smooth scrolling on every screen, and a debugging mode that captures goroutine stacks and profiles via Unix signals to diagnose hangs. It installs with a simple <span class='inlinecode'>go install</span> or via Mage.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/tasksamurai'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/tasksamurai'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -309,7 +309,7 @@
 <br />
 <span>The implementation is architected around three interchangeable modes: direct reporting from a stats directory with no database, an <span class='inlinecode'>import</span>/<span class='inlinecode'>query</span> pair backed by SQLite for repeatable aggregation, and an HTTP daemon mode (plain HTTP, with TLS terminated externally by a reverse proxy or ingress). The daemon exposes liveness/readiness probes, a <span class='inlinecode'>GET /report</span> endpoint mirroring the CLI&#39;s report options, and authenticated <span class='inlinecode'>PUT /upload/{HOSTNAME}/{kind}</span> endpoints so hosts can push their uptimed files directly — secured by per-client bearer tokens (hashed in a separate SQLite auth DB, scoped to one hostname each) with an optional anonymous mode for local testing. Operational conveniences round it out: a cross-platform upload client script for cron/systemd automation, CLI subcommands for classifying and listing hosts, and Prometheus <span class='inlinecode'>/metrics</span> integration where decommissioned hosts can be excluded from alerting and automatically re-included once they resume uploading.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/goprecords'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/goprecords'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -332,7 +332,7 @@
 <br />
 <span>Architecturally, the project is a single large Bash script (chosen as an experiment in keeping a complex shell script maintainable) built on standard GNU tools — sed, grep, date — with optional GNU Source Highlight for HTML syntax highlighting. Content lives in a configurable base directory with one subdirectory per output format (<span class='inlinecode'>gemtext</span>, <span class='inlinecode'>html</span>, <span class='inlinecode'>md</span>), each designed to be its own Git repository; the script detects Git repos and offers <span class='inlinecode'>--git-add</span>, <span class='inlinecode'>--git-sync</span>, and a one-step <span class='inlinecode'>--publish</span> workflow. Key features include a templating system (<span class='inlinecode'>.gmi.tpl</span> files that execute embedded Bash code via <span class='inlinecode'>&lt;&lt;</span> and <span class='inlinecode'>&lt;&lt;&lt;</span>/<span class='inlinecode'>&gt;&gt;&gt;</span> blocks), inline directives for related-post indexes (<span class='inlinecode'>template::inline::index</span>) and tables of contents, regex-based content filtering for fast partial regeneration, themable HTML output with customizable CSS, Mastodon <span class='inlinecode'>rel=&#39;me&#39;</span> verification, and careful preservation of hosting-specific files like Codeberg&#39;s <span class='inlinecode'>.domains</span> or GitHub Pages&#39; <span class='inlinecode'>CNAME</span> and <span class='inlinecode'>_config.yml</span>.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/gemtexter'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/gemtexter'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -359,7 +359,7 @@
 <br />
 <span>The implementation centers on a small built-in detector model that runs locally on your CPU to identify panels and balloons—no cloud AI involved. For comics where automated detection struggles (slanted or borderless frames), it can alternatively delegate to your coding agent: Claude Code or Codex follow an <span class='inlinecode'>AGENTS.md</span> file to pre-compute panel data saved alongside each comic. Your exact reading position (page, panel, and zoom) syncs across devices either bundled with the file or through your own S3-compatible server such as a self-hosted Garage instance. The app is keyboard-first with an optional vi layer, fully remappable keys and touch zones, and is distributed as a build-from-source Linux app plus an Android APK via a custom F-Droid repository.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/comicredr'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/comicredr'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -382,7 +382,7 @@
 <br />
 <span>The implementation is a single Go binary with all templates, themes, fonts, and games embedded at build time via Go&#39;s embed mechanism. It ships with 20+ visual themes featuring WebGL backgrounds, each bundling self-hosted fonts (making zero runtime requests to font CDNs) and its own three-level arcade game built on a shared JavaScript engine with sound, touch controls, and cookie-based progress saving. Deployment is a single flag away via rsync (LAN with WireGuard fallback), and quality is enforced through mage-driven testing: headless Chrome E2E smoke tests for desktop and emulated phones, bot-driven campaign playthroughs, and CPU/frame-rate profiling for the games.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/snonux.foo'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/snonux.foo'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -409,7 +409,7 @@
 <br />
 <span>Architecturally, the game is a single C++ codebase (built with CMake) that compiles to three targets from one source tree: a native Linux build using SDL2, Cairo, and libcurl; an Android APK distributed via F-Droid; and a WebAssembly browser build via Emscripten, which is always kept in sync with the latest release. Rendering uses HD vector graphics drawn with Cairo — smooth neon art with parallax rather than pixel sprites — while the movement physics are a frame-accurate port of Duke Nukem II&#39;s engine (via RigelEngine), preserving the original jump arcs, ladders, and hang bars. Notably, all audio is generated at runtime by the game itself: every sound effect and every note of music is synthesized, with no sample files. Features like exploration maps, save slots, cloud saves (S3-compatible), cheats with consequences, and a secret playable author character round out a self-contained, dependency-light package.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/gunrunners'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/gunrunners'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -432,7 +432,7 @@
 <br />
 <span>It&#39;s a single Go binary with three runtime modes: a CLI, a CGI handler under bozohttpd on two Raspberry Pi nodes behind relayd load balancing, and an SSH-invoked agent on the hosts themselves, gated by a ForceCommand-pinned key, a five-verb allowlist, and exact-argv doas rules. All rack-wide jobs route through the API because only the Pis hold SSH credentials that can reach the hosts — that&#39;s what makes the identical command work from a laptop — and the Pis themselves are never powered off, since they&#39;re the way back on. The API is self-describing hypermedia (Siren) with constant-time, multi-key authentication re-read per request, and it advertises actions only when they&#39;re currently possible, so clients encode no rules of their own. A peer job-state check keeps the load-balanced pair from starting conflicting jobs (responses carry an <span class='inlinecode'>X-F3sctl-Node</span> header naming the serving node), and configuration is compiled-in defaults overlaid by a JSON file covering path lists, the overridable host inventory, and peer addresses, making re-topology an edit rather than a rebuild. Because CLI verbs and HTTP routes come from one shared registry, any new subsystem gains both at once and the API can never disagree with the CLI about what an action means.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/f3sctl'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/f3sctl'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -455,7 +455,7 @@
 <br />
 <span>Architecturally, GitSyncer clones a repository from the first configured organization, adds the others as git remotes, then fetches, merges, and pushes across all of them so every platform converges. Git data travels over SSH while Forgejo metadata (repo/releasing/descriptions) uses its REST API; backup locations are push-only, automatically initialize bare repos over SSH, and fail fast per-destination without aborting the run. Configuration lives in a single JSON file, and the CLI is organized into nested commands (<span class='inlinecode'>sync</span>, <span class='inlinecode'>manage</span>, <span class='inlinecode'>release</span>, <span class='inlinecode'>test</span>, <span class='inlinecode'>list</span>, <span class='inlinecode'>showcase</span>). Beyond syncing, it integrates local AI tools (ollama, claude, amp, hexai, with a fallback chain) to generate AI release notes and a Gemtext-format project showcase with cached summaries and weekly rank history, and a <span class='inlinecode'>manage batch-run</span> mode designed for cron-driven weekly automation, with state tracked in <span class='inlinecode'>.gitsyncer-state.json</span>.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/gitsyncer'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/gitsyncer'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -482,7 +482,7 @@
 <br />
 <span>Privacy and multi-device consistency drive the design: there&#39;s no tracking and no Google Play Services, and the only network use is optional sync of launch data to the user&#39;s own S3-compatible bucket (AWS, MinIO, or Garage), so the same grid follows you across phones—with apps missing from a device shown as faded "ghost" cells. Additional features include customizable swipes and drawn gestures for actions like locking the phone, toggling the flashlight, or opening apps, plus work profile support, wallpaper/grid/font settings, and full JSON export/import for migrating to a new device. Architecturally, it&#39;s a native Android launcher that replaces the home screen, handling launch-count tracking, fuzzy search, and client-side S3 sync entirely on-device so all data stays under the user&#39;s control. It&#39;s MIT-licensed and distributed via a personal F-Droid repository or direct APKs.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/turbolaunch'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/turbolaunch'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -509,7 +509,7 @@
 <br />
 <span>Implementation-wise, it targets Linux/amd64 on kernels with BTF and follows an eBPF tracing architecture: a CO-RE (compile-once, run-everywhere) BPF object is embedded into a statically linked binary, so it can be built once (via Docker or Mage) and copied to other BTF-capable hosts, where missing tracepoints are simply skipped. Tracing is organized into "families" — filesystem syscalls by default, with optional groups like Time and Polling — plus per-syscall allow/block lists, sampling, and runtime attach/detach through a probes dialog. Beyond the TUI, it records snapshots and sessions to CSV or Parquet, or to a compressed <span class='inlinecode'>.ior.zst</span> flamegraph format that interoperates with standard FlameGraph tooling (<span class='inlinecode'>ior collapsed</span> pipes into <span class='inlinecode'>flamegraph.pl</span>). Headless modes support non-interactive collection and stop automatically when the traced process exits.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/ior'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/ior'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -534,7 +534,7 @@
 <br />
 <span>Architecturally, execution is plan-based: registered tasks are recorded into a versioned plan (JSONL, optionally sealed with age encryption for secure transport), which can be previewed with a dry run (<span class='inlinecode'>-n</span>) and applied later on any host that has gonf installed. Remote deployment works over SSH—gonf cross-compiles itself for the target OS/architecture and installs it there—supporting strict cluster previews and parallel fleet pushes. Privilege escalation (sudo/doas) is configured via flags or explicit per-host policies. Notably, the project was built with AI assistance but designed, reviewed, and tested by a human, which the docs emphasize as a trust signal.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/gonf'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/gonf'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -559,7 +559,7 @@
 <br />
 <span>The implementation follows a configurable, pipeline-based architecture: users supply a vocabulary file and a YAML config specifying the story language, script, page count, and artistic styles, then the tool orchestrates Gemini calls for story writing and page illustration, assembles PDFs when ImageMagick is available, and writes structured output to organized directories (assets, gallery, PDF). The codebase is modular, with pluggable providers and a documented generation pipeline, plus supporting tooling such as a <span class='inlinecode'>stylegrid</span> command for previewing all configured art styles and genres. Notably, it is designed for both humans and automated agents, with verification and rerun workflows documented to support reproducible generation.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/comicforge'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/comicforge'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -586,7 +586,7 @@
 <br />
 <span>The app is built around fast navigation and non-destructive editing. A sidebar file tree provides pinned and recent notes plus a tag tree for filtering, backed by a fuzzy finder and typo-tolerant full-text search. The same Markdown text can be edited in a raw editor or a WYSIWYG view that never rewrites the note and renders inline images added from the gallery, camera, or clipboard. Implementation-wise, it leans heavily on platform integration: files opened from other apps (such as a File Browser server) save back to where they came from, notes can be shared out as text, PDF, or image, and quick capture works from the home-screen widget or share sheet without opening the app. Autosave never silently overwrites changes made on disk while you edit, and an optional, off-by-default S3 sync merges independent edits while keeping conflict copies.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/turbonotes'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/turbonotes'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -609,7 +609,7 @@
 <br />
 <span>The architecture separates offline preparation from runtime serving. During preparation, a coding agent (Claude Code, Codex, etc.) follows PREPARE.md to split a transcript into paragraphs, translate them, and write teaching notes into per-episode folders, which the CLI then validates and publishes. At runtime, <span class='inlinecode'>bgtutor serve</span> exposes a stateless Streamable HTTP MCP endpoint with tools like <span class='inlinecode'>list_episodes</span>, <span class='inlinecode'>get_paragraph</span> (English text, reference Bulgarian, grammar/vocab notes), and vocabulary management; errors return human-readable messages the AI can speak, and session instructions are sent on initialize. Bearer-token auth secures non-localhost deployments, learner data persists as JSON files, and the static binary ships as a distroless Docker container, with an HTTPS tunnel planned for connecting public voice-AI clients.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/bgtutor-mcp'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/bgtutor-mcp'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -636,7 +636,7 @@
 <br />
 <span>Architecturally, Quicklog supports three storage modes — **Local only** (default), **S3 only**, and **Local + S3** dual write — targeting path-style S3-compatible endpoints like Garage. The S3-only mode includes elaborate recovery logic: automatic outage recovery that moves local notes into the bucket, on-device upload receipts to avoid redundant transfers, conflict handling that preserves both versions when texts differ, and optional scheduled background retries on Android. A companion Dart CLI (<span class='inlinecode'>bin/quicklog_drain.dart</span>) runs laptop-side, streaming notes from the bucket into taskwarrior via a JSON-lines protocol with ack-based deletion, so failed imports are retried rather than lost. The project is built with Flutter&#39;s standard toolchain (no NDK or containerized cross-compilation needed, since Dart AOT emits ARM code directly from x86_64), versions everything through <span class='inlinecode'>pubspec.yaml</span>, and is distributed via F-Droid, which builds reproducibly from source using a pinned Flutter SDK version.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/quicklog'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/quicklog'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -663,7 +663,7 @@
 <br />
 <span>The project is written in Go and distributed as multiple binaries—most notably <span class='inlinecode'>hexai-lsp-server</span>, which implements the Language Server Protocol so that any LSP-capable editor can theoretically integrate with it, though Helix is the tested and documented integration. AI provider access is abstracted behind a common interface supporting Ollama (local or cloud, the default), OpenAI, OpenRouter, and Anthropic, so users can mix local and hosted models or compare outputs across providers. The guide in <span class='inlinecode'>docs/</span> walks through Helix setup, provider configuration, and each feature with animated terminal demos.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/hexai'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/hexai'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -690,7 +690,7 @@
 <br />
 <span>The project follows a layered architecture. Core functionality works out of the box using standard Android APIs, while optional Shizuku or root integration unlocks deeper instrumentation such as accurate per-process CPU percentages, the full process list, and every thermal sensor. The UI is organised into tabs (System, Power, I/O, Wi-Fi channels) with graphs that shift colour as load increases, supplemented by a home-screen widget and a floating overlay for glanceable monitoring. A configurable background scanning system handles periodic data collection with documented behaviour around frequency and lifecycle. Well-organised documentation covers features, permission rationale, the snapshot schema, and build/testing workflows, and the app is distributed through F-Droid under an MIT license.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/turbomon'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/turbomon'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -715,7 +715,7 @@
 <br />
 <span>Architecturally, storage is a simple, durable append-only JSONL store, which keeps the data format transparent and easy to inspect or back up. Presentation is separated from data: all human-facing output is colorized on terminals (with themable roles via the <span class='inlinecode'>[colors]</span> section of <span class='inlinecode'>config.toml</span>), while machine-readable output (<span class='inlinecode'>--format json</span>, <span class='inlinecode'>--version</span>, completions) is never colored, and colors are disabled through <span class='inlinecode'>--no-color</span>, <span class='inlinecode'>NO_COLOR</span>, or non-TTY pipes. At v0.10.3, the project is feature-complete and in maintenance mode—all major subsystems (tracking, reporting, modifications, migration, completions) are implemented and tested, with ongoing work focused on small fixes rather than new features.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/timesamurai'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/timesamurai'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -738,7 +738,7 @@
 <br />
 <span>Architecturally, the project has two backends: the original <span class='inlinecode'>geheim</span> backend (AES-256-CBC encrypted <span class='inlinecode'>.index</span>/<span class='inlinecode'>.data</span> pairs in Git, with a static IV and no authentication tag) is deprecated and read-only—existing stores can be converted with <span class='inlinecode'>migrate-kdbx</span>—while the KeePass backend handles all writes. For automation, a dedicated <span class='inlinecode'>foostore read</span> command offers exact, non-interactive, byte-for-byte retrieval with a strict contract: well-defined exit codes for every failure mode, a configurable timeout, no secret leakage into environment variables (credentials resolve via an inherited file descriptor or a permission-checked config-specified pass file), and refusal to guess at ambiguous references. Configuration lives in <span class='inlinecode'>~/.config/foostore.json</span>. Note that this is pre-alpha, single-maintainer software intended for personal use.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/foostore'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/foostore'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -759,9 +759,9 @@
 <br />
 <span>This repository hosts the static content for **foo.zone**, a personal site published in parallel on two protocols: the Gemini protocol (<span class='inlinecode'>gemini://foo.zone</span>) and the regular web (<span class='inlinecode'>https://foo.zone</span>). Gemini is a lightweight, privacy-focused alternative to HTTP/HTML, so maintaining both formats lets the author&#39;s writing reach readers across both ecosystems without duplicating effort. The key organizational feature is that each output format lives in its own dedicated Git branch — <span class='inlinecode'>content-gemtext</span> for Gemtext, <span class='inlinecode'>content-html</span> for HTML, <span class='inlinecode'>content-md</span> for Markdown, and so on — rather than being mixed into a single directory tree.</span><br />
 <br />
-<span>In terms of architecture, the site is built with [gemtexter](https://codeberg.org/snonux/gemtexter), a static content generator written by the same author (also hosted on Codeberg). Gemtexter treats Gemtext — the plain-text markup format used by Gemini capsules — as the canonical source, from which it derives the other formats like HTML and Markdown. This branch-per-format approach keeps the generated artifacts cleanly separated while making it easy to publish identical content as both a Gemini capsule and a conventional website.</span><br />
+<span>In terms of architecture, the site is built with [gemtexter](https://git.buetow.org/gemtexter), a static content generator written by the same author (also hosted on Codeberg). Gemtexter treats Gemtext — the plain-text markup format used by Gemini capsules — as the canonical source, from which it derives the other formats like HTML and Markdown. This branch-per-format approach keeps the generated artifacts cleanly separated while making it easy to publish identical content as both a Gemini capsule and a conventional website.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/foo.zone'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/foo.zone'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -784,7 +784,7 @@
 <br />
 <span>Architecturally, the project follows a conventional Go CLI layout with configuration resolved from a TOML file (<span class='inlinecode'>~/.config/s3rm/config.toml</span>) or environment variables (<span class='inlinecode'>S3RM_BUCKET</span>, <span class='inlinecode'>S3RM_REGION</span>, and standard credentials). Development is driven by Mage task targets—<span class='inlinecode'>mage build</span>, <span class='inlinecode'>mage test</span>, and <span class='inlinecode'>mage check</span>—where the check target enforces code quality via <span class='inlinecode'>go vet</span>, race-detector-enabled tests, <span class='inlinecode'>gofmt</span> formatting compliance, and static error-handling analysis with <span class='inlinecode'>errcheck</span>. The documentation also references Docker support for containerized usage, consistent with its dual interactive/automation design.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/s3tools'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/s3tools'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -811,7 +811,7 @@
 <br />
 <span>Architecturally, the tool is built around pluggable AI backends selected via configuration: Google Gemini is the default for all tasks (text-to-speech, translation, phonetic lookup, and image generation via the "Nano Banana" model), while OpenAI endpoints (including DALL-E) remain available as an explicitly selected alternative. Audio from Gemini is automatically converted to space-efficient MP3 using <span class='inlinecode'>ffmpeg</span>. The batch file format is notably flexible, supporting five card types that can be mixed freely: Bulgarian-only words (auto-translated), Bulgarian=English pairs, English-only entries (auto-translated to Bulgarian), and monolingual Bulgarian==Bulgarian definition cards. Provided translations are used directly without API calls, saving quota. Interestingly, the project is largely "vibe coded" using Claude Code, making it a notable example of AI-assisted application development.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/totalrecall'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/totalrecall'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -836,7 +836,7 @@
 <br />
 <span>The repository implements the same browser three times, as sibling projects that intentionally share **no code**: a Pebble watchapp in C plus ES5 JavaScript (architecturally split, with the watch rendering frames and reporting button presses while PebbleKit JS on the phone does networking and orchestration), a Flutter/Dart Android app (which also runs on Linux desktop for development), and a Go CLI (an interactive Bubble Tea TUI plus scriptable <span class='inlinecode'>restforge get</span> / <span class='inlinecode'>restforge act</span> subcommands in one binary). What unifies them is not implementation but contract: all behavioural requirements and invariants are written down once in <span class='inlinecode'>docs/DESIGN.md</span>, which governs all three apps. Each app has its own <span class='inlinecode'>Justfile</span> for development, while a root <span class='inlinecode'>Justfile</span> forwards to them and owns the cross-cutting checks — <span class='inlinecode'>just test</span> runs all three test suites without emulators, and <span class='inlinecode'>just check</span> must print nothing to pass.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/restforge'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/restforge'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -861,7 +861,7 @@
 <br />
 <span>The project is implemented as a simple script rather than a daemon or GUI application, which keeps it easy to install and run anywhere a terminal is available, with negligible resource overhead of its own. Its minimal architecture means there&#39;s essentially nothing to configure or maintain just to get live load feedback. Note that the README itself is quite sparse—and offers only a brief description of the tool—so specifics such as supported platforms, implementation language, and usage options aren&#39;t detailed here; further documentation is available on the project&#39;s homepage at loadbars.buetow.org.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/loadbars'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/loadbars'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -888,7 +888,7 @@
 <br />
 <span>It&#39;s written in plain C on GTK4 and libadwaita, built with Meson/ninja, and organized into documented modules. Decoding is GdkPixbuf-based, with optional backends compiled in when their development libraries are present: GEGL powers a non-destructive edit panel (layered strength-adjustable presets, crop, straighten, 90° rotations — the original file is never modified; edits compose into a saved copy), while JPEG XL, AVIF, HEIF, and libjpeg extend format support. A minimal pixbuf-only build is explicitly supported and has its own CI lane. Engineering rigor is evident in the unit/integration test suites with an ≥80% coverage target on plain-C modules, clang-format enforcement, automated Xvfb-based screenshots, GSettings-backed preferences, and an install script that places the binary, desktop entry, and icon under <span class='inlinecode'>~/.local</span>.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/ggaze'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/ggaze'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -913,7 +913,7 @@
 <br />
 <span>Architecturally, Gogios is invoked by CRON rather than running as a daemon, and it shells out to external plugins (e.g., check_ping, check_http, or check_nrpe for remote checks) with configurable concurrency, timeouts, retries, and check dependencies (so an HTTP check is skipped as UNKNOWN if the host isn&#39;t pingable). Persistent state is kept in a state.json file so notifications fire only on status changes, and runs are serialized through an exclusive lock file with atomic, fsynced state writes and input sanitization for plugin output. Beyond plain runs, it supports a daily <span class='inlinecode'>-renotify</span> mode to remind about unhandled alerts and a weekly <span class='inlinecode'>-force</span> run to confirm mail delivery still works. Notable features include Prometheus Alertmanager integration (federating alerts and watching the watchdog alert to detect a broken Alertmanager), file-based alert suppression for maintenance windows, and high-availability setups where two instances monitor each other via NRPE on staggered intervals—or elect a single active checker via peer failover, with the passive node mirroring the active peer&#39;s state for a consistent view.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/gogios'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/gogios'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -936,7 +936,7 @@
 <br />
 <span>Implementation-wise, <span class='inlinecode'>border_pages.py</span> scans PDFs, CBZ/ZIP files and image folders page by page (cross-checked against the shipped ONNX model), while <span class='inlinecode'>borders.py</span> extracts frames via gutter-color segmentation, morphological opening to drop lettering and bleed-out art, and rule-based splitting of touching panels; frames are classified as rect, slanted, polygon, rounded, round or notched, and ambiguous pages are skipped rather than guessed. Generation is seeded and reproducible, and the output plugs directly into ComicRedr&#39;s existing <span class='inlinecode'>spike/train.py</span> / <span class='inlinecode'>make train-model</span> pipeline with a tenth held out for validation. Notably, the README is candid about results: training on the fake-art pages actually hurt performance on modern pages (the model learned panel boundaries from the fake colors, joining real panels across thin gutters), so a companion script, <span class='inlinecode'>real_art.py</span>, re-renders the same layouts with real art from ComicRedr&#39;s clean training pages — that variant (<span class='inlinecode'>moredata-art/</span>) is the recommended one — though no run so far beat the shipped model, making the data as much a diagnostic asset as a training boost. A licensing caveat applies: because the layouts come from books outside ComicRedr&#39;s public-domain/CC-licensed list, models trained on this data are for private use only.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/comicredr-training-assets'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/comicredr-training-assets'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -959,7 +959,7 @@
 <br />
 <span>Episodes follow a defined production workflow: they are prepared in a <span class='inlinecode'>totalrecall</span> checkout (per its <span class='inlinecode'>PREPARE.md</span> guide), validated and published using the Go CLI (<span class='inlinecode'>go run ./cmd/bgtutor validate/publish &lt;id&gt;</span>), then copied into this repo&#39;s <span class='inlinecode'>episodes/</span> directory and committed. Serving is handled separately — a <span class='inlinecode'>just upload-episode</span> recipe in an infrastructure config repo deploys episodes to a host. This pipeline ensures every episode conforms to the format the MCP server expects before it reaches learners, while the separation of assets from the server code keeps the tutoring engine and its curriculum independently versioned.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/bgtutor-assets'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/bgtutor-assets'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -982,7 +982,7 @@
 <br />
 <span>The implementation centers on a **pluggable driver architecture**: the orchestrator knows only a <span class='inlinecode'>Driver</span> interface and a registry, with zero knowledge of any specific device. Each sync source is its own package that composes a generic recursive copier with reusable transforms (GPX geotagging, note→PDF conversion), so adding a new sync feature means writing one package and registering it with a single line — no orchestrator changes. Testability is baked in: all side effects (shell commands, filesystem, time, device mounts) go through small injected interfaces (<span class='inlinecode'>shell.Runner</span>, <span class='inlinecode'>fs.FS</span>, <span class='inlinecode'>clock.Clock</span>, <span class='inlinecode'>copier.Source</span>, etc.) with in-memory fakes, letting every package achieve 80–100% coverage with no hardware or external tools required. The project uses Mage for build, test (<span class='inlinecode'>-race -cover</span>), and lint workflows, and targets Go 1.26+ with <span class='inlinecode'>gio</span>/GVFS for mount discovery.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/syncmaster'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/syncmaster'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1007,7 +1007,7 @@
 <br />
 <span>Implementation-wise, a single CLI (<span class='inlinecode'>ruby hyperstack.rb --vm 1|2|both &lt;command&gt;</span>) drives everything via per-VM TOML configs: <span class='inlinecode'>create</span> boots the VM, runs <span class='inlinecode'>wg1-setup.sh</span> to wire up a single WireGuard interface with one peer block per VM, deploys vLLM as a Docker container on port 11434, and verifies with end-to-end inference tests. Named model presets in the TOML allow hot-switching models (including speculative decoding via Qwen&#39;s MTP head) without reprovisioning, and a <span class='inlinecode'>watch</span> command renders a live dashboard of GPU utilization, VRAM, throughput, and KV-cache stats. On the client side, Pi is configured through a symlinked <span class='inlinecode'>~/.pi</span> directory containing <span class='inlinecode'>models.json</span> (OpenAI-compatible providers pointing at each VM&#39;s tunnel IP), fish shell abbreviations for quick launches, and TypeScript extensions adding tools like web search, ask-mode, and loop scheduling. The project chooses vLLM over Ollama for its FlashAttention v2 prefill, block-level prefix caching, and better VRAM efficiency.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/hypr'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/hypr'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1034,7 +1034,7 @@
 <br />
 <span>The implementation is deliberately build-free: each app&#39;s own repository builds and signs its APKs and attaches them to GitHub releases on version tags. Here, a GitHub Actions publish workflow (triggered by pushes, a six-hour schedule, on-demand runs, or <span class='inlinecode'>repository_dispatch</span> events from app repos) uses <span class='inlinecode'>scripts/sync_apps.py</span> to fetch the two newest releases of every app listed in <span class='inlinecode'>apps.yml</span>, along with their fastlane metadata and screenshots. It then runs <span class='inlinecode'>fdroid update</span> to generate and sign the repository index with a signing key stored in Actions secrets, and deploys the result to GitHub Pages—so a new app release reaches phones within six hours with no manual work in this repo.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/fdroid'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/fdroid'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1059,7 +1059,7 @@
 <br />
 <span>The project is implemented in Bash (5.1+) with ImageMagick handling image processing (previews, thumbnails, backgrounds) and GNU findutils/coreutils supplying filesystem and EXIF metadata operations. For portability, shuriken automatically resolves each required tool to its GNU variant—preferring <span class='inlinecode'>g</span>-prefixed binaries like <span class='inlinecode'>gfind</span> and <span class='inlinecode'>gstat</span>—so it runs on Linux, macOS, and FreeBSD, exiting with a clear error if genuine GNU tools aren&#39;t found. Generation is configurable through a <span class='inlinecode'>shuriken.conf</span> file plus extensive CLI overrides, with a dry-run mode for safe previews, parallel image jobs with timeouts, EXIF caching and artifact reuse for incremental builds (<span class='inlinecode'>--force</span> for full rebuilds), and customizable HTML templates. The script is built from <span class='inlinecode'>src/</span> using <span class='inlinecode'>just</span>, and a live example site (irregular.ninja) serves as ready-to-read sample configuration.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/shuriken.sh'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/shuriken.sh'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1078,11 +1078,11 @@
 <li>🧪 Status: Experimental (no releases yet)</li>
 </ul><br />
 <br />
-<span>**eBPF for SREs** is an educational project that introduces site reliability engineers to eBPF, covering what BPF is, why it&#39;s valuable during on-call incident response, and how it&#39;s applied in practice through [ior](https://github.com/snonux/ior) (I/O Riot NG), a tool that uses eBPF to trace I/O syscalls. The project pairs theory with hands-on learning: alongside the presentation, it ships every example from the slides as runnable scripts with a test harness, so learners can verify the concepts work on their own systems rather than just reading about them. This makes it useful both as conference/training material and as a self-serve lab for engineers wanting to build practical eBPF observability skills.</span><br />
+<span>**eBPF for SREs** is an educational project that introduces site reliability engineers to eBPF, covering what BPF is, why it&#39;s valuable during on-call incident response, and how it&#39;s applied in practice through [ior](https://git.buetow.org/ior) (I/O Riot NG), a tool that uses eBPF to trace I/O syscalls. The project pairs theory with hands-on learning: alongside the presentation, it ships every example from the slides as runnable scripts with a test harness, so learners can verify the concepts work on their own systems rather than just reading about them. This makes it useful both as conference/training material and as a self-serve lab for engineers wanting to build practical eBPF observability skills.</span><br />
 <br />
 <span>Architecturally, the project is split into two main components. The <span class='inlinecode'>presentation/</span> directory holds a 23-slide deck implemented as individual HTML files (1920×1080, in the Claude Slides artifact format), with a <span class='inlinecode'>deck.json</span> defining slide order, sections, and fonts, plus speaker notes in markdown. The <span class='inlinecode'>examples/</span> directory contains the executable scripts and a test runner (<span class='inlinecode'>run-all.sh</span>) that runs each example for a few seconds under a synthetic file I/O workload and reports PASS/FAIL, targeting Rocky Linux 9 via a setup script. In verification on a 6.18 kernel with bpftrace 0.20.2, 7 of 9 examples passed; the kprobe-based variant and bcc tools could not run there due to the kernel lacking kprobe support and headers, and remain unverified on Rocky 9.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/ebpf-for-sres'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/ebpf-for-sres'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1105,7 +1105,7 @@
 <br />
 <span>Architecturally, ychat is a single C++ server built entirely inside a multi-stage Docker image (Rocky Linux 9 builder plus slim runtime), requiring no host toolchain, and listening on port 2000 by default. It mandatorily embeds SQLite, persisting registered accounts in a bind-mounted file (<span class='inlinecode'>/app/data/ychat.db</span>) across container restarts, while sessions, rooms, and online state remain in-memory (guests are wiped on restart). Behavior is governed by a config file baked into the image, with per-key runtime overrides via <span class='inlinecode'>-o key value</span>. The project&#39;s value is twofold: it&#39;s a lightweight, self-contained chat server deployable with a single <span class='inlinecode'>podman</span>/<span class='inlinecode'>docker</span> build-and-run, and it preserves working, buildable historical C++ code (GPL-2.0, with MIT-licensed Pico CSS vendored for styling).</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/ychat'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/ychat'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1132,7 +1132,7 @@
 <br />
 <span>On the implementation side, the project targets Rebble SDK 4.9+ and uses the modern community Pebble toolchain: the <span class='inlinecode'>pebble</span> CLI installed via <span class='inlinecode'>uv</span>, SDL libraries for the emulator, and supporting tools like a device-tree compiler. Development is streamlined through a <span class='inlinecode'>just</span> command runner (justfile) that wraps the whole workflow — <span class='inlinecode'>just dev</span> builds and installs to the gabbro emulator, <span class='inlinecode'>just dev-emery</span> targets emery, while companion commands handle live log streaming, screenshots, emulator shutdown, and build cleanup. This gives contributors a reproducible, emulator-driven development loop on Fedora (and similar Linux systems) without requiring physical watch hardware.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/fastforge'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/fastforge'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1157,7 +1157,7 @@
 <br />
 <span>Architecturally, <span class='inlinecode'>gt</span> is a single Go binary with its entry point in <span class='inlinecode'>cmd/gt</span>, installable via <span class='inlinecode'>go install</span> or <span class='inlinecode'>mage install</span>, with the Mage build tool handling build and test automation. Documentation is cleanly organized into per-topic guides under <span class='inlinecode'>docs/</span>, and Fish shell completions ship with the repo. The project also has a meta-purpose: it serves as an experiment in using local LLMs (Qwen, Gemma, Nemotron, GPT OSS) as pair programmers for developing the tool itself.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/gt'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/gt'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1182,7 +1182,7 @@
 <br />
 <span>The project is built on Java 21 and Maven, with a clean modular architecture: a <span class='inlinecode'>core</span> package handles processes and message passing (via <span class='inlinecode'>VSTask</span> and <span class='inlinecode'>VSMessage</span>), an <span class='inlinecode'>events</span> package manages the event system, <span class='inlinecode'>protocols</span> contains the distributed algorithm implementations, and a <span class='inlinecode'>simulator</span> package drives the main engine. The UI is built with Swing, and the build produces a self-contained executable JAR for easy deployment. Reliability and extensibility are emphasized throughout: the project ships with 141 headless-compatible unit tests, a testing framework for protocol simulations, and developer documentation explaining how to create new protocols and events, making it straightforward to extend with custom distributed algorithms.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/ds-sim'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/ds-sim'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1203,13 +1203,13 @@
 <br />
 <a href='showcase/gos/image-1.png'><img alt='gos screenshot' title='gos screenshot' src='showcase/gos/image-1.png' /></a><br />
 <br />
-<span>[Gos](https://github.com/snonux/gos) is a command-line tool written in Go that serves as a free, privacy-friendly replacement for Buffer.com. It lets you schedule and publish social media posts to **Mastodon** and **LinkedIn** from plain text files — without the slow web UI, ads, or the 10-post limit of Buffer&#39;s free tier. A pseudo-platform called **Noop** tracks posts without publishing anywhere, which is useful for generating summaries separately.</span><br />
+<span>[Gos](https://git.buetow.org/gos) is a command-line tool written in Go that serves as a free, privacy-friendly replacement for Buffer.com. It lets you schedule and publish social media posts to **Mastodon** and **LinkedIn** from plain text files — without the slow web UI, ads, or the 10-post limit of Buffer&#39;s free tier. A pseudo-platform called **Noop** tracks posts without publishing anywhere, which is useful for generating summaries separately.</span><br />
 <br />
 <a href='showcase/gos/image-2.png'><img alt='gos screenshot' title='gos screenshot' src='showcase/gos/image-2.png' /></a><br />
 <br />
 <span>Posts are started via <span class='inlinecode'>gosc</span> (or <span class='inlinecode'>gos --compose</span>) which opens <span class='inlinecode'>$EDITOR</span> on a <span class='inlinecode'>.txt</span> file in <span class='inlinecode'>~/.gosdir</span>. On the next run, Gos parses embedded <span class='inlinecode'>share:</span> tags, validates per-platform size limits (prompts to edit if exceeded), and moves the file into a per-platform queue (<span class='inlinecode'>db/platforms/PLATFORM/...queued</span>). Based on your weekly target, lookback window, priority tags, and pause days, it then selects and publishes messages, renaming files to <span class='inlinecode'>.posted</span> to record the outcome. A run interval prevents back-to-back shell invocations from posting too often, and a dynamic catch-up mechanism increases the effective rate when the queue gets too deep.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/gos'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/gos'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1228,11 +1228,11 @@
 <li>🧪 Status: Experimental (no releases yet)</li>
 </ul><br />
 <br />
-<span>This repository contains the working directories and build automation for generating two static photo album websites: **irregular.ninja**, the author&#39;s primary photo gallery, and **alt.irregular.ninja**, an alternative gallery featuring "second-order" photos the author considers less compelling. Album generation is powered by [shuriken.sh](https://codeberg.org/snonux/shuriken.sh), a lightweight shell-based photo album generator, so the sites are built as fully static content without any dynamic backend or CMS. The setup is useful because it turns photo publishing into a simple, reproducible build process.</span><br />
+<span>This repository contains the working directories and build automation for generating two static photo album websites: **irregular.ninja**, the author&#39;s primary photo gallery, and **alt.irregular.ninja**, an alternative gallery featuring "second-order" photos the author considers less compelling. Album generation is powered by [shuriken.sh](https://git.buetow.org/shuriken.sh), a lightweight shell-based photo album generator, so the sites are built as fully static content without any dynamic backend or CMS. The setup is useful because it turns photo publishing into a simple, reproducible build process.</span><br />
 <br />
 <span>Architecturally, each album lives in its own directory containing a <span class='inlinecode'>shuriken.conf</span> for per-album configuration (title, geometry, templates), an <span class='inlinecode'>incoming/</span> symlink pointing at the source photo collection, and its own <span class='inlinecode'>Justfile</span> with build recipes. A top-level <span class='inlinecode'>Justfile</span> delegates to both sub-albums, enabling commands like <span class='inlinecode'>just all</span> to regenerate both sites at once or <span class='inlinecode'>just dry-run-all</span> to preview changes without writing anything. There&#39;s also an <span class='inlinecode'>incoming-invalid/</span> directory in the main album reserved for rejected or invalid photos, keeping the source collection tidy.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/irregular.ninja'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/irregular.ninja'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1257,7 +1257,7 @@
 <br />
 <span>Architecturally, it&#39;s a single Go CLI application combining a filesystem scanner, a duration-probing and caching layer, and a dialog-driven TUI, delegating playback entirely to an external VLC process rather than embedding a media player. Development is managed with the Mage task runner (targets for build, test, install, and coverage), enforces gofumpt formatting, and gates contributions on a test suite with at least 85% coverage. Note that despite its polish, the project is officially deprecated and no longer maintained, so it should be treated as an archived utility rather than an actively supported tool.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/yoga'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/yoga'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1282,7 +1282,7 @@
 <br />
 <span>Architecturally, the project&#39;s centerpiece is Ruby metaprogramming: undefined method calls are silently absorbed and chained into resource identifiers, enabling natural-language-like syntax such as <span class='inlinecode'>file create config do ... end</span> or <span class='inlinecode'>notify hello dear world</span>. Configuration blocks (<span class='inlinecode'>configure</span> / <span class='inlinecode'>configure_from_scratch</span>) accumulate typed resources — file, touch, symlink, directory, package, notify — each customized through shared modifiers (<span class='inlinecode'>is present/absent/purged</span>, <span class='inlinecode'>mode</span>, <span class='inlinecode'>from template</span>, <span class='inlinecode'>manage directory</span>, <span class='inlinecode'>without backup</span>, etc.). Additional niceties include a TOML-based <span class='inlinecode'>config.toml</span> for host groups, path overrides to decouple resource names from filesystem paths, and multiple usage modes (Rake, gem, plain script, CLI) for flexible integration. Beyond its practical purpose, the project was built largely by hand as a vehicle for learning Ruby metaprogramming.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/rcm'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/rcm'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1305,7 +1305,7 @@
 <br />
 <span>Architecturally, the site uses vanilla HTML, CSS, and JavaScript with a clean separation between content and code. Book metadata lives in <span class='inlinecode'>data/books.json</span>, while plot summaries are maintained as individual Markdown files in <span class='inlinecode'>summaries/</span> and covers as local images. A Node build script (<span class='inlinecode'>build.js</span>) embeds the Markdown summaries into <span class='inlinecode'>books.json</span> and generates a <span class='inlinecode'>dist/</span> directory for deployment, with a Justfile providing simple task commands (<span class='inlinecode'>just build</span>, <span class='inlinecode'>just dist</span>, <span class='inlinecode'>just open</span>). Adding a new book requires only three steps—adding a JSON entry, dropping in a cover image, and creating a summary file—followed by a rebuild, making the project easy to maintain and extend.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/scifi'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/scifi'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1328,7 +1328,7 @@
 <br />
 <span>The tool is implemented in Java 17 with Maven and packages as a self-contained executable fat JAR. At runtime, it spawns a configurable number of concurrent logging threads (100 by default) that emit messages of a configurable size under each selected configuration, operating in either a fixed-duration mode or an event-count mode, with an optional warmup period to reduce measurement noise. Command-line options cover thread count, message size, configuration selection, and CSV export for further analysis, and the tool attempts to drop the Linux filesystem cache before each test to ensure disk I/O measurements reflect actual writes rather than cached performance.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/log4jbench'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/log4jbench'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1351,7 +1351,7 @@
 <br />
 <span>The tool is written in Perl 5.38+ and organized as a modular pipeline: <span class='inlinecode'>Logreader</span> parses logs, <span class='inlinecode'>Filter</span> drops suspect URIs, <span class='inlinecode'>Aggregator</span> compiles statistics, and <span class='inlinecode'>FileOutputter</span> persists them as compressed per-day/per-host JSON files. A <span class='inlinecode'>Replicator</span>/<span class='inlinecode'>Merger</span> pair enables distributed deployments by syncing and combining statistics across partner nodes for site-wide totals. Finally, the <span class='inlinecode'>Reporter</span> produces daily, monthly, and 30-day summary reports in both Gemtext and HTML formats, ready to serve directly from Gemini or web servers. Operations are orchestrated via CLI flags (<span class='inlinecode'>--parse-logs</span>, <span class='inlinecode'>--replicate</span>, <span class='inlinecode'>--report</span>, or <span class='inlinecode'>--all</span>), with a test suite and a Justfile supporting development workflows.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/foostats'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/foostats'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1374,7 +1374,7 @@
 <br />
 <span>Implementation-wise, the project follows a standard Go layout with the binary entry point in <span class='inlinecode'>cmd/timr</span> and uses Mage as its build tool. Its most feature-rich component is the interactive <span class='inlinecode'>live</span> mode, a full-screen timer display with real-time keyboard controls (start/stop, reset, quit) and cycling between multiple ASCII-art fonts such as <span class='inlinecode'>doom</span>, <span class='inlinecode'>mono12</span>, <span class='inlinecode'>rebel</span>, and <span class='inlinecode'>ansiShadow</span>—adapting fonts from the open-source pomo project. Notably, the tool was primarily developed using AI coding assistants (Google Gemini CLI and Claude Code CLI), which helps explain its focused scope and clean, single-purpose design.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/timr'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/timr'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1397,7 +1397,7 @@
 <br />
 <span>Architecturally, the tool separates configuration (YAML), orchestration (Rake), and output (per-host config files), and manages keypairs deterministically by storing them under <span class='inlinecode'>keys/&lt;host&gt;/</span> so configs can be regenerated without invalidating existing keys. It also includes mobile-friendly features: for Android hosts, it can emit multiple full-tunnel configurations—one per listed gateway—with Android-compatible 15-character names (e.g., <span class='inlinecode'>p7p-blowfish.conf</span>, <span class='inlinecode'>p7p-fishfinger.conf</span>). Users import these variants into the WireGuard app and switch gateways manually, while reusing the same host keypair rather than generating new keys on-device.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/wireguardmeshgenerator'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/wireguardmeshgenerator'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1423,7 +1423,7 @@
 <br />
 <span>The implementation follows a five-step workflow driven by a single <span class='inlinecode'>ioriot</span> CLI: **capture**, **generate**, **initialize**, **replay**, and **analyze**. Capture is performed in Linux kernel space via SystemTap (with an optional targeted kernel module for a specific PID), which is highly efficient and avoids system slowdowns even under heavy load. The generator transforms the <span class='inlinecode'>.capture</span> log into a <span class='inlinecode'>.replay</span> file, rewriting paths to replay-local equivalents (including symlink targets, with safety checks preventing links that escape the replay tree); initialization builds the required directory/file/symlink skeleton; and the replay engine—written in C for minimal overhead—replays the workload with configurable worker/thread parallelism, optional cache dropping, and adjustable speed. The tool supports a broad set of syscalls (open, read/write, rename, stat, fsync, etc.) and recognizes ext2, ext4, xfs, zfs, and btrfs mount points.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/ioriot'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/ioriot'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1450,7 +1450,7 @@
 <br />
 <span>Architecturally, the app is intentionally simple: a Fyne-based front end provides a text editor and basic controls, while the core functionality writes the entered text to a user-selected log directory. Build and deployment are automated with Mage tasks for desktop builds, local Android packaging, and containerized cross-compilation using <span class='inlinecode'>fyne-cross</span>. Android “Share” support is implemented by post-processing the generated APK to add a <span class='inlinecode'>ShareActivity</span>, an <span class='inlinecode'>ACTION_SEND</span> intent filter, and optional IME-related tweaks, allowing users to share text from other apps directly into Quick Logger.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/quicklogger'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/quicklogger'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1478,7 +1478,7 @@
 <br />
 <span>Architecturally, DTail runs as either a client or server binary. The server component is installed on target machines, while the client connects to many servers concurrently over SSH, using SSH for transport encryption and authorization. It respects standard UNIX file permissions and ACLs, and it can perform distributed MapReduce-style aggregations across hosts, making it a lightweight but powerful tool for large-scale log inspection and analysis.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/dtail'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/dtail'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1502,7 +1502,7 @@
 <br />
 <span>The implementation is organized as a set of layered Terraform modules across separate configurations: <span class='inlinecode'>org-buetow-base</span> creates the foundational networking and storage (VPC, subnets, EFS), <span class='inlinecode'>org-buetow-bastion</span> provides an EC2 jump host used to prepare EFS subdirectories for each service, <span class='inlinecode'>org-buetow-elb</span> sets up the Application Load Balancer that terminates TLS and routes traffic, and <span class='inlinecode'>org-buetow-ecs</span> deploys the Fargate services themselves. A few steps are intentionally handled manually outside Terraform, such as creating the DNS zone and TLS certificate, storing the InfluxDB password in AWS Secrets Manager, and enabling EFS backups via the console. Planned improvements include making the set of ECS services configurable via input variables and adding CloudWatch monitoring with email-based alerting.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/terraform'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/terraform'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1525,7 +1525,7 @@
 <br />
 <span>From what&#39;s provided, the only things I can confidently say are:</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/sillybench'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/sillybench'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1547,9 +1547,9 @@
 <br />
 <span>**photoalbum** is a minimal Bash script for Unix-like systems that converts a directory of photos into a static web photo album. Its output is pure HTML+CSS with zero JavaScript, making the resulting gallery lightweight, fast, private, and hostable on any static web server. The workflow is intentionally simple: point the <span class='inlinecode'>incoming</span> setting at a photo directory, run <span class='inlinecode'>photoalbum generate</span>, then copy the generated <span class='inlinecode'>./dist</span> directory to a server. Helper subcommands round out the tool—<span class='inlinecode'>clean</span> tidies the workspace, <span class='inlinecode'>version</span> prints the release, and <span class='inlinecode'>makemake</span> bootstraps a <span class='inlinecode'>photoalbumrc</span> config file plus a Makefile in the current directory for a make-driven workflow.</span><br />
 <br />
-<span>Architecturally, the project is a single Bash script that delegates image processing to ImageMagick, preferring the modern <span class='inlinecode'>magick</span> command with a fallback to the older <span class='inlinecode'>convert</span>. Configuration is handled through rc files—the system-wide <span class='inlinecode'>/etc/default/photoalbum</span> or a local <span class='inlinecode'>photoalbumrc</span>—while the album&#39;s appearance is defined by customizable Bash-HTML template files that users can tweak to restyle their galleries. This simple shell-script-plus-templates design keeps dependencies minimal (just Bash and ImageMagick) while remaining flexible. Note that the project is considered done; its successor is [shuriken.sh](https://codeberg.org/snonux/shuriken.sh).</span><br />
+<span>Architecturally, the project is a single Bash script that delegates image processing to ImageMagick, preferring the modern <span class='inlinecode'>magick</span> command with a fallback to the older <span class='inlinecode'>convert</span>. Configuration is handled through rc files—the system-wide <span class='inlinecode'>/etc/default/photoalbum</span> or a local <span class='inlinecode'>photoalbumrc</span>—while the album&#39;s appearance is defined by customizable Bash-HTML template files that users can tweak to restyle their galleries. This simple shell-script-plus-templates design keeps dependencies minimal (just Bash and ImageMagick) while remaining flexible. Note that the project is considered done; its successor is [shuriken.sh](https://git.buetow.org/shuriken.sh).</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/photoalbum'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/photoalbum'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1571,9 +1571,9 @@
 <br />
 <span>**guprecords** is a command-line tool written in Raku that generates global uptime "leaderboards" from the record files produced by [uptimed](https://github.com/rpodgorny/uptimed), a daemon that tracks system boots and uptime on Unix-like machines. While uptimed only reports statistics for a single host, guprecords aggregates record files collected from many machines—typically gathered into a central location like a git repository—into cross-fleet rankings. Reports can be generated for different categories (<span class='inlinecode'>Host</span>, <span class='inlinecode'>Kernel</span>, <span class='inlinecode'>KernelMajor</span>, <span class='inlinecode'>KernelName</span>) and ranked by different metrics: <span class='inlinecode'>Boots</span> (total boot count), <span class='inlinecode'>Uptime</span>, <span class='inlinecode'>Downtime</span>, <span class='inlinecode'>Lifespan</span> (uptime + downtime), and <span class='inlinecode'>Score</span> (a combined meta-metric). Users can limit results to the top N entries and choose from three output formats: <span class='inlinecode'>Plaintext</span> (ASCII tables), <span class='inlinecode'>Markdown</span>, and <span class='inlinecode'>Gemtext</span>. A <span class='inlinecode'>--all</span> mode generates every report at once, with optional custom section ordering.</span><br />
 <br />
-<span>The implementation follows a clean class-based architecture in Raku: an <span class='inlinecode'>Aggregator</span> parses the raw record files (lines of <span class='inlinecode'>uptime-seconds:boot-timestamp:kernel-name</span>) and builds <span class='inlinecode'>Aggregate</span>/<span class='inlinecode'>HostAggregate</span> objects holding the per-category data, while <span class='inlinecode'>Reporter</span>/<span class='inlinecode'>HostReporter</span> classes produce the actual reports given a category, metric, limit, and format, with an <span class='inlinecode'>OutputHelper</span> role providing formatting support. The tool includes built-in tests (run via <span class='inlinecode'>guprecords.raku test</span>). Note that the project is now deprecated and has been rewritten in Go as [goprecords](https://codeberg.org/snonux/goprecords), which is the recommended successor.</span><br />
+<span>The implementation follows a clean class-based architecture in Raku: an <span class='inlinecode'>Aggregator</span> parses the raw record files (lines of <span class='inlinecode'>uptime-seconds:boot-timestamp:kernel-name</span>) and builds <span class='inlinecode'>Aggregate</span>/<span class='inlinecode'>HostAggregate</span> objects holding the per-category data, while <span class='inlinecode'>Reporter</span>/<span class='inlinecode'>HostReporter</span> classes produce the actual reports given a category, metric, limit, and format, with an <span class='inlinecode'>OutputHelper</span> role providing formatting support. The tool includes built-in tests (run via <span class='inlinecode'>guprecords.raku test</span>). Note that the project is now deprecated and has been rewritten in Go as [goprecords](https://git.buetow.org/goprecords), which is the recommended successor.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/guprecords'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/guprecords'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1597,7 +1597,7 @@
 <br />
 <span>The tool is built for command-line use across macOS, Linux, and Android (via Termux), and prioritizes a smooth secure workflow: encrypted indices are searchable through the fuzzy finder <span class='inlinecode'>fzf</span>, text entries are edited directly in NeoVim (with file caching and swapping disabled to avoid leaving plaintext traces), and clipboard support is provided for macOS and GNOME. It also offers an interactive shell, batch import and export of documents, and the ability to securely shred previously exported data. Note that the project is deprecated and no longer maintained.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/geheim'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/geheim'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1621,7 +1621,7 @@
 <br />
 <span>Beyond that, the README provides almost no detail on implementation or architecture. The name suggests Go, and the design seems to center on remotely executed checks feeding quorum logic, but there are no documented features, configuration, APIs, or internals to draw on. The project is explicitly pre-alpha ("use at your own risk"), and the TODO items — which include finishing the TODO itself, releasing the software, and writing a blog post — confirm that documentation doesn&#39;t exist yet. Any deeper summary at this point would be speculation. If you can share the source code or additional docs, I&#39;d be happy to write a more substantive description of the actual architecture.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/gorum'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/gorum'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1645,7 +1645,7 @@
 <br />
 <span>If you paste the full README or documentation, I&#39;d be happy to write the 1-2 paragraph summary you&#39;re looking for. In the meantime, based on what&#39;s actually present, the only thing I can accurately say is that this project is a Docker image for running the Radicale server — but I can&#39;t describe its specific features, configuration options, or implementation without the body of the document, and I don&#39;t want to guess or invent details.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/docker-radicale-server'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/docker-radicale-server'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1669,7 +1669,7 @@
 <br />
 <span>Implementation-wise, the script is intentionally minimal and leans on two standard Linux command-line utilities: <span class='inlinecode'>pdfinfo</span> (from <span class='inlinecode'>poppler-utils</span>) to determine the total page count of a PDF, and <span class='inlinecode'>qpdf</span> to extract the randomly chosen pages. Configuration is done directly in the script, where users set the path to their journal PDFs and their preferred PDF viewer. It was written for Fedora Linux (with <span class='inlinecode'>dnf</span> installation instructions provided), and despite its simplicity it follows reasonable shell scripting practices by passing ShellCheck static analysis, with a single rule exclusion noted in the README.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/randomjournalpage'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/randomjournalpage'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1693,7 +1693,7 @@
 <br />
 <span>Implementation-wise, the project is driven by a Makefile with two main targets: <span class='inlinecode'>make test</span> runs the unit test suite to verify that each algorithm behaves correctly, and <span class='inlinecode'>make bench</span> executes benchmarks to measure performance. This suggests a codebase organized around three distinct concerns — algorithm implementations, unit tests, and a benchmark harness — a common structure for educational algorithm repositories. The presence of a dedicated benchmarking workflow implies the implementations are performance-conscious, possibly in a compiled language. That said, the README is fairly minimal and doesn&#39;t specify which particular algorithms are covered or the source language used.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/algorithms'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/algorithms'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1717,7 +1717,7 @@
 <br />
 <span>Architecturally, the project leans heavily on DNS to make the protocol testing possible: the main host carries both A and AAAA record types, while the <span class='inlinecode'>ipv4.</span> subdomain publishes only an A record and the <span class='inlinecode'>ipv6.</span> subdomain publishes only an AAAA record. This means each protocol path can be tested in isolation—successfully loading the IPv6-only subdomain proves genuine end-to-end IPv6 connectivity rather than just protocol preference. On the implementation side, the site itself is written in Perl (the README describes it as a "quick and dirty" tool) and is packaged for deployment as a Docker image found in the <span class='inlinecode'>docker-image</span> directory, making it easy to self-host for private testing. A live instance is publicly available at the three URLs listed in the README.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/ipv6test'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/ipv6test'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1741,7 +1741,7 @@
 <br />
 <span>The most important takeaway is the project&#39;s status: it is **deprecated** and receives no further updates, bug fixes, or feature additions, so use is explicitly at your own risk. In its prime, this type of codebase would have been a lightweight way to add custom, high-performance behavior to Apache with deep integration into server internals; mod_perl2 handlers were a standard Perl idiom for this. However, for modern deployments this approach has largely been superseded by patterns like reverse proxies (nginx or Apache mod_proxy) in front of application servers (e.g., PSGI/Plack), and static content is now typically handled by dedicated web servers or CDNs. As such, this project is best treated as legacy code—useful for understanding or maintaining an existing system that depends on it, but inadvisable for new projects.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/staticfarm-apache-handlers'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/staticfarm-apache-handlers'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1765,7 +1765,7 @@
 <br />
 <span>Architecturally, the script works by consuming the event stream from <span class='inlinecode'>monitor-sensor</span> (part of the <span class='inlinecode'>iio-sensor-proxy</span> package), which reports orientation changes from the device&#39;s accelerometer. Each incoming orientation event triggers a corresponding rotation of the Sway output. A key configuration element is the <span class='inlinecode'>WAYLANDINPUT</span> array, which lists the input devices (discoverable via <span class='inlinecode'>swaymsg -t get_inputs</span>) that should be rotated in sync with the screen—typically the touchscreen and pen—so touch coordinates stay aligned with the new orientation. The script is intended to run as a background process; the documented invocation pipes <span class='inlinecode'>monitor-sensor</span> into the script and launches it via <span class='inlinecode'>at now</span> with output redirected to a log file (e.g., <span class='inlinecode'>echo &#39;monitor-sensor | bash autorotate.sh &amp;&gt; autorotate.log&#39; | at now</span>), making it a lightweight, self-contained solution requiring no daemons or desktop environment dependencies.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/sway-autorotate'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/sway-autorotate'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1789,7 +1789,7 @@
 <br />
 <span>The tool is designed with automation and safety in mind: it&#39;s useful both for interactive administration (interactive mode, ZSH auto-completion, shell-like shortcuts such as <span class='inlinecode'>:</span> for <span class='inlinecode'>where</span>, <span class='inlinecode'>==</span> for equality) and for scripted workflows, since all JSON goes to STDOUT while diagnostics go to STDERR, enabling clean piping and redirection. Architecturally, it wraps the RESTlos API behind a configurable layer—settings load from <span class='inlinecode'>/etc/mon.conf</span>, <span class='inlinecode'>/etc/mon.d/</span>, and user home equivalents (later files override earlier ones), with support for Base64-encoded passwords, CA certificate handling for HTTPS, and per-option command-line overrides in dot-notation (e.g., <span class='inlinecode'>--restlos.api.port=10043</span>). Safety features include a <span class='inlinecode'>--dry</span> read-only mode, automatic JSON backups before any mutation (with time-based retention and easy restoration via <span class='inlinecode'>post</span>), an error-file mechanism allowing Puppet to detect failures and retry, and structured exit codes for error handling. Note that per the documentation, this project is deprecated and no longer maintained.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/mon'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/mon'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1813,7 +1813,7 @@
 <br />
 <span>Architecturally, fapi is a Python application that delegates all BigIP communication to F5&#39;s **bigsuds** library, which wraps the iControl API and exposes its full surface. It uses a simple <span class='inlinecode'>object action</span> CLI grammar (e.g., <span class='inlinecode'>fapi pool foopool add member fooserver1.example.com:80</span>), reads connection settings from <span class='inlinecode'>~/.fapi.conf</span>, and can be installed from a personal Debian APT repository or built from source with <span class='inlinecode'>make install</span>. Note that the project is explicitly deprecated—tested only on Debian Wheezy and no longer maintained—so it&#39;s best viewed today as a lightweight reference implementation or example of wrapping the iControl/bigsuds API in a convenience CLI rather than production tooling.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/fapi'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/fapi'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1837,7 +1837,7 @@
 <br />
 <span>Architecturally, the tool is configured through layered INI-style config files — a global <span class='inlinecode'>/etc/pingdomfetch.conf</span> plus drop-in files under <span class='inlinecode'>/etc/pingdomfetch.d/</span> and user-level equivalents in <span class='inlinecode'>$HOME</span> — where later files override earlier ones. Top-level services are defined by listing member checks (named by the <span class='inlinecode'>protocol://FQDN</span> convention) with optional per-service options like <span class='inlinecode'>weight</span> (for weighted averages) and <span class='inlinecode'>warning</span> (for custom thresholds). Behavior is driven entirely through CLI flags: <span class='inlinecode'>--all-services</span>/<span class='inlinecode'>--all-tls</span> to fetch everything, <span class='inlinecode'>--service</span>/<span class='inlinecode'>--tls</span>/<span class='inlinecode'>--checkid</span> for specific targets, <span class='inlinecode'>--notify</span> for threshold-based alerts versus <span class='inlinecode'>--notify-info</span> for unconditional summary emails, and <span class='inlinecode'>--notify-dummy</span> for dry-run output instead of actual mail delivery. Date parsing is handled via Perl&#39;s Time::ParseDate module. Note that the project is deprecated and no longer maintained.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/pingdomfetch'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/pingdomfetch'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1861,7 +1861,7 @@
 <br />
 <span>A notable architectural feature is its "synonym" system, where <span class='inlinecode'>\foo</span> creates an alias to a variable so that mutations through one name are visible through the other, and referencing via an alias keeps the underlying value alive even after the original symbol is undefined — suggesting reference-counted memory management. The language also avoids C-style operator ambiguity with distinct bitwise operators (<span class='inlinecode'>and</span>, <span class='inlinecode'>or</span>, <span class='inlinecode'>xor</span>, and <span class='inlinecode'>:&lt;</span>/<span class='inlinecode'>:&gt;</span> for shifts). Written in C and released under the BSD license by Paul C. Buetow, Fype is hosted on Codeberg and ships with an <span class='inlinecode'>examples/</span> directory covering every language feature from basic variables to a comprehensive <span class='inlinecode'>uber.fy</span> demonstration, making it easy to learn by example.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/fype'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/fype'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1885,7 +1885,7 @@
 <br />
 <span>The implementation is deliberately lean: a compact set of Bash scripts and GNU AWK programs rather than a large application. Bash drives the command-line interface and orchestrates operations (adding, editing, looking up, and searching entries), invoking GPG to decrypt files on demand, while AWK handles parsing the decrypted content and extracting specific fields—fitting the tool&#39;s "password + grep" name by letting you search the whole store by name or by content within entries. The architecture—a flat tree of encrypted files, a shell-based CLI, and optional hooks into a VCS—keeps the codebase small enough to audit and easy to extend. Worth noting, however, is that the project is deprecated and no longer maintained, so anyone adopting it should expect to self-maintain any bug fixes or compatibility updates.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/pwgrep'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/pwgrep'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1907,7 +1907,7 @@
 <br />
 <span>Xerl was a Perl-based web framework (now deprecated and unmaintained) built around an object-oriented, page-centric architecture. Packages are organized hierarchically under a <span class='inlinecode'>Xerl::Page::*</span> namespace, with <span class='inlinecode'>Xerl::Page::Base</span> serving as the foundational base class that pages inherit from — indicating the framework treated each web page as an object with encapsulated behavior. Its usefulness lay in providing a structured, modular approach to building dynamic sites in Perl, though the deprecation notice means it receives no further bug fixes or features and should be used at one&#39;s own risk. (Note: the provided text is primarily a styleguide rather than a feature list, so the functional description is inferred from its naming and structure.)</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/xerl'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/xerl'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1931,7 +1931,7 @@
 <br />
 <span>The tool is built on the <span class='inlinecode'>JIRA::REST</span> CPAN module (which must be installed manually on some systems, as noted in the docs) and retrieves issues using a customizable JQL search string (<span class='inlinecode'>--jira_query</span>). Configuration is kept deliberately minimal: nearly all settings—Jira URI base, username, API version, and query—are passed as command-line flags, making it well suited to scripted and scheduled use. Authentication relies on your current Linux/UNIX username with a password supplied either interactively or via a Base64-encoded password file (<span class='inlinecode'>~/.japipass</span>, recommended to be <span class='inlinecode'>chmod 0600</span> for security). Other niceties include colorized terminal output (disable with <span class='inlinecode'>--nocolor</span>) and a debug mode. The project is configured entirely through CLI options rather than a config file, keeping it simple and portable.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/japi'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/japi'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1955,7 +1955,7 @@
 <br />
 <span>On the implementation side, the README itself is sparse, but based on the description, the project follows the standard design for tools of this kind: gathering per-process I/O accounting data exposed by the Linux kernel (via the /proc filesystem or the same taskstats netlink interface iotop uses) and presenting it as a continuously updating, top-style view in the terminal—a job well suited to Go&#39;s fast startup and concurrency features. It&#39;s worth noting that the project is deprecated: the maintainer has discontinued it entirely, with no further updates, bug fixes, or features planned, so anyone relying on it should treat it as unmaintained software to be used at their own risk, or maintain their own fork.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/gotop'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/gotop'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -1979,7 +1979,7 @@
 <br />
 <span>The project&#39;s usefulness lies in this simplicity and portability: anyone with a *NIX box and GNU AWK can host a dynamically generated site without installing additional software. However, an important caveat is that Awksite has been officially deprecated—the project is no longer maintained, and no further updates, bug fixes, or features will be released. As a result, it should be considered legacy software, and anyone building on it is advised to proceed at their own risk or evaluate actively maintained alternatives for dynamic site generation.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/awksite'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/awksite'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2001,7 +2001,7 @@
 <br />
 <span>Architecturally, the daemon runs an event loop with a configurable interval (e.g., <span class='inlinecode'>daemon.interval=10</span>), using <span class='inlinecode'>Time::HiRes</span> for high-resolution timing. It tracks a carry value each loop so tasks can catch up on lost time and stay on their intended schedules. Functionality is added by writing custom Perl modules in the <span class='inlinecode'>PerlDaemonModules::</span> namespace—typically by copying and modifying the bundled <span class='inlinecode'>ExampleModule.pm</span>—and any number of modules can be installed in parallel, though they execute sequentially within each loop cycle (with parallel execution via threads/processes noted as a future possibility). Note that the project is deprecated and no longer maintained, so it should be used with caution.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/perldaemon'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/perldaemon'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2025,7 +2025,7 @@
 <br />
 <span>Implementation-wise, it&#39;s a single self-contained Ruby script (<span class='inlinecode'>rubyfy.rb</span>) with no apparent external dependencies, originally tested on Fedora and Mac OS X. The tool&#39;s value lies in its simplicity: it wraps SSH in a convenient loop with parallel execution and safety features, making it handy for quick operational tasks like gathering diagnostics (<span class='inlinecode'>pgrep -lf httpd</span>), running maintenance scripts, or coordinating reboots across a server fleet. Note that the project is now deprecated and no longer maintained, so it should be used at your own risk—alternatives like Ansible&#39;s <span class='inlinecode'>ad-hoc</span> commands offer similar functionality with ongoing support.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/rubyfy'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/rubyfy'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2049,7 +2049,7 @@
 <br />
 <span>Architecturally, the script uses a peer-to-peer client/server model: based on the supplied hostname, each instance determines whether it should play the client or server role. The client then recursively transfers everything under the given path to the peer host—encrypted via OpenSSL/AES—and the comparison is computed using the standard <span class='inlinecode'>diff</span> tool, with support for passing additional diff options and a configurable port (defaulting to the value in <span class='inlinecode'>/etc/default/netdiff</span>). Note that the project is deprecated and is no longer maintained, so it should be used at your own risk.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/netdiff'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/netdiff'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2073,7 +2073,7 @@
 <br />
 <span>The implementation relies on three coordinated components: a Vim plugin, a cron job, and mutt itself. While composing a message in mutt, the user triggers the plugin via the <span class='inlinecode'>,L</span> keybinding in Vim, which saves the mail to <span class='inlinecode'>~/.muttdelay/</span> using a filename format that encodes both the intended send timestamp and the compose timestamp. An hourly cron job running <span class='inlinecode'>muttdelay cron</span> then scans this directory and compares the stored timestamps against the current Unix time; any messages whose send time has passed are dispatched mutt-style through the command line (<span class='inlinecode'>mutt -s subject recipient &lt; mail.txt</span>). This simple file-based architecture—timestamps encoded in filenames, with cron as the scheduler—makes the tool easy to understand and audit, with no database or daemon requirements beyond cron.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/muttdelay'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/muttdelay'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2097,7 +2097,7 @@
 <br />
 <span>The implementation is strikingly simple and embodies the Unix philosophy of doing one thing well: rather than being a compiled binary, cpuinfo essentially wraps AWK, invoking it to parse <span class='inlinecode'>/proc/cpuinfo</span> and format the results. Because AWK is universally available on Unix-like systems, the tool carries virtually no dependencies and is highly portable. This lightweight architecture—no build step, no libraries, just a small script leveraging a standard text-processing tool—keeps the project small and maintainable. Written by Paul Buetow, it is available at http://cpuinfo.buetow.org.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/cpuinfo'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/cpuinfo'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2121,7 +2121,7 @@
 <br />
 <span>Architecturally, the system consists of a server-side component and a client-side component. On the DNS server, you create a dedicated zone and a restricted "dyndns" user account that owns an nsupdate key (for authenticated RFC 2136 dynamic updates to BIND) and SSH RSA keys for passwordless remote invocation, with update logging to a file like /var/log/lastnsupdate.log. The client triggers updates via <span class='inlinecode'>ssh dyndns@server /path/to/dyndns-update your.host.name. A &lt;new-ip&gt; 30</span>. Tools like dig and nslookup can verify updates propagated correctly. Note that the project is explicitly deprecated and unmaintained, so it should not be relied upon for new deployments.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/dyndns'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/dyndns'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2147,7 +2147,7 @@
 <br />
 <span>Implementation proceeds in two debootstrap stages. On a desktop Linux host, a 5GB disk image is created, formatted as ext4, loop-mounted, and populated via <span class='inlinecode'>debootstrap --foreign</span> for the ARM (armel) architecture. The image is gzipped (to work around Android&#39;s sparse-image copying issues) and pushed over ADB to the phone&#39;s external SD card, where it is loop- and bind-mounted before the second debootstrap stage completes installation natively on-device. A helper script (<span class='inlinecode'>jessie.sh</span>) manages entering the chroot, services are launched through a custom <span class='inlinecode'>/etc/rc.debroid</span> script (bypassing Debian&#39;s standard runlevels), and an Android-side hook (<span class='inlinecode'>userinit.sh</span> installed to <span class='inlinecode'>/data/local/</span>) starts the environment automatically at boot.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/debroid'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/debroid'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2175,7 +2175,7 @@
 <br />
 <span>The implementation requires only a JRE 6+ and ships as a single executable JAR, with behavior controlled via command-line flags and either a <span class='inlinecode'>netcalendar.conf</span> file or the client&#39;s GUI preferences. Notable features include color-coded event display that communicates urgency at a glance (red for events within 24 hours, orange within a week, yellow within 28 days, plus distinct colors distinguishing yearly from one-time events), and compatibility with the traditional Unix <span class='inlinecode'>calendar</span> database (<span class='inlinecode'>~/.calendar</span>), letting users of that tool adopt NetCalendar without migrating their data. Secure deployments use standard Java keystore/truststore mechanisms configured through JVM system properties.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/netcalendar'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/netcalendar'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2201,7 +2201,7 @@
 <br />
 <span>Architecturally, the tool acts as a thin front-end over the smstrade.de API: based on the available README, it presumably gathers the recipient, message content, and sender options from the user, authenticates with the configured account credentials, and dispatches the request to the gateway for delivery. The "js" in the name suggests it may be implemented with JavaScript or web technologies, though the sparse documentation doesn&#39;t confirm the exact framework. It&#39;s worth noting that the project is deprecated—no further updates, bug fixes, or feature additions are planned—so anyone relying on it today does so at their own risk.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/jsmstrade'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/jsmstrade'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2225,7 +2225,7 @@
 <br />
 <span>This project is a template (now deprecated and unmaintained) that provides a ready-made skeleton for packaging software as Debian packages (.deb files). It was tested with Debian Squeeze and Wheezy, and its purpose is to spare developers the boilerplate work of setting up Debian packaging from scratch—package metadata, build rules, changelog, and documentation—so they can clone it, rename everything to their project&#39;s name, and start shipping .deb packages. After installation, the packaged program is available as <span class='inlinecode'>/usr/bin/template</span> with a corresponding man page.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/template'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/template'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2251,7 +2251,7 @@
 <br />
 <span>On the implementation side, VS-Sim is written entirely in Java, making it cross-platform, and screenshots in the repository suggest it provides a graphical interface for working with simulations. Notably, however, the project is now deprecated: the author has discontinued maintenance, and users are pointed toward its successor, ds-sim, hosted on Codeberg. The successor is described as a modernized and English-translated version of the project, so new users should start there rather than with VS-Sim itself.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/vs-sim'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/vs-sim'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2275,7 +2275,7 @@
 <br />
 <span>In terms of implementation, the project is deliberately minimal: there is no framework, dependency management, or runtime architecture to speak of. It&#39;s simply a set of standalone Perl scripts, each crafted to satisfy two constraints simultaneously—the code must pass a compile/syntax check with the indicated Perl compiler, and it should "look nice" as poetry. The creative challenge underlying each piece is working within Perl&#39;s grammar rules (keywords, operators, punctuation, and variables) while shaping them into something that reads with poetic rhythm or imagery, rather than solving any computational problem.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/perl-poetry'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/perl-poetry'>View on GitHub</a><br />
 <br />
 <span>---</span><br />
 <br />
@@ -2297,7 +2297,7 @@
 <br />
 <span>From these dependencies alone, I can only infer a few things:</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/hsbot'>View on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/hsbot'>View on GitHub</a><br />
 </div>
 <div class="footer">
 <p>

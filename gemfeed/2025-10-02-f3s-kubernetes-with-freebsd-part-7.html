@@ -15,7 +15,7 @@
 <a href="https://foo.zone/about/index.html">About</a>
 <a href="https://github.com/snonux/foo.zone/blob/content-md/gemfeed/2025-10-02-f3s-kubernetes-with-freebsd-part-7.md">Markdown</a>
 <a href="gemini://foo.zone/gemfeed/2025-10-02-f3s-kubernetes-with-freebsd-part-7.gmi">Gemini</a>
-<a href="https://snonux.foo">Microblog</a>
+<a href="https://snonux.foo">snonux.foo</a>
 <a href="https://irregular.ninja">Street photography</a>
 </div>
 </div>
@@ -95,7 +95,7 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">$ git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/conf</span><span style="color: #292c29">.</span><span style="color: #292c29">git</span>
+<pre><span style="color: #292c29">$ git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/conf</span><span style="color: #292c29">.</span><span style="color: #292c29">git</span>
 <span style="color: #292c29">$ cd conf</span>
 <span style="color: #292c29">$ git checkout 15a86f3  </span><span style="font-style: italic"><span style="color: #636760"># Last commit before ArgoCD migration</span></span>
 <span style="color: #292c29">$ cd f3s</span><span style="color: #292c29">/</span>
@@ -946,7 +946,7 @@ LAN → FreeBSD CARP VIP (192.168.1.138)
 <br />
 <span>First, install cert-manager to handle certificate lifecycle management for LAN services. The installation is automated with a Justfile:</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/conf/tree/master/f3s/cert-manager'>github.com/snonux/conf/f3s/cert-manager</a><br />
+<a class='textlink' href='https://git.buetow.org/conf/tree/master/f3s/cert-manager'>git.buetow.org/conf/f3s/cert-manager</a><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -1184,7 +1184,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>All manifests for the f3s stack live in my configuration repository:</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/conf/tree/master/f3s'>github.com/snonux/conf/f3s</a><br />
+<a class='textlink' href='https://git.buetow.org/conf/tree/master/f3s'>git.buetow.org/conf/f3s</a><br />
 <br />
 <span>Within that repo, the <span class='inlinecode'>f3s/registry/</span> directory contains the Helm chart, a <span class='inlinecode'>Justfile</span>, and a detailed <span class='inlinecode'>README</span>. Here&#39;s the condensed walkthrough I used to roll out the registry with Helm.</span><br />
 <br />
@@ -1207,7 +1207,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">$ git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/conf</span><span style="color: #292c29">.</span><span style="color: #292c29">git</span>
+<pre><span style="color: #292c29">$ git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/conf</span><span style="color: #292c29">.</span><span style="color: #292c29">git</span>
 <span style="color: #292c29">$ cd conf/f3s/registry</span>
 <span style="color: #292c29">$ helm upgrade --install registry </span><span style="color: #292c29">.</span><span style="color: #292c29">/helm-chart --namespace infra --create-namespace</span>
 </pre>

@@ -15,7 +15,7 @@
 <a href="https://foo.zone/about/index.html">About</a>
 <a href="https://github.com/snonux/foo.zone/blob/content-md/gemfeed/2026-11-01-f3s-kubernetes-with-freebsd-part-11.md">Markdown</a>
 <a href="gemini://foo.zone/gemfeed/2026-11-01-f3s-kubernetes-with-freebsd-part-11.gmi">Gemini</a>
-<a href="https://snonux.foo">Microblog</a>
+<a href="https://snonux.foo">snonux.foo</a>
 <a href="https://irregular.ninja">Street photography</a>
 </div>
 </div>
@@ -74,11 +74,11 @@
 <br />
 <span>The control service can&#39;t live inside the cluster: shutting down the cluster would shut down the only way to wake it again. So it runs on <span class='inlinecode'>pi0</span> and <span class='inlinecode'>pi1</span>, my two always-on Raspberry Pis running NetBSD. They already serve static sites with bozohttpd, NetBSD&#39;s small web server. It can run f3sctl as a CGI program too, starting it for each API request.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/f3sctl'>f3sctl source code</a><br />
+<a class='textlink' href='https://git.buetow.org/f3sctl'>f3sctl source code</a><br />
 <br />
 <span>I use <span class='inlinecode'>earth</span>, my main Fedora laptop, to run the f3sctl command-line interface or browse the same API with RESTForge, another tool I wrote. RESTForge also has Android and Pebble OS apps. More on those below.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/restforge'>RESTForge source code</a><br />
+<a class='textlink' href='https://git.buetow.org/restforge'>RESTForge source code</a><br />
 <br />
 <h2 style='display: inline' id='from-the-internet-to-the-rack'>From the internet to the rack</h2><br />
 <br />
@@ -136,7 +136,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>The API key travels in the <span class='inlinecode'>X-API-Key</span> header. Putting it in the URL would also put it in access logs, so the API doesn&#39;t accept that. Each client can have its own key; both Pis must accept the same set because either one may receive a request.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/f3sctl/blob/main/docs/API-KEYS.md'>The full key management runbook</a><br />
+<a class='textlink' href='https://git.buetow.org/f3sctl/blob/main/docs/API-KEYS.md'>The full key management runbook</a><br />
 <br />
 <h2 style='display: inline' id='what-it-can-control-now'>What it can control now</h2><br />
 <br />
@@ -192,7 +192,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>The interesting part of <span class='inlinecode'>power off</span> is what happens before the hosts disappear. Kubernetes uses storage exported by the FreeBSD machines, so shutting them down in an arbitrary order is asking for stuck NFS (Network File System) clients. NFS is one of the pain points in my setup. I hope to replace it with my own filesystem one day; HomelabFS is an early attempt at that.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/homelabfs'>HomelabFS on GitHub</a><br />
+<a class='textlink' href='https://git.buetow.org/homelabfs'>HomelabFS on GitHub</a><br />
 <br />
 <span>The shutdown procedure first checks local NFS mounts and unmounts them, refusing to continue if they are stuck. It then unloads the removable <span class='inlinecode'>zusb</span> backup pool wherever it is imported, allowing its snapshot, clean export and disk spin-down to finish before losing power. Gogios gets muted before the hosts go away.</span><br />
 <br />
@@ -274,7 +274,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span><span class='inlinecode'>restforge act</span> invokes a server-advertised action, with <span class='inlinecode'>--yes</span> providing confirmation for a state-changing request. For scripting a known homelab operation I can keep using f3sctl; for exploring what an API currently offers, RESTForge gives me a menu.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/restforge/tree/main/cli'>RESTForge terminal client and usage</a><br />
+<a class='textlink' href='https://git.buetow.org/restforge/tree/main/cli'>RESTForge terminal client and usage</a><br />
 <br />
 <h3 style='display: inline' id='on-android'>On Android</h3><br />
 <br />
@@ -284,8 +284,8 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>Here the app is showing the real host power and AC menus, including the full power-cycle action added for the second Shelly plug. These captures only browse the available controls; no power action was submitted to take them. Selecting an action opens its confirmation prompt. Once confirmed, the app follows the job and refreshes the document to find out what changed.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/restforge/tree/main/flutter'>RESTForge Android app</a><br />
-<a class='textlink' href='https://github.com/snonux/fdroid'>My F-Droid repository, including RESTForge</a><br />
+<a class='textlink' href='https://git.buetow.org/restforge/tree/main/flutter'>RESTForge Android app</a><br />
+<a class='textlink' href='https://git.buetow.org/fdroid'>My F-Droid repository, including RESTForge</a><br />
 <br />
 <h3 style='display: inline' id='from-a-pebble-os-watch'>From a Pebble OS watch</h3><br />
 <br />
@@ -298,7 +298,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>Backend configuration lives in the Pebble phone app&#39;s settings for RESTForge. Pointing it at f3sctl therefore gives the watch the same power and monitoring menus without teaching the watch anything about FreeBSD or Kubernetes. The phone needs to be connected for this to work; the standalone RESTForge Android app isn&#39;t the bridge used by the watch.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/restforge/tree/main/pebble'>RESTForge Pebble OS app</a><br />
+<a class='textlink' href='https://git.buetow.org/restforge/tree/main/pebble'>RESTForge Pebble OS app</a><br />
 <a class='textlink' href='https://apps.repebble.com/restforge_931683527605431e96bf2772'>RESTForge in the Pebble Appstore</a><br />
 <br />
 <span>A watch button is a funny place for a FreeBSD shutdown to begin. The request still goes through the always-on Pis, and f3sctl waits for the guests, storage and hosts in the right order. That&#39;s where most of the work went.</span><br />

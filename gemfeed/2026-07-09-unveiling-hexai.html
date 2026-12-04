@@ -15,7 +15,7 @@
 <a href="https://foo.zone/about/index.html">About</a>
 <a href="https://github.com/snonux/foo.zone/blob/content-md/gemfeed/2026-07-09-unveiling-hexai.md">Markdown</a>
 <a href="gemini://foo.zone/gemfeed/2026-07-09-unveiling-hexai.gmi">Gemini</a>
-<a href="https://snonux.foo">Microblog</a>
+<a href="https://snonux.foo">snonux.foo</a>
 <a href="https://irregular.ninja">Street photography</a>
 </div>
 </div>
@@ -32,8 +32,8 @@
 <br />
 <span class='quote'>Update 2026-10-15: I&#39;ve added a few animations from the Hexai guide below. They run the real tools, with canned LLM replies from a local fixture. The <span class='inlinecode'>demo-fast</span> model name in the recordings is just for the demos.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/hexai'>Hexai source code</a><br />
-<a class='textlink' href='https://github.com/snonux/hexai/blob/main/docs/guide/index.md'>Hexai guide with more examples and animations</a><br />
+<a class='textlink' href='https://git.buetow.org/hexai'>Hexai source code</a><br />
+<a class='textlink' href='https://git.buetow.org/hexai/blob/main/docs/guide/index.md'>Hexai guide with more examples and animations</a><br />
 <a class='textlink' href='https://helix-editor.com'>Helix editor</a><br />
 <br />
 <a href='./unveiling-hexai/01-logo.png'><img alt='Hexai logo' title='Hexai logo' src='./unveiling-hexai/01-logo.png' /></a><br />
@@ -71,10 +71,10 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">go install github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/hexai/cmd/hexai@latest</span>
-<span style="color: #292c29">go install github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/hexai/cmd/hexai-lsp-server@latest</span>
-<span style="color: #292c29">go install github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/hexai/cmd/hexai-tmux-action@latest</span>
-<span style="color: #292c29">go install github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/hexai/cmd/ask@latest</span>
+<pre><span style="color: #292c29">go install git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/hexai/cmd/hexai@latest</span>
+<span style="color: #292c29">go install git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/hexai/cmd/hexai-lsp-server@latest</span>
+<span style="color: #292c29">go install git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/hexai/cmd/hexai-tmux-action@latest</span>
+<span style="color: #292c29">go install git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/hexai/cmd/ask@latest</span>
 </pre>
 <br />
 <span>If you prefer to build from a checkout, Hexai uses Mage:</span><br />
@@ -379,8 +379,8 @@ Tags:        agent
 <br />
 <span>This is where it becomes useful for agentic coding. There is an agent skill and a slash command built on top of <span class='inlinecode'>ask</span>: the <span class='inlinecode'>agent-task-management</span> skill knows how to read and update the <span class='inlinecode'>ask</span> task list, and the <span class='inlinecode'>/work-on-tasks</span> command uses that skill to work through a whole backlog on its own: pick the next actionable task, hand it to a fresh sub-agent, mark it done, and continue until nothing actionable is left. That is pretty useful after a planning session where you created a bunch of tasks with their proper dependencies set: point the agent at the project, run <span class='inlinecode'>/work-on-tasks</span>, and it chews through the queue one task at a time.</span><br />
 <br />
-<a class='textlink' href='https://github.com/snonux/dotfiles/tree/master/prompts/skills/agent-task-management'>agent-task-management skill</a><br />
-<a class='textlink' href='https://github.com/snonux/dotfiles/blob/master/prompts/commands/work-on-tasks.md'>/work-on-tasks command</a><br />
+<a class='textlink' href='https://git.buetow.org/dotfiles/tree/master/prompts/skills/agent-task-management'>agent-task-management skill</a><br />
+<a class='textlink' href='https://git.buetow.org/dotfiles/blob/master/prompts/commands/work-on-tasks.md'>/work-on-tasks command</a><br />
 <br />
 <h2 style='display: inline' id='running-multiple-providers-side-by-side'>Running multiple providers side by side</h2><br />
 <br />
