@@ -35,6 +35,7 @@ Stuff I'm currently up to:
 * Reading "Children of Ruin" in german by Adrian Tchaikovsky
 * Building my own FUSE-powered distributed file system HomelabFS on top of ZFS
 * Reading how to manage your home without losing your mind
+* Watching Rebel Moon directors cut.
 
 ## Next
 
