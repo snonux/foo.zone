@@ -1,0 +1,349 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>eBPF for SREs - Part 2: CO-RE and static Go binaries</title>
+<link rel="shortcut icon" type="image/gif" href="/favicon.ico" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<div class="header">
+<a class="site-name" href="https://foo.zone">foo.zone</a>
+<div class="navigation">
+<a href="https://foo.zone">Home</a>
+<a href="https://foo.zone/about/index.html">About</a>
+<a href="https://git.buetow.org/foo.zone/blob/content-md/gemfeed/DRAFT-ebpf-for-sres-part-2.md">Markdown</a>
+<a href="gemini://foo.zone/gemfeed/DRAFT-ebpf-for-sres-part-2.gmi">Gemini</a>
+<a href="https://snonux.foo">snonux.foo</a>
+</div>
+</div>
+<div class="focused-content">
+<h1 style='display: inline' id='ebpf-for-sres---part-2-co-re-and-static-go-binaries'>eBPF for SREs - Part 2: CO-RE and static Go binaries</h1><br />
+<br />
+<span>Part 1 ended with a catch: bpftrace runs a compiler on the host you&#39;re debugging, every time. This part is about the alternative I want to steer you towards. Small tools as one static Go binary with the BPF program embedded, compiled once and running on any kernel that describes its own types. You build and test it ahead of time, and on the production host there&#39;s nothing to install.</span><br />
+<br />
+<br />
+<a class='textlink' href='./DRAFT-ebpf-for-sres-part-1.html'>Part 1: what BPF is, and bpftrace (draft)</a><br />
+<a class='textlink' href='./DRAFT-ebpf-for-sres-part-3.html'>Part 3: Kubernetes, overhead and LLMs (draft)</a><br />
+<br />
+<a href='./ebpf-for-sres/01-cover.jpg'><img alt='The cover slide of the talk' title='The cover slide of the talk' src='./ebpf-for-sres/01-cover.jpg' /></a><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ebpf-for-sres'>Slides, speaker notes and examples</a><br />
+<br />
+<h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
+<br />
+<ul>
+<li><a href='#ebpf-for-sres---part-2-co-re-and-static-go-binaries'>eBPF for SREs - Part 2: CO-RE and static Go binaries</a></li>
+<li>⇢ <a href='#every-host-runs-a-different-kernel'>Every host runs a different kernel</a></li>
+<li>⇢ <a href='#btf-the-kernel-describes-its-own-types'>BTF: the kernel describes its own types</a></li>
+<li>⇢ <a href='#co-re-one-binary-two-kernels-both-correct'>CO-RE: one binary, two kernels, both correct</a></li>
+<li>⇢ ⇢ <a href='#what-it-looks-like-in-the-code'>What it looks like in the code</a></li>
+<li>⇢ <a href='#the-anatomy-of-a-tool-bpf-c-in-the-kernel-go-in-user-space'>The anatomy of a tool: BPF C in the kernel, Go in user space</a></li>
+<li>⇢ <a href='#three-ways-the-two-halves-talk'>Three ways the two halves talk</a></li>
+<li>⇢ <a href='#streaming-events-dns-latency-of-any-program'>Streaming events: DNS latency of any program</a></li>
+<li>⇢ <a href='#the-other-examples'>The other examples</a></li>
+<li>⇢ <a href='#one-static-binary-built-ahead-of-time'>One static binary, built ahead of time</a></li>
+</ul><br />
+<h2 style='display: inline' id='every-host-runs-a-different-kernel'>Every host runs a different kernel</h2><br />
+<br />
+<span>If you compile ahead of time, the binary meets kernels you&#39;ve never seen. Three things differ between them:</span><br />
+<br />
+<ul>
+<li>Function names change, so kprobes fail to attach. Tracepoints are the stable answer, which is why my tools use them.</li>
+<li>Struct layouts change, so a hard-coded offset reads garbage.</li>
+<li>Features arrive over time. Red Hat backports a lot into its 5.14 kernel, so probe for a feature rather than comparing version numbers.</li>
+</ul><br />
+<span>Here&#39;s a real example of the struct problem, which I hit with ior and again with these examples. RHEL 9 backports a patch that makes the type <span class='inlinecode'>trace_event_raw_sys_enter</span> 8 bytes wider than what a syscall tracepoint program really gets. The verifier then rejects such programs with EACCES on a stock Rocky 9. Every example in the repository uses <span class='inlinecode'>struct syscall_trace_enter</span> instead, like bcc does.</span><br />
+<br />
+<a class='textlink' href='https://github.com/iovisor/bcc/pull/4920'>The same fix in bcc</a><br />
+<br />
+<span>Compiling on each host, as bpftrace does, sidesteps the struct problem. To build once you need another answer, and that&#39;s CO-RE ("compile once, run everywhere").</span><br />
+<br />
+<h2 style='display: inline' id='btf-the-kernel-describes-its-own-types'>BTF: the kernel describes its own types</h2><br />
+<br />
+<span>First the kernel has to tell us where things are. That&#39;s BTF, the BPF Type Format: a compact description of every type in the running kernel, every struct and every field with its offset. It&#39;s a file, <span class='inlinecode'>/sys/kernel/btf/vmlinux</span>. Rocky and RHEL 9 ship it on by default, so you need neither kernel-devel nor debuginfo packages.</span><br />
+<br />
+<span>You can read it with bpftool. This is <span class='inlinecode'>task_struct</span>, the kernel&#39;s process structure, on the 6.18 kernel I wrote the examples on:</span><br />
+<br />
+<pre>
+$ bpftool btf dump file /sys/kernel/btf/vmlinux | grep -A250 "STRUCT &#39;task_struct&#39;"
+[114] STRUCT &#39;task_struct&#39; size=3264 vlen=248
+    &#39;pid&#39;          type_id=68  bits_offset=10112
+    &#39;real_parent&#39;  type_id=115 bits_offset=10240
+</pre>
+<br />
+<span>Bit offset 10240 is byte 1280. So on this kernel a process&#39;s parent pointer sits at byte 1280 of <span class='inlinecode'>task_struct</span>. On Rocky 9.9 the same field is at byte 2760.</span><br />
+<br />
+<span>bpftrace reads the same file when you write <span class='inlinecode'>curtask-&gt;real_parent</span>. And bpftool turns it into <span class='inlinecode'>vmlinux.h</span>, the one header the BPF C files in the examples include.</span><br />
+<br />
+<h2 style='display: inline' id='co-re-one-binary-two-kernels-both-correct'>CO-RE: one binary, two kernels, both correct</h2><br />
+<br />
+<span>The binary is built once. The BPF object inside it doesn&#39;t contain the byte offset of <span class='inlinecode'>real_parent</span>. clang left a relocation there that names the field: <span class='inlinecode'>task_struct.real_parent</span>.</span><br />
+<br />
+<span>When that binary starts, libbpf looks the field up by name in the BTF of the kernel it&#39;s running on and patches the real offset into the instruction, before the verifier sees it. On the 6.18 kernel that&#39;s 1280, on Rocky 9.9 it&#39;s 2760. Each kernel gets a program that&#39;s correct for it.</span><br />
+<br />
+<a href='./ebpf-for-sres/17-core-diagram.jpg'><img alt='The same binary on two kernels: libbpf fills in the offset at load time' title='The same binary on two kernels: libbpf fills in the offset at load time' src='./ebpf-for-sres/17-core-diagram.jpg' /></a><br />
+<br />
+<span>Without CO-RE, the offset from the build machine is compiled in. On another kernel the program reads the wrong field, or the verifier rejects it.</span><br />
+<br />
+<span>If a field really disappears, libbpf refuses to load the program, and you can test for that case in the code with <span class='inlinecode'>bpf_core_field_exists</span>. What you need for all of this: a kernel with BTF (Rocky and RHEL since 8.2, most distros since 2020), clang, libbpf and a <span class='inlinecode'>vmlinux.h</span> that&#39;s generated once.</span><br />
+<br />
+<h3 style='display: inline' id='what-it-looks-like-in-the-code'>What it looks like in the code</h3><br />
+<br />
+<span>Example 12 reports every program that gets started, with its parent PID. In bpftrace it&#39;s one line:</span><br />
+<br />
+<pre>
+tracepoint:sched:sched_process_exec
+{
+    printf("%-7d %-7d %-16s %s\n", pid, curtask-&gt;real_parent-&gt;tgid, comm, str(args.filename));
+}
+</pre>
+<br />
+<span>In the C version the parent PID is one macro call:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">e</span><span style="color: #292c29">-&gt;</span><span style="color: #292c29">ppid </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #38604f">BPF_CORE_READ</span><span style="color: #292c29">(</span><span style="color: #292c29">task</span><span style="color: #292c29">,</span><span style="color: #292c29"> real_parent</span><span style="color: #292c29">,</span><span style="color: #292c29"> tgid</span><span style="color: #292c29">);</span><span style="color: #292c29">   </span><span style="font-style: italic"><span style="color: #636760">// relocated at load time</span></span>
+</pre>
+<br />
+<span>In plain C that would be <span class='inlinecode'>task-&gt;real_parent-&gt;tgid</span>: follow the pointer to the parent&#39;s <span class='inlinecode'>task_struct</span> and read its process ID. <span class='inlinecode'>BPF_CORE_READ</span> does the same, but every step is a checked read of kernel memory, and every field offset is looked up by name when the program is loaded.</span><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ebpf-for-sres/tree/main/examples/12-execsnoop-core'>Example 12: execsnoop with CO-RE</a><br />
+<br />
+<h2 style='display: inline' id='the-anatomy-of-a-tool-bpf-c-in-the-kernel-go-in-user-space'>The anatomy of a tool: BPF C in the kernel, Go in user space</h2><br />
+<br />
+<span>Now the bpftrace counting one-liner from part 1, written as a tool. bpftrace generated the map, the lookup and the increment for us. Here they&#39;re spelled out. This is example 11, which counts <span class='inlinecode'>write()</span> calls per PID.</span><br />
+<br />
+<span>The kernel half is a map declaration and a function. The <span class='inlinecode'>SEC</span> name says where to attach it:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #38604f">#include</span><span style="color: #292c29"> </span><span style="color: #6b5138">"vmlinux.h"</span><span style="color: #292c29">          </span><span style="font-style: italic"><span style="color: #636760">// all kernel types, generated from BTF</span></span>
+<span style="color: #38604f">#include</span><span style="color: #292c29"> </span><span style="color: #6b5138">&lt;bpf/bpf_helpers.h&gt;</span><span style="color: #292c29">  </span><span style="font-style: italic"><span style="color: #636760">// SEC(), map macros, bpf_*() helpers</span></span>
+
+<span style="font-style: italic"><span style="color: #636760">// Hash map shared with user space: PID -&gt; number of write() calls.</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">struct</span></span><span style="color: #292c29"> </span><span style="color: #292c29">{</span>
+<span style="color: #292c29">    </span><span style="color: #38604f">__uint</span><span style="color: #292c29">(</span><span style="color: #292c29">type</span><span style="color: #292c29">,</span><span style="color: #292c29"> BPF_MAP_TYPE_HASH</span><span style="color: #292c29">);</span>
+<span style="color: #292c29">    </span><span style="color: #38604f">__uint</span><span style="color: #292c29">(</span><span style="color: #292c29">max_entries</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">10240</span><span style="color: #292c29">);</span>
+<span style="color: #292c29">    </span><span style="color: #38604f">__type</span><span style="color: #292c29">(</span><span style="color: #292c29">key</span><span style="color: #292c29">,</span><span style="color: #292c29"> u32</span><span style="color: #292c29">);</span><span style="color: #292c29">     </span><span style="font-style: italic"><span style="color: #636760">// PID</span></span>
+<span style="color: #292c29">    </span><span style="color: #38604f">__type</span><span style="color: #292c29">(</span><span style="color: #292c29">value</span><span style="color: #292c29">,</span><span style="color: #292c29"> u64</span><span style="color: #292c29">);</span><span style="color: #292c29">   </span><span style="font-style: italic"><span style="color: #636760">// write() calls</span></span>
+<span style="color: #292c29">}</span><span style="color: #292c29"> </span><span style="color: #292c29">counts</span><span style="color: #292c29"> </span><span style="color: #38604f">SEC</span><span style="color: #292c29">(</span><span style="color: #6b5138">".maps"</span><span style="color: #292c29">);</span>
+
+<span style="color: #38604f">SEC</span><span style="color: #292c29">(</span><span style="color: #6b5138">"tracepoint/syscalls/sys_enter_write"</span><span style="color: #292c29">)</span>
+<span style="color: #38604f">int</span><span style="color: #292c29"> </span><span style="color: #38604f">count_writes</span><span style="color: #292c29">(</span><span style="color: #38604f">void</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">ctx</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span>
+<span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760">// Upper 32 bits of pid_tgid: the process ID.</span></span>
+<span style="color: #292c29">    </span><span style="color: #292c29">u32</span><span style="color: #292c29"> pid </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #38604f">bpf_get_current_pid_tgid</span><span style="color: #292c29">()</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&gt;</span><span style="color: #292c29"> </span><span style="color: #6b5138">32</span><span style="color: #292c29">;</span>
+<span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760">// Pointer to this PID's counter inside the map, or NULL if there is none.</span></span>
+<span style="color: #292c29">    </span><span style="color: #292c29">u64</span><span style="color: #292c29"> one </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">n </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #38604f">bpf_map_lookup_elem</span><span style="color: #292c29">(&amp;</span><span style="color: #292c29">counts</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;</span><span style="color: #292c29">pid</span><span style="color: #292c29">);</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">(</span><span style="color: #292c29">n</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #38604f">__sync_fetch_and_add</span><span style="color: #292c29">(</span><span style="color: #292c29">n</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span><span style="color: #292c29">);</span><span style="color: #292c29">                         </span><span style="font-style: italic"><span style="color: #636760">// atomic increment</span></span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">else</span></span><span style="color: #292c29">   </span><span style="color: #38604f">bpf_map_update_elem</span><span style="color: #292c29">(&amp;</span><span style="color: #292c29">counts</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;</span><span style="color: #292c29">pid</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;</span><span style="color: #292c29">one</span><span style="color: #292c29">,</span><span style="color: #292c29"> BPF_ANY</span><span style="color: #292c29">);</span><span style="color: #292c29">  </span><span style="font-style: italic"><span style="color: #636760">// first write(): start at 1</span></span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span>
+<span style="color: #292c29">}</span>
+
+<span style="color: #38604f">char</span><span style="color: #292c29"> LICENSE</span><span style="color: #292c29">[]</span><span style="color: #292c29"> </span><span style="color: #38604f">SEC</span><span style="color: #292c29">(</span><span style="color: #6b5138">"license"</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">"GPL"</span><span style="color: #292c29">;</span>
+</pre>
+<br />
+<span>Note the <span class='inlinecode'>if (n)</span>. Leave it out and the verifier refuses the program, because the lookup can fail.</span><br />
+<br />
+<span>The user half in Go embeds the compiled object into the binary, loads it, waits, and reads the map (slightly trimmed here):</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-style: italic"><span style="color: #636760">//go:embed count_writes.bpf.o</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">var</span></span><span style="color: #292c29"> bpfObj </span><span style="color: #292c29">[]</span><span style="color: #38604f">byte</span>
+
+<span style="font-weight: bold"><span style="color: #38604f">func</span></span><span style="color: #292c29"> </span><span style="color: #38604f">main</span><span style="color: #292c29">()</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span>
+<span style="color: #292c29">	flag</span><span style="color: #292c29">.</span><span style="color: #38604f">Parse</span><span style="color: #292c29">()</span>
+<span style="color: #292c29">	m</span><span style="color: #292c29">,</span><span style="color: #292c29"> err </span><span style="color: #292c29">:=</span><span style="color: #292c29"> bpfrun</span><span style="color: #292c29">.</span><span style="color: #38604f">Load</span><span style="color: #292c29">(</span><span style="color: #292c29">bpfObj</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">"count_writes.bpf.o"</span><span style="color: #292c29">,</span><span style="color: #292c29"> nil</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">	bpfrun</span><span style="color: #292c29">.</span><span style="color: #38604f">Must</span><span style="color: #292c29">(</span><span style="color: #292c29">err</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">defer</span></span><span style="color: #292c29"> m</span><span style="color: #292c29">.</span><span style="color: #38604f">Close</span><span style="color: #292c29">()</span>
+
+<span style="color: #292c29">	</span><span style="font-style: italic"><span style="color: #636760">// The kernel counts. This process only waits.</span></span>
+<span style="color: #292c29">	bpfrun</span><span style="color: #292c29">.</span><span style="color: #38604f">Wait</span><span style="color: #292c29">()</span>
+
+<span style="color: #292c29">	counts</span><span style="color: #292c29">,</span><span style="color: #292c29"> err </span><span style="color: #292c29">:=</span><span style="color: #292c29"> m</span><span style="color: #292c29">.</span><span style="color: #38604f">GetMap</span><span style="color: #292c29">(</span><span style="color: #6b5138">"counts"</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">	bpfrun</span><span style="color: #292c29">.</span><span style="color: #38604f">Must</span><span style="color: #292c29">(</span><span style="color: #292c29">err</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">	fmt</span><span style="color: #292c29">.</span><span style="color: #38604f">Printf</span><span style="color: #292c29">(</span><span style="color: #6b5138">"\n%-8s %-16s %s\n"</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">"PID"</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">"COMM"</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">"WRITES"</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> it </span><span style="color: #292c29">:=</span><span style="color: #292c29"> counts</span><span style="color: #292c29">.</span><span style="color: #38604f">Iterator</span><span style="color: #292c29">();</span><span style="color: #292c29"> it</span><span style="color: #292c29">.</span><span style="color: #38604f">Next</span><span style="color: #292c29">();</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span>
+<span style="color: #292c29">		key </span><span style="color: #292c29">:=</span><span style="color: #292c29"> it</span><span style="color: #292c29">.</span><span style="color: #38604f">Key</span><span style="color: #292c29">()</span>
+<span style="color: #292c29">		val</span><span style="color: #292c29">,</span><span style="color: #292c29"> err </span><span style="color: #292c29">:=</span><span style="color: #292c29"> counts</span><span style="color: #292c29">.</span><span style="color: #38604f">GetValue</span><span style="color: #292c29">(</span><span style="color: #292c29">unsafe</span><span style="color: #292c29">.</span><span style="color: #38604f">Pointer</span><span style="color: #292c29">(&amp;</span><span style="color: #292c29">key</span><span style="color: #292c29">[</span><span style="color: #6b5138">0</span><span style="color: #292c29">]))</span>
+<span style="color: #292c29">		</span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> err </span><span style="color: #292c29">!=</span><span style="color: #292c29"> nil </span><span style="color: #292c29">{</span>
+<span style="color: #292c29">			</span><span style="font-weight: bold"><span style="color: #38604f">continue</span></span>
+<span style="color: #292c29">		</span><span style="color: #292c29">}</span>
+<span style="color: #292c29">		pid </span><span style="color: #292c29">:=</span><span style="color: #292c29"> binary</span><span style="color: #292c29">.</span><span style="color: #292c29">NativeEndian</span><span style="color: #292c29">.</span><span style="color: #38604f">Uint32</span><span style="color: #292c29">(</span><span style="color: #292c29">key</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">		fmt</span><span style="color: #292c29">.</span><span style="color: #38604f">Printf</span><span style="color: #292c29">(</span><span style="color: #6b5138">"%-8d %-16s %d\n"</span><span style="color: #292c29">,</span><span style="color: #292c29"> pid</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #38604f">comm</span><span style="color: #292c29">(</span><span style="color: #292c29">pid</span><span style="color: #292c29">),</span><span style="color: #292c29"> binary</span><span style="color: #292c29">.</span><span style="color: #292c29">NativeEndian</span><span style="color: #292c29">.</span><span style="color: #38604f">Uint64</span><span style="color: #292c29">(</span><span style="color: #292c29">val</span><span style="color: #292c29">))</span>
+<span style="color: #292c29">	</span><span style="color: #292c29">}</span>
+<span style="color: #292c29">}</span>
+</pre>
+<br />
+<span><span class='inlinecode'>bpfrun.Load</span> is a small helper that all the examples share. It makes three libbpfgo calls:</span><br />
+<br />
+<ul>
+<li><span class='inlinecode'>bpf.NewModuleFromBuffer</span> parses the object. Nothing is in the kernel yet.</li>
+<li><span class='inlinecode'>BPFLoadObject</span> creates the maps, applies the CO-RE relocations and sends the bytecode to the kernel. The verifier runs here, and this is where you get its log if it refuses.</li>
+<li><span class='inlinecode'>AttachPrograms</span> attaches every program to the hook its <span class='inlinecode'>SEC()</span> names. Only now do the programs start to run.</li>
+</ul><br />
+<span>The same directory also has a short C program that loads the same object with plain libbpf, so you can compare the two.</span><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ebpf-for-sres/tree/main/examples/11-count-writes'>Example 11: one BPF object, loaded from C and from Go</a><br />
+<br />
+<h2 style='display: inline' id='three-ways-the-two-halves-talk'>Three ways the two halves talk</h2><br />
+<br />
+<span>Every BPF tool is two programs that never call each other. The kernel half runs on every event. The user half runs whenever it likes. They meet in kernel memory that both sides can reach, and there are three channels:</span><br />
+<br />
+<ul>
+<li>A map. The BPF side bumps a counter, user space reads the totals every few seconds or at the end. The cheapest channel, because only the summary crosses.</li>
+<li>A ring buffer. The BPF side writes one record per event, user space receives it. It costs more and can drop events when the reader is slow.</li>
+<li>Global variables. User space sets them before loading, like a target PID. The verifier treats them as constants, so the filter costs next to nothing.</li>
+</ul><br />
+<a href='./ebpf-for-sres/20-talk.jpg'><img alt='Map, ring buffer and global variables' title='Map, ring buffer and global variables' src='./ebpf-for-sres/20-talk.jpg' /></a><br />
+<br />
+<span>A few more details: per-CPU maps give you lock-free counters on hot paths, and maps can be pinned in <span class='inlinecode'>/sys/fs/bpf</span> to outlive the loader. And every bpftrace <span class='inlinecode'>@variable</span> is a map.</span><br />
+<br />
+<h2 style='display: inline' id='streaming-events-dns-latency-of-any-program'>Streaming events: DNS latency of any program</h2><br />
+<br />
+<span>Example 07 is the first one that streams events. It hooks <span class='inlinecode'>getaddrinfo</span> in libc with a uprobe, so every program that resolves names through glibc shows up with its lookup latency. Slow DNS is a classic hidden cause of slow requests, and you don&#39;t have to touch the traced program at all.</span><br />
+<br />
+<span>The entry probe remembers the start time and the pointer to the host name, per thread. The return probe builds the event directly inside the ring buffer and submits it:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #38604f">SEC</span><span style="color: #292c29">(</span><span style="color: #6b5138">"uretprobe/libc.so.6:getaddrinfo"</span><span style="color: #292c29">)</span>
+<span style="color: #38604f">int</span><span style="color: #292c29"> </span><span style="color: #38604f">BPF_URETPROBE</span><span style="color: #292c29">(</span><span style="color: #292c29">getaddrinfo_exit</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #38604f">int</span><span style="color: #292c29"> ret</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">{</span>
+<span style="color: #292c29">    </span><span style="color: #292c29">u32</span><span style="color: #292c29"> tid </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #292c29">(</span><span style="color: #292c29">u32</span><span style="color: #292c29">)</span><span style="color: #38604f">bpf_get_current_pid_tgid</span><span style="color: #292c29">();</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">struct</span></span><span style="color: #292c29"> </span><span style="color: #292c29">call</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">c </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #38604f">bpf_map_lookup_elem</span><span style="color: #292c29">(&amp;</span><span style="color: #292c29">calls</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;</span><span style="color: #292c29">tid</span><span style="color: #292c29">);</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">(!</span><span style="color: #292c29">c</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span><span style="color: #292c29">   </span><span style="font-style: italic"><span style="color: #636760">// we did not see this call start</span></span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">struct</span></span><span style="color: #292c29"> </span><span style="color: #292c29">event</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">e </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #38604f">bpf_ringbuf_reserve</span><span style="color: #292c29">(&amp;</span><span style="color: #292c29">events</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">sizeof</span></span><span style="color: #292c29">(*</span><span style="color: #292c29">e</span><span style="color: #292c29">),</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">);</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">(</span><span style="color: #292c29">e</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span>
+<span style="color: #292c29">        e</span><span style="color: #292c29">-&gt;</span><span style="color: #292c29">pid </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #38604f">bpf_get_current_pid_tgid</span><span style="color: #292c29">()</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&gt;</span><span style="color: #292c29"> </span><span style="color: #6b5138">32</span><span style="color: #292c29">;</span>
+<span style="color: #292c29">        e</span><span style="color: #292c29">-&gt;</span><span style="color: #292c29">ret </span><span style="color: #292c29">=</span><span style="color: #292c29"> ret</span><span style="color: #292c29">;</span>
+<span style="color: #292c29">        e</span><span style="color: #292c29">-&gt;</span><span style="color: #292c29">usecs </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #292c29">(</span><span style="color: #38604f">bpf_ktime_get_ns</span><span style="color: #292c29">()</span><span style="color: #292c29"> </span><span style="color: #292c29">-</span><span style="color: #292c29"> c</span><span style="color: #292c29">-&gt;</span><span style="color: #292c29">ts</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">/</span><span style="color: #292c29"> </span><span style="color: #6b5138">1000</span><span style="color: #292c29">;</span>
+<span style="color: #292c29">        </span><span style="color: #38604f">bpf_get_current_comm</span><span style="color: #292c29">(&amp;</span><span style="color: #292c29">e</span><span style="color: #292c29">-&gt;</span><span style="color: #292c29">comm</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">sizeof</span></span><span style="color: #292c29">(</span><span style="color: #292c29">e</span><span style="color: #292c29">-&gt;</span><span style="color: #292c29">comm</span><span style="color: #292c29">));</span>
+<span style="color: #292c29">        </span><span style="color: #38604f">bpf_probe_read_user_str</span><span style="color: #292c29">(&amp;</span><span style="color: #292c29">e</span><span style="color: #292c29">-&gt;</span><span style="color: #292c29">host</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">sizeof</span></span><span style="color: #292c29">(</span><span style="color: #292c29">e</span><span style="color: #292c29">-&gt;</span><span style="color: #292c29">host</span><span style="color: #292c29">),</span><span style="color: #292c29"> c</span><span style="color: #292c29">-&gt;</span><span style="color: #292c29">host</span><span style="color: #292c29">);</span>
+<span style="color: #292c29">        </span><span style="color: #38604f">bpf_ringbuf_submit</span><span style="color: #292c29">(</span><span style="color: #292c29">e</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">);</span>
+<span style="color: #292c29">    </span><span style="color: #292c29">}</span>
+<span style="color: #292c29">    </span><span style="color: #38604f">bpf_map_delete_elem</span><span style="color: #292c29">(&amp;</span><span style="color: #292c29">calls</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;</span><span style="color: #292c29">tid</span><span style="color: #292c29">);</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span>
+<span style="color: #292c29">}</span>
+</pre>
+<br />
+<span>If the ring buffer is full, <span class='inlinecode'>bpf_ringbuf_reserve</span> returns NULL and the event is lost. That&#39;s the price of never blocking the traced process, and part 3 comes back to it.</span><br />
+<br />
+<span>On the Go side, libbpfgo delivers each record on a channel as a byte slice, and the program decodes it into a struct with the same layout as the C one:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">ch </span><span style="color: #292c29">:=</span><span style="color: #292c29"> </span><span style="color: #38604f">make</span><span style="color: #292c29">(</span><span style="font-weight: bold"><span style="color: #38604f">chan</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[]</span><span style="color: #38604f">byte</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">256</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">rb</span><span style="color: #292c29">,</span><span style="color: #292c29"> err </span><span style="color: #292c29">:=</span><span style="color: #292c29"> m</span><span style="color: #292c29">.</span><span style="color: #38604f">InitRingBuf</span><span style="color: #292c29">(</span><span style="color: #6b5138">"events"</span><span style="color: #292c29">,</span><span style="color: #292c29"> ch</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">bpfrun</span><span style="color: #292c29">.</span><span style="color: #38604f">Must</span><span style="color: #292c29">(</span><span style="color: #292c29">err</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">rb</span><span style="color: #292c29">.</span><span style="color: #38604f">Poll</span><span style="color: #292c29">(</span><span style="color: #6b5138">300</span><span style="color: #292c29">)</span>
+<span style="font-weight: bold"><span style="color: #38604f">defer</span></span><span style="color: #292c29"> rb</span><span style="color: #292c29">.</span><span style="color: #38604f">Stop</span><span style="color: #292c29">()</span>
+</pre>
+<br />
+<span>Here it runs while a loop in another terminal calls <span class='inlinecode'>getent ahosts</span> for localhost and example.com. I filtered the output with grep, because the tool reports the lookups of every program on the machine:</span><br />
+<br />
+<a href='./ebpf-for-sres/gif-07-dnslat.gif'><img alt='dnslat showing the latency of each DNS lookup' title='dnslat showing the latency of each DNS lookup' src='./ebpf-for-sres/gif-07-dnslat.gif' /></a><br />
+<br />
+<span>libbpf attaches automatically from the section name and finds <span class='inlinecode'>libc.so.6</span> on its own (in <span class='inlinecode'>/usr/lib64</span> on Rocky). One limit: statically linked binaries, which means most Go programs, don&#39;t call libc&#39;s <span class='inlinecode'>getaddrinfo</span> and aren&#39;t seen.</span><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ebpf-for-sres/tree/main/examples/07-dns-latency-uprobe'>Example 07: DNS latency with a uprobe</a><br />
+<br />
+<h2 style='display: inline' id='the-other-examples'>The other examples</h2><br />
+<br />
+<span>Once you&#39;ve read example 07 you&#39;ve seen them all. Each one is a BPF C file and a Go file of about fifty lines plus comments, and the bpftrace script it re-implements sits in the same directory. They differ only in the hook and in how the data comes back: a map read at the end, a histogram array, or a ring buffer that&#39;s drained continuously.</span><br />
+<br />
+<a href='./ebpf-for-sres/22-go-gallery.jpg'><img alt='All Go examples, the bpftrace script each replaces, and how the data gets to user space' title='All Go examples, the bpftrace script each replaces, and how the data gets to user space' src='./ebpf-for-sres/22-go-gallery.jpg' /></a><br />
+<br />
+<h2 style='display: inline' id='one-static-binary-built-ahead-of-time'>One static binary, built ahead of time</h2><br />
+<br />
+<span>The build is the boring part that takes the longest to get right. Each example directory has a magefile with build, static, test and clean targets, and they all call one shared helper:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">cd examples</span><span style="color: #292c29">/</span><span style="color: #6b5138">01</span><span style="color: #292c29">-opens-per-process</span>
+<span style="color: #292c29">mage                      </span><span style="font-style: italic"><span style="color: #636760"># build</span></span>
+<span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/opens -duration 5s</span>
+<span style="color: #292c29">sudo -E mage </span><span style="font-weight: bold"><span style="color: #38604f">test</span></span><span style="color: #292c29">         </span><span style="font-style: italic"><span style="color: #636760"># run under load, check the output</span></span>
+<span style="color: #292c29">mage static               </span><span style="font-style: italic"><span style="color: #636760"># fully static binary</span></span>
+</pre>
+<br />
+<span>The first <span class='inlinecode'>mage</span> run clones libbpfgo (pinned to the version ior uses), builds a static libbpf from it and dumps <span class='inlinecode'>vmlinux.h</span> from the kernel&#39;s BTF. Then clang compiles the BPF C, and <span class='inlinecode'>go build</span> embeds the object:</span><br />
+<br />
+<pre>
+foo.bpf.c ──clang -target bpf──► foo.bpf.o ──go:embed──► main.go ──go build──► ./foo
+   ▲                                                        │
+   vmlinux.h (bpftool btf dump), bpf_helpers.h (libbpf)     libbpfgo → static libbpf.a
+</pre>
+<br />
+<a class='textlink' href='https://magefile.org/'>Mage</a><br />
+<br />
+<span>For a fully static binary you need static versions of libelf and zstd, and Rocky 9 doesn&#39;t package them. So there&#39;s a Containerfile that builds both from source:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">cd examples</span>
+<span style="color: #292c29">podman build -t ebpf-static -f Containerfile</span><span style="color: #292c29">.</span><span style="color: #292c29">static </span><span style="color: #292c29">.</span>
+<span style="color: #292c29">podman run --rm -v </span><span style="color: #6b5138">"$PWD:/src:z"</span><span style="color: #292c29"> -w /src</span><span style="color: #292c29">/</span><span style="color: #6b5138">13</span><span style="color: #292c29">-k8s-store-iops ebpf-static mage static</span>
+<span style="color: #292c29">file </span><span style="color: #6b5138">13</span><span style="color: #292c29">-k8s-store-iops/storeiops    </span><span style="font-style: italic"><span style="color: #636760"># ... statically linked</span></span>
+</pre>
+<br />
+<a href='./ebpf-for-sres/19-go-build.jpg'><img alt='The build steps, and what you get out of them' title='The build steps, and what you get out of them' src='./ebpf-for-sres/19-go-build.jpg' /></a><br />
+<br />
+<span>The result is one file of about 6 MB with the BPF object inside. You can copy it to any host or container of the same architecture that has BTF and run it. There&#39;s no compiler, no headers and no packages on the production host, and the tool is already tested when the incident starts.</span><br />
+<br />
+<span>I wrote about the same build for ior in more detail earlier this year:</span><br />
+<br />
+<a class='textlink' href='./2026-05-11-unveiling-ior-ng-part-2.html'>Unveiling I/O Riot NG - Part 2: install and compile once, run everywhere</a><br />
+<br />
+<span>Part 3 uses exactly such a binary in a Kubernetes debug container.</span><br />
+<br />
+<span>Read the next post of this series:</span><br />
+<br />
+<a class='textlink' href='./DRAFT-ebpf-for-sres-part-3.html'>eBPF for SREs - Part 3: Kubernetes, overhead and LLMs (draft)</a><br />
+<br />
+<span>Read the previous post of this series:</span><br />
+<br />
+<a class='textlink' href='./DRAFT-ebpf-for-sres-part-1.html'>eBPF for SREs - Part 1: what BPF is, and bpftrace (draft)</a><br />
+<br />
+<span>Other related posts:</span><br />
+<br />
+<a class='textlink' href='./2026-12-02-ior-ng-1.3.1-beyond-file-io.html'>2026-12-02 I/O Riot NG 1.3.1: beyond file I/O</a><br />
+<a class='textlink' href='./2026-05-17-unveiling-ior-ng-part-3.html'>2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood</a><br />
+<a class='textlink' href='./2026-05-11-unveiling-ior-ng-part-2.html'>2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere</a><br />
+<a class='textlink' href='./2026-05-08-unveiling-ior-ng-part-1.html'>2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour</a><br />
+<a class='textlink' href='./2018-06-01-realistic-load-testing-with-ioriot-for-linux.html'>2018-06-01 Realistic load testing with I/O Riot for Linux</a><br />
+<br />
+<span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
+<br />
+<a class='textlink' href='../'>Back to the main site</a><br />
+</div>
+<div class="footer">
+<p>
+<a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
+<p class="webring">
+<a href="https://shring.sh/foo.zone/previous">Previous</a>
+<a href="https://shring.sh">shring</a>
+<a href="https://shring.sh/foo.zone/next">Next</a>
+</p>
+</div>
+</body>
+</html>

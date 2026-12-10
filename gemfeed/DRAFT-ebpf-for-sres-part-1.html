@@ -1,0 +1,348 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>eBPF for SREs - Part 1: what BPF is, and bpftrace</title>
+<link rel="shortcut icon" type="image/gif" href="/favicon.ico" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<div class="header">
+<a class="site-name" href="https://foo.zone">foo.zone</a>
+<div class="navigation">
+<a href="https://foo.zone">Home</a>
+<a href="https://foo.zone/about/index.html">About</a>
+<a href="https://git.buetow.org/foo.zone/blob/content-md/gemfeed/DRAFT-ebpf-for-sres-part-1.md">Markdown</a>
+<a href="gemini://foo.zone/gemfeed/DRAFT-ebpf-for-sres-part-1.gmi">Gemini</a>
+<a href="https://snonux.foo">snonux.foo</a>
+</div>
+</div>
+<div class="focused-content">
+<h1 style='display: inline' id='ebpf-for-sres---part-1-what-bpf-is-and-bpftrace'>eBPF for SREs - Part 1: what BPF is, and bpftrace</h1><br />
+<br />
+<span>I put together a 50-minute talk about eBPF for SREs: what it is, why you can run it on production boxes, what it costs, and how to build small tools with it that are ready before the incident starts. This series is the written version. The slides, the speaker notes and 13 runnable examples are all in one repository, and every example is tested on Rocky Linux 9.9.</span><br />
+<br />
+<span>This first part covers the basics: what BPF is, what the verifier does and doesn&#39;t protect you from, where you can attach a program, and just enough bpftrace to read a one-liner. It ends with the catch that the other two parts are about.</span><br />
+<br />
+<br />
+<a class='textlink' href='./DRAFT-ebpf-for-sres-part-2.html'>Part 2: CO-RE and static Go binaries (draft)</a><br />
+<a class='textlink' href='./DRAFT-ebpf-for-sres-part-3.html'>Part 3: Kubernetes, overhead and LLMs (draft)</a><br />
+<br />
+<a href='./ebpf-for-sres/01-cover.jpg'><img alt='The cover slide of the talk' title='The cover slide of the talk' src='./ebpf-for-sres/01-cover.jpg' /></a><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ebpf-for-sres'>Slides, speaker notes and examples</a><br />
+<a class='textlink' href='https://github.com/snonux/ebpf-for-sres/blob/main/presentation/ebpf-for-sres.pdf'>The deck as a PDF</a><br />
+<br />
+<h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
+<br />
+<ul>
+<li><a href='#ebpf-for-sres---part-1-what-bpf-is-and-bpftrace'>eBPF for SREs - Part 1: what BPF is, and bpftrace</a></li>
+<li>⇢ <a href='#the-question'>The question</a></li>
+<li>⇢ <a href='#small-programs-the-kernel-runs-when-something-happens'>Small programs the kernel runs when something happens</a></li>
+<li>⇢ ⇢ <a href='#bpf-or-ebpf'>BPF or eBPF?</a></li>
+<li>⇢ ⇢ <a href='#the-vm'>The VM</a></li>
+<li>⇢ ⇢ <a href='#what-you-write-it-in'>What you write it in</a></li>
+<li>⇢ <a href='#what-the-verifier-checks-and-what-it-doesn-t'>What the verifier checks, and what it doesn&#39;t</a></li>
+<li>⇢ ⇢ <a href='#the-limits'>The limits</a></li>
+<li>⇢ ⇢ <a href='#helpers'>Helpers</a></li>
+<li>⇢ <a href='#where-you-can-attach-a-program'>Where you can attach a program</a></li>
+<li>⇢ ⇢ <a href='#tracepoints'>Tracepoints</a></li>
+<li>⇢ ⇢ <a href='#uprobes-and-usdt'>uprobes and USDT</a></li>
+<li>⇢ <a href='#bpftrace-one-line-one-question'>bpftrace: one line, one question</a></li>
+<li>⇢ ⇢ <a href='#filters-and-histograms'>Filters and histograms</a></li>
+<li>⇢ ⇢ <a href='#latency-pair-the-entry-with-the-exit'>Latency: pair the entry with the exit</a></li>
+<li>⇢ <a href='#the-catch-bpftrace-compiles-on-the-host-you-re-debugging'>The catch: bpftrace compiles on the host you&#39;re debugging</a></li>
+</ul><br />
+<h2 style='display: inline' id='the-question'>The question</h2><br />
+<br />
+<span>"What is this process doing right now, and why is it slow?" is what I ask myself on most on-call shifts. I reach for <span class='inlinecode'>iostat</span>, <span class='inlinecode'>vmstat</span> and <span class='inlinecode'>top</span> first, and so should you: they&#39;re cheap and installed everywhere. But they read counters and print averages for the whole box or the whole device. They tell you that the disk is slow or the run queue is long. They don&#39;t tell you which process, which file or which request, and an average hides exactly the outliers that cause the timeouts.</span><br />
+<br />
+<span><span class='inlinecode'>strace</span> does show individual syscalls, but it works through ptrace, which stops the target on every syscall and can slow it down many times over. I&#39;m careful with it on a busy production process. <span class='inlinecode'>perf</span> is great when something is busy on the CPU and weaker when it&#39;s waiting on something.</span><br />
+<br />
+<span>BPF answers the follow-up question at the event level. You get distributions instead of averages, with the process, the file and the arguments attached, and you don&#39;t restart anything.</span><br />
+<br />
+<a href='./ebpf-for-sres/02-why-bpf.jpg'><img alt='What the classic tools tell you, what they can&#39;t, and the BPF counterpart' title='What the classic tools tell you, what they can&#39;t, and the BPF counterpart' src='./ebpf-for-sres/02-why-bpf.jpg' /></a><br />
+<br />
+<h2 style='display: inline' id='small-programs-the-kernel-runs-when-something-happens'>Small programs the kernel runs when something happens</h2><br />
+<br />
+<span>Think of it as JavaScript for the kernel. Instead of patching the kernel, loading a module or rebooting, you attach a small sandboxed program to an event. Three things make that usable on production machines:</span><br />
+<br />
+<ul>
+<li>It&#39;s event-driven: the program only runs when its event fires.</li>
+<li>The verifier checks the program before it runs, so it can&#39;t crash or hang the kernel.</li>
+<li>A JIT compiles it to native machine code, so it&#39;s fast.</li>
+</ul><br />
+<a class='textlink' href='https://ebpf.io/'>ebpf.io</a><br />
+<br />
+<h3 style='display: inline' id='bpf-or-ebpf'>BPF or eBPF?</h3><br />
+<br />
+<span>BPF was invented at Berkeley Lab in 1992 to filter packets cheaply, and <span class='inlinecode'>tcpdump</span> still compiles its filters to classic BPF. In 2014 Alexei Starovoitov&#39;s extended BPF landed in Linux 3.18 and turned it into a general-purpose VM inside the kernel. Nobody writes classic BPF any more, so BPF and eBPF mean the same thing today. I use both names in this series. Windows has a port in progress with different hooks, so everything here is Linux.</span><br />
+<br />
+<h3 style='display: inline' id='the-vm'>The VM</h3><br />
+<br />
+<span>The loader in user space hands bytecode to the kernel with the <span class='inlinecode'>bpf()</span> syscall. Inside the kernel it lands in a small virtual machine. The verifier checks the program first, and only then does the JIT turn it into machine code.</span><br />
+<br />
+<a href='./ebpf-for-sres/04-vm.jpg'><img alt='The loader, the BPF virtual machine, hooks, helpers and maps' title='The loader, the BPF virtual machine, hooks, helpers and maps' src='./ebpf-for-sres/04-vm.jpg' /></a><br />
+<br />
+<span>The program can only touch the outside world in two ways:</span><br />
+<br />
+<ul>
+<li>Helpers: a fixed list of kernel functions it&#39;s allowed to call.</li>
+<li>Maps: memory it shares with user space.</li>
+</ul><br />
+<span>Maps hold totals and state, like counters and histograms. One special map type, the ring buffer, streams one record per event. That&#39;s how you get file names or request details out, and not only numbers. Global variables go the other way: user space sets them (a PID to filter on, for example) and the program reads them.</span><br />
+<br />
+<span>I find it easiest to think of it in two phases. Once, at load time: compile, load, verify, JIT, attach. Then every time the event fires: the program runs, writes into a map or the ring buffer, and your tool reads it.</span><br />
+<br />
+<h3 style='display: inline' id='what-you-write-it-in'>What you write it in</h3><br />
+<br />
+<span>Whatever you write, it ends up as the same BPF bytecode. On the kernel side that&#39;s C with a lot of restrictions: no standard library, a tiny stack, no unbounded loops, and the verifier has to be able to prove that every memory access is safe. The one real alternative for the kernel side is Rust, through Aya. bpftrace has its own little language and generates the bytecode for you.</span><br />
+<br />
+<span>Go is not an option for the kernel side, there&#39;s no Go-to-BPF compiler. Libraries like libbpfgo and cilium/ebpf load a program that was written in C and compiled with clang. On the user side any language that can make the <span class='inlinecode'>bpf()</span> syscall works. libbpf in C is the reference, and libbpfgo wraps it for Go. That&#39;s what I use in ior and in the examples of this series.</span><br />
+<br />
+<a class='textlink' href='https://github.com/aquasecurity/libbpfgo'>libbpfgo</a><br />
+<a class='textlink' href='https://aya-rs.dev/'>Aya</a><br />
+<br />
+<h2 style='display: inline' id='what-the-verifier-checks-and-what-it-doesn-t'>What the verifier checks, and what it doesn&#39;t</h2><br />
+<br />
+<span>The verifier is the reason BPF is safe enough for production, so it&#39;s worth knowing what it does. It simulates the program on every path. That&#39;s why loops must be bounded, and why big programs fail with a complexity error. It checks every memory access and forces you to handle a failed map lookup.</span><br />
+<br />
+<span>What it proves is that your program can&#39;t crash the kernel or hang it. It doesn&#39;t stop a correct program from being expensive. All of this is allowed:</span><br />
+<br />
+<ul>
+<li>Attaching to a very hot event.</li>
+<li>Allocating a map with millions of entries.</li>
+<li>Making all CPUs fight over one lock or one shared counter.</li>
+</ul><br />
+<span>Those are the ways BPF tools hurt production boxes in practice.</span><br />
+<br />
+<a href='./ebpf-for-sres/06-verifier.jpg'><img alt='What the verifier checks before a program runs, and what isn&#39;t its job' title='What the verifier checks before a program runs, and what isn&#39;t its job' src='./ebpf-for-sres/06-verifier.jpg' /></a><br />
+<br />
+<h3 style='display: inline' id='the-limits'>The limits</h3><br />
+<br />
+<span>The sandbox is small on purpose. Hitting one of these limits is the most common surprise when you start writing your own programs:</span><br />
+<br />
+<ul>
+<li>Program size was 4096 instructions originally. Since kernel 5.2 the verifier analyses up to one million instructions across all paths and then rejects the program as too complex.</li>
+<li>No loops at first, bounded loops since 5.3, and a <span class='inlinecode'>bpf_loop</span> helper since 5.17 for longer ones.</li>
+<li>The stack is 512 bytes, so larger buffers live in maps.</li>
+<li>Function calls nest 8 deep, tail calls chain 33 times.</li>
+<li>The ring buffer arrived in 5.8. You choose its size, and when it&#39;s full, events are dropped. The traced process is never blocked.</li>
+</ul><br />
+<span>Every kernel generation raises the limits. Rocky 9 has a 5.14 kernel and Red Hat backports newer features into it, so test rather than assume. My rule stays the same anyway: keep the kernel half small, filter and count there, and do everything else in user space.</span><br />
+<br />
+<h3 style='display: inline' id='helpers'>Helpers</h3><br />
+<br />
+<span>A BPF program can&#39;t call arbitrary kernel functions, only helpers, and each program type gets its own subset. There are more than two hundred (<span class='inlinecode'>man bpf-helpers</span> lists them all). A typical I/O tracer uses a handful:</span><br />
+<br />
+<ul>
+<li><span class='inlinecode'>bpf_get_current_pid_tgid</span>: which process and thread is running.</li>
+<li><span class='inlinecode'>bpf_ktime_get_ns</span>: a timestamp, for latencies.</li>
+<li><span class='inlinecode'>bpf_get_current_comm</span>: the process name.</li>
+<li><span class='inlinecode'>bpf_probe_read_user_str</span>: safely copy a string (a file name) out of the process.</li>
+<li>The map helpers: store a value when a syscall starts, look it up when it returns, delete it again.</li>
+<li><span class='inlinecode'>bpf_ringbuf_reserve</span> and <span class='inlinecode'>bpf_ringbuf_submit</span>: send one event to user space.</li>
+</ul><br />
+<span>BPF is not read-only by nature, though. Networking programs rewrite and redirect packets, that&#39;s how Cilium works. <span class='inlinecode'>bpf_override_return</span> makes a kernel function return an error without running it. <span class='inlinecode'>bpf_probe_write_user</span> writes into a process&#39;s memory, and its man page warns about crashing programs. A program can never write arbitrary kernel memory, but with these helpers a verified program can still break a service. Everything in this series only observes: it reads, counts and reports.</span><br />
+<br />
+<h2 style='display: inline' id='where-you-can-attach-a-program'>Where you can attach a program</h2><br />
+<br />
+<span>For observability there are three kinds of hooks that matter:</span><br />
+<br />
+<ul>
+<li>Tracepoints: events the kernel developers placed in the code on purpose.</li>
+<li>kprobes: nearly any kernel function, but tied to kernel internals.</li>
+<li>uprobes and USDT: functions in user-space binaries and libraries.</li>
+</ul><br />
+<span>BPF isn&#39;t only for tracing. XDP and tc programs handle packets, and LSM and cgroup programs enforce security policy. I leave those out here.</span><br />
+<br />
+<a href='./ebpf-for-sres/09-hooks.jpg'><img alt='Where you can attach a program' title='Where you can attach a program' src='./ebpf-for-sres/09-hooks.jpg' /></a><br />
+<br />
+<h3 style='display: inline' id='tracepoints'>Tracepoints</h3><br />
+<br />
+<span>A tracepoint is a call that kernel developers put in the code deliberately, like <span class='inlinecode'>trace_block_rq_issue</span> when a block request goes to the device. They avoid changing its name and arguments (that&#39;s a convention, not a guarantee), and when nobody is attached the call is patched out and costs essentially nothing. There are a few thousand: every syscall, the scheduler, block I/O, network, the file systems.</span><br />
+<br />
+<span>If tracepoints cover your question, use them. If not, go down this ladder:</span><br />
+<br />
+<ul>
+<li>Look for a nearby tracepoint.</li>
+<li><span class='inlinecode'>fentry</span> and <span class='inlinecode'>fexit</span>: entry or return of any kernel function that isn&#39;t inlined. Cheap, and it works on Rocky 9.</li>
+<li>The classic <span class='inlinecode'>kprobe</span> and <span class='inlinecode'>kretprobe</span> on the same functions.</li>
+<li>A kprobe at an offset inside a function. Precise, but valid for one kernel build only.</li>
+</ul><br />
+<span>The further down you go, the more your tool depends on kernel internals.</span><br />
+<br />
+<span>Everything that <span class='inlinecode'>bpftrace -l</span> lists is backed by files in tracefs and sysfs, which you can read without any BPF tool. Example 08 in the repository walks through them. Here is the short version:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">T</span><span style="color: #292c29">=</span><span style="color: #292c29">/sys/kernel/tracing</span>
+<span style="color: #292c29">wc -l </span><span style="color: #292c29">&lt;</span><span style="color: #292c29"> </span><span style="color: #292c29">$T</span><span style="color: #292c29">/available_events                              </span><span style="font-style: italic"><span style="color: #636760"># how many tracepoints</span></span>
+<span style="color: #292c29">cat </span><span style="color: #292c29">$T</span><span style="color: #292c29">/events/syscalls/sys_enter_openat/format           </span><span style="font-style: italic"><span style="color: #636760"># arguments of one tracepoint</span></span>
+<span style="color: #292c29">bpftrace -lv </span><span style="color: #6b5138">'tracepoint:syscalls:sys_enter_openat'</span><span style="color: #292c29">      </span><span style="font-style: italic"><span style="color: #636760"># the same through bpftrace</span></span>
+<span style="color: #292c29">grep -E </span><span style="color: #6b5138">'^vfs_(read|write)</span><span style="color: #292c29">\b</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">$T</span><span style="color: #292c29">/available_filter_functions   </span><span style="font-style: italic"><span style="color: #636760"># functions kprobes can hook</span></span>
+<span style="color: #292c29">ls -l /sys/kernel/btf/vmlinux                            </span><span style="font-style: italic"><span style="color: #636760"># the kernel's type information</span></span>
+</pre>
+<br />
+<a class='textlink' href='https://github.com/snonux/ebpf-for-sres/blob/main/examples/08-list-probes/list-probes.sh'>Example 08: where probes come from</a><br />
+<br />
+<h3 style='display: inline' id='uprobes-and-usdt'>uprobes and USDT</h3><br />
+<br />
+<span>uprobes do the same for user space. You put a probe on any function in a binary or a shared library, with no code change and no restart. For compiled languages (C, C++, Rust, Go) that works on any function symbol, as long as the binary isn&#39;t stripped.</span><br />
+<br />
+<span>Shared libraries are the sweet spot. One probe on <span class='inlinecode'>getaddrinfo</span> in libc covers every dynamically linked program on the box (that&#39;s example 07, in part 2). A probe on <span class='inlinecode'>SSL_write</span> in OpenSSL shows data before it&#39;s encrypted.</span><br />
+<br />
+<span>There&#39;s one trap with Go: don&#39;t use uretprobes on Go binaries. The return probe rewrites the return address on the stack. When Go grows and moves a goroutine stack, the runtime finds that address and kills the process with "unknown caller pc". The Go issue for it has been open since 2017. Put uprobes on the function&#39;s RET instructions instead.</span><br />
+<br />
+<span>For JIT-compiled and interpreted languages a uprobe has nothing stable to attach to, because the code is generated at run time. So the runtimes ship USDT probes, static markers that are compiled in (the same ones DTrace uses). HotSpot has probes for GC, class loading, threads and compilation. CPython has function entry, function return and GC markers if it was built with <span class='inlinecode'>--with-dtrace</span>. <span class='inlinecode'>bpftrace -l</span> lists what a binary offers.</span><br />
+<br />
+<span>And remember the cost: each uprobe hit is a trap into the kernel, which takes microseconds. So not on <span class='inlinecode'>malloc</span>.</span><br />
+<br />
+<h2 style='display: inline' id='bpftrace-one-line-one-question'>bpftrace: one line, one question</h2><br />
+<br />
+<span>bpftrace is a scripting language inspired by awk. You name an event, optionally filter it, and say what to do. On Rocky 9.9 it&#39;s one <span class='inlinecode'>dnf install bpftrace</span> away.</span><br />
+<br />
+<a class='textlink' href='https://bpftrace.org/docs'>The bpftrace documentation</a><br />
+<br />
+<span>Every bpftrace program is a probe, an optional filter and an action. This one counts file opens per process name, and prints the map when you press Ctrl-C:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">sudo bpftrace -e </span><span style="color: #6b5138">'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'</span>
+</pre>
+<br />
+<span>On a busy box that map gets long. An <span class='inlinecode'>END</span> block with <span class='inlinecode'>print(@, 10)</span> prints only the ten busiest entries:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">sudo bpftrace -e </span><span style="color: #6b5138">'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }</span>
+<span style="color: #6b5138">    END { print(@, 10); clear(@); }'</span>
+</pre>
+<br />
+<a href='./ebpf-for-sres/gif-01-opens.gif'><img alt='Counting file opens per process name for a few seconds' title='Counting file opens per process name for a few seconds' src='./ebpf-for-sres/gif-01-opens.gif' /></a><br />
+<br />
+<span>The terminal recordings in this series are from my Fedora laptop (kernel 7.3, bpftrace 0.26) with the repository&#39;s <span class='inlinecode'>workload.sh</span> running in the background, not from the Rocky VM.</span><br />
+<br />
+<span>This one prints a line per event. It&#39;s <span class='inlinecode'>opensnoop</span> in one line:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">sudo bpftrace -e </span><span style="color: #6b5138">'tracepoint:syscalls:sys_enter_openat {</span>
+<span style="color: #6b5138">    printf("%-16s %s</span><span style="color: #292c29">\n</span><span style="color: #6b5138">", comm, str(args.filename)); }'</span>
+</pre>
+<br />
+<span><span class='inlinecode'>comm</span> is the process name, <span class='inlinecode'>args.filename</span> is the syscall argument and <span class='inlinecode'>str()</span> copies the string out safely. (bpftrace before 0.19 writes <span class='inlinecode'>args-&gt;filename</span>.)</span><br />
+<br />
+<a href='./ebpf-for-sres/gif-02-opensnoop.gif'><img alt='The same one-liner with a filter on the process name cat' title='The same one-liner with a filter on the process name cat' src='./ebpf-for-sres/gif-02-opensnoop.gif' /></a><br />
+<br />
+<span>Those are the two patterns everything else builds on: aggregate in the kernel, or stream events to user space.</span><br />
+<br />
+<h3 style='display: inline' id='filters-and-histograms'>Filters and histograms</h3><br />
+<br />
+<span>A filter goes between slashes. This is example 04, a histogram of the bytes that successful <span class='inlinecode'>read()</span> calls return:</span><br />
+<br />
+<pre>
+tracepoint:syscalls:sys_exit_read
+/args.ret &gt; 0/
+{
+    @bytes = hist(args.ret);
+}
+</pre>
+<br />
+<h3 style='display: inline' id='latency-pair-the-entry-with-the-exit'>Latency: pair the entry with the exit</h3><br />
+<br />
+<span>For latency you store a timestamp per thread when the syscall starts, and subtract it when the syscall returns. This is example 05, and ior pairs its events the same way:</span><br />
+<br />
+<pre>
+tracepoint:syscalls:sys_enter_read
+{
+    @start[tid] = nsecs;
+}
+
+tracepoint:syscalls:sys_exit_read
+/@start[tid]/
+{
+    @usecs = hist((nsecs - @start[tid]) / 1000);
+    delete(@start[tid]);
+}
+
+END
+{
+    clear(@start);
+}
+</pre>
+<br />
+<a href='./ebpf-for-sres/gif-05-readlat.gif'><img alt='The read() latency histogram in microseconds' title='The read() latency histogram in microseconds' src='./ebpf-for-sres/gif-05-readlat.gif' /></a><br />
+<br />
+<span>Example 06 is the same script with <span class='inlinecode'>kprobe:vfs_read</span> and <span class='inlinecode'>kretprobe:vfs_read</span> in place of the two tracepoints. It measures inside the kernel, on a function that may be renamed in the next kernel version.</span><br />
+<br />
+<span>The repository has all of these as <span class='inlinecode'>.bt</span> files, and <span class='inlinecode'>run-all.sh</span> runs every example under a small workload and prints PASS, FAIL or SKIP.</span><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ebpf-for-sres/tree/main/examples'>All 13 examples</a><br />
+<br />
+<span>One note for Rocky 9.9: it ships bpftrace 0.26, which warns on every start that kernel 5.14 is older than its minimum of 5.15. Everything works, and <span class='inlinecode'>--no-warnings</span> hides it.</span><br />
+<br />
+<span>If you don&#39;t want to write anything yourself: the bcc-tools package has ready-made tools like <span class='inlinecode'>execsnoop</span>, <span class='inlinecode'>opensnoop</span>, <span class='inlinecode'>biolatency</span> and <span class='inlinecode'>runqlat</span>. On Rocky they live in <span class='inlinecode'>/usr/share/bcc/tools</span>, which is not in <span class='inlinecode'>$PATH</span>. Example 09 runs a few of them.</span><br />
+<br />
+<h2 style='display: inline' id='the-catch-bpftrace-compiles-on-the-host-you-re-debugging'>The catch: bpftrace compiles on the host you&#39;re debugging</h2><br />
+<br />
+<span>Run the first one-liner again with <span class='inlinecode'>-d all</span> and page through the output:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">sudo bpftrace -d all -e </span><span style="color: #6b5138">'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">1</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> less</span>
+</pre>
+<br />
+<span>The syntax tree, the resolved types and the LLVM IR scroll by. bpftrace is a complete compiler. It parses the script, resolves types from the running kernel, and then LLVM compiles it to BPF, on the host you&#39;re tracing, every time you start a script.</span><br />
+<br />
+<a href='./ebpf-for-sres/14-bpftrace-inside.jpg'><img alt='What bpftrace does on every start' title='What bpftrace does on every start' src='./ebpf-for-sres/14-bpftrace-inside.jpg' /></a><br />
+<br />
+<span>That has three consequences:</span><br />
+<br />
+<ul>
+<li>Every host needs the toolchain. On Rocky 9.9 bpftrace pulls in about 250 MB of LLVM and Clang libraries, and the one-liner peaks at about 160 MB of memory.</li>
+<li>In an incident I don&#39;t want to start by installing packages and compiling on the box that&#39;s in trouble. In a distroless container I can&#39;t.</li>
+<li>A compiler on a production host is more to patch and a gift to an attacker. Many hardening baselines forbid it.</li>
+</ul><br />
+<span>bpftrace stays the right tool for exploring on a box where it&#39;s already installed. But for anything I want ready before the incident, I want one binary that&#39;s built and tested ahead of time and runs everywhere. Part 2 is about what stands in the way of that, and how CO-RE removes it.</span><br />
+<br />
+<span>Read the next post of this series:</span><br />
+<br />
+<a class='textlink' href='./DRAFT-ebpf-for-sres-part-2.html'>eBPF for SREs - Part 2: CO-RE and static Go binaries (draft)</a><br />
+<br />
+<span>Other related posts:</span><br />
+<br />
+<a class='textlink' href='./2026-12-02-ior-ng-1.3.1-beyond-file-io.html'>2026-12-02 I/O Riot NG 1.3.1: beyond file I/O</a><br />
+<a class='textlink' href='./2026-05-17-unveiling-ior-ng-part-3.html'>2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood</a><br />
+<a class='textlink' href='./2026-05-11-unveiling-ior-ng-part-2.html'>2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere</a><br />
+<a class='textlink' href='./2026-05-08-unveiling-ior-ng-part-1.html'>2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour</a><br />
+<a class='textlink' href='./2018-06-01-realistic-load-testing-with-ioriot-for-linux.html'>2018-06-01 Realistic load testing with I/O Riot for Linux</a><br />
+<br />
+<span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
+<br />
+<a class='textlink' href='../'>Back to the main site</a><br />
+</div>
+<div class="footer">
+<p>
+<a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
+<p class="webring">
+<a href="https://shring.sh/foo.zone/previous">Previous</a>
+<a href="https://shring.sh">shring</a>
+<a href="https://shring.sh/foo.zone/next">Next</a>
+</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>eBPF for SREs - Part 3: Kubernetes, overhead and LLMs</title>
+<link rel="shortcut icon" type="image/gif" href="/favicon.ico" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<div class="header">
+<a class="site-name" href="https://foo.zone">foo.zone</a>
+<div class="navigation">
+<a href="https://foo.zone">Home</a>
+<a href="https://foo.zone/about/index.html">About</a>
+<a href="https://git.buetow.org/foo.zone/blob/content-md/gemfeed/DRAFT-ebpf-for-sres-part-3.md">Markdown</a>
+<a href="gemini://foo.zone/gemfeed/DRAFT-ebpf-for-sres-part-3.gmi">Gemini</a>
+<a href="https://snonux.foo">snonux.foo</a>
+</div>
+</div>
+<div class="focused-content">
+<h1 style='display: inline' id='ebpf-for-sres---part-3-kubernetes-overhead-and-llms'>eBPF for SREs - Part 3: Kubernetes, overhead and LLMs</h1><br />
+<br />
+<span>In part 2 I built a static Go binary with a BPF program inside. This last part uses one where it pays off most for me: tracing a single pod in Kubernetes from a debug container, when the app image has no shell and you can&#39;t install anything on the node. After that it&#39;s about what BPF costs, why you have to expect lost events, and how LLMs change the work of writing these tools and reading their output.</span><br />
+<br />
+<br />
+<a class='textlink' href='./DRAFT-ebpf-for-sres-part-1.html'>Part 1: what BPF is, and bpftrace (draft)</a><br />
+<a class='textlink' href='./DRAFT-ebpf-for-sres-part-2.html'>Part 2: CO-RE and static Go binaries (draft)</a><br />
+<br />
+<a href='./ebpf-for-sres/01-cover.jpg'><img alt='The cover slide of the talk' title='The cover slide of the talk' src='./ebpf-for-sres/01-cover.jpg' /></a><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ebpf-for-sres'>Slides, speaker notes and examples</a><br />
+<br />
+<h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
+<br />
+<ul>
+<li><a href='#ebpf-for-sres---part-3-kubernetes-overhead-and-llms'>eBPF for SREs - Part 3: Kubernetes, overhead and LLMs</a></li>
+<li>⇢ <a href='#one-kernel-many-namespaces'>One kernel, many namespaces</a></li>
+<li>⇢ <a href='#the-question-how-slow-is-store-for-this-pod'>The question: how slow is /store for this pod?</a></li>
+<li>⇢ <a href='#the-workflow-debug-container-plus-static-binary'>The workflow: debug container plus static binary</a></li>
+<li>⇢ ⇢ <a href='#gotchas'>Gotchas</a></li>
+<li>⇢ <a href='#how-storeiops-filters'>How storeiops filters</a></li>
+<li>⇢ ⇢ <a href='#the-user-side'>The user side</a></li>
+<li>⇢ <a href='#rehearsing-it-with-podman'>Rehearsing it with podman</a></li>
+<li>⇢ <a href='#measure-the-cost-and-expect-losses'>Measure the cost, and expect losses</a></li>
+<li>⇢ ⇢ <a href='#cost'>Cost</a></li>
+<li>⇢ ⇢ <a href='#drops'>Drops</a></li>
+<li>⇢ <a href='#bpf--sre--llm'>BPF + SRE + LLM</a></li>
+<li>⇢ ⇢ <a href='#from-store-syscalls-to-the-line-of-code'>From /store syscalls to the line of code</a></li>
+<li>⇢ <a href='#what-is-loaded-on-this-box'>What is loaded on this box?</a></li>
+<li>⇢ <a href='#where-to-go-from-here'>Where to go from here</a></li>
+</ul><br />
+<h2 style='display: inline' id='one-kernel-many-namespaces'>One kernel, many namespaces</h2><br />
+<br />
+<span>BPF runs in the node&#39;s kernel and has no idea what a container is. A probe sees every process on the node. To trace one container you filter on what a container is made of: its mount namespace, its PID namespace or its cgroup.</span><br />
+<br />
+<span>Running a BPF tool inside a container needs privileges, plus access to the kernel&#39;s BTF and to tracefs, and both are often missing in a container&#39;s view of <span class='inlinecode'>/sys</span>. On top of that, modern app images are distroless: no shell, no package manager, nothing to work with.</span><br />
+<br />
+<a href='./ebpf-for-sres/23-containers.jpg'><img alt='What changes when the target is a container' title='What changes when the target is a container' src='./ebpf-for-sres/23-containers.jpg' /></a><br />
+<br />
+<h2 style='display: inline' id='the-question-how-slow-is-store-for-this-pod'>The question: how slow is /store for this pod?</h2><br />
+<br />
+<span>The example I use is a pod with an EFS (NFS) volume mounted at <span class='inlinecode'>/store</span> that feels slow. I want to know how many IOPS, how much throughput and what latency this one pod sees on that volume. Without restarting the pod, and without installing anything on the node.</span><br />
+<br />
+<span><span class='inlinecode'>storeiops</span> (example 13) answers that. It&#39;s one static binary with the BPF object embedded, and its output looks like this (illustrative numbers):</span><br />
+<br />
+<pre>
+16:02:11     PID COMM             OP         IOPS     MiB/s    AVG_us    MAX_us   ERR
+               - java             write      1840      7.19      21.4    2210.9     0
+               - java             fsync        92      0.00    8410.2   41022.7     0
+               - java             close        88      0.00    5120.6   30219.0     0
+               - java             read        310      1.21     812.3    9120.4     0
+         total 2330 IOPS
+</pre>
+<br />
+<span>Here <span class='inlinecode'>fsync</span> and <span class='inlinecode'>close</span> are the slow operations. That&#39;s what you&#39;d expect on NFS, because that&#39;s when dirty data goes to the server. The <span class='inlinecode'>write()</span> calls themselves only fill the page cache.</span><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ebpf-for-sres/tree/main/examples/13-k8s-store-iops'>Example 13: storeiops</a><br />
+<br />
+<h2 style='display: inline' id='the-workflow-debug-container-plus-static-binary'>The workflow: debug container plus static binary</h2><br />
+<br />
+<span>You need Kubernetes 1.25 or newer (for ephemeral containers), kubectl 1.27 or newer (for <span class='inlinecode'>--profile=sysadmin</span>), a namespace whose Pod Security level allows privileged containers, and node kernels with BTF.</span><br />
+<br />
+<a href='./ebpf-for-sres/24-k8s-workflow.jpg'><img alt='The whole workflow on one slide' title='The whole workflow on one slide' src='./ebpf-for-sres/24-k8s-workflow.jpg' /></a><br />
+<br />
+<span>First, attach a debug container to the running pod:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">kubectl debug -it pod/app-7d9f --target</span><span style="color: #292c29">=</span><span style="color: #292c29">app --profile</span><span style="color: #292c29">=</span><span style="color: #292c29">sysadmin </span><span style="color: #292c29">\</span>
+<span style="color: #292c29">    --image</span><span style="color: #292c29">=</span><span style="color: #292c29">docker</span><span style="color: #292c29">.</span><span style="color: #292c29">io/library/busybox</span><span style="color: #292c29">:</span><span style="color: #292c29">latest --container</span><span style="color: #292c29">=</span><span style="color: #292c29">ebpf-debug -- sh</span>
+</pre>
+<br />
+<span><span class='inlinecode'>--target</span> puts it into the app container&#39;s PID namespace, so it sees the app&#39;s processes. <span class='inlinecode'>--profile=sysadmin</span> makes it privileged, which loading BPF needs. The image is plain busybox: it runs as root and has a shell and <span class='inlinecode'>tar</span>. The app image has neither.</span><br />
+<br />
+<span>Second, copy the binary in from another terminal:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">kubectl cp </span><span style="color: #6b5138">13</span><span style="color: #292c29">-k8s-store-iops/storeiops app-7d9f</span><span style="color: #292c29">:</span><span style="color: #292c29">/tmp/storeiops -c ebpf-debug</span>
+</pre>
+<br />
+<span>Third, in the debug shell, find the app and check that you can see its volume:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">ps                              </span><span style="font-style: italic"><span style="color: #636760"># PID 1 is usually the app</span></span>
+<span style="color: #292c29">ls /proc</span><span style="color: #292c29">/</span><span style="color: #6b5138">1</span><span style="color: #292c29">/root/store           </span><span style="font-style: italic"><span style="color: #636760"># the app's /store, seen from the debug container</span></span>
+</pre>
+<br />
+<span>Fourth, trace:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">/tmp/storeiops -pid </span><span style="color: #6b5138">1</span><span style="color: #292c29"> -path /store -bycomm</span>
+</pre>
+<br />
+<span>When you press Ctrl-C and exit, the BPF programs are unloaded with the process. The ephemeral container stays in the pod spec as terminated until the pod is replaced. That&#39;s how Kubernetes works, there&#39;s nothing to delete.</span><br />
+<br />
+<h3 style='display: inline' id='gotchas'>Gotchas</h3><br />
+<br />
+<ul>
+<li>The debug image must run as root. <span class='inlinecode'>--profile=sysadmin</span> keeps the image&#39;s user, and a non-root user has no capabilities even in a privileged container. Chainguard&#39;s busybox runs as <span class='inlinecode'>nonroot</span>, for example, and then loading BPF fails. <span class='inlinecode'>--custom</span> with a <span class='inlinecode'>runAsUser: 0</span> security context fixes it.</li>
+<li>Containers don&#39;t have tracefs mounted, and libbpf needs it to attach tracepoints. storeiops mounts it when it&#39;s missing.</li>
+<li>Namespaces with the <span class='inlinecode'>baseline</span> or <span class='inlinecode'>restricted</span> Pod Security level reject privileged ephemeral containers. With node access, <span class='inlinecode'>kubectl debug node/&lt;node&gt; -it --profile=sysadmin</span> is the alternative. Then you pass the app&#39;s host PID.</li>
+<li>arm64 nodes (Graviton and friends) need an arm64 binary.</li>
+</ul><br />
+<span>What storeiops doesn&#39;t see: I/O through <span class='inlinecode'>mmap</span>, <span class='inlinecode'>io_uring</span>, <span class='inlinecode'>sendfile</span> and <span class='inlinecode'>splice</span>, and metadata calls like <span class='inlinecode'>stat</span>. Each of those would be one more pair of tracepoints in the BPF file.</span><br />
+<br />
+<h2 style='display: inline' id='how-storeiops-filters'>How storeiops filters</h2><br />
+<br />
+<span>The kernel half gets two global variables from user space, the app&#39;s mount namespace and the device number of its <span class='inlinecode'>/store</span> file system:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-weight: bold"><span style="color: #38604f">const</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">volatile</span></span><span style="color: #292c29"> </span><span style="color: #292c29">u64</span><span style="color: #292c29"> target_mntns </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span><span style="color: #292c29">   </span><span style="font-style: italic"><span style="color: #636760">// mount namespace inode, 0 = any</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">const</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">volatile</span></span><span style="color: #292c29"> </span><span style="color: #292c29">u32</span><span style="color: #292c29"> target_dev </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span><span style="color: #292c29">     </span><span style="font-style: italic"><span style="color: #636760">// kernel dev_t of the filesystem at -path</span></span>
+</pre>
+<br />
+<span>On every read, write, open, fsync or close, it first checks the mount namespace. All processes of one container share one mount namespace, and every namespace has a unique inode number:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-weight: bold"><span style="color: #38604f">static</span></span><span style="color: #292c29"> __always_inline </span><span style="color: #292c29">bool</span><span style="color: #292c29"> </span><span style="color: #38604f">in_target_container</span><span style="color: #292c29">(</span><span style="font-weight: bold"><span style="color: #38604f">struct</span></span><span style="color: #292c29"> </span><span style="color: #292c29">task_struct</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">t</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">{</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #292c29">!</span><span style="color: #292c29">target_mntns </span><span style="color: #292c29">||</span><span style="color: #292c29"> </span><span style="color: #38604f">BPF_CORE_READ</span><span style="color: #292c29">(</span><span style="color: #292c29">t</span><span style="color: #292c29">,</span><span style="color: #292c29"> nsproxy</span><span style="color: #292c29">,</span><span style="color: #292c29"> mnt_ns</span><span style="color: #292c29">,</span><span style="color: #292c29"> ns</span><span style="color: #292c29">.</span><span style="color: #292c29">inum</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">==</span><span style="color: #292c29"> target_mntns</span><span style="color: #292c29">;</span>
+<span style="color: #292c29">}</span>
+</pre>
+<br />
+<span>That throws away everything outside the app container in a few instructions. Then it turns the file descriptor into the file system it lives on. A file descriptor is an index into the process&#39;s table of open files, so the program follows that table to the <span class='inlinecode'>struct file</span>, its inode and the superblock:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-weight: bold"><span style="color: #38604f">static</span></span><span style="color: #292c29"> __always_inline </span><span style="color: #292c29">u32</span><span style="color: #292c29"> </span><span style="color: #38604f">fd_dev</span><span style="color: #292c29">(</span><span style="font-weight: bold"><span style="color: #38604f">struct</span></span><span style="color: #292c29"> </span><span style="color: #292c29">task_struct</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">t</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #38604f">long</span><span style="color: #292c29"> fd</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">{</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">struct</span></span><span style="color: #292c29"> </span><span style="color: #292c29">fdtable</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">fdt </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #38604f">BPF_CORE_READ</span><span style="color: #292c29">(</span><span style="color: #292c29">t</span><span style="color: #292c29">,</span><span style="color: #292c29"> files</span><span style="color: #292c29">,</span><span style="color: #292c29"> fdt</span><span style="color: #292c29">);</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">struct</span></span><span style="color: #292c29"> </span><span style="color: #292c29">file</span><span style="color: #292c29"> </span><span style="color: #292c29">**</span><span style="color: #292c29">fds</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">f </span><span style="color: #292c29">=</span><span style="color: #292c29"> NULL</span><span style="color: #292c29">;</span>
+
+<span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760">// Bounds check before indexing the table, as the kernel itself does.</span></span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">(</span><span style="color: #292c29">fd </span><span style="color: #292c29">&lt;</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29"> </span><span style="color: #292c29">||</span><span style="color: #292c29"> fd </span><span style="color: #292c29">&gt;=</span><span style="color: #292c29"> </span><span style="color: #38604f">BPF_CORE_READ</span><span style="color: #292c29">(</span><span style="color: #292c29">fdt</span><span style="color: #292c29">,</span><span style="color: #292c29"> max_fds</span><span style="color: #292c29">))</span>
+<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span>
+<span style="color: #292c29">    fds </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #38604f">BPF_CORE_READ</span><span style="color: #292c29">(</span><span style="color: #292c29">fdt</span><span style="color: #292c29">,</span><span style="color: #292c29"> fd</span><span style="color: #292c29">);</span>
+<span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760">// Read one pointer, the fd-th entry of the array, from kernel memory.</span></span>
+<span style="color: #292c29">    </span><span style="color: #38604f">bpf_core_read</span><span style="color: #292c29">(&amp;</span><span style="color: #292c29">f</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">sizeof</span></span><span style="color: #292c29">(</span><span style="color: #292c29">f</span><span style="color: #292c29">),</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;</span><span style="color: #292c29">fds</span><span style="color: #292c29">[</span><span style="color: #292c29">fd</span><span style="color: #292c29">]);</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">(!</span><span style="color: #292c29">f</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #38604f">BPF_CORE_READ</span><span style="color: #292c29">(</span><span style="color: #292c29">f</span><span style="color: #292c29">,</span><span style="color: #292c29"> f_inode</span><span style="color: #292c29">,</span><span style="color: #292c29"> i_sb</span><span style="color: #292c29">,</span><span style="color: #292c29"> s_dev</span><span style="color: #292c29">);</span>
+<span style="color: #292c29">}</span>
+</pre>
+<br />
+<span>All of these are CO-RE reads (see part 2), so the same binary works on Rocky 9&#39;s 5.14 kernel and on newer ones.</span><br />
+<br />
+<span>Only if both filters match does the entry handler record a start time. The exit handler computes the latency and adds it to a stats entry per PID and operation in a hash map. There&#39;s no ring buffer, so nothing can be dropped, and the cost stays low even for a busy app.</span><br />
+<br />
+<h3 style='display: inline' id='the-user-side'>The user side</h3><br />
+<br />
+<span>The Go half is mostly plumbing. Because the debug container shares the app&#39;s PID namespace, <span class='inlinecode'>/proc/1</span> is the app:</span><br />
+<br />
+<ul>
+<li><span class='inlinecode'>stat</span> of <span class='inlinecode'>/proc/1/ns/mnt</span> gives the inode number of the mount namespace.</li>
+<li><span class='inlinecode'>stat</span> of <span class='inlinecode'>/proc/1/root/store</span> gives the device of the app&#39;s <span class='inlinecode'>/store</span> mount, even though the debug container has no such mount itself.</li>
+</ul><br />
+<span>User space and the kernel encode device numbers differently, so the tool converts one into the other. Both values go into the BPF object before it&#39;s loaded:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">m</span><span style="color: #292c29">,</span><span style="color: #292c29"> err </span><span style="color: #292c29">:=</span><span style="color: #292c29"> bpfrun</span><span style="color: #292c29">.</span><span style="color: #38604f">Load</span><span style="color: #292c29">(</span><span style="color: #292c29">bpfObj</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">"storeiops.bpf.o"</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">func</span></span><span style="color: #292c29">(</span><span style="color: #292c29">m </span><span style="color: #292c29">*</span><span style="color: #292c29">bpf</span><span style="color: #292c29">.</span><span style="color: #292c29">Module</span><span style="color: #292c29">)</span><span style="color: #292c29"> error </span><span style="color: #292c29">{</span>
+<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> err </span><span style="color: #292c29">:=</span><span style="color: #292c29"> m</span><span style="color: #292c29">.</span><span style="color: #38604f">InitGlobalVariable</span><span style="color: #292c29">(</span><span style="color: #6b5138">"target_mntns"</span><span style="color: #292c29">,</span><span style="color: #292c29"> mntns</span><span style="color: #292c29">);</span><span style="color: #292c29"> err </span><span style="color: #292c29">!=</span><span style="color: #292c29"> nil </span><span style="color: #292c29">{</span>
+<span style="color: #292c29">		</span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> err</span>
+<span style="color: #292c29">	</span><span style="color: #292c29">}</span>
+<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> m</span><span style="color: #292c29">.</span><span style="color: #38604f">InitGlobalVariable</span><span style="color: #292c29">(</span><span style="color: #6b5138">"target_dev"</span><span style="color: #292c29">,</span><span style="color: #292c29"> dev</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">}</span><span style="color: #292c29">)</span>
+</pre>
+<br />
+<span>After that it reads and clears the stats map once per interval and prints it.</span><br />
+<br />
+<h2 style='display: inline' id='rehearsing-it-with-podman'>Rehearsing it with podman</h2><br />
+<br />
+<span>You don&#39;t need a cluster to try this. These commands reproduce the setup on one Rocky 9 box: an app container writing to a <span class='inlinecode'>/store</span> volume, a privileged debug container in the app&#39;s PID namespace, a copy of the binary, and then the trace.</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">cd examples</span><span style="color: #292c29">/</span><span style="color: #6b5138">13</span><span style="color: #292c29">-k8s-store-iops</span>
+<span style="color: #292c29">sudo podman run -d --name app --mount </span><span style="font-weight: bold"><span style="color: #38604f">type</span></span><span style="color: #292c29">=</span><span style="color: #292c29">tmpfs</span><span style="color: #292c29">,</span><span style="color: #292c29">destination</span><span style="color: #292c29">=</span><span style="color: #292c29">/store </span><span style="color: #292c29">\</span>
+<span style="color: #292c29">    registry</span><span style="color: #292c29">.</span><span style="color: #292c29">access</span><span style="color: #292c29">.</span><span style="color: #292c29">redhat</span><span style="color: #292c29">.</span><span style="color: #292c29">com/ubi</span><span style="color: #6b5138">9</span><span style="color: #292c29">/ubi-minimal </span><span style="color: #292c29">\</span>
+<span style="color: #292c29">    sh -c </span><span style="color: #6b5138">'while true; do dd if=/dev/zero of=/store/data bs=4k count=64 conv=fsync status=none; done'</span>
+<span style="color: #292c29">sudo podman run -d --name debug --privileged --pid</span><span style="color: #292c29">=</span><span style="color: #292c29">container</span><span style="color: #292c29">:</span><span style="color: #292c29">app </span><span style="color: #292c29">\</span>
+<span style="color: #292c29">    docker</span><span style="color: #292c29">.</span><span style="color: #292c29">io/library/busybox sleep </span><span style="color: #6b5138">3600</span>
+<span style="color: #292c29">sudo podman cp storeiops debug</span><span style="color: #292c29">:</span><span style="color: #292c29">/tmp/storeiops</span>
+<span style="color: #292c29">sudo podman </span><span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> debug ps</span>
+<span style="color: #292c29">sudo podman </span><span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> debug /tmp/storeiops -pid </span><span style="color: #6b5138">1</span><span style="color: #292c29"> -path /store -bycomm -duration 15s</span>
+<span style="color: #292c29">sudo podman rm -f -t </span><span style="color: #6b5138">0</span><span style="color: #292c29"> app debug</span>
+</pre>
+<br />
+<span><span class='inlinecode'>ps</span> in the debug container shows the app&#39;s processes, and nothing from the host or from other containers shows up in the output, only the I/O on <span class='inlinecode'>/store</span>. <span class='inlinecode'>podman-demo.sh</span> in the same directory runs the same steps.</span><br />
+<br />
+<a href='./ebpf-for-sres/gif-13-storeiops.gif'><img alt='podman-demo.sh: the app container, the debug container, and storeiops tracing only /store' title='podman-demo.sh: the app container, the debug container, and storeiops tracing only /store' src='./ebpf-for-sres/gif-13-storeiops.gif' /></a><br />
+<br />
+<span>I also ran the real <span class='inlinecode'>kubectl</span> workflow, with the static arm64 binary on k3s on Amazon Linux 2023 (kernel 6.1) and an NFS 4.2 volume on <span class='inlinecode'>/store</span>.</span><br />
+<br />
+<h2 style='display: inline' id='measure-the-cost-and-expect-losses'>Measure the cost, and expect losses</h2><br />
+<br />
+<span>Two questions come up every time: what does this cost, and can I trust the numbers?</span><br />
+<br />
+<a href='./ebpf-for-sres/28-overhead.jpg'><img alt='Cost per program run, and dropped events' title='Cost per program run, and dropped events' src='./ebpf-for-sres/28-overhead.jpg' /></a><br />
+<br />
+<h3 style='display: inline' id='cost'>Cost</h3><br />
+<br />
+<span>The kernel can count runs and nanoseconds per BPF program once you enable <span class='inlinecode'>bpf_stats</span>:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">sudo sysctl kernel</span><span style="color: #292c29">.</span><span style="color: #292c29">bpf_stats_enabled</span><span style="color: #292c29">=</span><span style="color: #6b5138">1</span>
+<span style="color: #292c29">sudo bpftool prog show      </span><span style="font-style: italic"><span style="color: #636760"># look for run_time_ns and run_cnt</span></span>
+</pre>
+<br />
+<span><span class='inlinecode'>run_time_ns</span> divided by <span class='inlinecode'>run_cnt</span> is the average cost per run. <span class='inlinecode'>overhead.sh</span> in example 10 does this for you. On my machine a program that counts syscalls by process name cost about 130 nanoseconds per run. Multiply that by the event rate and you have the CPU cost. Tracepoints and kprobes cost about the same. uprobes trap into the kernel and cost several times more.</span><br />
+<br />
+<h3 style='display: inline' id='drops'>Drops</h3><br />
+<br />
+<span>BPF never blocks the traced process. If user space doesn&#39;t read fast enough, events are dropped. The Go program in example 10 makes that visible: it reads the ring buffer slowly on purpose and counts the failed reservations. This is from the test run on the Rocky 9.9 VM:</span><br />
+<br />
+<pre>
+received      385   dropped     7294 events/s
+received      433   dropped     8385 events/s
+received      420   dropped     8338 events/s
+</pre>
+<br />
+<span>On real hardware the gap is much bigger. This is the same program on my laptop:</span><br />
+<br />
+<a href='./ebpf-for-sres/gif-10-drops.gif'><img alt='A slow reader: about 900 events received per second, 150,000 to 290,000 dropped' title='A slow reader: about 900 events received per second, 150,000 to 290,000 dropped' src='./ebpf-for-sres/gif-10-drops.gif' /></a><br />
+<br />
+<span>bpftrace prints "Lost N events" in the same situation. A tool that streams every event must report its drops, and I look at them before I trust a latency percentile. That&#39;s also why I aggregate in the kernel wherever I can: a counter in a map can&#39;t be dropped.</span><br />
+<br />
+<a class='textlink' href='https://github.com/snonux/ebpf-for-sres/tree/main/examples/10-overhead-drops'>Example 10: overhead and drops</a><br />
+<br />
+<span>Apart from that: loading BPF needs root, or <span class='inlinecode'>CAP_BPF</span> plus <span class='inlinecode'>CAP_PERFMON</span>. So treat it like any other root tool, and run it on staging first.</span><br />
+<br />
+<h2 style='display: inline' id='bpf--sre--llm'>BPF + SRE + LLM</h2><br />
+<br />
+<span>BPF used to have a steep learning curve: the verifier, CO-RE, and all the build and deployment glue. LLMs flatten it. They write the BPF C and the loader from a plain description, they know the verifier&#39;s rules and can fix its error messages, and they handle the build plumbing that usually eats my afternoon.</span><br />
+<br />
+<span>All examples in the repository were written that way and then tested on a real kernel. That includes finding the RHEL 9 tracepoint quirk from part 2. The caveat is the usual one: I&#39;m still responsible for what runs on production.</span><br />
+<br />
+<span>The other half is analysis. An LLM that gets both a syscall trace and the source code can tell you which code path produces the pattern you see.</span><br />
+<br />
+<h3 style='display: inline' id='from-store-syscalls-to-the-line-of-code'>From /store syscalls to the line of code</h3><br />
+<br />
+<span>ior, my I/O syscall tracer, is built on the same ideas as the examples in this series: libbpfgo, syscall tracepoints, CO-RE and a static binary built on Rocky 9. So it fits the same debug-container workflow.</span><br />
+<br />
+<a class='textlink' href='https://git.buetow.org/ior'>I/O Riot NG</a><br />
+<br />
+<span>Upload the static ior binary into the debug container, trace the app for a minute, keep the <span class='inlinecode'>/store</span> lines and copy the file out:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">kubectl cp ior </span><span style="color: #292c29">&lt;</span><span style="color: #292c29">pod</span><span style="color: #292c29">&gt;:</span><span style="color: #292c29">/tmp/ior -c ebpf-debug</span>
+<span style="font-style: italic"><span style="color: #636760"># in the debug container:</span></span>
+<span style="color: #292c29">/tmp/ior -pid </span><span style="color: #292c29">&lt;</span><span style="color: #292c29">PID</span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> -plain -duration </span><span style="color: #6b5138">60</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /tmp/io</span><span style="color: #292c29">.</span><span style="color: #292c29">csv</span>
+<span style="color: #292c29">grep </span><span style="color: #6b5138">',/store/'</span><span style="color: #292c29"> /tmp/io</span><span style="color: #292c29">.</span><span style="color: #292c29">csv </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /tmp/store</span><span style="color: #292c29">.</span><span style="color: #292c29">csv</span>
+<span style="font-style: italic"><span style="color: #636760"># back on the workstation:</span></span>
+<span style="color: #292c29">kubectl cp </span><span style="color: #292c29">&lt;</span><span style="color: #292c29">pod</span><span style="color: #292c29">&gt;:</span><span style="color: #292c29">/tmp/store</span><span style="color: #292c29">.</span><span style="color: #292c29">csv </span><span style="color: #292c29">.</span><span style="color: #292c29"> -c ebpf-debug</span>
+</pre>
+<br />
+<span>Every line is one file syscall with its duration and file name. Then I hand <span class='inlinecode'>store.csv</span> and the application&#39;s source tree to an LLM with a prompt like this:</span><br />
+<br />
+<pre>
+Here is 60 s of file I/O on /store and the app&#39;s source tree. Which code
+paths cause the fsync calls, and how would you batch them?
+</pre>
+<br />
+<a href='./ebpf-for-sres/30-ior-llm.jpg'><img alt='The ior and LLM workflow' title='The ior and LLM workflow' src='./ebpf-for-sres/30-ior-llm.jpg' /></a><br />
+<br />
+<span>There&#39;s an alternative to matching the trace against the source afterwards. A more complex program could attach uprobes to the application&#39;s own functions, remember which function a thread is in, and tag every syscall with it. Then the trace itself names the code path. That&#39;s more work to build and it needs the app&#39;s symbols, so for a quick incident the LLM route is the cheaper first step.</span><br />
+<br />
+<h2 style='display: inline' id='what-is-loaded-on-this-box'>What is loaded on this box?</h2><br />
+<br />
+<span>Sooner or later you want to know what BPF is running on a machine, yours or somebody else&#39;s. bpftool asks the kernel:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">sudo bpftool prog show name count_writes         </span><span style="font-style: italic"><span style="color: #636760"># type, load time, maps, who loaded it</span></span>
+<span style="color: #292c29">sudo bpftool map dump name counts                </span><span style="font-style: italic"><span style="color: #636760"># read a map from the outside</span></span>
+<span style="color: #292c29">sudo bpftool perf show                           </span><span style="font-style: italic"><span style="color: #636760"># which process attached to which probe</span></span>
+<span style="color: #292c29">sudo bpftool prog dump xlated name count_writes  </span><span style="font-style: italic"><span style="color: #636760"># the bytecode the verifier accepted</span></span>
+</pre>
+<br />
+<span>On my Rocky 9.9 test box 12 of the 14 loaded programs were systemd&#39;s own cgroup programs, so filter by name. Monitoring agents and security tools load BPF programs too. Programs disappear when their loader exits, unless they were pinned under <span class='inlinecode'>/sys/fs/bpf</span>. bpftool is one package on Rocky 9, and unlike bpftrace it needs no compiler.</span><br />
+<br />
+<h2 style='display: inline' id='where-to-go-from-here'>Where to go from here</h2><br />
+<br />
+<span>Two books and a few sites:</span><br />
+<br />
+<ul>
+<li>Liz Rice&#39;s "Learning eBPF" is short and current. It explains the mechanics from this series, including the verifier, maps and CO-RE.</li>
+<li>Brendan Gregg&#39;s "BPF Performance Tools" is the reference for what to measure and which tool answers which question.</li>
+</ul><br />
+<a class='textlink' href='https://www.brendangregg.com/ebpf.html'>Brendan Gregg&#39;s eBPF page</a><br />
+<a class='textlink' href='https://ebpf.io/'>ebpf.io</a><br />
+<a class='textlink' href='https://docs.kernel.org/bpf/'>The kernel&#39;s BPF documentation</a><br />
+<a class='textlink' href='https://bpftrace.org/'>bpftrace</a><br />
+<a class='textlink' href='https://github.com/aquasecurity/libbpfgo'>libbpfgo</a><br />
+<br />
+<span>The examples are self-testing on Rocky Linux 9:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/ebpf-for-sres </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> cd ebpf-for-sres/examples</span>
+<span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/setup-rocky</span><span style="color: #6b5138">9</span><span style="color: #292c29">.</span><span style="color: #292c29">sh --all</span>
+<span style="color: #292c29">sudo </span><span style="color: #292c29">GO</span><span style="color: #292c29">=</span><span style="color: #6b5138">1</span><span style="color: #292c29"> </span><span style="color: #292c29">.</span><span style="color: #292c29">/run-all</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
+</pre>
+<br />
+<span>Run them on a staging box and take one apart.</span><br />
+<br />
+<span>Read the previous post of this series:</span><br />
+<br />
+<a class='textlink' href='./DRAFT-ebpf-for-sres-part-2.html'>eBPF for SREs - Part 2: CO-RE and static Go binaries (draft)</a><br />
+<br />
+<span>Other related posts:</span><br />
+<br />
+<a class='textlink' href='./2026-12-02-ior-ng-1.3.1-beyond-file-io.html'>2026-12-02 I/O Riot NG 1.3.1: beyond file I/O</a><br />
+<a class='textlink' href='./2026-05-17-unveiling-ior-ng-part-3.html'>2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood</a><br />
+<a class='textlink' href='./2026-05-11-unveiling-ior-ng-part-2.html'>2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere</a><br />
+<a class='textlink' href='./2026-05-08-unveiling-ior-ng-part-1.html'>2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour</a><br />
+<a class='textlink' href='./2018-06-01-realistic-load-testing-with-ioriot-for-linux.html'>2018-06-01 Realistic load testing with I/O Riot for Linux</a><br />
+<br />
+<span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
+<br />
+<a class='textlink' href='../'>Back to the main site</a><br />
+</div>
+<div class="footer">
+<p>
+<a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
+<p class="webring">
+<a href="https://shring.sh/foo.zone/previous">Previous</a>
+<a href="https://shring.sh">shring</a>
+<a href="https://shring.sh/foo.zone/next">Next</a>
+</p>
+</div>
+</body>
+</html>
