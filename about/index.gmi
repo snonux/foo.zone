@@ -27,11 +27,9 @@ Stuff I'm currently up to:
 
 * Listening to the Audiobook "The Courage to be Happy"
 * Reading the eBook "Designing Data Intensive Applications 2nd Edition"
-* Working on next ior aka I/O Riot NG release
 * Working on next DTail release
 * Refurbishment of our old Family house in nothern Bulgaria
 * Learning Bulgarian for the bulgarian citizenship
-* Learning how to use AI for engineering
 * Reading "Children of Ruin" in german by Adrian Tchaikovsky
 * Building my own FUSE-powered distributed file system HomelabFS on top of ZFS
 * Reading how to manage your home without losing your mind
@@ -47,6 +45,7 @@ Stuff I'm planning to get to next:
 * Hacking the Outdoor cams of the previous owner of this apartment so I can use them through my home-lab.
 * Installing a pair of OpenPaper L e-ink photo frames in my home-office corner based on FOSS
 * Reading the book "Site Reliability Engineering" 2nd edition
+* Try out one of those Reolink indoor cameras and use them with FOSS software at home. Maybe have MotionEyeOS run on a Pi or my k3s cluster.
 
 ## My sites
 
