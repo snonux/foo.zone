@@ -1,0 +1,610 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bash Golf Part 5</title>
+<link rel="shortcut icon" type="image/gif" href="/favicon.ico" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<div class="header">
+<a class="site-name" href="https://foo.zone">foo.zone</a>
+<div class="navigation">
+<a href="https://foo.zone">Home</a>
+<a href="https://foo.zone/about/index.html">About</a>
+<a href="https://git.buetow.org/foo.zone/blob/content-md/gemfeed/DRAFT-bash-golf-part-5.md">Markdown</a>
+<a href="gemini://foo.zone/gemfeed/DRAFT-bash-golf-part-5.gmi">Gemini</a>
+<a href="https://snonux.foo">snonux.foo</a>
+</div>
+</div>
+<div class="focused-content">
+<h1 style='display: inline' id='bash-golf-part-5'>Bash Golf Part 5</h1><br />
+<br />
+<span>This is the fifth blog post about my Bash Golf series. This series is random Bash tips, tricks, and weirdnesses I have encountered over time. </span><br />
+<br />
+<a class='textlink' href='./2021-11-29-bash-golf-part-1.html'>2021-11-29 Bash Golf Part 1</a><br />
+<a class='textlink' href='./2022-01-01-bash-golf-part-2.html'>2022-01-01 Bash Golf Part 2</a><br />
+<a class='textlink' href='./2023-12-10-bash-golf-part-3.html'>2023-12-10 Bash Golf Part 3</a><br />
+<a class='textlink' href='./2025-09-14-bash-golf-part-4.html'>2025-09-14 Bash Golf Part 4</a><br />
+<br />
+<pre>
+    &#39;\       &#39;\        &#39;\        &#39;\        &#39;\                   .  .        |&gt;18&gt;&gt;
+      \        \         \         \         \              .         &#39; .   |
+     O&gt;&gt;      O&gt;&gt;       O&gt;&gt;       O&gt;&gt;       O&gt;&gt;         .                 &#39;o |
+      \       .\. ..    .\. ..    .\. ..    .\. ..   .                      |
+      /\    .  /\     .  /\     .  /\     .  /\    . .                      |
+     / /   .  / /  .&#39;.  / /  .&#39;.  / /  .&#39;.  / /  .&#39;    .                    |
+jgs^^^^^^^`^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        Art by Joan Stark, mod. by Paul Buetow
+</pre>
+<br />
+<br />
+<h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
+<br />
+<ul>
+<li><a href='#bash-golf-part-5'>Bash Golf Part 5</a></li>
+<li>⇢ <a href='#random-in-a-subshell-bash-vs-zsh'><span class='inlinecode'>$RANDOM</span> in a subshell: Bash vs. zsh</a></li>
+<li>⇢ <a href='#collapsing-functions'>Collapsing functions</a></li>
+<li>⇢ <a href='#pseudo-multi-dimensional-arrays'>Pseudo multi-dimensional arrays</a></li>
+<li>⇢ <a href='#regular-expressions-with--and-bashrematch'>Regular expressions with <span class='inlinecode'>=~</span> and <span class='inlinecode'>BASH_REMATCH</span></a></li>
+<li>⇢ <a href='#cleaning-up-on-exit-with-trap'>Cleaning up on exit with <span class='inlinecode'>trap</span></a></li>
+<li>⇢ <a href='#sending-all-output-to-a-log-file-with-exec'>Sending all output to a log file with <span class='inlinecode'>exec</span></a></li>
+<li>⇢ <a href='#better-set--x-traces-with-ps4'>Better <span class='inlinecode'>set -x</span> traces with <span class='inlinecode'>PS4</span></a></li>
+<li>⇢ <a href='#tracing-to-a-separate-file-with-bashxtracefd'>Tracing to a separate file with <span class='inlinecode'>BASH_XTRACEFD</span></a></li>
+<li>⇢ <a href='#quoting-and-transforming-with-var'>Quoting and transforming with <span class='inlinecode'>${var@...}</span></a></li>
+<li>⇢ <a href='#timing-with-seconds-and-epochrealtime'>Timing with <span class='inlinecode'>SECONDS</span> and <span class='inlinecode'>EPOCHREALTIME</span></a></li>
+<li>⇢ <a href='#keeping-variables-from-pipelines-with-lastpipe'>Keeping variables from pipelines with <span class='inlinecode'>lastpipe</span></a></li>
+<li>⇢ <a href='#waiting-for-the-next-job-with-wait--n'>Waiting for the next job with <span class='inlinecode'>wait -n</span></a></li>
+<li>⇢ <a href='#prompts-with-a-timeout-read--t'>Prompts with a timeout: <span class='inlinecode'>read -t</span></a></li>
+<li>⇢ <a href='#two-way-pipes-with-coproc'>Two-way pipes with <span class='inlinecode'>coproc</span></a></li>
+<li>⇢ <a href='#commands-with-commas'>Commands with commas</a></li>
+<li>⇢ <a href='#further-reading'>Further reading</a></li>
+</ul><br />
+<h2 style='display: inline' id='random-in-a-subshell-bash-vs-zsh'><span class='inlinecode'>$RANDOM</span> in a subshell: Bash vs. zsh</h2><br />
+<br />
+<span>This one confused me for a while. Put <span class='inlinecode'>$RANDOM</span> into a command substitution inside a function and call it a few times. In Bash, you get a new number every time:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">❯ bash -c </span><span style="color: #6b5138">'foox() { echo $( echo $RANDOM ); }; foox; foox; foox'</span>
+<span style="color: #6b5138">2585</span>
+<span style="color: #6b5138">11777</span>
+<span style="color: #6b5138">26535</span>
+</pre>
+<br />
+<span>Now the same in zsh:</span><br />
+<br />
+<pre>
+❯ zsh -c &#39;foox() { echo $( echo $RANDOM ); }; foox; foox; foox&#39;
+14980
+14980
+14980
+</pre>
+<br />
+<span>Is zsh caching <span class='inlinecode'>$( ... )</span>? Nope. The subshell gets a copy of the parent&#39;s random number generator state, uses it, and throws it away. The parent never advanced its own state, so the next subshell starts from exactly the same spot again. Bash reseeds the generator in each subshell, zsh doesn&#39;t. The zsh manual even says so:</span><br />
+<br />
+<span class='quote'>The values of RANDOM form an intentionally-repeatable pseudo-random sequence; subshells that reference RANDOM will result in identical pseudo-random values unless the value of RANDOM is referenced or seeded in the parent shell in between subshell invocations.</span><br />
+<br />
+<span>So touching <span class='inlinecode'>$RANDOM</span> in the parent between the calls "fixes" it in zsh:</span><br />
+<br />
+<pre>
+❯ zsh -c &#39;foox() { echo $( echo $RANDOM ); }; foox; : $RANDOM; foox; : $RANDOM; foox&#39;
+11717
+16881
+27041
+</pre>
+<br />
+<span>Worth knowing when you port a script from one shell to the other. And if you want proper randomness in Bash ≥5.1, use <span class='inlinecode'>$SRANDOM</span>. It&#39;s 32-bit and comes from the system&#39;s random source, not from a seeded generator:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">❯ echo </span><span style="color: #292c29">$SRANDOM</span>
+<span style="color: #6b5138">36752192</span>
+</pre>
+<br />
+<h2 style='display: inline' id='collapsing-functions'>Collapsing functions</h2><br />
+<br />
+<span>A function can redefine itself when it runs. The Bash Hackers Wiki calls that a "collapsing function". It&#39;s useful when a decision only has to be made once, e.g. whether to be verbose or not:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+
+<span style="color: #38604f">chatter()</span><span style="color: #292c29"> {</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[[</span><span style="color: #292c29"> -n </span><span style="color: #292c29">$VERBOSE</span><span style="color: #292c29"> </span><span style="color: #292c29">]];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
+<span style="color: #292c29">        </span><span style="color: #38604f">chatter()</span><span style="color: #292c29"> { echo </span><span style="color: #6b5138">"$@"</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">else</span></span>
+<span style="color: #292c29">        </span><span style="color: #38604f">chatter()</span><span style="color: #292c29"> { </span><span style="color: #292c29">:;</span><span style="color: #292c29"> }</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<span style="color: #292c29">    chatter </span><span style="color: #6b5138">"$@"</span>
+<span style="color: #292c29">}</span>
+
+<span style="color: #292c29">chatter </span><span style="color: #6b5138">'first call'</span>
+<span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -f chatter</span>
+<span style="color: #292c29">chatter </span><span style="color: #6b5138">'second call'</span>
+</pre>
+<br />
+<span>The first call checks <span class='inlinecode'>$VERBOSE</span>, replaces <span class='inlinecode'>chatter</span> with the right implementation, and then calls the new version with the original arguments. All later calls go straight to the new body, with no more checks:</span><br />
+<br />
+<pre>
+❯ VERBOSE=1 ./chatter.sh
+first call
+chatter ()
+{
+    echo "$@"
+}
+second call
+❯ ./chatter.sh
+chatter ()
+{
+    :
+}
+</pre>
+<br />
+<span>This is handy for lazy initialisation too, e.g. a function that loads an expensive config only on its first call.</span><br />
+<br />
+<a class='textlink' href='https://flokoe.github.io/bash-hackers-wiki/howto/collapsing_functions/'>Collapsing functions (Bash Hackers Wiki)</a><br />
+<br />
+<h2 style='display: inline' id='pseudo-multi-dimensional-arrays'>Pseudo multi-dimensional arrays</h2><br />
+<br />
+<span>Bash has no multi-dimensional arrays, but an associative array (Bash ≥4) takes any string as a key. And <span class='inlinecode'>0,1</span> is a perfectly fine string:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -A matrix</span>
+<span style="color: #292c29">matrix</span><span style="color: #292c29">[</span><span style="color: #6b5138">0</span><span style="color: #292c29">,</span><span style="color: #6b5138">0</span><span style="color: #292c29">]=</span><span style="color: #6b5138">10</span>
+<span style="color: #292c29">matrix</span><span style="color: #292c29">[</span><span style="color: #6b5138">0</span><span style="color: #292c29">,</span><span style="color: #6b5138">1</span><span style="color: #292c29">]=</span><span style="color: #6b5138">20</span>
+<span style="color: #292c29">matrix</span><span style="color: #292c29">[</span><span style="color: #6b5138">1</span><span style="color: #292c29">,</span><span style="color: #6b5138">0</span><span style="color: #292c29">]=</span><span style="color: #6b5138">30</span>
+<span style="color: #292c29">matrix</span><span style="color: #292c29">[</span><span style="color: #6b5138">1</span><span style="color: #292c29">,</span><span style="color: #6b5138">1</span><span style="color: #292c29">]=</span><span style="color: #6b5138">40</span>
+
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"Matrix element [1,1]: ${matrix[1,1]}"</span>
+
+<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> </span><span style="color: #292c29">((</span><span style="color: #292c29">row </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span><span style="color: #292c29"> row </span><span style="color: #292c29">&lt;</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">;</span><span style="color: #292c29"> row</span><span style="color: #292c29">++));</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> </span><span style="color: #292c29">((</span><span style="color: #292c29">col </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span><span style="color: #292c29"> col </span><span style="color: #292c29">&lt;</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">;</span><span style="color: #292c29"> col</span><span style="color: #292c29">++));</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
+<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'%4d'</span><span style="color: #292c29"> </span><span style="color: #6b5138">"${matrix[$row,$col]}"</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+<span style="color: #292c29">    echo</span>
+<span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+</pre>
+<br />
+<span>Output:</span><br />
+<br />
+<pre>
+Matrix element [1,1]: 40
+  10  20
+  30  40
+</pre>
+<br />
+<span>Don&#39;t forget the <span class='inlinecode'>declare -A</span>. Without it, Bash creates a normal indexed array and evaluates <span class='inlinecode'>0,1</span> arithmetically (the comma operator returns the last value), so <span class='inlinecode'>matrix[0,1]</span> and <span class='inlinecode'>matrix[1,1]</span> end up in the same slot!</span><br />
+<br />
+<h2 style='display: inline' id='regular-expressions-with--and-bashrematch'>Regular expressions with <span class='inlinecode'>=~</span> and <span class='inlinecode'>BASH_REMATCH</span></h2><br />
+<br />
+<span>No need to call <span class='inlinecode'>grep</span> or <span class='inlinecode'>sed</span> to match a regex. <span class='inlinecode'>[[ ... =~ ... ]]</span> does POSIX extended regular expressions, and the capture groups end up in the <span class='inlinecode'>BASH_REMATCH</span> array:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">log_entry</span><span style="color: #292c29">=</span><span style="color: #6b5138">'Error: Connection timed out at 14:25:30'</span>
+<span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[[</span><span style="color: #292c29"> </span><span style="color: #292c29">$log_entry</span><span style="color: #292c29"> </span><span style="color: #292c29">=~</span><span style="color: #292c29"> Error</span><span style="color: #292c29">:\</span><span style="color: #292c29"> </span><span style="color: #292c29">(.+)\</span><span style="color: #292c29"> at</span><span style="color: #292c29">\</span><span style="color: #292c29"> </span><span style="color: #292c29">([</span><span style="color: #6b5138">0</span><span style="color: #292c29">-</span><span style="color: #6b5138">9</span><span style="color: #292c29">:]+)</span><span style="color: #292c29"> </span><span style="color: #292c29">]];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
+<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Message: ${BASH_REMATCH[1]}"</span>
+<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Time: ${BASH_REMATCH[2]}"</span>
+<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+</pre>
+<br />
+<span>Output:</span><br />
+<br />
+<pre>
+Message: Connection timed out
+Time: 14:25:30
+</pre>
+<br />
+<span><span class='inlinecode'>BASH_REMATCH[0]</span> holds the whole match. All the escaped spaces are ugly, though. It&#39;s cleaner to put the regex into a variable. But don&#39;t quote the variable on the right side, because a quoted right side is matched as a literal string and not as a regex:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">re</span><span style="color: #292c29">=</span><span style="color: #6b5138">'^Error: (.+) at ([0-9:]+)$'</span>
+<span style="color: #292c29">[[</span><span style="color: #292c29"> </span><span style="color: #292c29">$log_entry</span><span style="color: #292c29"> </span><span style="color: #292c29">=~</span><span style="color: #292c29"> </span><span style="color: #292c29">$re</span><span style="color: #292c29"> </span><span style="color: #292c29">]]</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -p BASH_REMATCH</span>
+<span style="color: #292c29">[[</span><span style="color: #292c29"> </span><span style="color: #292c29">$log_entry</span><span style="color: #292c29"> </span><span style="color: #292c29">=~</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$re"</span><span style="color: #292c29"> </span><span style="color: #292c29">]]</span><span style="color: #292c29"> </span><span style="color: #292c29">||</span><span style="color: #292c29"> echo </span><span style="color: #6b5138">'quoted: no match'</span>
+</pre>
+<br />
+<span>Output:</span><br />
+<br />
+<pre>
+declare -a BASH_REMATCH=([0]="Error: Connection timed out at 14:25:30" [1]="Connection timed out" [2]="14:25:30")
+quoted: no match
+</pre>
+<br />
+<h2 style='display: inline' id='cleaning-up-on-exit-with-trap'>Cleaning up on exit with <span class='inlinecode'>trap</span></h2><br />
+<br />
+<span>I used <span class='inlinecode'>trap</span> already for the <span class='inlinecode'>mkdir</span> lock in part 4, but it deserves its own section. A trap on <span class='inlinecode'>EXIT</span> runs whenever the script ends: normal end, <span class='inlinecode'>exit</span>, or an error with <span class='inlinecode'>set -e</span>:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">set</span></span><span style="color: #292c29"> -e</span>
+
+<span style="color: #292c29">tmp</span><span style="color: #292c29">=</span><span style="color: #292c29">$(mktemp)</span>
+<span style="font-weight: bold"><span style="color: #38604f">trap</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'rm -f "$tmp"; echo cleaned up &gt;&amp;2'</span><span style="color: #292c29"> EXIT</span>
+
+<span style="color: #292c29">echo hi </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$tmp"</span>
+<span style="font-weight: bold"><span style="color: #38604f">false</span></span><span style="color: #292c29">        </span><span style="font-style: italic"><span style="color: #636760"># set -e terminates the script here</span></span>
+<span style="color: #292c29">echo never</span>
+</pre>
+<br />
+<span>Output:</span><br />
+<br />
+<pre>
+cleaned up
+</pre>
+<br />
+<span>The exit status of the script is still 1. One gotcha: a second <span class='inlinecode'>trap ... EXIT</span> doesn&#39;t add to the first one, it replaces it:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">❯ bash -c </span><span style="color: #6b5138">'trap "echo one" EXIT; trap "echo two" EXIT'</span>
+<span style="color: #292c29">two</span>
+</pre>
+<br />
+<span>So keep all your cleanup in a single function and trap that one.</span><br />
+<br />
+<h2 style='display: inline' id='sending-all-output-to-a-log-file-with-exec'>Sending all output to a log file with <span class='inlinecode'>exec</span></h2><br />
+<br />
+<span><span class='inlinecode'>exec</span> without a command doesn&#39;t replace the shell, it only applies the redirections to the shell itself. Combined with <span class='inlinecode'>tee</span> and process substitution (also from part 4), all further output of the script goes to the terminal and to a log file:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;(</span><span style="color: #292c29">tee </span><span style="color: #292c29">.</span><span style="color: #292c29">/myscript</span><span style="color: #292c29">.</span><span style="color: #292c29">log</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">1</span>
+
+<span style="color: #292c29">echo </span><span style="color: #6b5138">'to stdout'</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">'to stderr'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">2</span>
+</pre>
+<br />
+<span>Both lines show up on the terminal and in <span class='inlinecode'>myscript.log</span>. Use <span class='inlinecode'>tee -a</span> to append instead of overwriting the log. That&#39;s great for cron jobs or long-running provisioning scripts where you want to look at the log afterwards.</span><br />
+<br />
+<span>There&#39;s one catch, which I only noticed while testing this post: <span class='inlinecode'>tee</span> runs in the background, and Bash doesn&#39;t wait for it. So the script can exit before <span class='inlinecode'>tee</span> has written everything. You see that when the output appears after your prompt is already back, or when the log is still incomplete right after the script finished. <span class='inlinecode'>$!</span> holds the PID of the process substitution, so you can wait for it at the end:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;(</span><span style="color: #292c29">tee </span><span style="color: #292c29">.</span><span style="color: #292c29">/myscript</span><span style="color: #292c29">.</span><span style="color: #292c29">log</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">1</span>
+<span style="color: #292c29">tee_pid</span><span style="color: #292c29">=</span><span style="color: #292c29">$!</span>
+
+<span style="color: #292c29">echo </span><span style="color: #6b5138">'to stdout'</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">'to stderr'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">2</span>
+
+<span style="font-style: italic"><span style="color: #636760"># Close our end of the pipe, so tee sees EOF, and let it finish</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #292c29">- </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;&amp;</span><span style="color: #292c29">-</span>
+<span style="font-weight: bold"><span style="color: #38604f">wait</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">"$tee_pid"</span>
+</pre>
+<br />
+<h2 style='display: inline' id='better-set--x-traces-with-ps4'>Better <span class='inlinecode'>set -x</span> traces with <span class='inlinecode'>PS4</span></h2><br />
+<br />
+<span><span class='inlinecode'>set -x</span> prints every command before running it (see part 2). The <span class='inlinecode'>+</span> at the start of each line is the value of <span class='inlinecode'>PS4</span>, and <span class='inlinecode'>PS4</span> gets expanded before each line. So you can put the script name, line number and function into it:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<span style="color: #292c29">PS4</span><span style="color: #292c29">=</span><span style="color: #6b5138">'+ ${BASH_SOURCE##*/}:${LINENO}:${FUNCNAME[0]:-main}: '</span>
+<span style="font-weight: bold"><span style="color: #38604f">set</span></span><span style="color: #292c29"> -x</span>
+
+<span style="color: #38604f">greet()</span><span style="color: #292c29"> {</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">name</span><span style="color: #292c29">=</span><span style="color: #292c29">$1</span>
+<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Hello $name"</span>
+<span style="color: #292c29">}</span>
+
+<span style="color: #292c29">greet Paul</span>
+</pre>
+<br />
+<span>Output:</span><br />
+<br />
+<pre>
++ greet.sh:10:main: greet Paul
++ greet.sh:6:greet: local name=Paul
++ greet.sh:7:greet: echo &#39;Hello Paul&#39;
+Hello Paul
+</pre>
+<br />
+<span>Much better for debugging a longer script than a wall of plain <span class='inlinecode'>+</span> lines. Mind the single quotes, so the variables expand at trace time and not when <span class='inlinecode'>PS4</span> is set.</span><br />
+<br />
+<h2 style='display: inline' id='tracing-to-a-separate-file-with-bashxtracefd'>Tracing to a separate file with <span class='inlinecode'>BASH_XTRACEFD</span></h2><br />
+<br />
+<span>The <span class='inlinecode'>set -x</span> output goes to stderr by default, mixed with real error messages. Set <span class='inlinecode'>BASH_XTRACEFD</span> to a file descriptor, and the trace goes there instead:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">5</span><span style="color: #292c29">&gt;.</span><span style="color: #292c29">/trace</span><span style="color: #292c29">.</span><span style="color: #292c29">log</span>
+<span style="color: #292c29">BASH_XTRACEFD</span><span style="color: #292c29">=</span><span style="color: #6b5138">5</span>
+<span style="font-weight: bold"><span style="color: #38604f">set</span></span><span style="color: #292c29"> -x</span>
+
+<span style="color: #292c29">echo </span><span style="color: #6b5138">'normal output'</span>
+<span style="color: #292c29">ls /nonexistent </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;</span><span style="color: #292c29">/dev/null </span><span style="color: #292c29">||</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">true</span></span>
+</pre>
+<br />
+<span>The terminal shows only <span class='inlinecode'>normal output</span>, and <span class='inlinecode'>trace.log</span> contains:</span><br />
+<br />
+<pre>
++ echo &#39;normal output&#39;
++ ls /nonexistent
++ true
+</pre>
+<br />
+<h2 style='display: inline' id='quoting-and-transforming-with-var'>Quoting and transforming with <span class='inlinecode'>${var@...}</span></h2><br />
+<br />
+<span>Bash ≥4.4 has parameter transformation operators. They&#39;re like little built-in filters for variables:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">file</span><span style="color: #292c29">=</span><span style="color: #6b5138">"my file's name.txt"</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"${file@Q}"</span><span style="color: #292c29">        </span><span style="font-style: italic"><span style="color: #636760"># quoted for re-use as shell input</span></span>
+<span style="color: #292c29">name</span><span style="color: #292c29">=</span><span style="color: #292c29">paul</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"${name@U} ${name@u}"</span>
+<span style="color: #292c29">upper</span><span style="color: #292c29">=</span><span style="color: #292c29">PAUL</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"${upper@L}"</span>
+<span style="color: #292c29">tabbed</span><span style="color: #292c29">=</span><span style="color: #6b5138">'col1</span><span style="color: #292c29">\t</span><span style="color: #6b5138">col2'</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"${tabbed@E}"</span><span style="color: #292c29">      </span><span style="font-style: italic"><span style="color: #636760"># expand backslash escapes like $'...'</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -a </span><span style="color: #292c29">arr</span><span style="color: #292c29">=(</span><span style="color: #292c29">a </span><span style="color: #6b5138">'b c'</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"${arr[@]@Q}"</span>
+<span style="color: #292c29">x</span><span style="color: #292c29">=</span><span style="color: #6b5138">5</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"${x@A}"</span><span style="color: #292c29">           </span><span style="font-style: italic"><span style="color: #636760"># an assignment statement recreating x</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -i </span><span style="color: #292c29">n</span><span style="color: #292c29">=</span><span style="color: #6b5138">3</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"${n@a}"</span><span style="color: #292c29">           </span><span style="font-style: italic"><span style="color: #636760"># the variable's attributes</span></span>
+</pre>
+<br />
+<span>Output:</span><br />
+<br />
+<pre>
+&#39;my file&#39;\&#39;&#39;s name.txt&#39;
+PAUL Paul
+paul
+col1	col2
+&#39;a&#39; &#39;b c&#39;
+x=&#39;5&#39;
+i
+</pre>
+<br />
+<span><span class='inlinecode'>@Q</span> is handy when you print a command for the user to copy and paste, or when you pass something through <span class='inlinecode'>ssh</span>. <span class='inlinecode'>printf &#39;%q&#39;</span> does a similar job and works with older Bash versions too:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">❯ </span><span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'%q</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #6b5138">"my file's name.txt"</span>
+<span style="color: #292c29">my</span><span style="color: #292c29">\</span><span style="color: #292c29"> file\'s</span><span style="color: #292c29">\</span><span style="color: #292c29"> name</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
+</pre>
+<br />
+<h2 style='display: inline' id='timing-with-seconds-and-epochrealtime'>Timing with <span class='inlinecode'>SECONDS</span> and <span class='inlinecode'>EPOCHREALTIME</span></h2><br />
+<br />
+<span><span class='inlinecode'>SECONDS</span> counts the seconds since the shell started. You can also assign to it, and it keeps counting from there. So for a quick stopwatch, there&#39;s no need to call <span class='inlinecode'>date</span>:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">SECONDS</span><span style="color: #292c29">=</span><span style="color: #6b5138">0</span>
+<span style="color: #292c29">sleep </span><span style="color: #6b5138">2</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"took ${SECONDS}s"</span>
+</pre>
+<br />
+<span>Output:</span><br />
+<br />
+<pre>
+took 2s
+</pre>
+<br />
+<span>For more precision, Bash ≥5 has <span class='inlinecode'>EPOCHREALTIME</span>, the Unix time with microseconds (e.g. <span class='inlinecode'>1765612345.123456</span>). Bash can&#39;t do floating point (see part 1), but stripping the dot gives you an integer in microseconds:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">start</span><span style="color: #292c29">=</span><span style="color: #292c29">${EPOCHREALTIME/./}</span>
+<span style="color: #292c29">sleep </span><span style="color: #6b5138">0.25</span>
+<span style="color: #292c29">end</span><span style="color: #292c29">=</span><span style="color: #292c29">${EPOCHREALTIME/./}</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"took $(( (end - start) / 1000 ))ms"</span>
+</pre>
+<br />
+<span>Output:</span><br />
+<br />
+<pre>
+took 251ms
+</pre>
+<br />
+<span>One caveat: the decimal separator depends on the locale. With a German locale, it may be a comma instead of a dot.</span><br />
+<br />
+<h2 style='display: inline' id='keeping-variables-from-pipelines-with-lastpipe'>Keeping variables from pipelines with <span class='inlinecode'>lastpipe</span></h2><br />
+<br />
+<span>This is a classic:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">count</span><span style="color: #292c29">=</span><span style="color: #6b5138">0</span>
+<span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'a</span><span style="color: #292c29">\n</span><span style="color: #6b5138">b</span><span style="color: #292c29">\n</span><span style="color: #6b5138">c</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">while</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r line</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span><span style="color: #292c29"> </span><span style="color: #292c29">((</span><span style="color: #292c29">count</span><span style="color: #292c29">++));</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"without lastpipe: $count"</span>
+</pre>
+<br />
+<span>It prints <span class='inlinecode'>0</span>, because each part of a pipeline runs in a subshell, the <span class='inlinecode'>while</span> loop included. The loop increments its own copy of <span class='inlinecode'>count</span>. <span class='inlinecode'>shopt -s lastpipe</span> runs the last part of the pipeline in the current shell instead:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-weight: bold"><span style="color: #38604f">shopt</span></span><span style="color: #292c29"> -s lastpipe</span>
+<span style="color: #292c29">count</span><span style="color: #292c29">=</span><span style="color: #6b5138">0</span>
+<span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'a</span><span style="color: #292c29">\n</span><span style="color: #6b5138">b</span><span style="color: #292c29">\n</span><span style="color: #6b5138">c</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">while</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r line</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span><span style="color: #292c29"> </span><span style="color: #292c29">((</span><span style="color: #292c29">count</span><span style="color: #292c29">++));</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"with lastpipe: $count"</span>
+</pre>
+<br />
+<span>Output:</span><br />
+<br />
+<pre>
+with lastpipe: 3
+</pre>
+<br />
+<span>It only takes effect when job control is off, which is the default in scripts. In an interactive shell, use <span class='inlinecode'>while ... done &lt; &lt;(command)</span> instead.</span><br />
+<br />
+<h2 style='display: inline' id='waiting-for-the-next-job-with-wait--n'>Waiting for the next job with <span class='inlinecode'>wait -n</span></h2><br />
+<br />
+<span>A plain <span class='inlinecode'>wait</span> waits for all background jobs. <span class='inlinecode'>wait -n</span> returns as soon as any one of them finishes, and <span class='inlinecode'>$?</span> is that job&#39;s exit status:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> secs </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">3</span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
+<span style="color: #292c29">    { sleep </span><span style="color: #6b5138">"$secs"</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">"$secs"</span><span style="color: #292c29">;</span><span style="color: #292c29"> } </span><span style="color: #292c29">&amp;</span>
+<span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+
+<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> _ </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29"> </span><span style="color: #6b5138">3</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">wait</span></span><span style="color: #292c29"> -n</span>
+<span style="color: #292c29">    echo </span><span style="color: #6b5138">"a job finished with status $?"</span>
+<span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+</pre>
+<br />
+<span>Output:</span><br />
+<br />
+<pre>
+a job finished with status 1
+a job finished with status 2
+a job finished with status 3
+</pre>
+<br />
+<span>With that, you get a poor man&#39;s job pool which never runs more than <span class='inlinecode'>max_jobs</span> jobs at once:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<span style="color: #292c29">max_jobs</span><span style="color: #292c29">=</span><span style="color: #6b5138">2</span>
+
+<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> host </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> alpha beta gamma delta</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">while</span></span><span style="color: #292c29"> </span><span style="color: #292c29">((</span><span style="color: #292c29"> </span><span style="color: #292c29">$(</span><span style="font-weight: bold"><span style="color: #38604f">jobs</span></span><span style="color: #292c29"> -rp </span><span style="color: #292c29">|</span><span style="color: #292c29"> wc -l</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;=</span><span style="color: #292c29"> max_jobs </span><span style="color: #292c29">));</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
+<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">wait</span></span><span style="color: #292c29"> -n</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+<span style="color: #292c29">    { sleep </span><span style="color: #6b5138">1</span><span style="color: #292c29">;</span><span style="color: #292c29"> echo </span><span style="color: #6b5138">"done: $host"</span><span style="color: #292c29">;</span><span style="color: #292c29"> } </span><span style="color: #292c29">&amp;</span>
+<span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">wait</span></span>
+</pre>
+<br />
+<span>That runs the four one-second jobs in about two seconds instead of four. Good enough for many cases where you&#39;d otherwise reach for <span class='inlinecode'>xargs -P</span> or GNU <span class='inlinecode'>parallel</span>.</span><br />
+<br />
+<h2 style='display: inline' id='prompts-with-a-timeout-read--t'>Prompts with a timeout: <span class='inlinecode'>read -t</span></h2><br />
+<br />
+<span><span class='inlinecode'>read -t</span> gives up after the given number of seconds and returns a non-zero status. That&#39;s nice for scripts which should ask, but also run unattended:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r -t </span><span style="color: #6b5138">10</span><span style="color: #292c29"> -p </span><span style="color: #6b5138">'Continue? [y/N] '</span><span style="color: #292c29"> answer</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
+<span style="color: #292c29">    echo </span><span style="color: #6b5138">"got: $answer"</span>
+<span style="font-weight: bold"><span style="color: #38604f">else</span></span>
+<span style="color: #292c29">    echo</span>
+<span style="color: #292c29">    echo </span><span style="color: #6b5138">'timed out, assuming no'</span>
+<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+</pre>
+<br />
+<span>No more scripts hanging forever in a cron job because they&#39;re waiting for a <span class='inlinecode'>y</span> from someone who isn&#39;t there.</span><br />
+<br />
+<h2 style='display: inline' id='two-way-pipes-with-coproc'>Two-way pipes with <span class='inlinecode'>coproc</span></h2><br />
+<br />
+<span>A pipe goes one way. <span class='inlinecode'>coproc</span> starts a background process and gives you two file descriptors to it: <span class='inlinecode'>${NAME[1]}</span> to write to it and <span class='inlinecode'>${NAME[0]}</span> to read from it. That&#39;s useful for keeping a long-running helper around instead of starting it for every request. Here, <span class='inlinecode'>bc</span> does the floating point math which Bash can&#39;t:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="color: #292c29">coproc BC { bc -l</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
+
+<span style="color: #292c29">echo </span><span style="color: #6b5138">'scale=3; 22/7'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">"${BC[1]}"</span>
+<span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r result </span><span style="color: #292c29">&lt;&amp;</span><span style="color: #6b5138">"${BC[0]}"</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"pi-ish: $result"</span>
+
+<span style="color: #292c29">echo </span><span style="color: #6b5138">'sqrt(2)'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">"${BC[1]}"</span>
+<span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r result </span><span style="color: #292c29">&lt;&amp;</span><span style="color: #6b5138">"${BC[0]}"</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"sqrt(2): $result"</span>
+
+<span style="color: #292c29">kill </span><span style="color: #6b5138">"$BC_PID"</span>
+</pre>
+<br />
+<span>Output:</span><br />
+<br />
+<pre>
+pi-ish: 3.142
+sqrt(2): 1.414
+</pre>
+<br />
+<span>One <span class='inlinecode'>bc</span> process, many calculations. Watch out, though: if the coprocess buffers its output, the <span class='inlinecode'>read</span> blocks forever. <span class='inlinecode'>bc</span> writes each result right away, but many other tools only do that when talking to a terminal.</span><br />
+<br />
+<h2 style='display: inline' id='commands-with-commas'>Commands with commas</h2><br />
+<br />
+<span>Not really Bash, but a neat trick I picked up: give your own scripts in <span class='inlinecode'>~/bin</span> names starting with a comma, like <span class='inlinecode'>,backup</span> or <span class='inlinecode'>,deploy</span>. The comma is allowed in command names, no system command starts with one, so there are never any name clashes. And typing <span class='inlinecode'>,</span> followed by TAB lists all your own commands.</span><br />
+<br />
+<a class='textlink' href='https://rhodesmill.org/brandon/2009/commands-with-comma/'>Start all of your commands with a comma</a><br />
+<br />
+<h2 style='display: inline' id='further-reading'>Further reading</h2><br />
+<br />
+<span>Some more links I collected along the way:</span><br />
+<br />
+<a class='textlink' href='https://www.arp242.net/why-zsh.html'>Why zsh? (with lots of Bash vs. zsh differences)</a><br />
+<a class='textlink' href='https://onceupon.github.io/Bash-Oneliner/'>Bash-Oneliner: a big collection of one-liners</a><br />
+<a class='textlink' href='https://utcc.utoronto.ca/~cks/space/blog/unix/EtcGlobHistory'>A bit of Unix history: wildcard expansion and /etc/glob</a><br />
+<a class='textlink' href='https://www.youtube.com/watch?v=30YWsGDr8mA'>"Making Hard Things Easy" by Julia Evans (Strange Loop 2023)</a><br />
+<br />
+<span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
+<br />
+<span>Other related posts are:</span><br />
+<br />
+<a class='textlink' href='./2025-09-14-bash-golf-part-4.html'>2025-09-14 Bash Golf Part 4</a><br />
+<a class='textlink' href='./2023-12-10-bash-golf-part-3.html'>2023-12-10 Bash Golf Part 3</a><br />
+<a class='textlink' href='./2022-01-01-bash-golf-part-2.html'>2022-01-01 Bash Golf Part 2</a><br />
+<a class='textlink' href='./2021-11-29-bash-golf-part-1.html'>2021-11-29 Bash Golf Part 1</a><br />
+<a class='textlink' href='./2021-06-05-gemtexter-one-bash-script-to-rule-it-all.html'>2021-06-05 Gemtexter - One Bash script to rule it all</a><br />
+<a class='textlink' href='./2021-05-16-personal-bash-coding-style-guide.html'>2021-05-16 Personal Bash coding style guide</a><br />
+<br />
+<a class='textlink' href='../'>Back to the main site</a><br />
+</div>
+<div class="footer">
+<p>
+<a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
+<p class="webring">
+<a href="https://shring.sh/foo.zone/previous">Previous</a>
+<a href="https://shring.sh">shring</a>
+<a href="https://shring.sh/foo.zone/next">Next</a>
+</p>
+</div>
+</body>
+</html>
