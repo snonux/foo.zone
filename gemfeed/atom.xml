@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <updated>2026-12-13T22:04:48+02:00</updated>
+    <updated>2026-12-13T22:08:20+02:00</updated>
     <title>foo.zone feed</title>
     <subtitle>To be in the .zone!</subtitle>
     <link href="gemini://foo.zone/gemfeed/atom.xml" rel="self" />
@@ -3531,7 +3531,7 @@ Reads a file and echoes each line. Returns early on open errors.
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='random-weird-things---part-'>Random Weird Things - Part Ⅳ</h1><br />
 <br />
-<span class='quote'>Published at 2026-06-06T08:54:00+03:00</span><br />
+<span class='quote'>Published at 2026-06-06T08:54:00+03:00; Updated at 2026-12-13</span><br />
 <br />
 <span>Every so often I stumble upon random, weird, and completely unexpected things on the internet. I thought it would be neat to share them here from time to time. This is the fourth run.</span><br />
 <br />
@@ -14695,7 +14695,7 @@ http://www.gnu.org/software/src-highlite -->
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='random-weird-things---part-'>Random Weird Things - Part Ⅲ</h1><br />
 <br />
-<span class='quote'>Published at 2025-08-14T23:21:32+03:00</span><br />
+<span class='quote'>Published at 2025-08-14T23:21:32+03:00; Updated at 2026-12-13</span><br />
 <br />
 <span>Every so often, I come across random, weird, and unexpected things on the internet. It would be neat to share them here from time to time. This is the third run.</span><br />
 <br />
