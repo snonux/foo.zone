@@ -1,6 +1,6 @@
 # Random Weird Things - Part Ⅱ
 
-> Published at 2025-02-08T11:06:16+02:00
+> Published at 2025-02-08T11:06:16+02:00; Updated at 2026-12-13
 
 Every so often, I come across random, weird, and unexpected things on the internet. I thought it would be neat to share them here from time to time. This is the second run.
 
