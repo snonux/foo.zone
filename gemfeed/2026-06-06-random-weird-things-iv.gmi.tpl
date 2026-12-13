@@ -46,11 +46,15 @@ Go is widely used for web servers, cloud services, and distributed systems due
 to its efficiency and ease of deployme..."
 ```
 
+=> ./random-weird-things-iv/llm-via-dns.png ch.at, also available via dig @ch.at "question" TXT
+
 ## 34. Black Hole in ~125 Bytes
 
 A black hole rendered live in your browser tab in about 125 bytes of JavaScript. No frameworks, no libraries, just code-golf magic. I stared at it way longer than I care to admit.
 
 => https://aem1k.com/blackhole/ Black Hole
+
+=> ./random-weird-things-iv/black-hole.png The black hole in 125 bytes
 
 ## 35. loss32: Win32 on Linux
 
@@ -86,6 +90,8 @@ answer = meaning_of_life.to_i
 
 => https://github.com/barodeur/llm_rescuer LLM Rescuer
 
+=> ./random-weird-things-iv/llm-rescuer.png LLM Rescuer README
+
 ## 37. Filesystem Backed by an LLM
 
 Mount a folder via FUSE, and every time you read or write a file, an LLM decides what the contents should be. There's a real working implementation. You literally `cat` a file and the LLM generates the output on the fly.
@@ -117,6 +123,8 @@ $ cat /mnt/llmfs/todo.txt
 The LLM hallucinates the file contents every single read. Your todo list literally mutates when you look at it. Want a config file? Just describe it in the filename or write a prompt into it.
 => https://healeycodes.com/filesystem-backed-by-an-llm Filesystem Backed by an LLM
 
+=> ./random-weird-things-iv/llm-filesystem.png Filesystem Backed by an LLM
+
 ## 38. QR Code with Pure SQL in Postgres
 
 Someone generated a full QR code using nothing but SQL queries inside PostgreSQL. No extensions, just raw Postgres doing things it was never meant to do. I ran the example and watched a QR code materialize in the query result. Mad stuff.
@@ -147,8 +155,12 @@ int main(void) {
 
 The `https:` becomes a label, the `//foo.zone` is just a comment. C parser shenanigans.
 
+=> ./random-weird-things-iv/url-in-c.png GCC only warns about an unused label called https
+
 Found something weird lately? Send me a link!
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
+
+=> ./2026-12-13-random-weird-things-v.gmi Next: Random Weird Things - Part Ⅴ
 
 => ../ Back to the main site

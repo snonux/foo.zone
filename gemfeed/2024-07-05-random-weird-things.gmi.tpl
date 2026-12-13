@@ -72,11 +72,15 @@ traceroute to bad.horse (162.252.205.157), 60 hops max, 60 byte packets
 44  signed.bad.horse (162.252.205.157)  262.430 ms  261.410 ms  261.365 ms
 ```
 
+=> ./random-weird-things/bad-horse-traceroute.png traceroute bad.horse, still singing in December 2026
+
 ## 2. ASCII cinema
 
 Fancy watching Star Wars Episode IV in ASCII? Head to the ASCII cinema:
 
 => https://asciinema.org/a/569727 
+
+=> ./random-weird-things/ascii-cinema.png Star Wars Episode IV on asciinema
 
 ## 3. Netflix's Hello World application
 
@@ -85,6 +89,8 @@ Netflix has got the Hello World application run in production 😱
 * https://www.Netflix.com/helloworld
  
 > By the time this is posted, it seems that Netflix has taken it offline... I should have created a screenshot!
+
+=> ./random-weird-things/netflix-hello-world.png Netflix's Hello World, as preserved by the Wayback Machine (April 2024)
 
 ## C programming
 
@@ -109,6 +115,8 @@ int main(void) {
 }
 ```
 
+=> ./random-weird-things/c-array-index.png array[i], i[array] and *(i + array) all print the same
+
 ### 5. Variables with prefix `$`
 
 In C you can prefix variables with `$`! E.g. the following is valid C code 🫠:
@@ -129,6 +137,8 @@ int main(void) {
     printf("%d\n", *($i + $array));
 }
 ```
+
+=> ./random-weird-things/c-dollar-vars.png Dollar-prefixed variables compile fine with GCC
 
 ## 6. Object oriented shell scripts using `ksh`
 
@@ -173,6 +183,8 @@ exit 0
 
 => https://blog.fpmurphy.com/2010/05/ksh93-using-types-to-create-object-orientated-scripts.html Using types to create object oriented Korn shell 93 scripts
 
+=> ./random-weird-things/ksh-oop.png The Point_t type in action with ksh93
+
 ## 7. This works in Go
 
 There is no pointer arithmetic in Go like in C, but it is still possible to do some brain teasers with pointers 😧:
@@ -194,11 +206,15 @@ func main() {
 
 => https://go.dev/play/p/sPRdyDvXefK?__s=mk8u899owb9yurl256gw Go playground
 
+=> ./random-weird-things/go-pointer.png *f()++ prints 1
+
 ## 8. "I am a Teapot" HTTP response code
 
 RFC 2324 (an IETF April Fools' joke from 1998) defines the Hyper Text Coffee Pot Control Protocol. A teapot should return HTTP 418 when asked to brew coffee. Some sites use it as an Easter egg (Google has one), and some use it for blocked requests where a 403 would be the proper answer.
 
 => https://en.wikipedia.org/wiki/List_of_HTTP_status_codes#418
+
+=> ./random-weird-things/http-418-teapot.png httpbin.org answering with HTTP 418 and a teapot
 
 ## 9. `jq` is a functional programming language
 
@@ -253,6 +269,8 @@ def _token:
 	 .
 	 .
 ```
+
+=> ./random-weird-things/jqjq.png jqjq, jq written in jq
 
 ## 10. Regular expression to verify email addresses
 
@@ -345,8 +363,10 @@ r\\]|\\.)*\](?:(?:\r\n)?[ \t])*)(?:\.(?:(?:\r\n)?[ \t])*(?:[^()<>@,;:\\".\[\]
 
 => https://pdw.ex-parrot.com/Mail-RFC822-Address.html
 
+=> ./random-weird-things/rfc822-regex.png The Mail::RFC822::Address page with the regex
+
 I hope you had some fun. E-Mail your comments to `paul@nospam.buetow.org` :-)
 
-other related posts are:
+=> ./2025-02-08-random-weird-things-ii.gmi Next: Random Weird Things - Part Ⅱ
 
 => ../ Back to the main site

@@ -24,6 +24,8 @@ Yes, really. Someone has implemented Doom to run within the TypeScript type syst
 
 The type checker is expressive enough (conditional types, recursion, template literal types) to run a tiny ray-caster. Completely impractical, but it shows how quickly a type system becomes Turing complete.
 
+=> ./random-weird-things-iii/doom-typescript-types.jpg Doom in TypeScript types (video thumbnail)
+
 ## Run it in a PDF
 
 ### 22. Doom inside a PDF
@@ -34,6 +36,8 @@ Running Doom embedded in a PDF file. No separate binary—just a cursed document
 
 It needs a PDF viewer with JavaScript enabled, and most disable that nowadays. So it may or may not work for you.
 
+=> ./random-weird-things-iii/doompdf.png Doom running inside doom.pdf (frame from the project demo video)
+
 ### 23. Linux inside a PDF
 
 Boot a tiny Linux inside a PDF. This rabbit hole goes deep.
@@ -41,6 +45,8 @@ Boot a tiny Linux inside a PDF. This rabbit hole goes deep.
 => https://github.com/ading2210/linuxpdf linuxpdf
 
 Same trick as the Doom one. A PDF is a platform now, apparently.
+
+=> ./random-weird-things-iii/linuxpdf.png uname -a inside linux.pdf (frame from the project demo video)
 
 ## 24. SQLite loves Tcl
 
@@ -50,6 +56,8 @@ SQLite was initially designed as a Tcl extension and still relies heavily on Tcl
 
 The famous single-file `sqlite3.c` isn't hand-edited; Tcl scripts generate it from the real sources. Nobody says a serious project has to use the popular build stack.
 
+=> ./random-weird-things-iii/sqlite-tcl-paper.png D. Richard Hipp's paper: SQLite's Use Of Tcl
+
 ## 25. Fossil, "e", and a Tcl/Tk chat
 
 The SQLite folks use a custom Tcl/Tk editor called "e", a homegrown VCS (Fossil), and even a Tcl/Tk chat room for development—peak bespoke tooling.
@@ -57,6 +65,8 @@ The SQLite folks use a custom Tcl/Tk editor called "e", a homegrown VCS (Fossil)
 => https://www.tcl-lang.org/community/tcl2017/assets/talk93/Paper.html More details in the paper
 
 Fossil is source control, tickets, wiki and web UI in one binary. Boring tech, and it produced one of the most reliable databases around.
+
+=> ./random-weird-things-iii/fossil-chat.png The Fossil chat documentation
 
 ## 26. Kubernetes from an Excel spreadsheet
 
@@ -66,15 +76,21 @@ Drive `kubectl` from an `.xlsx` file because clusters belong in spreadsheets, ap
 
 Resources are rows, columns are fields, the tool renders the YAML and applies it. Please don't point this at production.
 
+=> ./random-weird-things-iii/xlskubectl.png Scaling Kubernetes deployments from a Google Sheet with xlskubectl
+
 ## 27. SRE means "Sorry…"
 
 An industry joke (or truth?) that SRE (short for Site Reliability Engineer) stands for "Sorry…".
+
+=> ./random-weird-things-iii/sre-sorry.png SRE, the real meaning
 
 ## 28. Touch Grass, the app
 
 When screens consume too much, this site/app nudges you to go outside.
 
 => https://touchgrass.now/ Touch grass
+
+=> ./random-weird-things-iii/touch-grass.png Touch Grass app website
 
 ## 29. Blogging with the C preprocessor
 
@@ -84,6 +100,8 @@ Use the C preprocessor to assemble a blog. It shouldn't work this well—and yet
 
 Posts are stitched together with `#include` and macros. Hacky, but it works, and I kind of like it.
 
+=> ./random-weird-things-iii/macroblog.png A blog built with C preprocessor macros
+
 ## 30. Accidentally Turing-complete
 
 A delightful catalogue of systems that unintentionally become Turing-complete.
@@ -92,6 +110,10 @@ A delightful catalogue of systems that unintentionally become Turing-complete.
 
 CSS, some regex dialects, card games... Once a thing has conditionals and state, it tends to become a computer whether you wanted it or not.
 
+=> ./random-weird-things-iii/accidentally-turing-complete.png Accidentally Turing-Complete
+
 I hope you had some fun. E-Mail your comments to `paul@nospam.buetow.org` :-)
+
+=> ./2026-06-06-random-weird-things-iv.gmi Next: Random Weird Things - Part Ⅳ
 
 => ../ Back to the main site

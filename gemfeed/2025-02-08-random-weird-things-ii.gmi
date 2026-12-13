@@ -8,6 +8,7 @@ Every so often, I come across random, weird, and unexpected things on the intern
 => ./2025-02-08-random-weird-things-ii.gmi 2025-02-08 Random Weird Things - Part Ⅱ (You are currently reading this)
 => ./2025-08-15-random-weird-things-iii.gmi 2025-08-15 Random Weird Things - Part Ⅲ
 => ./2026-06-06-random-weird-things-iv.gmi 2026-06-06 Random Weird Things - Part Ⅳ
+=> ./2026-12-13-random-weird-things-v.gmi 2026-12-13 Random Weird Things - Part Ⅴ
 
 ```
 /\_/\           /\_/\
@@ -93,6 +94,8 @@ It runs just fine:
 2025/02/07 22:56:14 Example 4:  Bar
 ```
 
+=> ./random-weird-things-ii/go-func-methods.png Methods on a function type, running
+
 ## macOS
 
 For personal computing, I don't use Apple, but I have to use it for work. 
@@ -121,6 +124,8 @@ So "Maß" and "Mass" end up being the same filename on macOS. Check this out:
 
 ```
 
+=> ./random-weird-things-ii/macos-sharp-s.png Maß and Mass are the same file on macOS
+
 ### 15. Colon as file path separator
 
 MacOS can use the colon as a file path separator on its ADFS (file system). A typical ADFS file pathname on a hard disc might be:
@@ -133,6 +138,8 @@ I can't reproduce this on my (work) Mac, though, as it now uses the APFS file sy
 
 => https://social.jvns.ca/@b0rk/113041293527832730
 
+=> ./random-weird-things-ii/colon-path-separator.png Julia Evans' thread about colons in macOS file names
+
 ## 16. Polyglots - programs written in multiple languages
 
 A polyglot is a program that is valid in multiple programming languages without any changes. People write them for fun, exploiting syntax overlaps between the languages.
@@ -140,6 +147,8 @@ A polyglot is a program that is valid in multiple programming languages without 
 Check out my very own polyglot:
 
 => ./2014-03-24-the-fibonacci.pl.c-polyglot.gmi The `fibonatti.pl.c` Polyglot
+
+=> ./random-weird-things-ii/polyglot.png fibonacci.pl.c compiled with GCC and run with Perl
 
 ## 17. Languages, where indices start at 1
 
@@ -165,6 +174,8 @@ print(arr[1]) -- Accessing the first element
 ❯ lua foo.lua
 10
 ```
+
+=> ./random-weird-things-ii/lua-index.png Lua starts counting at 1, and arr[0] is nil
 
 ## 18. Perl Poetry
 
@@ -216,6 +227,8 @@ This is perl, v5.8.8 built for i386-freebsd-64int
 
 => ./2008-06-26-perl-poetry.gmi More Perl Poetry of mine
 
+=> ./random-weird-things-ii/perl-poetry.png The poem still compiles on Perl 5.28, but not on Perl 5.44 anymore
+
 ## 19. CSS3 is turing complete
 
 Turns out CSS3 is Turing complete. You can simulate a Turing machine with nothing but CSS animations and styles, without any JavaScript. Keyframe animations can encode state transitions, which is wild considering CSS is supposed to just make things look pretty.
@@ -240,6 +253,10 @@ My Gemtexter (bash) is only 1329 LOC as of now. So it's tiny.
 
 => ./2021-06-05-gemtexter-one-bash-script-to-rule-it-all.gmi Gemtexter - One Bash script to rule it all
 
+=> ./random-weird-things-ii/biggest-shell-programs.png The Biggest Shell Programs in the World wiki page
+
 I hope you had some fun. E-Mail your comments to `paul@nospam.buetow.org` :-)
+
+=> ./2025-08-15-random-weird-things-iii.gmi Next: Random Weird Things - Part Ⅲ
 
 => ../ Back to the main site

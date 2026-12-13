@@ -33,7 +33,7 @@ Stuff I'm currently up to:
 * Reading "Children of Ruin" in german by Adrian Tchaikovsky
 * Building my own FUSE-powered distributed file system HomelabFS on top of ZFS
 * Reading how to manage your home without losing your mind
-* Watching Rebel Moon directors cut.
+* Since I miss manual coding I am doing some of the coding exercises on neetcode.io now
 
 ## Next
 
@@ -46,6 +46,7 @@ Stuff I'm planning to get to next:
 * Installing a pair of OpenPaper L e-ink photo frames in my home-office corner based on FOSS
 * Reading the book "Site Reliability Engineering" 2nd edition
 * Try out one of those Reolink indoor cameras and use them with FOSS software at home. Maybe have MotionEyeOS run on a Pi or my k3s cluster.
+* Read the book "Managing Priorities" by Harry Max
 
 ## My sites
 
