@@ -58,6 +58,7 @@
 <li>⇢ <a href='#the-dmap-query-builder'>The dmap query builder</a></li>
 <li>⇢ <a href='#read-progress'>Read progress</a></li>
 <li>⇢ <a href='#a-json-control-channel-for-programs-and-agents'>A JSON control channel for programs and agents</a></li>
+<li>⇢ <a href='#letting-an-agent-drive-dtail'>Letting an agent drive DTail</a></li>
 <li>⇢ <a href='#it-s-a-lot-faster'>It&#39;s a lot faster</a></li>
 <li>⇢ <a href='#changes-on-the-server-side'>Changes on the server side</a></li>
 <li>⇢ ⇢ <a href='#shared-reads'>Shared reads</a></li>
@@ -169,7 +170,30 @@ PROGRESS|bar=[####################]|progress%=100.0|progress=4.00GiB/4.00GiB|rat
 % echo &#39;{"id":1,"cmd":"fields"}&#39; | dmap --files app.log --control json 2&gt;&amp;1 &gt;/dev/null
 </pre>
 <br />
-<span>The repository also ships a <span class='inlinecode'>dtail</span> agent skill (in <span class='inlinecode'>docs/skill/</span>), which tells a coding agent how to use the clients: name the servers, bound <span class='inlinecode'>dtail</span> with <span class='inlinecode'>--shutdownAfter</span>, always pass <span class='inlinecode'>--progress</span> and report it every few seconds, and use the control channel instead of guessing field names.</span><br />
+<h2 style='display: inline' id='letting-an-agent-drive-dtail'>Letting an agent drive DTail</h2><br />
+<br />
+<span>The control channel is the plumbing. To make it usable from a coding agent, the repository ships a <span class='inlinecode'>dtail</span> agent skill in <span class='inlinecode'>docs/skill/dtail/</span>. Copy that directory into your agent&#39;s skills directory (for Claude Code that&#39;s <span class='inlinecode'>~/.claude/skills/</span>), and you can ask in plain words:</span><br />
+<br />
+<pre>
+/dtail which services had the most 5xx responses today in /var/log/app/*.log on the servers in servers.txt?
+/dtail grep the gzip archives on web01 to web04 for "timeout talking to db" and tell me when it started
+/dtail what fields are in the STATS lines of /var/run/dserver/log/*.log?
+/dtail set up a dserver on this box that lets the ops group read /var/log/nginx
+</pre>
+<br />
+<span>Most of the skill is a list of rules for the agent:</span><br />
+<br />
+<ul>
+<li>It asks first whether it should run the commands itself, or only tell you what to type. The second way keeps large outputs out of the agent&#39;s context (and your token bill).</li>
+<li>It doesn&#39;t guess which servers you mean. No <span class='inlinecode'>--servers</span> means serverless mode on the local machine, not "all hosts".</li>
+<li>It doesn&#39;t guess table and field names. It opens a <span class='inlinecode'>dmap --control json</span> session, asks for <span class='inlinecode'>fields</span>, then sends <span class='inlinecode'>query</span> requests and reads the results as JSON. A query that&#39;s wrong gets refined in the same session, without reconnecting.</li>
+<li>For long <span class='inlinecode'>dcat</span>, <span class='inlinecode'>dgrep</span> and <span class='inlinecode'>dmap</span> runs it passes <span class='inlinecode'>--progress</span>, runs the command in the background and shows you the progress bar and ETA about every 10 seconds, instead of going quiet for minutes.</li>
+<li>It bounds <span class='inlinecode'>dtail</span> with <span class='inlinecode'>--shutdownAfter</span> and passes <span class='inlinecode'>--no-interactive</span>, so it never leaves a client waiting for a terminal.</li>
+<li>Before it calls a result complete, it checks the exit status and the WARN lines, and it tells you which hosts and paths it queried and what failed. A subset of hosts answering isn&#39;t a fleet-wide answer.</li>
+</ul><br />
+<span>The rest of the skill is reference material: every client flag, the query language, the log formats, <span class='inlinecode'>dserver</span> setup and configuration, scheduled jobs and how to develop DTail itself. The agent only loads the part it needs for the task.</span><br />
+<br />
+<a class='textlink' href='https://github.com/mimecast/dtail/blob/master/docs/skill/dtail/SKILL.md'>The dtail agent skill</a><br />
 <br />
 <h2 style='display: inline' id='it-s-a-lot-faster'>It&#39;s a lot faster</h2><br />
 <br />
