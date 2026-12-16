@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <updated>2026-12-16T12:29:46+02:00</updated>
+    <updated>2026-12-16T12:45:32+02:00</updated>
     <title>foo.zone feed</title>
     <subtitle>To be in the .zone!</subtitle>
     <link href="https://foo.zone/gemfeed/atom.xml" rel="self" />
@@ -81,7 +81,7 @@
 <br />
 <span><span class='inlinecode'>:reload</span> changes the workload with the same flags you&#39;d give on the command line (<span class='inlinecode'>--files</span>, <span class='inlinecode'>--grep</span>, <span class='inlinecode'>--before</span>, <span class='inlinecode'>--after</span>, <span class='inlinecode'>--max</span> and so on). <span class='inlinecode'>:query</span> turns the running tail into a MapReduce query over the lines arriving from then on, and <span class='inlinecode'>:tail</span> goes back to following lines. <span class='inlinecode'>:show</span> prints what the session is currently doing, and <span class='inlinecode'>:quit</span> ends it. If a command is rejected (say, a query that doesn&#39;t parse), the running workload just carries on unchanged.</span><br />
 <br />
-<a href='./the-release-of-dtail-5-0-0/dtail-interactive.gif'><img alt='Interactive dtail: reload, query and tail' title='Interactive dtail: reload, query and tail' src='./the-release-of-dtail-5-0-0/dtail-interactive.gif' /></a><br />
+<a href='./the-release-of-dtail-5-0-0/dtail-interactive.gif'><img alt='Interactive dtail: reload, query, tail and show' title='Interactive dtail: reload, query, tail and show' src='./the-release-of-dtail-5-0-0/dtail-interactive.gif' /></a><br />
 <br />
 <span>Some details I like:</span><br />
 <br />
@@ -133,7 +133,7 @@ PROGRESS|bar=[####################]|progress%=100.0|progress=4.00GiB/4.00GiB|rat
 <br />
 <a href='./the-release-of-dtail-5-0-0/dgrep.gif'><img alt='dgrep with context lines, and --progress over gzip archives' title='dgrep with context lines, and --progress over gzip archives' src='./the-release-of-dtail-5-0-0/dgrep.gif' /></a><br />
 <br />
-<span>The same with <span class='inlinecode'>dmap</span> over about 540 MB of gzip archives per server, after a normal query and one that writes a CSV outfile:</span><br />
+<span>Here&#39;s <span class='inlinecode'>dmap</span>: first a normal query, then one that writes a CSV outfile, and then a query with <span class='inlinecode'>--progress</span> over about 330 MiB of gzip archives spread across six servers:</span><br />
 <br />
 <a href='./the-release-of-dtail-5-0-0/dmap.gif'><img alt='dmap with an outfile and with --progress' title='dmap with an outfile and with --progress' src='./the-release-of-dtail-5-0-0/dmap.gif' /></a><br />
 <br />
