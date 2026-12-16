@@ -23,7 +23,7 @@
 <br />
 <span class='quote'>Published at 2025-01-30T09:22:06+02:00</span><br />
 <br />
-<span>This is the third blog post about my f3s series for my self-hosting demands in my home lab. f3s? The "f" stands for FreeBSD, and the "3s" stands for k3s, the Kubernetes distribution we will use on FreeBSD-based physical machines.</span><br />
+<span>Part 3 of my f3s series for my self-hosting demands in my home lab. f3s? The "f" stands for FreeBSD, and the "3s" stands for k3s, the Kubernetes distribution we&#39;ll use on FreeBSD-based physical machines.</span><br />
 <br />
 <a class='textlink' href='./2024-11-17-f3s-kubernetes-with-freebsd-part-1.html'>2024-11-17 f3s: Kubernetes with FreeBSD - Part 1: Setting the stage</a><br />
 <a class='textlink' href='./2024-12-03-f3s-kubernetes-with-freebsd-part-2.html'>2024-12-03 f3s: Kubernetes with FreeBSD - Part 2: Hardware and base installation</a><br />
@@ -62,13 +62,13 @@
 </ul><br />
 <h2 style='display: inline' id='introduction'>Introduction</h2><br />
 <br />
-<span>In this blog post, we are setting up the UPS for the cluster. A UPS (Uninterruptible Power Supply) is a backup battery that kicks in when the electricity cuts out, which happens quite often in my area. It gives the nodes enough time to shut down gracefully instead of losing or corrupting data. That matters, as I will also store some of my data on the f3s nodes.</span><br />
+<span>Here, we&#39;re setting up the UPS for the cluster. A UPS (Uninterruptible Power Supply) is a backup battery that kicks in when the electricity cuts out, which happens quite often in my area. It gives the nodes enough time to shut down gracefully instead of losing or corrupting data. That matters, as I will also store some of my data on the f3s nodes.</span><br />
 <br />
 <h2 style='display: inline' id='changes-since-last-time'>Changes since last time</h2><br />
 <br />
 <h3 style='display: inline' id='freebsd-upgrade-from-141-to-142'>FreeBSD upgrade from 14.1 to 14.2</h3><br />
 <br />
-<span>There has been a new release since the last blog post in this series. The upgrade from 14.1 was as easy as:</span><br />
+<span>There has been a new release since the last post. The upgrade from 14.1 was as easy as:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -112,9 +112,9 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <a href='./f3s-kubernetes-with-freebsd-part-3/f3s-changes.jpg'><img alt='New hardware placement arrangement' title='New hardware placement arrangement' src='./f3s-kubernetes-with-freebsd-part-3/f3s-changes.jpg' /></a><br />
 <br />
-<span>I got rid of the mini-switch I mentioned in the previous blog post. I have the TP-Link EAP615-Wall mounted on the wall nearby, which is my OpenWrt-powered Wi-Fi hotspot. It also has 3 Ethernet ports, to which I connected the Beelink nodes. That&#39;s the device you see at the very top.</span><br />
+<span>I got rid of the mini-switch I mentioned before. I have the TP-Link EAP615-Wall mounted on the wall nearby, which is my OpenWrt-powered Wi-Fi hotspot. It also has 3 Ethernet ports, to which I connected the Beelink nodes. That&#39;s the device you see at the very top.</span><br />
 <br />
-<span>The Ethernet cables go downward through the cable boxes to the Beelink nodes. In addition to the Beelink f3s nodes, I connected the TP-Link to the UPS as well (not discussed further in this blog post, but the positive side effect is that my Wi-Fi will still work during a power loss for some time—and during a power cut, the Beelink nodes will still be able to communicate with each other).</span><br />
+<span>The Ethernet cables go downward through the cable boxes to the Beelink nodes. In addition to the Beelink f3s nodes, I connected the TP-Link to the UPS as well (won&#39;t go into that here, but the positive side effect is that my Wi-Fi will still work during a power loss for some time—and during a power cut, the Beelink nodes will still be able to communicate with each other).</span><br />
 <br />
 <span>On the very left (the black box) is the UPS, with four power outlets. Three go to the Beelink nodes, and one goes to the TP-Link. A USB output is also connected to the first Beelink node, <span class='inlinecode'>f0</span>. </span><br />
 <br />
@@ -272,7 +272,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>Of course, this won&#39;t work when <span class='inlinecode'>f0</span> is down. In this case, no operational node would be connected to the UPS via USB; therefore, the current power status would not be known. But I consider this a rare circumstance. Also, if <span class='inlinecode'>f0</span> crashes, the sudden power outages on the two other nodes would occur at different times, making real data loss (the main concern here) less likely.</span><br />
 <br />
-<span>And if <span class='inlinecode'>f0</span> is down and <span class='inlinecode'>f1</span> and <span class='inlinecode'>f2</span> receive new data and crash midway, it&#39;s likely that a client (e.g., an Android app or another laptop) still has the data stored on it, making data recoverable and data loss overall nearly impossible. I&#39;d receive an alert if any of the nodes go down (more on monitoring later in this blog series).</span><br />
+<span>And if <span class='inlinecode'>f0</span> is down and <span class='inlinecode'>f1</span> and <span class='inlinecode'>f2</span> receive new data and crash midway, it&#39;s likely that a client (e.g., an Android app or another laptop) still has the data stored on it, making data recoverable and data loss overall nearly impossible. I&#39;d receive an alert if any of the nodes go down (more on monitoring later).</span><br />
 <br />
 <h3 style='display: inline' id='installation-on-partners'>Installation on partners</h3><br />
 <br />

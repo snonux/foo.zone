@@ -85,7 +85,7 @@
 <li>14B models: Can run with 16-24GB GPU memory (VRAM), suitable for consumer-grade hardware (or use a quantised larger model)</li>
 <li>7B-13B models: Run on pretty much any consumer GPU, but they are noticeably dumber and hallucinate more.</li>
 </ul><br />
-<span>The model I&#39;ll be mainly using in this blog post (<span class='inlinecode'>qwen2.5-coder:14b-instruct</span>) is particularly interesting as:</span><br />
+<span>The model I&#39;ll mainly use here (<span class='inlinecode'>qwen2.5-coder:14b-instruct</span>) is particularly interesting as:</span><br />
 <br />
 <ul>
 <li><span class='inlinecode'>instruct</span>: Indicates this is the instruction-tuned variant, optimised for diverse tasks including coding</li>
@@ -162,7 +162,7 @@ http://www.gnu.org/software/src-highlite -->
 <span style="color: #292c29">   sys time   </span><span style="color: #6b5138">19.68</span><span style="color: #292c29"> millis    </span><span style="color: #6b5138">1.02</span><span style="color: #292c29"> millis   </span><span style="color: #6b5138">18.66</span><span style="color: #292c29"> millis</span>
 </pre>
 <br />
-<span class='quote'>Note, after having written this blog post, I tried the same with the newer model <span class='inlinecode'>qwen3-coder:30b-a3b-q4_K_M</span> (which "just" came out, and it&#39;s a quantised 30B model), and it was much faster:</span><br />
+<span class='quote'>Note, after writing this, I tried the same with the newer model <span class='inlinecode'>qwen3-coder:30b-a3b-q4_K_M</span> (which "just" came out, and it&#39;s a quantised 30B model), and it was much faster:</span><br />
 <br />
 <pre>
 Executed in    1.83 secs      fish           external
@@ -355,7 +355,7 @@ formatter = { command = "goimports" }
 language-servers = [ "gopls", "golangci-lint-lsp", "lsp-ai", "gpt" ]
 </pre>
 <br />
-<span>Note that there is also a <span class='inlinecode'>gpt</span> language server configured, which is for GitHub Copilot, but it is out of scope of this blog post. Let&#39;s also configure <span class='inlinecode'>lsp-ai</span> settings in the same file:</span><br />
+<span>Note that there is also a <span class='inlinecode'>gpt</span> language server configured, which is for GitHub Copilot, but that&#39;s out of scope here. Let&#39;s also configure <span class='inlinecode'>lsp-ai</span> settings in the same file:</span><br />
 <br />
 <pre>
 [language-server.lsp-ai]
@@ -464,9 +464,9 @@ content = "{CODE}"
 <br />
 <span>Will there ever be a time we can run larger models (60B, 100B, ...and larger) on consumer hardware, or even on our phones? We are not quite there yet, but I am optimistic that we will see improvements in the next few years. Hardware gets cheaper, models get more efficient. We&#39;ll see. </span><br />
 <br />
-<span>For now, even the models listed in this blog post are very promising already, and they run on consumer-grade hardware (at least in the realm of the initial tests I&#39;ve performed... the ones in this blog post are overly simplistic, though! But they were good for getting started with Ollama and initial demonstration)! I&#39;ll keep playing with Ollama and other local LLMs. I may cancel my Copilot subscription, which I currently use only for in-editor auto-completion, at some point.</span><br />
+<span>For now, even the models listed here are very promising already, and they run on consumer-grade hardware (at least in the realm of the initial tests I&#39;ve performed... the ones here are overly simplistic, though! But they were good for getting started with Ollama and initial demonstration)! I&#39;ll keep playing with Ollama and other local LLMs. I may cancel my Copilot subscription, which I currently use only for in-editor auto-completion, at some point.</span><br />
 <br />
-<span>However, truth be told, I don&#39;t think the setup described in this blog post currently matches the performance of commercial models like Claude Code (Sonnet 4, Opus 4), Gemini 2.5 Pro, the OpenAI models and others. Maybe we could get close if we had the high-end hardware needed to run the largest Qwen Coder model available. But, as mentioned already, that is out of reach for occasional coders like me. Furthermore, I want to continue coding manually to some degree, as otherwise I will start to forget how to write for-loops, which would be awkward... However, do we always need the best model when AI can help generate boilerplate or repetitive tasks even with smaller models?</span><br />
+<span>Truth be told, I don&#39;t think the setup described here currently matches the performance of commercial models like Claude Code (Sonnet 4, Opus 4), Gemini 2.5 Pro, the OpenAI models and others. Maybe we could get close if we had the high-end hardware needed to run the largest Qwen Coder model available. But, as mentioned already, that is out of reach for occasional coders like me. Furthermore, I want to continue coding manually to some degree, as otherwise I will start to forget how to write for-loops, which would be awkward... However, do we always need the best model when AI can help generate boilerplate or repetitive tasks even with smaller models?</span><br />
 <br />
 <span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
 <br />
