@@ -4,7 +4,7 @@
 
 > Update (2026-11-14): Since this post was written, I have migrated all of my configuration management from Rex/Rexify to Gonf, my own configuration management system. The Rex command below is historical.
 
-This is the sixth blog post about the f3s series for self-hosting demands in a home lab. f3s? The "f" stands for FreeBSD, and the "3s" stands for k3s, the Kubernetes distribution used on FreeBSD-based physical machines.
+Part 6 of my f3s series for self-hosting demands in a home lab. f3s? The "f" stands for FreeBSD, and the "3s" stands for k3s, the Kubernetes distribution used on FreeBSD-based physical machines.
 
 => ./2024-11-17-f3s-kubernetes-with-freebsd-part-1.gmi 2024-11-17 f3s: Kubernetes with FreeBSD - Part 1: Setting the stage
 => ./2024-12-03-f3s-kubernetes-with-freebsd-part-2.gmi 2024-12-03 f3s: Kubernetes with FreeBSD - Part 2: Hardware and base installation
@@ -84,7 +84,7 @@ In the previous posts, we set up a WireGuard mesh network. In the future, we wil
 * Pod mobility: If a pod moves to another node, it loses access to its data
 * No redundancy: Hardware failure means data loss
 
-In this post, I set up the storage using:
+Here, I set up the storage using:
 
 * CARP: For high availability with automatic IP failover
 * NFS over stunnel: For secure, encrypted network storage
@@ -93,7 +93,7 @@ In this post, I set up the storage using:
 
 The result: encrypted, replicated storage that all pods can share and that survives a node failure.
 
-Other than what was mentioned in the first post of this blog series, we aren't using HAST, but `zrepl` for data replication. Read more about it later in this blog post.
+As mentioned in the first post, we aren't using HAST, but `zrepl` for data replication. Read more about it later.
 
 ## Additional storage capacity
 
@@ -225,7 +225,7 @@ All future data sets within `zdata/enc` will inherit the same encryption key.
 
 ### Migrating Bhyve VMs to an encrypted `bhyve` ZFS volume
 
-We set up Bhyve VMs in a previous blog post. Their ZFS data sets rely on `zroot`, which is the default ZFS pool on the internal 512GB NVME drive. They aren't encrypted yet, so we encrypt the VM data sets as well now. To do so, we first shut down the VMs on all three nodes:
+We set up Bhyve VMs before. Their ZFS data sets rely on `zroot`, which is the default ZFS pool on the internal 512GB NVME drive. They aren't encrypted yet, so we encrypt the VM data sets as well now. To do so, we first shut down the VMs on all three nodes:
 
 ```sh
 paul@f0:/keys % doas vm stop rocky
