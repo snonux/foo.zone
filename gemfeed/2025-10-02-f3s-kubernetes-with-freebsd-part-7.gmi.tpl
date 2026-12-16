@@ -2,7 +2,7 @@
 
 > Published at 2025-10-02T11:27:19+03:00, last updated Tue 30 Dec 10:11:58 EET 2025
 
-This is the seventh blog post about the f3s series for my self-hosting demands in a home lab. f3s? The "f" stands for FreeBSD, and the "3s" stands for k3s, the Kubernetes distribution I use on FreeBSD-based physical machines.
+Part 7 of my f3s series for my self-hosting demands in a home lab. f3s? The "f" stands for FreeBSD, and the "3s" stands for k3s, the Kubernetes distribution I use on FreeBSD-based physical machines.
 
 << template::inline::index f3s-kubernetes-with-freebsd-part
 
@@ -12,7 +12,7 @@ This is the seventh blog post about the f3s series for my self-hosting demands i
 
 ## Introduction
 
-In this blog post, I am finally going to install k3s (the Kubernetes distribution I use) to the whole setup and deploy the first workloads (helm charts, and a private registry) to it.
+Here, I'm finally installing k3s (the Kubernetes distribution I use) to the whole setup and deploying the first workloads (helm charts, and a private registry) to it.
 
 => https://k3s.io
 

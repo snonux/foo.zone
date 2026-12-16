@@ -2,7 +2,7 @@
 
 > Published at 2024-09-07T16:27:58+03:00
 
-Welcome to Part 4 of my Site Reliability Engineering (SRE) series. I'm currently working as a Site Reliability Engineer, and I’m here to share what SRE is all about in this blog series.
+Part 4 of my SRE series. I'm currently working as an SRE, and this time I want to talk about onboarding new engineers for on-call rotations.
 
 << template::inline::index site-reliability-engineering-part
 

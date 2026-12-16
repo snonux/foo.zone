@@ -2,7 +2,7 @@
 
 > Published at 2024-01-09T18:35:48+02:00
 
-Welcome to Part 3 of my Site Reliability Engineering (SRE) series. I'm currently working as a Site Reliability Engineer, and I’m here to share what SRE is all about in this blog series.
+Part 3 of my SRE series. I'm currently working as an SRE, and I want to share what I've seen regarding on-call culture.
 
 << template::inline::index site-reliability-engineering-part
 
