@@ -218,6 +218,7 @@ For the record: the 2008 VS-Sim was 61 source files and roughly 15,710 lines of 
 
 Other related posts are:
 
+[2026-12-17 The release of DTail 5.0.0](./2026-12-17-the-release-of-dtail-5-0-0.md)  
 [2026-03-01 Loadbars 0.13.0 released](./2026-03-01-loadbars-0.13.0-released.md)  
 [2022-12-24 (Re)learning Java - My takeaways](./2022-12-24-ultrarelearning-java-my-takeaways.md)  
 [2022-03-06 The release of DTail 4.0.0](./2022-03-06-the-release-of-dtail-4.0.0.md)  

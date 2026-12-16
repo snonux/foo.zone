@@ -120,6 +120,7 @@ E-Mail your comments to `paul@nospam.buetow.org` :-)
 
 Other related posts are:
 
+[2026-12-17 The release of DTail 5.0.0](./2026-12-17-the-release-of-dtail-5-0-0.md)  
 [2023-09-25 DTail usage examples](./2023-09-25-dtail-usage-examples.md)  
 [2022-10-30 Installing DTail on OpenBSD](./2022-10-30-installing-dtail-on-openbsd.md)  
 [2022-03-06 The release of DTail 4.0.0](./2022-03-06-the-release-of-dtail-4.0.0.md)  

@@ -2,6 +2,7 @@
 
 ## To be in the .zone!
 
+[2026-12-17 - The release of DTail 5.0.0](./2026-12-17-the-release-of-dtail-5-0-0.md)  
 [2026-12-13 - Random Weird Things - Part Ⅴ](./2026-12-13-random-weird-things-v.md)  
 [2026-12-02 - I/O Riot NG 1.3.1: beyond file I/O](./2026-12-02-ior-ng-1.3.1-beyond-file-io.md)  
 [2026-11-01 - f3s: Kubernetes with FreeBSD - Part 11: Remote control with f3sctl and RESTForge](./2026-11-01-f3s-kubernetes-with-freebsd-part-11.md)  
