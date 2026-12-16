@@ -36,6 +36,7 @@ You can find the code and the release here:
 * ⇢ ⇢ The dmap query builder
 * ⇢ ⇢ Read progress
 * ⇢ ⇢ A JSON control channel for programs and agents
+* ⇢ ⇢ Letting an agent drive DTail
 * ⇢ ⇢ It's a lot faster
 * ⇢ ⇢ Changes on the server side
 * ⇢ ⇢ ⇢ Shared reads
@@ -146,7 +147,29 @@ There are also `list` (remote paths), `complete` (what Tab would do), `reload`, 
 % echo '{"id":1,"cmd":"fields"}' | dmap --files app.log --control json 2>&1 >/dev/null
 ```
 
-The repository also ships a `dtail` agent skill (in `docs/skill/`), which tells a coding agent how to use the clients: name the servers, bound `dtail` with `--shutdownAfter`, always pass `--progress` and report it every few seconds, and use the control channel instead of guessing field names.
+## Letting an agent drive DTail
+
+The control channel is the plumbing. To make it usable from a coding agent, the repository ships a `dtail` agent skill in `docs/skill/dtail/`. Copy that directory into your agent's skills directory (for Claude Code that's `~/.claude/skills/`), and you can ask in plain words:
+
+```
+/dtail which services had the most 5xx responses today in /var/log/app/*.log on the servers in servers.txt?
+/dtail grep the gzip archives on web01 to web04 for "timeout talking to db" and tell me when it started
+/dtail what fields are in the STATS lines of /var/run/dserver/log/*.log?
+/dtail set up a dserver on this box that lets the ops group read /var/log/nginx
+```
+
+Most of the skill is a list of rules for the agent:
+
+* It asks first whether it should run the commands itself, or only tell you what to type. The second way keeps large outputs out of the agent's context (and your token bill).
+* It doesn't guess which servers you mean. No `--servers` means serverless mode on the local machine, not "all hosts".
+* It doesn't guess table and field names. It opens a `dmap --control json` session, asks for `fields`, then sends `query` requests and reads the results as JSON. A query that's wrong gets refined in the same session, without reconnecting.
+* For long `dcat`, `dgrep` and `dmap` runs it passes `--progress`, runs the command in the background and shows you the progress bar and ETA about every 10 seconds, instead of going quiet for minutes.
+* It bounds `dtail` with `--shutdownAfter` and passes `--no-interactive`, so it never leaves a client waiting for a terminal.
+* Before it calls a result complete, it checks the exit status and the WARN lines, and it tells you which hosts and paths it queried and what failed. A subset of hosts answering isn't a fleet-wide answer.
+
+The rest of the skill is reference material: every client flag, the query language, the log formats, `dserver` setup and configuration, scheduled jobs and how to develop DTail itself. The agent only loads the part it needs for the task.
+
+=> https://github.com/mimecast/dtail/blob/master/docs/skill/dtail/SKILL.md The dtail agent skill
 
 ## It's a lot faster
 
