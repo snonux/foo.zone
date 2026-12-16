@@ -43,7 +43,7 @@ This is my favourite new feature. Until now, when I wanted to change the filter 
 
 `:reload` changes the workload with the same flags you'd give on the command line (`--files`, `--grep`, `--before`, `--after`, `--max` and so on). `:query` turns the running tail into a MapReduce query over the lines arriving from then on, and `:tail` goes back to following lines. `:show` prints what the session is currently doing, and `:quit` ends it. If a command is rejected (say, a query that doesn't parse), the running workload just carries on unchanged.
 
-=> ./the-release-of-dtail-5-0-0/dtail-interactive.gif Interactive dtail: reload, query and tail
+=> ./the-release-of-dtail-5-0-0/dtail-interactive.gif Interactive dtail: reload, query, tail and show
 
 Some details I like:
 
@@ -94,7 +94,7 @@ Because the progress goes to stderr, stdout still only has the data. So you can 
 
 => ./the-release-of-dtail-5-0-0/dgrep.gif dgrep with context lines, and --progress over gzip archives
 
-The same with `dmap` over about 540 MB of gzip archives per server, after a normal query and one that writes a CSV outfile:
+Here's `dmap`: first a normal query, then one that writes a CSV outfile, and then a query with `--progress` over about 330 MiB of gzip archives spread across six servers:
 
 => ./the-release-of-dtail-5-0-0/dmap.gif dmap with an outfile and with --progress
 
