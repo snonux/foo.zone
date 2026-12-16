@@ -2,7 +2,7 @@
 
 > Published at 2025-01-30T09:22:06+02:00
 
-This is the third blog post about my f3s series for my self-hosting demands in my home lab. f3s? The "f" stands for FreeBSD, and the "3s" stands for k3s, the Kubernetes distribution we will use on FreeBSD-based physical machines.
+Part 3 of my f3s series for my self-hosting demands in my home lab. f3s? The "f" stands for FreeBSD, and the "3s" stands for k3s, the Kubernetes distribution we'll use on FreeBSD-based physical machines.
 
 [2024-11-17 f3s: Kubernetes with FreeBSD - Part 1: Setting the stage](./2024-11-17-f3s-kubernetes-with-freebsd-part-1.md)  
 [2024-12-03 f3s: Kubernetes with FreeBSD - Part 2: Hardware and base installation](./2024-12-03-f3s-kubernetes-with-freebsd-part-2.md)  
@@ -40,13 +40,13 @@ This is the third blog post about my f3s series for my self-hosting demands in m
 
 ## Introduction
 
-In this blog post, we are setting up the UPS for the cluster. A UPS (Uninterruptible Power Supply) is a backup battery that kicks in when the electricity cuts out, which happens quite often in my area. It gives the nodes enough time to shut down gracefully instead of losing or corrupting data. That matters, as I will also store some of my data on the f3s nodes.
+Here, we're setting up the UPS for the cluster. A UPS (Uninterruptible Power Supply) is a backup battery that kicks in when the electricity cuts out, which happens quite often in my area. It gives the nodes enough time to shut down gracefully instead of losing or corrupting data. That matters, as I will also store some of my data on the f3s nodes.
 
 ## Changes since last time
 
 ### FreeBSD upgrade from 14.1 to 14.2
 
-There has been a new release since the last blog post in this series. The upgrade from 14.1 was as easy as:
+There has been a new release since the last post. The upgrade from 14.1 was as easy as:
 
 ```sh
 paul@f0: ~ % doas freebsd-update fetch
@@ -81,9 +81,9 @@ I've put all the infrastructure behind my TV, as plenty of space is available. T
 
 [![New hardware placement arrangement](./f3s-kubernetes-with-freebsd-part-3/f3s-changes.jpg "New hardware placement arrangement")](./f3s-kubernetes-with-freebsd-part-3/f3s-changes.jpg)  
 
-I got rid of the mini-switch I mentioned in the previous blog post. I have the TP-Link EAP615-Wall mounted on the wall nearby, which is my OpenWrt-powered Wi-Fi hotspot. It also has 3 Ethernet ports, to which I connected the Beelink nodes. That's the device you see at the very top.
+I got rid of the mini-switch I mentioned before. I have the TP-Link EAP615-Wall mounted on the wall nearby, which is my OpenWrt-powered Wi-Fi hotspot. It also has 3 Ethernet ports, to which I connected the Beelink nodes. That's the device you see at the very top.
 
-The Ethernet cables go downward through the cable boxes to the Beelink nodes. In addition to the Beelink f3s nodes, I connected the TP-Link to the UPS as well (not discussed further in this blog post, but the positive side effect is that my Wi-Fi will still work during a power loss for some time—and during a power cut, the Beelink nodes will still be able to communicate with each other).
+The Ethernet cables go downward through the cable boxes to the Beelink nodes. In addition to the Beelink f3s nodes, I connected the TP-Link to the UPS as well (won't go into that here, but the positive side effect is that my Wi-Fi will still work during a power loss for some time—and during a power cut, the Beelink nodes will still be able to communicate with each other).
 
 On the very left (the black box) is the UPS, with four power outlets. Three go to the Beelink nodes, and one goes to the TP-Link. A USB output is also connected to the first Beelink node, `f0`. 
 
@@ -225,7 +225,7 @@ So far, so good. Host `f0` would shut down itself when short on power. But what 
 
 Of course, this won't work when `f0` is down. In this case, no operational node would be connected to the UPS via USB; therefore, the current power status would not be known. But I consider this a rare circumstance. Also, if `f0` crashes, the sudden power outages on the two other nodes would occur at different times, making real data loss (the main concern here) less likely.
 
-And if `f0` is down and `f1` and `f2` receive new data and crash midway, it's likely that a client (e.g., an Android app or another laptop) still has the data stored on it, making data recoverable and data loss overall nearly impossible. I'd receive an alert if any of the nodes go down (more on monitoring later in this blog series).
+And if `f0` is down and `f1` and `f2` receive new data and crash midway, it's likely that a client (e.g., an Android app or another laptop) still has the data stored on it, making data recoverable and data loss overall nearly impossible. I'd receive an alert if any of the nodes go down (more on monitoring later).
 
 ### Installation on partners
 

@@ -61,7 +61,7 @@ Roughly, this is how model size maps to hardware:
 * 14B models: Can run with 16-24GB GPU memory (VRAM), suitable for consumer-grade hardware (or use a quantised larger model)
 * 7B-13B models: Run on pretty much any consumer GPU, but they are noticeably dumber and hallucinate more.
 
-The model I'll be mainly using in this blog post (`qwen2.5-coder:14b-instruct`) is particularly interesting as:
+The model I'll mainly use here (`qwen2.5-coder:14b-instruct`) is particularly interesting as:
 
 * `instruct`: Indicates this is the instruction-tuned variant, optimised for diverse tasks including coding
 * `coder`: Tells me that this model was trained on a mix of code and text
@@ -128,7 +128,7 @@ Executed in    4.90 secs      fish           external
    sys time   19.68 millis    1.02 millis   18.66 millis
 ```
 
-> Note, after having written this blog post, I tried the same with the newer model `qwen3-coder:30b-a3b-q4_K_M` (which "just" came out, and it's a quantised 30B model), and it was much faster:
+> Note, after writing this, I tried the same with the newer model `qwen3-coder:30b-a3b-q4_K_M` (which "just" came out, and it's a quantised 30B model), and it was much faster:
 
 ```
 Executed in    1.83 secs      fish           external
@@ -303,7 +303,7 @@ formatter = { command = "goimports" }
 language-servers = [ "gopls", "golangci-lint-lsp", "lsp-ai", "gpt" ]
 ```
 
-Note that there is also a `gpt` language server configured, which is for GitHub Copilot, but it is out of scope of this blog post. Let's also configure `lsp-ai` settings in the same file:
+Note that there is also a `gpt` language server configured, which is for GitHub Copilot, but that's out of scope here. Let's also configure `lsp-ai` settings in the same file:
 
 ```
 [language-server.lsp-ai]
@@ -412,9 +412,9 @@ I found GitHub Copilot to be still faster than `qwen2.5-coder:14b`, but the loca
 
 Will there ever be a time we can run larger models (60B, 100B, ...and larger) on consumer hardware, or even on our phones? We are not quite there yet, but I am optimistic that we will see improvements in the next few years. Hardware gets cheaper, models get more efficient. We'll see. 
 
-For now, even the models listed in this blog post are very promising already, and they run on consumer-grade hardware (at least in the realm of the initial tests I've performed... the ones in this blog post are overly simplistic, though! But they were good for getting started with Ollama and initial demonstration)! I'll keep playing with Ollama and other local LLMs. I may cancel my Copilot subscription, which I currently use only for in-editor auto-completion, at some point.
+For now, even the models listed here are very promising already, and they run on consumer-grade hardware (at least in the realm of the initial tests I've performed... the ones here are overly simplistic, though! But they were good for getting started with Ollama and initial demonstration)! I'll keep playing with Ollama and other local LLMs. I may cancel my Copilot subscription, which I currently use only for in-editor auto-completion, at some point.
 
-However, truth be told, I don't think the setup described in this blog post currently matches the performance of commercial models like Claude Code (Sonnet 4, Opus 4), Gemini 2.5 Pro, the OpenAI models and others. Maybe we could get close if we had the high-end hardware needed to run the largest Qwen Coder model available. But, as mentioned already, that is out of reach for occasional coders like me. Furthermore, I want to continue coding manually to some degree, as otherwise I will start to forget how to write for-loops, which would be awkward... However, do we always need the best model when AI can help generate boilerplate or repetitive tasks even with smaller models?
+Truth be told, I don't think the setup described here currently matches the performance of commercial models like Claude Code (Sonnet 4, Opus 4), Gemini 2.5 Pro, the OpenAI models and others. Maybe we could get close if we had the high-end hardware needed to run the largest Qwen Coder model available. But, as mentioned already, that is out of reach for occasional coders like me. Furthermore, I want to continue coding manually to some degree, as otherwise I will start to forget how to write for-loops, which would be awkward... However, do we always need the best model when AI can help generate boilerplate or repetitive tasks even with smaller models?
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
 

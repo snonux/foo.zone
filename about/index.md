@@ -34,6 +34,7 @@ Stuff I'm currently up to:
 * Building my own FUSE-powered distributed file system HomelabFS on top of ZFS
 * Reading how to manage your home without losing your mind
 * Since I miss manual coding I am doing some of the coding exercises on neetcode.io now
+* Reading "The Daily Dad" Januray chapters
 
 ## Next
 
@@ -52,7 +53,7 @@ Stuff I'm planning to get to next:
 
 [My blog here at foo.zone](../)  
 [irregular.ninja - My street photography site (warn: multiple MBs, it's photos after all)](https://irregular.ninja)  
-[snonux.foo - My microblog (may be sometimes offline since it runs on my home LAN on Raspberry Pi's)](https://snonux.foo)  
+[snonux.foo - My microblog (may be sometimes offline since it runs on my home LAN on Raspberry Pis)](https://snonux.foo)  
 [Gunrunners - My Shoot-Em-Up game mainly created with Opus 5.5](https://gunrunners.snonux.foo)  
 
 ## Show me the code
