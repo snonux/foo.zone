@@ -27,7 +27,6 @@ Stuff I'm currently up to:
 
 * Listening to the Audiobook "The Courage to be Happy"
 * Reading the eBook "Designing Data Intensive Applications 2nd Edition"
-* Working on next DTail release
 * Refurbishment of our old Family house in nothern Bulgaria
 * Learning Bulgarian for the bulgarian citizenship
 * Reading "Children of Ruin" in german by Adrian Tchaikovsky
