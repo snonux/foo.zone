@@ -97,7 +97,7 @@ http://www.gnu.org/software/src-highlite -->
 27041
 </pre>
 <br />
-<span>Worth knowing when you port a script from one shell to the other. And if you want proper randomness in Bash ≥5.1, use <span class='inlinecode'>$SRANDOM</span>. It&#39;s 32-bit and comes from the system&#39;s random source, not from a seeded generator:</span><br />
+<span>Keep that in mind when you port a script from one shell to the other. And if you want proper randomness in Bash ≥5.1, use <span class='inlinecode'>$SRANDOM</span>. It&#39;s 32-bit and comes from the system&#39;s random source, not from a seeded generator:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -109,7 +109,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <h2 style='display: inline' id='collapsing-functions'>Collapsing functions</h2><br />
 <br />
-<span>A function can redefine itself when it runs. The Bash Hackers Wiki calls that a "collapsing function". It&#39;s useful when a decision only has to be made once, e.g. whether to be verbose or not:</span><br />
+<span>A function can redefine itself when it runs. The Bash Hackers Wiki calls that a "collapsing function". Use it when a decision only has to be made once, e.g. whether to be verbose or not:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -148,7 +148,7 @@ chatter ()
 }
 </pre>
 <br />
-<span>This is handy for lazy initialisation too, e.g. a function that loads an expensive config only on its first call.</span><br />
+<span>The same trick works for lazy initialisation, e.g. a function that loads an expensive config only on its first call.</span><br />
 <br />
 <a class='textlink' href='https://flokoe.github.io/bash-hackers-wiki/howto/collapsing_functions/'>Collapsing functions (Bash Hackers Wiki)</a><br />
 <br />
@@ -228,7 +228,7 @@ quoted: no match
 <br />
 <h2 style='display: inline' id='cleaning-up-on-exit-with-trap'>Cleaning up on exit with <span class='inlinecode'>trap</span></h2><br />
 <br />
-<span>I used <span class='inlinecode'>trap</span> already for the <span class='inlinecode'>mkdir</span> lock in part 4, but it deserves its own section. A trap on <span class='inlinecode'>EXIT</span> runs whenever the script ends: normal end, <span class='inlinecode'>exit</span>, or an error with <span class='inlinecode'>set -e</span>:</span><br />
+<span>I used <span class='inlinecode'>trap</span> already for the <span class='inlinecode'>mkdir</span> lock in part 4, but it deserves its own section. A trap on <span class='inlinecode'>EXIT</span> runs whenever the script ends: normal end, <span class='inlinecode'>exit</span>, an error with <span class='inlinecode'>set -e</span>, and in Bash also when you press Ctrl-C or <span class='inlinecode'>kill</span> the script. Only <span class='inlinecode'>kill -9</span> gets around it:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -265,7 +265,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <h2 style='display: inline' id='sending-all-output-to-a-log-file-with-exec'>Sending all output to a log file with <span class='inlinecode'>exec</span></h2><br />
 <br />
-<span><span class='inlinecode'>exec</span> without a command doesn&#39;t replace the shell, it only applies the redirections to the shell itself. Combined with <span class='inlinecode'>tee</span> and process substitution (also from part 4), all further output of the script goes to the terminal and to a log file:</span><br />
+<span><span class='inlinecode'>exec</span> without a command doesn&#39;t replace the shell, it only applies the redirections to the shell itself. Combined with <span class='inlinecode'>tee</span> and process substitution (see parts 1 and 4), all further output of the script goes to the terminal and to a log file:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -278,9 +278,9 @@ http://www.gnu.org/software/src-highlite -->
 <span style="color: #292c29">echo </span><span style="color: #6b5138">'to stderr'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">2</span>
 </pre>
 <br />
-<span>Both lines show up on the terminal and in <span class='inlinecode'>myscript.log</span>. Use <span class='inlinecode'>tee -a</span> to append instead of overwriting the log. That&#39;s great for cron jobs or long-running provisioning scripts where you want to look at the log afterwards.</span><br />
+<span>Both lines show up on the terminal and in <span class='inlinecode'>myscript.log</span>. Use <span class='inlinecode'>tee -a</span> to append instead of overwriting the log. I&#39;d use that for cron jobs or long-running provisioning scripts, where you want to look at the log afterwards.</span><br />
 <br />
-<span>There&#39;s one catch, which I only noticed while testing this post: <span class='inlinecode'>tee</span> runs in the background, and Bash doesn&#39;t wait for it. So the script can exit before <span class='inlinecode'>tee</span> has written everything. You see that when the output appears after your prompt is already back, or when the log is still incomplete right after the script finished. <span class='inlinecode'>$!</span> holds the PID of the process substitution, so you can wait for it at the end:</span><br />
+<span>There&#39;s one catch, which I only noticed while testing this post: <span class='inlinecode'>tee</span> runs in the background, and Bash doesn&#39;t wait for it. So the script can exit before <span class='inlinecode'>tee</span> has written everything. You see that when the output appears after your prompt is already back, or when the log is still incomplete right after the script finished. <span class='inlinecode'>$!</span> holds the PID of the process substitution, so with Bash ≥4.4 you can wait for it at the end:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -356,7 +356,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <h2 style='display: inline' id='quoting-and-transforming-with-var'>Quoting and transforming with <span class='inlinecode'>${var@...}</span></h2><br />
 <br />
-<span>Bash ≥4.4 has parameter transformation operators. They&#39;re like little built-in filters for variables:</span><br />
+<span>Bash ≥4.4 has parameter transformation operators. They&#39;re like little built-in filters for variables. The ones for upper and lower case (<span class='inlinecode'>@U</span>, <span class='inlinecode'>@u</span> and <span class='inlinecode'>@L</span>) came later, with Bash 5.1:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -390,7 +390,7 @@ x=&#39;5&#39;
 i
 </pre>
 <br />
-<span><span class='inlinecode'>@Q</span> is handy when you print a command for the user to copy and paste, or when you pass something through <span class='inlinecode'>ssh</span>. <span class='inlinecode'>printf &#39;%q&#39;</span> does a similar job and works with older Bash versions too:</span><br />
+<span>I&#39;d use <span class='inlinecode'>@Q</span> when printing a command for the user to copy and paste, or when passing something through <span class='inlinecode'>ssh</span>. <span class='inlinecode'>printf &#39;%q&#39;</span> does a similar job and works with older Bash versions too:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -419,15 +419,15 @@ http://www.gnu.org/software/src-highlite -->
 took 2s
 </pre>
 <br />
-<span>For more precision, Bash ≥5 has <span class='inlinecode'>EPOCHREALTIME</span>, the Unix time with microseconds (e.g. <span class='inlinecode'>1765612345.123456</span>). Bash can&#39;t do floating point (see part 1), but stripping the dot gives you an integer in microseconds:</span><br />
+<span>For more precision, Bash ≥5 has <span class='inlinecode'>EPOCHREALTIME</span>, the Unix time with microseconds (e.g. <span class='inlinecode'>1765612345.123456</span>). Bash can&#39;t do floating point (see part 1), but stripping the decimal separator gives you an integer in microseconds:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">start</span><span style="color: #292c29">=</span><span style="color: #292c29">${EPOCHREALTIME/./}</span>
+<pre><span style="color: #292c29">start</span><span style="color: #292c29">=</span><span style="color: #292c29">${EPOCHREALTIME/[^0-9]/}</span>
 <span style="color: #292c29">sleep </span><span style="color: #6b5138">0.25</span>
-<span style="color: #292c29">end</span><span style="color: #292c29">=</span><span style="color: #292c29">${EPOCHREALTIME/./}</span>
+<span style="color: #292c29">end</span><span style="color: #292c29">=</span><span style="color: #292c29">${EPOCHREALTIME/[^0-9]/}</span>
 <span style="color: #292c29">echo </span><span style="color: #6b5138">"took $(( (end - start) / 1000 ))ms"</span>
 </pre>
 <br />
@@ -437,7 +437,7 @@ http://www.gnu.org/software/src-highlite -->
 took 251ms
 </pre>
 <br />
-<span>One caveat: the decimal separator depends on the locale. With a German locale, it may be a comma instead of a dot.</span><br />
+<span>Why <span class='inlinecode'>[^0-9]</span> and not just the dot? Because the separator depends on the locale, and with a German one it&#39;s a comma. <span class='inlinecode'>${EPOCHREALTIME/./}</span> then strips nothing, and Bash takes the comma in <span class='inlinecode'>1765612345,123456</span> as the comma operator and only calculates with the microseconds part. The result looks right until the clock ticks over to the next second!</span><br />
 <br />
 <h2 style='display: inline' id='keeping-variables-from-pipelines-with-lastpipe'>Keeping variables from pipelines with <span class='inlinecode'>lastpipe</span></h2><br />
 <br />
@@ -474,7 +474,7 @@ with lastpipe: 3
 <br />
 <h2 style='display: inline' id='waiting-for-the-next-job-with-wait--n'>Waiting for the next job with <span class='inlinecode'>wait -n</span></h2><br />
 <br />
-<span>A plain <span class='inlinecode'>wait</span> waits for all background jobs. <span class='inlinecode'>wait -n</span> returns as soon as any one of them finishes, and <span class='inlinecode'>$?</span> is that job&#39;s exit status:</span><br />
+<span>A plain <span class='inlinecode'>wait</span> waits for all background jobs. <span class='inlinecode'>wait -n</span> (Bash ≥4.3) returns as soon as any one of them finishes, and <span class='inlinecode'>$?</span> is that job&#39;s exit status:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -521,7 +521,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <h2 style='display: inline' id='prompts-with-a-timeout-read--t'>Prompts with a timeout: <span class='inlinecode'>read -t</span></h2><br />
 <br />
-<span><span class='inlinecode'>read -t</span> gives up after the given number of seconds and returns a non-zero status. That&#39;s nice for scripts which should ask, but also run unattended:</span><br />
+<span><span class='inlinecode'>read -t</span> gives up after the given number of seconds and returns a non-zero status. That&#39;s for scripts which should ask, but not wait forever when nobody is around:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -535,11 +535,11 @@ http://www.gnu.org/software/src-highlite -->
 <span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
 </pre>
 <br />
-<span>No more scripts hanging forever in a cron job because they&#39;re waiting for a <span class='inlinecode'>y</span> from someone who isn&#39;t there.</span><br />
+<span>So a script you started in a <span class='inlinecode'>tmux</span> session and forgot about doesn&#39;t sit there all night waiting for a <span class='inlinecode'>y</span>. It&#39;s no problem in a cron job either. Standard input is usually empty there, so <span class='inlinecode'>read</span> fails right away without waiting for the timeout, and you end up in the same <span class='inlinecode'>else</span> branch.</span><br />
 <br />
 <h2 style='display: inline' id='two-way-pipes-with-coproc'>Two-way pipes with <span class='inlinecode'>coproc</span></h2><br />
 <br />
-<span>A pipe goes one way. <span class='inlinecode'>coproc</span> starts a background process and gives you two file descriptors to it: <span class='inlinecode'>${NAME[1]}</span> to write to it and <span class='inlinecode'>${NAME[0]}</span> to read from it. That&#39;s useful for keeping a long-running helper around instead of starting it for every request. Here, <span class='inlinecode'>bc</span> does the floating point math which Bash can&#39;t:</span><br />
+<span>A pipe goes one way. <span class='inlinecode'>coproc</span> starts a background process and gives you two file descriptors to it: <span class='inlinecode'>${NAME[1]}</span> to write to it and <span class='inlinecode'>${NAME[0]}</span> to read from it. That way you can keep a long-running helper around instead of starting it for every request. Here, <span class='inlinecode'>bc</span> does the floating point math which Bash can&#39;t:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -569,7 +569,7 @@ sqrt(2): 1.414
 <br />
 <h2 style='display: inline' id='commands-with-commas'>Commands with commas</h2><br />
 <br />
-<span>Not really Bash, but a neat trick I picked up: give your own scripts in <span class='inlinecode'>~/bin</span> names starting with a comma, like <span class='inlinecode'>,backup</span> or <span class='inlinecode'>,deploy</span>. The comma is allowed in command names, no system command starts with one, so there are never any name clashes. And typing <span class='inlinecode'>,</span> followed by TAB lists all your own commands.</span><br />
+<span>Not really Bash, but a neat trick I picked up: give your own scripts in <span class='inlinecode'>~/bin</span> names starting with a comma, like <span class='inlinecode'>,backup</span> or <span class='inlinecode'>,deploy</span>. The comma is allowed in command names and I don&#39;t know of any system command starting with one (there&#39;s none in <span class='inlinecode'>/usr/bin</span> on my Fedora laptop), so there are no name clashes. And typing <span class='inlinecode'>,</span> followed by TAB lists all your own commands.</span><br />
 <br />
 <a class='textlink' href='https://rhodesmill.org/brandon/2009/commands-with-comma/'>Start all of your commands with a comma</a><br />
 <br />
@@ -582,8 +582,6 @@ sqrt(2): 1.414
 <a class='textlink' href='https://utcc.utoronto.ca/~cks/space/blog/unix/EtcGlobHistory'>A bit of Unix history: wildcard expansion and /etc/glob</a><br />
 <a class='textlink' href='https://www.youtube.com/watch?v=30YWsGDr8mA'>"Making Hard Things Easy" by Julia Evans (Strange Loop 2023)</a><br />
 <br />
-<span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
-<br />
 <span>Other related posts are:</span><br />
 <br />
 <a class='textlink' href='./2025-09-14-bash-golf-part-4.html'>2025-09-14 Bash Golf Part 4</a><br />
@@ -592,6 +590,8 @@ sqrt(2): 1.414
 <a class='textlink' href='./2021-11-29-bash-golf-part-1.html'>2021-11-29 Bash Golf Part 1</a><br />
 <a class='textlink' href='./2021-06-05-gemtexter-one-bash-script-to-rule-it-all.html'>2021-06-05 Gemtexter - One Bash script to rule it all</a><br />
 <a class='textlink' href='./2021-05-16-personal-bash-coding-style-guide.html'>2021-05-16 Personal Bash coding style guide</a><br />
+<br />
+<span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
 <br />
 <a class='textlink' href='../'>Back to the main site</a><br />
 </div>

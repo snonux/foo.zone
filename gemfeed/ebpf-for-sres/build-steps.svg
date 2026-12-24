@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="system-ui, sans-serif" role="img" aria-label="Build steps: clang compiles foo.bpf.c with vmlinux.h and bpf_helpers.h into foo.bpf.o; go build embeds it with main.go, libbpfgo and static libbpf into one binary">
+<style>
+.bg{fill:#fff}.box{fill:#f3f1fa;stroke:#8f86ad}.tool{fill:#fff;stroke:#c2257a;stroke-width:2}.res{fill:#d5f7ec;stroke:#16795c;stroke-width:2}
+.t{fill:#1b1630;font-size:19px;font-weight:600;text-anchor:middle}.s{fill:#4d4665;font-size:15px;text-anchor:middle}.l{stroke:#4d4665;stroke-width:2;fill:none}.h{fill:#4d4665}
+@media (prefers-color-scheme:dark){.bg{fill:#14101f}.box{fill:#221c36;stroke:#8f86ad}.tool{fill:#14101f;stroke:#ff4fa3}.res{fill:#123c31;stroke:#7df5d0}.t{fill:#f5f3ff}.s{fill:#c4bddb}.l{stroke:#c4bddb}.h{fill:#c4bddb}}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="h" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bg" width="1000" height="330"/>
+<rect class="box" x="20" y="30" width="200" height="70" rx="8"/><text class="t" x="120" y="60">foo.bpf.c</text><text class="s" x="120" y="83">kernel half, in C</text>
+<rect class="box" x="20" y="130" width="200" height="70" rx="8"/><text class="t" x="120" y="160">vmlinux.h</text><text class="s" x="120" y="183">bpftool btf dump</text>
+<rect class="box" x="20" y="230" width="200" height="70" rx="8"/><text class="t" x="120" y="260">bpf_helpers.h</text><text class="s" x="120" y="283">from libbpf</text>
+<rect class="tool" x="280" y="130" width="140" height="70" rx="8"/><text class="t" x="350" y="160">clang</text><text class="s" x="350" y="183">-target bpf</text>
+<rect class="box" x="480" y="130" width="200" height="70" rx="8"/><text class="t" x="580" y="160">foo.bpf.o</text><text class="s" x="580" y="183">BPF object, go:embed</text>
+<rect class="box" x="480" y="30" width="200" height="70" rx="8"/><text class="t" x="580" y="60">main.go</text><text class="s" x="580" y="83">user half, in Go</text>
+<rect class="box" x="480" y="230" width="200" height="70" rx="8"/><text class="t" x="580" y="260">libbpfgo</text><text class="s" x="580" y="283">with static libbpf.a</text>
+<rect class="tool" x="740" y="130" width="110" height="70" rx="8"/><text class="t" x="795" y="172">go build</text>
+<rect class="res" x="900" y="130" width="80" height="70" rx="8"/><text class="t" x="940" y="160">./foo</text><text class="s" x="940" y="183">one file</text>
+<path class="l" marker-end="url(#a)" d="M220 65C255 65 250 150 278 150"/><path class="l" marker-end="url(#a)" d="M220 165H278"/><path class="l" marker-end="url(#a)" d="M220 265C255 265 250 180 278 180"/>
+<path class="l" marker-end="url(#a)" d="M420 165H478"/>
+<path class="l" marker-end="url(#a)" d="M680 65C715 65 710 150 738 150"/><path class="l" marker-end="url(#a)" d="M680 165H738"/><path class="l" marker-end="url(#a)" d="M680 265C715 265 710 180 738 180"/>
+<path class="l" marker-end="url(#a)" d="M850 165H898"/>
+</svg>
