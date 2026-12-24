@@ -73,7 +73,7 @@ So touching `$RANDOM` in the parent between the calls "fixes" it in zsh:
 27041
 ```
 
-Worth knowing when you port a script from one shell to the other. And if you want proper randomness in Bash ≥5.1, use `$SRANDOM`. It's 32-bit and comes from the system's random source, not from a seeded generator:
+Keep that in mind when you port a script from one shell to the other. And if you want proper randomness in Bash ≥5.1, use `$SRANDOM`. It's 32-bit and comes from the system's random source, not from a seeded generator:
 
 ```bash
 ❯ echo $SRANDOM
@@ -82,7 +82,7 @@ Worth knowing when you port a script from one shell to the other. And if you wan
 
 ## Collapsing functions
 
-A function can redefine itself when it runs. The Bash Hackers Wiki calls that a "collapsing function". It's useful when a decision only has to be made once, e.g. whether to be verbose or not:
+A function can redefine itself when it runs. The Bash Hackers Wiki calls that a "collapsing function". Use it when a decision only has to be made once, e.g. whether to be verbose or not:
 
 ```bash
 #!/usr/bin/env bash
@@ -118,7 +118,7 @@ chatter ()
 }
 ```
 
-This is handy for lazy initialisation too, e.g. a function that loads an expensive config only on its first call.
+The same trick works for lazy initialisation, e.g. a function that loads an expensive config only on its first call.
 
 [Collapsing functions (Bash Hackers Wiki)](https://flokoe.github.io/bash-hackers-wiki/howto/collapsing_functions/)  
 
@@ -189,7 +189,7 @@ quoted: no match
 
 ## Cleaning up on exit with `trap`
 
-I used `trap` already for the `mkdir` lock in part 4, but it deserves its own section. A trap on `EXIT` runs whenever the script ends: normal end, `exit`, or an error with `set -e`:
+I used `trap` already for the `mkdir` lock in part 4, but it deserves its own section. A trap on `EXIT` runs whenever the script ends: normal end, `exit`, an error with `set -e`, and in Bash also when you press Ctrl-C or `kill` the script. Only `kill -9` gets around it:
 
 ```bash
 #!/usr/bin/env bash
@@ -220,7 +220,7 @@ So keep all your cleanup in a single function and trap that one.
 
 ## Sending all output to a log file with `exec`
 
-`exec` without a command doesn't replace the shell, it only applies the redirections to the shell itself. Combined with `tee` and process substitution (also from part 4), all further output of the script goes to the terminal and to a log file:
+`exec` without a command doesn't replace the shell, it only applies the redirections to the shell itself. Combined with `tee` and process substitution (see parts 1 and 4), all further output of the script goes to the terminal and to a log file:
 
 ```bash
 #!/usr/bin/env bash
@@ -230,9 +230,9 @@ echo 'to stdout'
 echo 'to stderr' >&2
 ```
 
-Both lines show up on the terminal and in `myscript.log`. Use `tee -a` to append instead of overwriting the log. That's great for cron jobs or long-running provisioning scripts where you want to look at the log afterwards.
+Both lines show up on the terminal and in `myscript.log`. Use `tee -a` to append instead of overwriting the log. I'd use that for cron jobs or long-running provisioning scripts, where you want to look at the log afterwards.
 
-There's one catch, which I only noticed while testing this post: `tee` runs in the background, and Bash doesn't wait for it. So the script can exit before `tee` has written everything. You see that when the output appears after your prompt is already back, or when the log is still incomplete right after the script finished. `$!` holds the PID of the process substitution, so you can wait for it at the end:
+There's one catch, which I only noticed while testing this post: `tee` runs in the background, and Bash doesn't wait for it. So the script can exit before `tee` has written everything. You see that when the output appears after your prompt is already back, or when the log is still incomplete right after the script finished. `$!` holds the PID of the process substitution, so with Bash ≥4.4 you can wait for it at the end:
 
 ```bash
 #!/usr/bin/env bash
@@ -299,7 +299,7 @@ The terminal shows only `normal output`, and `trace.log` contains:
 
 ## Quoting and transforming with `${var@...}`
 
-Bash ≥4.4 has parameter transformation operators. They're like little built-in filters for variables:
+Bash ≥4.4 has parameter transformation operators. They're like little built-in filters for variables. The ones for upper and lower case (`@U`, `@u` and `@L`) came later, with Bash 5.1:
 
 ```bash
 file="my file's name.txt"
@@ -330,7 +330,7 @@ x='5'
 i
 ```
 
-`@Q` is handy when you print a command for the user to copy and paste, or when you pass something through `ssh`. `printf '%q'` does a similar job and works with older Bash versions too:
+I'd use `@Q` when printing a command for the user to copy and paste, or when passing something through `ssh`. `printf '%q'` does a similar job and works with older Bash versions too:
 
 ```bash
 ❯ printf '%q\n' "my file's name.txt"
@@ -353,12 +353,12 @@ Output:
 took 2s
 ```
 
-For more precision, Bash ≥5 has `EPOCHREALTIME`, the Unix time with microseconds (e.g. `1765612345.123456`). Bash can't do floating point (see part 1), but stripping the dot gives you an integer in microseconds:
+For more precision, Bash ≥5 has `EPOCHREALTIME`, the Unix time with microseconds (e.g. `1765612345.123456`). Bash can't do floating point (see part 1), but stripping the decimal separator gives you an integer in microseconds:
 
 ```bash
-start=${EPOCHREALTIME/./}
+start=${EPOCHREALTIME/[^0-9]/}
 sleep 0.25
-end=${EPOCHREALTIME/./}
+end=${EPOCHREALTIME/[^0-9]/}
 echo "took $(( (end - start) / 1000 ))ms"
 ```
 
@@ -368,7 +368,7 @@ Output:
 took 251ms
 ```
 
-One caveat: the decimal separator depends on the locale. With a German locale, it may be a comma instead of a dot.
+Why `[^0-9]` and not just the dot? Because the separator depends on the locale, and with a German one it's a comma. `${EPOCHREALTIME/./}` then strips nothing, and Bash takes the comma in `1765612345,123456` as the comma operator and only calculates with the microseconds part. The result looks right until the clock ticks over to the next second!
 
 ## Keeping variables from pipelines with `lastpipe`
 
@@ -399,7 +399,7 @@ It only takes effect when job control is off, which is the default in scripts. I
 
 ## Waiting for the next job with `wait -n`
 
-A plain `wait` waits for all background jobs. `wait -n` returns as soon as any one of them finishes, and `$?` is that job's exit status:
+A plain `wait` waits for all background jobs. `wait -n` (Bash ≥4.3) returns as soon as any one of them finishes, and `$?` is that job's exit status:
 
 ```bash
 #!/usr/bin/env bash
@@ -440,7 +440,7 @@ That runs the four one-second jobs in about two seconds instead of four. Good en
 
 ## Prompts with a timeout: `read -t`
 
-`read -t` gives up after the given number of seconds and returns a non-zero status. That's nice for scripts which should ask, but also run unattended:
+`read -t` gives up after the given number of seconds and returns a non-zero status. That's for scripts which should ask, but not wait forever when nobody is around:
 
 ```bash
 if read -r -t 10 -p 'Continue? [y/N] ' answer; then
@@ -451,11 +451,11 @@ else
 fi
 ```
 
-No more scripts hanging forever in a cron job because they're waiting for a `y` from someone who isn't there.
+So a script you started in a `tmux` session and forgot about doesn't sit there all night waiting for a `y`. It's no problem in a cron job either. Standard input is usually empty there, so `read` fails right away without waiting for the timeout, and you end up in the same `else` branch.
 
 ## Two-way pipes with `coproc`
 
-A pipe goes one way. `coproc` starts a background process and gives you two file descriptors to it: `${NAME[1]}` to write to it and `${NAME[0]}` to read from it. That's useful for keeping a long-running helper around instead of starting it for every request. Here, `bc` does the floating point math which Bash can't:
+A pipe goes one way. `coproc` starts a background process and gives you two file descriptors to it: `${NAME[1]}` to write to it and `${NAME[0]}` to read from it. That way you can keep a long-running helper around instead of starting it for every request. Here, `bc` does the floating point math which Bash can't:
 
 ```bash
 coproc BC { bc -l; }
@@ -482,7 +482,7 @@ One `bc` process, many calculations. Watch out, though: if the coprocess buffers
 
 ## Commands with commas
 
-Not really Bash, but a neat trick I picked up: give your own scripts in `~/bin` names starting with a comma, like `,backup` or `,deploy`. The comma is allowed in command names, no system command starts with one, so there are never any name clashes. And typing `,` followed by TAB lists all your own commands.
+Not really Bash, but a neat trick I picked up: give your own scripts in `~/bin` names starting with a comma, like `,backup` or `,deploy`. The comma is allowed in command names and I don't know of any system command starting with one (there's none in `/usr/bin` on my Fedora laptop), so there are no name clashes. And typing `,` followed by TAB lists all your own commands.
 
 [Start all of your commands with a comma](https://rhodesmill.org/brandon/2009/commands-with-comma/)  
 
@@ -495,8 +495,6 @@ Some more links I collected along the way:
 [A bit of Unix history: wildcard expansion and /etc/glob](https://utcc.utoronto.ca/~cks/space/blog/unix/EtcGlobHistory)  
 ["Making Hard Things Easy" by Julia Evans (Strange Loop 2023)](https://www.youtube.com/watch?v=30YWsGDr8mA)  
 
-E-Mail your comments to `paul@nospam.buetow.org` :-)
-
 Other related posts are:
 
 [2025-09-14 Bash Golf Part 4](./2025-09-14-bash-golf-part-4.md)  
@@ -505,5 +503,7 @@ Other related posts are:
 [2021-11-29 Bash Golf Part 1](./2021-11-29-bash-golf-part-1.md)  
 [2021-06-05 Gemtexter - One Bash script to rule it all](./2021-06-05-gemtexter-one-bash-script-to-rule-it-all.md)  
 [2021-05-16 Personal Bash coding style guide](./2021-05-16-personal-bash-coding-style-guide.md)  
+
+E-Mail your comments to `paul@nospam.buetow.org` :-)
 
 [Back to the main site](../)  
