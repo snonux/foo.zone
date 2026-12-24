@@ -1,6 +1,6 @@
 # eBPF for SREs - Part 2: CO-RE and static Go binaries
 
-Part 1 ended with a catch: bpftrace runs a compiler on the host you're debugging, every time. This part is about the alternative I want to steer you towards. Small tools as one static Go binary with the BPF program embedded, compiled once and running on any kernel that describes its own types. You build and test it ahead of time, and on the production host there's nothing to install.
+Part 1 ended with a catch: bpftrace runs a compiler on the host you're debugging, every time. This part is about the alternative I want to steer you towards: small tools as one static Go binary with the BPF program embedded, compiled once and running on any kernel that describes its own types. You build and test it ahead of time, and on the production host there's nothing to install.
 
 << template::inline::index ebpf-for-sres-part
 
@@ -31,7 +31,7 @@ Compiling on each host, as bpftrace does, sidesteps the struct problem. To build
 
 First the kernel has to tell us where things are. That's BTF, the BPF Type Format: a compact description of every type in the running kernel, every struct and every field with its offset. It's a file, `/sys/kernel/btf/vmlinux`. Rocky and RHEL 9 ship it on by default, so you need neither kernel-devel nor debuginfo packages.
 
-You can read it with bpftool. This is `task_struct`, the kernel's process structure, on the 6.18 kernel I wrote the examples on:
+You can read it with bpftool. This is `task_struct`, the kernel's process structure, on the 6.18 kernel I wrote the examples on (trimmed to two fields):
 
 ```
 $ bpftool btf dump file /sys/kernel/btf/vmlinux | grep -A250 "STRUCT 'task_struct'"
@@ -40,9 +40,9 @@ $ bpftool btf dump file /sys/kernel/btf/vmlinux | grep -A250 "STRUCT 'task_struc
     'real_parent'  type_id=115 bits_offset=10240
 ```
 
-Bit offset 10240 is byte 1280. So on this kernel a process's parent pointer sits at byte 1280 of `task_struct`. On Rocky 9.9 the same field is at byte 2760.
+Bit offset 10240 is byte 1280. So on this kernel a process's parent pointer sits at byte 1280 of `task_struct`. On Rocky 9.9 the same field is at byte 2760, and on my laptop with kernel 7.3 it's at byte 2952.
 
-bpftrace reads the same file when you write `curtask->real_parent`. And bpftool turns it into `vmlinux.h`, the one header the BPF C files in the examples include.
+bpftrace reads the same file when you write `curtask->real_parent`. And bpftool turns it into `vmlinux.h`, the one kernel header the BPF C files in the examples need.
 
 ## CO-RE: one binary, two kernels, both correct
 
@@ -54,7 +54,7 @@ When that binary starts, libbpf looks the field up by name in the BTF of the ker
 
 Without CO-RE, the offset from the build machine is compiled in. On another kernel the program reads the wrong field, or the verifier rejects it.
 
-If a field really disappears, libbpf refuses to load the program, and you can test for that case in the code with `bpf_core_field_exists`. What you need for all of this: a kernel with BTF (Rocky and RHEL since 8.2, most distros since 2020), clang, libbpf and a `vmlinux.h` that's generated once.
+If a field really disappears, the program doesn't load at all: libbpf replaces the access with an invalid instruction, and the verifier rejects it. You can handle that case in the code with `bpf_core_field_exists`. What you need for all of this: a kernel with BTF (Rocky and RHEL since 8.2, most distros since 2020), clang, libbpf and a `vmlinux.h` that's generated once.
 
 ### What it looks like in the code
 
@@ -153,11 +153,11 @@ The same directory also has a short C program that loads the same object with pl
 
 ## Three ways the two halves talk
 
-Every BPF tool is two programs that never call each other. The kernel half runs on every event. The user half runs whenever it likes. They meet in kernel memory that both sides can reach, and there are three channels:
+Every BPF tool is two programs that never call each other. The kernel half runs on every event. The user half runs whenever it likes. They meet in kernel memory that both sides can reach:
 
 * A map. The BPF side bumps a counter, user space reads the totals every few seconds or at the end. The cheapest channel, because only the summary crosses.
 * A ring buffer. The BPF side writes one record per event, user space receives it. It costs more and can drop events when the reader is slow.
-* Global variables. User space sets them before loading, like a target PID. The verifier treats them as constants, so the filter costs next to nothing.
+* Global variables. User space sets them before loading, like a target PID. Declared as `const volatile`, they're constants for the verifier, so the filter costs next to nothing.
 
 => ./ebpf-for-sres/20-talk.jpg Map, ring buffer and global variables
 
@@ -165,7 +165,7 @@ A few more details: per-CPU maps give you lock-free counters on hot paths, and m
 
 ## Streaming events: DNS latency of any program
 
-Example 07 is the first one that streams events. It hooks `getaddrinfo` in libc with a uprobe, so every program that resolves names through glibc shows up with its lookup latency. Slow DNS is a classic hidden cause of slow requests, and you don't have to touch the traced program at all.
+Example 07 streams events instead of counting them. It hooks `getaddrinfo` in libc with a uprobe, so every program that resolves names through the host's glibc shows up with its lookup latency. Slow DNS is a classic hidden cause of slow requests, and you don't have to touch the traced program at all.
 
 The entry probe remembers the start time and the pointer to the host name, per thread. The return probe builds the event directly inside the ring buffer and submits it:
 
@@ -207,19 +207,19 @@ Here it runs while a loop in another terminal calls `getent ahosts` for localhos
 
 => ./ebpf-for-sres/gif-07-dnslat.gif dnslat showing the latency of each DNS lookup
 
-libbpf attaches automatically from the section name and finds `libc.so.6` on its own (in `/usr/lib64` on Rocky). One limit: statically linked binaries, which means most Go programs, don't call libc's `getaddrinfo` and aren't seen.
+libbpf attaches automatically from the section name and finds `libc.so.6` on its own (in `/usr/lib64` on Rocky). It doesn't see everything, though. Statically linked binaries, which means most Go programs, don't call libc's `getaddrinfo`. And a container has its own libc file, which this probe isn't attached to.
 
 => https://github.com/snonux/ebpf-for-sres/tree/main/examples/07-dns-latency-uprobe Example 07: DNS latency with a uprobe
 
 ## The other examples
 
-Once you've read example 07 you've seen them all. Each one is a BPF C file and a Go file of about fifty lines plus comments, and the bpftrace script it re-implements sits in the same directory. They differ only in the hook and in how the data comes back: a map read at the end, a histogram array, or a ring buffer that's drained continuously.
+Once you've read examples 07 and 11, most of the others look familiar. Each one is a BPF C file and a Go file of 30 to 50 lines plus comments, and most have the bpftrace script they re-implement in the same directory. They differ in the hook and in how the data comes back: a map read at the end, a histogram array, or a ring buffer that's drained continuously. The exception is example 13, which is bigger. It gets its own section in part 3. (08 and 09 are plain shell scripts.)
 
 => ./ebpf-for-sres/22-go-gallery.jpg All Go examples, the bpftrace script each replaces, and how the data gets to user space
 
 ## One static binary, built ahead of time
 
-The build is the boring part that takes the longest to get right. Each example directory has a magefile with build, static, test and clean targets, and they all call one shared helper:
+The build is the boring part that takes the longest to get right. Each Go example has a magefile with build, static, test and clean targets, and they all call one shared helper:
 
 ```sh
 cd examples/01-opens-per-process
@@ -231,11 +231,7 @@ mage static               # fully static binary
 
 The first `mage` run clones libbpfgo (pinned to the version ior uses), builds a static libbpf from it and dumps `vmlinux.h` from the kernel's BTF. Then clang compiles the BPF C, and `go build` embeds the object:
 
-```
-foo.bpf.c ──clang -target bpf──► foo.bpf.o ──go:embed──► main.go ──go build──► ./foo
-   ▲                                                        │
-   vmlinux.h (bpftool btf dump), bpf_helpers.h (libbpf)     libbpfgo → static libbpf.a
-```
+=> ./ebpf-for-sres/build-steps.svg From the BPF C file to one Go binary
 
 => https://magefile.org/ Mage
 
@@ -250,9 +246,9 @@ file 13-k8s-store-iops/storeiops    # ... statically linked
 
 => ./ebpf-for-sres/19-go-build.jpg The build steps, and what you get out of them
 
-The result is one file of about 6 MB with the BPF object inside. You can copy it to any host or container of the same architecture that has BTF and run it. There's no compiler, no headers and no packages on the production host, and the tool is already tested when the incident starts.
+The result is one file of about 6 MB with the BPF object inside. You can copy it to any host or container of the same architecture and run it, as long as the kernel has BTF (and is 5.8 or newer for the examples with a ring buffer). There's no compiler, no headers and no packages on the production host, and the tool is already tested when the incident starts.
 
-I wrote about the same build for ior in more detail earlier this year:
+I wrote about the same build for ior in more detail:
 
 => ./2026-05-11-unveiling-ior-ng-part-2.gmi Unveiling I/O Riot NG - Part 2: install and compile once, run everywhere
 

@@ -28,11 +28,9 @@ BPF answers the follow-up question at the event level. You get distributions ins
 
 ## Small programs the kernel runs when something happens
 
-Think of it as JavaScript for the kernel. Instead of patching the kernel, loading a module or rebooting, you attach a small sandboxed program to an event. Three things make that usable on production machines:
+Think of it as JavaScript for the kernel. Instead of patching the kernel, loading a module or rebooting, you attach a small sandboxed program to an event.
 
-* It's event-driven: the program only runs when its event fires.
-* The verifier checks the program before it runs, so it can't crash or hang the kernel.
-* A JIT compiles it to native machine code, so it's fast.
+The program only runs when its event fires. Before it runs for the first time, the verifier checks it, so it can't crash or hang the kernel. And a JIT (just-in-time compiler) turns it into native machine code, so it's fast. That's why you can use it on production machines.
 
 => https://ebpf.io/ ebpf.io
 
@@ -46,10 +44,7 @@ The loader in user space hands bytecode to the kernel with the `bpf()` syscall. 
 
 => ./ebpf-for-sres/04-vm.jpg The loader, the BPF virtual machine, hooks, helpers and maps
 
-The program can only touch the outside world in two ways:
-
-* Helpers: a fixed list of kernel functions it's allowed to call.
-* Maps: memory it shares with user space.
+The program touches the outside world in two ways. It can call helpers, a fixed list of kernel functions it's allowed to use. And it can read and write maps, memory it shares with user space.
 
 Maps hold totals and state, like counters and histograms. One special map type, the ring buffer, streams one record per event. That's how you get file names or request details out, and not only numbers. Global variables go the other way: user space sets them (a PID to filter on, for example) and the program reads them.
 
@@ -82,17 +77,21 @@ Those are the ways BPF tools hurt production boxes in practice.
 
 The sandbox is small on purpose. Hitting one of these limits is the most common surprise when you start writing your own programs:
 
-* Program size was 4096 instructions originally. Since kernel 5.2 the verifier analyses up to one million instructions across all paths and then rejects the program as too complex.
+* Program size was 4096 instructions originally. Since kernel 5.2 the verifier analyses up to one million instructions across all paths and then rejects the program as too complex. Without root it's still 4096.
 * No loops at first, bounded loops since 5.3, and a `bpf_loop` helper since 5.17 for longer ones.
-* The stack is 512 bytes, so larger buffers live in maps.
-* Function calls nest 8 deep, tail calls chain 33 times.
+* The stack is 512 bytes, so larger buffers live in maps. Function calls nest 8 deep. The newest kernels raised both.
+* Tail calls (jumping from one BPF program into another) chain 33 times.
 * The ring buffer arrived in 5.8. You choose its size, and when it's full, events are dropped. The traced process is never blocked.
 
 Every kernel generation raises the limits. Rocky 9 has a 5.14 kernel and Red Hat backports newer features into it, so test rather than assume. My rule stays the same anyway: keep the kernel half small, filter and count there, and do everything else in user space.
 
 ### Helpers
 
-A BPF program can't call arbitrary kernel functions, only helpers, and each program type gets its own subset. There are more than two hundred (`man bpf-helpers` lists them all). A typical I/O tracer uses a handful:
+A BPF program can't call arbitrary kernel functions, only helpers, and each program type gets its own subset. There are more than two hundred (`man bpf-helpers` lists them all). New kernels don't add helpers any more but kfuncs, kernel functions that are explicitly opened up for BPF, without a promise to stay stable. I don't use any in this series.
+
+=> https://docs.kernel.org/bpf/kfuncs.html The kernel documentation about kfuncs
+
+A typical I/O tracer uses a handful of helpers:
 
 * `bpf_get_current_pid_tgid`: which process and thread is running.
 * `bpf_ktime_get_ns`: a timestamp, for latencies.
@@ -101,15 +100,13 @@ A BPF program can't call arbitrary kernel functions, only helpers, and each prog
 * The map helpers: store a value when a syscall starts, look it up when it returns, delete it again.
 * `bpf_ringbuf_reserve` and `bpf_ringbuf_submit`: send one event to user space.
 
-BPF is not read-only by nature, though. Networking programs rewrite and redirect packets, that's how Cilium works. `bpf_override_return` makes a kernel function return an error without running it. `bpf_probe_write_user` writes into a process's memory, and its man page warns about crashing programs. A program can never write arbitrary kernel memory, but with these helpers a verified program can still break a service. Everything in this series only observes: it reads, counts and reports.
+BPF is not read-only by nature, though. Networking programs rewrite and redirect packets, that's how Cilium works. `bpf_override_return` makes a kernel function return an error without running it (only functions the kernel has marked for that). `bpf_probe_write_user` writes into a process's memory, and its documentation warns that it can crash the system and running programs. A program can never write arbitrary kernel memory, but with these helpers a verified program can still break a service. Everything in this series only observes.
+
+=> https://cilium.io/ Cilium
 
 ## Where you can attach a program
 
-For observability there are three kinds of hooks that matter:
-
-* Tracepoints: events the kernel developers placed in the code on purpose.
-* kprobes: nearly any kernel function, but tied to kernel internals.
-* uprobes and USDT: functions in user-space binaries and libraries.
+For observability you mostly deal with tracepoints (events the kernel developers placed in the code on purpose), kprobes (nearly any kernel function, but tied to kernel internals), and uprobes and USDT (functions and markers in user-space binaries and libraries).
 
 BPF isn't only for tracing. XDP and tc programs handle packets, and LSM and cgroup programs enforce security policy. I leave those out here.
 
@@ -117,7 +114,7 @@ BPF isn't only for tracing. XDP and tc programs handle packets, and LSM and cgro
 
 ### Tracepoints
 
-A tracepoint is a call that kernel developers put in the code deliberately, like `trace_block_rq_issue` when a block request goes to the device. They avoid changing its name and arguments (that's a convention, not a guarantee), and when nobody is attached the call is patched out and costs essentially nothing. There are a few thousand: every syscall, the scheduler, block I/O, network, the file systems.
+A tracepoint is a call that kernel developers put in the code deliberately, like `trace_block_rq_issue` when a block request goes to the device. They avoid changing its name and arguments (that's a convention, not a guarantee), and when nobody is attached the call is patched out and costs essentially nothing. There are a few thousand (2979 on my laptop) for syscalls, the scheduler, block I/O, network and the file systems.
 
 If tracepoints cover your question, use them. If not, go down this ladder:
 
@@ -128,7 +125,7 @@ If tracepoints cover your question, use them. If not, go down this ladder:
 
 The further down you go, the more your tool depends on kernel internals.
 
-Everything that `bpftrace -l` lists is backed by files in tracefs and sysfs, which you can read without any BPF tool. Example 08 in the repository walks through them. Here is the short version:
+All the kernel probes that `bpftrace -l` lists are backed by files in tracefs and sysfs, which you can read without any BPF tool. Example 08 in the repository walks through them. Here is the short version:
 
 ```sh
 T=/sys/kernel/tracing
@@ -145,11 +142,16 @@ ls -l /sys/kernel/btf/vmlinux                            # the kernel's type inf
 
 uprobes do the same for user space. You put a probe on any function in a binary or a shared library, with no code change and no restart. For compiled languages (C, C++, Rust, Go) that works on any function symbol, as long as the binary isn't stripped.
 
-Shared libraries are the sweet spot. One probe on `getaddrinfo` in libc covers every dynamically linked program on the box (that's example 07, in part 2). A probe on `SSL_write` in OpenSSL shows data before it's encrypted.
+Shared libraries are the best place for them. One probe on `getaddrinfo` in libc covers every program on the box that uses this libc file (that's example 07, in part 2). Containers bring their own copy of libc, so they need their own probe. A probe on `SSL_write` in OpenSSL shows data before it's encrypted.
 
 There's one trap with Go: don't use uretprobes on Go binaries. The return probe rewrites the return address on the stack. When Go grows and moves a goroutine stack, the runtime finds that address and kills the process with "unknown caller pc". The Go issue for it has been open since 2017. Put uprobes on the function's RET instructions instead.
 
-For JIT-compiled and interpreted languages a uprobe has nothing stable to attach to, because the code is generated at run time. So the runtimes ship USDT probes, static markers that are compiled in (the same ones DTrace uses). HotSpot has probes for GC, class loading, threads and compilation. CPython has function entry, function return and GC markers if it was built with `--with-dtrace`. `bpftrace -l` lists what a binary offers.
+=> https://github.com/golang/go/issues/22008 runtime: ebpf uretprobe support (Go issue 22008)
+
+For JIT-compiled and interpreted languages a uprobe has nothing stable to attach to, because the code is generated at run time. So the runtimes ship USDT probes, static markers that are compiled in (the same ones DTrace uses). HotSpot has probes for GC, class loading, threads and compilation. CPython has function entry, function return and GC markers if it was built with `--with-dtrace`. The function ones broke in Python 3.11, though, and only work again since 3.15. `bpftrace -l` lists what a binary offers.
+
+=> https://docs.python.org/3/howto/instrumentation.html Instrumenting CPython with DTrace and SystemTap
+=> https://github.com/python/cpython/issues/98894 Some DTrace probes are broken in 3.11 (CPython issue 98894)
 
 And remember the cost: each uprobe hit is a trap into the kernel, which takes microseconds. So not on `malloc`.
 
@@ -236,6 +238,8 @@ One note for Rocky 9.9: it ships bpftrace 0.26, which warns on every start that 
 
 If you don't want to write anything yourself: the bcc-tools package has ready-made tools like `execsnoop`, `opensnoop`, `biolatency` and `runqlat`. On Rocky they live in `/usr/share/bcc/tools`, which is not in `$PATH`. Example 09 runs a few of them.
 
+=> https://github.com/iovisor/bcc bcc and its tools
+
 ## The catch: bpftrace compiles on the host you're debugging
 
 Run the first one-liner again with `-d all` and page through the output:
@@ -248,13 +252,13 @@ The syntax tree, the resolved types and the LLVM IR scroll by. bpftrace is a com
 
 => ./ebpf-for-sres/14-bpftrace-inside.jpg What bpftrace does on every start
 
-That has three consequences:
+I don't like that on production hosts:
 
 * Every host needs the toolchain. On Rocky 9.9 bpftrace pulls in about 250 MB of LLVM and Clang libraries, and the one-liner peaks at about 160 MB of memory.
-* In an incident I don't want to start by installing packages and compiling on the box that's in trouble. In a distroless container I can't.
+* In an incident I don't want to start by installing packages and compiling on the box that's in trouble. In a distroless container (an image without a shell and a package manager) I can't.
 * A compiler on a production host is more to patch and a gift to an attacker. Many hardening baselines forbid it.
 
-bpftrace stays the right tool for exploring on a box where it's already installed. But for anything I want ready before the incident, I want one binary that's built and tested ahead of time and runs everywhere. Part 2 is about what stands in the way of that, and how CO-RE removes it.
+bpftrace stays the right tool for exploring on a box where it's already installed. But what I need during an incident should be one binary that's built and tested ahead of time and runs everywhere. Part 2 is about what stands in the way of that, and how CO-RE removes it.
 
 Read the next post of this series:
 

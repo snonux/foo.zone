@@ -38,6 +38,7 @@ Stuff I'm planning to get to next:
 
 => ./showcase.gmi Project showcase
 => https://github.com/snonux github.com/snonux - My GitHub page
+=> https://github.com/snonux/fdroid snonux/fdroid - My F-Droid repository
 
 ## Social Media and Communities
 

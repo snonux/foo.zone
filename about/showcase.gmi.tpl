@@ -1,6 +1,6 @@
 # Project Showcase
 
-Generated on: 2026-12-12
+Generated on: 2026-12-21
 
 => showcase-rank-history.svg Interactive Project Rank History Graph (SVG)
 
@@ -10,26 +10,52 @@ This page showcases my side projects, providing an overview of what each project
 
 ## Overall Statistics
 
-* 📦 Total Projects: 89
-* 📊 Total Commits: 23,421
-* 📈 Total Lines of Code: 2,920,388
-* 📄 Total Lines of Documentation: 480,759
-* 💻 Languages: Go (46.8%), C++ (9.9%), Dart (8.9%), JSON (7.8%), C (6.7%), Python (4.0%), Shell (3.6%), JavaScript (3.0%), Java (2.8%), YAML (1.2%), C/C++ (0.9%), TypeScript (0.9%), XML (0.8%), Perl (0.5%), CSS (0.4%), HTML (0.3%), Kotlin (0.3%), Config (0.3%), Ruby (0.3%), TOML (0.1%)
-* 📚 Documentation: Markdown (76.9%), Text (22.4%), LaTeX (0.7%)
-* 🚀 Release Status: 59 released, 30 experimental (66.3% with releases, 33.7% experimental)
+* 📦 Total Projects: 91
+* 📊 Total Commits: 24,792
+* 📈 Total Lines of Code: 3,422,591
+* 📄 Total Lines of Documentation: 609,911
+* 💻 Languages: Go (51.3%), Dart (8.7%), C++ (8.5%), JSON (7.1%), C (5.8%), Python (4.3%), Shell (3.3%), JavaScript (2.6%), Java (2.4%), TypeScript (1.2%), YAML (1.1%), C/C++ (0.8%), XML (0.7%), Perl (0.5%), CSS (0.4%), Kotlin (0.3%), HTML (0.3%), Config (0.3%), Ruby (0.2%)
+* 📚 Documentation: Markdown (79.9%), Text (19.5%), LaTeX (0.6%)
+* 🚀 Release Status: 60 released, 31 experimental (65.9% with releases, 34.1% experimental)
 
 ## Projects
 
-### 1. homelabfs
+### 1. assistants
 
-* 💻 Languages: JSON (42.7%), Go (38.8%), Python (12.3%), C (4.5%), Config (0.6%), Shell (0.5%), XML (0.3%), C/C++ (0.3%)
-* 📚 Documentation: Markdown (73.1%), Text (26.9%)
-* 📊 Commits: 1236
-* 📈 Lines of Code: 460006
-* 📄 Lines of Documentation: 234488
+* 💻 Languages: Go (59.3%), Dart (24.7%), TypeScript (11.0%), Python (1.8%), JSON (1.4%), YAML (0.7%), Kotlin (0.5%), CSS (0.4%), XML (0.2%)
+* 📚 Documentation: Markdown (98.6%), Text (1.4%)
+* 📊 Commits: 43
+* 📈 Lines of Code: 133896
+* 📄 Lines of Documentation: 6028
+* 🏷️ Tags: 22
+* 📅 Development Period: 2026-12-18 to 2026-12-20
+* 🏆 Score: 301.1 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: MIT
+* 🏷️ Latest Release: v0.6.0 (2026-12-20)
+
+
+=> showcase/assistants/image-1.png assistants screenshot
+
+**assistants** is a self-hosted platform for personal LLM “bots” that you can talk to from a browser, Android app, or terminal, with the same conversation available across all clients. Each bot has its own name, persona, memory, and skills, making it useful for everyday assistance: remembering personal facts, researching the web with sources, summarizing documents, estimating nutrition from photos, and even letting one bot ask another what it knows.
+
+=> showcase/assistants/image-2.svg assistants screenshot
+
+Architecturally, it runs as a single pod with two containers from one image: a server container that provides the API, web UI, websocket streaming, and an LLM proxy, and an agent container that runs a `pi` agent session for each live chat. The server holds secrets and routes model access through a local proxy to Ollama Cloud or OpenRouter, while the agent container is treated as untrusted and is restricted from changing its own configuration or reaching the wider network. Communication between them uses a Unix socket, with shared volumes for read-only configuration and read/write memory/chats, giving a secure, modular design for running personalized, capable LLM assistants locally.
+
+=> https://git.buetow.org/assistants View on GitHub
+
+---
+
+### 2. homelabfs
+
+* 💻 Languages: Go (55.3%), JSON (28.6%), Python (11.0%), C (3.0%), Shell (1.2%), Config (0.5%), C/C++ (0.2%), XML (0.2%)
+* 📚 Documentation: Markdown (79.0%), Text (21.0%)
+* 📊 Commits: 2404
+* 📈 Lines of Code: 732100
+* 📄 Lines of Documentation: 354725
 * 🏷️ Tags: 0
-* 📅 Development Period: 2026-10-24 to 2026-12-12
-* 🏆 Score: 408.5 (combines recent activity, code size, tags, and release status)
+* 📅 Development Period: 2026-10-24 to 2026-12-20
+* 🏆 Score: 142.3 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: BSD-3-Clause
 * 🧪 Status: Experimental (no releases yet)
 
@@ -46,18 +72,66 @@ Implementation is built around a Go core running on FreeBSD hosts with local ZFS
 
 ---
 
-### 2. iormesh
+### 3. conf
 
-* 💻 Languages: Go (77.3%), C (11.3%), Java (7.3%), JSON (1.2%), Shell (0.9%), C/C++ (0.7%), Python (0.6%), JavaScript (0.3%), YAML (0.2%)
-* 📚 Documentation: Markdown (73.0%), Text (27.0%)
-* 📊 Commits: 1189
-* 📈 Lines of Code: 296176
-* 📄 Lines of Documentation: 56694
-* 🏷️ Tags: 8
-* 📅 Development Period: 2026-11-17 to 2026-12-11
-* 🏆 Score: 260.2 (combines recent activity, code size, tags, and release status)
+* 💻 Languages: YAML (40.5%), Go (21.9%), Shell (18.7%), Python (12.7%), Perl (2.6%), JSON (1.3%), Docker (0.7%), Config (0.6%), Make (0.6%)
+* 📚 Documentation: Markdown (98.8%), Text (1.2%)
+* 📊 Commits: 2237
+* 📈 Lines of Code: 78243
+* 📄 Lines of Documentation: 21743
+* 🏷️ Tags: 3
+* 📅 Development Period: 2021-12-28 to 2026-12-20
+* 🏆 Score: 81.3 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: No license found
+* 🧪 Status: Experimental (no releases yet)
+
+
+`conf` is snonux's personal homelab and server configuration repository — a single source of truth that replaces ad-hoc server administration with declarative, repeatable automation across a deliberately heterogeneous fleet: two OpenBSD frontends, NetBSD and Rocky Linux Raspberry Pis, Rocky Linux k3s nodes, FreeBSD hosts, and Garage object-storage nodes. Its value is that everything from unattended upgrades on each OS, ACME certificate renewal, authoritative NSD DNS zones, OpenSMTPD/relayd/httpd, the PF firewall, WireGuard host entries, Gogios/DTail/foostats monitoring, Pi-hole, NFS mount repair, and Garage config is expressed as 61 idempotent tasks pushed over SSH with per-cluster parallelism, a `-n` dry-run preview mode, and recorded plans (plan.jsonl) you can review before anything touches a host.
+
+It's implemented on top of gonf, a Go configuration-management library (pinned in `go.mod`), with this repo holding only the recipes: a typed central inventory (`gonf/cluster/cluster.go`) maps each host to a cluster with per-host data like SSH target, privilege method, and schedules; tasks are registered per host group with prefixes and dependencies (`Needs`), so an aggregate like `./gonf.sh cluster frontends frontends` runs the whole group in dependency order. DRY helpers (`RegisterGroup`, `WithShellVars`, `EachHost`) keep recipes small, services restart via `OnChange` hooks when configs converge, and secrets resolve from a KeePass/foostore vault with local-file fallback. Beyond OS config, `f3s/` covers the Kubernetes side — k3s apps managed GitOps-style through ArgoCD with Helm charts for the Prometheus/Loki/Tempo monitoring stack, Forgejo, cert-manager, a private registry, Pi-hole, and media workloads like Immich and Navidrome — while `packages/` builds and uploads custom signed packages (gogios, f3sctl, DTail) to a private package repo, and most app directories share a common Justfile for ops shortcuts (status, logs, port-forward, ArgoCD sync/restart).
+
+=> https://git.buetow.org/conf View on GitHub
+
+---
+
+### 4. webterm
+
+* 💻 Languages: Dart (54.7%), Python (24.6%), Shell (6.0%), YAML (5.3%), JavaScript (4.3%), XML (1.8%), Kotlin (1.3%), HTML (1.2%), Docker (0.9%)
+* 📚 Documentation: Markdown (97.2%), Text (2.8%)
+* 📊 Commits: 12
+* 📈 Lines of Code: 7730
+* 📄 Lines of Documentation: 576
+* 🏷️ Tags: 10
+* 📅 Development Period: 2026-12-13 to 2026-12-14
+* 🏆 Score: 68.6 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: MIT
-* 🏷️ Latest Release: v0.5.0 (2026-12-11)
+* 🏷️ Latest Release: v0.4.1 (2026-12-14)
+
+
+=> showcase/webterm/image-1.svg webterm screenshot
+
+webterm is a self-hosted web terminal that gives you a real shell on a backend server through your browser. It packages `ttyd` into a small, reproducible container image with a hardened entrypoint that preserves your home directory on a persistent volume, syncs a home skeleton, optionally clones or fast-forwards dotfiles, runs a setup command, and then starts the terminal. It is useful because it provides a simple, auditable way to access a full Linux shell remotely—with shells like `fish` or `bash`, `tmux` persistent sessions, passwordless sudo for a dedicated unprivileged user, and mobile-friendly browser controls—while keeping deployment straightforward with a Helm chart, ingress, and basic auth.
+
+=> showcase/webterm/image-2.png webterm screenshot
+
+Architecturally, the project is split into a container image, deployment tooling, and end-to-end checks. The image contains `ttyd`, a custom `webterm-session` program that can start a normal shell or attach to named `tmux` sessions, and build-time additions to `ttyd`’s web client for phones, tablets, and touch input. A small websocket API lets clients list, create, and kill sessions without exposing an extra port, and an Android app can use the same protocol for a native terminal experience. The Helm chart deploys the service behind an ingress with authentication, and the included e2e tests verify TLS, authentication, websocket login, command execution, and browser behavior.
+
+=> https://git.buetow.org/webterm View on GitHub
+
+---
+
+### 5. iormesh
+
+* 💻 Languages: Go (77.5%), C (11.2%), Java (7.3%), JSON (1.2%), Shell (0.9%), C/C++ (0.7%), Python (0.6%), JavaScript (0.3%), YAML (0.2%)
+* 📚 Documentation: Markdown (73.3%), Text (26.7%)
+* 📊 Commits: 1197
+* 📈 Lines of Code: 298621
+* 📄 Lines of Documentation: 57162
+* 🏷️ Tags: 9
+* 📅 Development Period: 2026-11-17 to 2026-12-17
+* 🏆 Score: 67.5 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: MIT
+* 🏷️ Latest Release: v0.6.0 (2026-12-17)
 
 
 => showcase/iormesh/image-1.svg iormesh screenshot
@@ -72,18 +146,18 @@ Architecturally, it splits into two roles: read-only, metadata-only eBPF tracers
 
 ---
 
-### 3. player
+### 6. player
 
-* 💻 Languages: Dart (41.3%), Go (31.6%), JavaScript (10.2%), TypeScript (7.5%), Python (6.8%), CSS (1.1%), Kotlin (0.7%), HTML (0.4%), YAML (0.1%), Shell (0.1%), JSON (0.1%)
+* 💻 Languages: Dart (41.3%), Go (31.6%), JavaScript (10.2%), TypeScript (7.4%), Python (6.8%), CSS (1.1%), Kotlin (0.7%), HTML (0.4%), YAML (0.1%), Shell (0.1%), JSON (0.1%)
 * 📚 Documentation: Markdown (100.0%)
-* 📊 Commits: 968
-* 📈 Lines of Code: 268950
-* 📄 Lines of Documentation: 24556
-* 🏷️ Tags: 58
-* 📅 Development Period: 2026-04-28 to 2026-12-11
-* 🏆 Score: 197.1 (combines recent activity, code size, tags, and release status)
+* 📊 Commits: 973
+* 📈 Lines of Code: 270637
+* 📄 Lines of Documentation: 24588
+* 🏷️ Tags: 60
+* 📅 Development Period: 2026-04-28 to 2026-12-13
+* 🏆 Score: 64.6 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: MIT
-* 🏷️ Latest Release: v0.25.0 (2026-12-11)
+* 🏷️ Latest Release: v0.26.1 (2026-12-13)
 
 
 => showcase/player/image-1.png player screenshot
@@ -98,7 +172,51 @@ The project is structured as a monorepo with two components: a Go server (`playe
 
 ---
 
-### 4. einkframe-tools
+### 7. dotfiles
+
+* 💻 Languages: Shell (77.9%), Python (8.9%), Go (8.0%), Config (1.4%), TOML (1.2%), CSS (1.0%), Ruby (0.8%), JSON (0.4%), YAML (0.4%)
+* 📚 Documentation: Markdown (100.0%)
+* 📊 Commits: 1729
+* 📈 Lines of Code: 31525
+* 📄 Lines of Documentation: 16153
+* 🏷️ Tags: 3
+* 📅 Development Period: 2023-07-30 to 2026-12-20
+* 🏆 Score: 41.5 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: No license found
+* 🧪 Status: Experimental (no releases yet)
+
+
+This is a personal dotfiles repository for a multi-machine Linux/macOS/FreeBSD fleet, covering shell configurations (bash, fish, zsh), editor and terminal tooling (helix, tmux, ghostty), a Wayland desktop (sway, waybar), git and task management configs, plus a collection of ~30 utility scripts (AI editor integration, backups, video stabilization, Immich sync, etc.). It also holds reusable agent prompts and skills that get symlinked into various AI coding tools (Cursor, Claude Code, Codex, OpenCode). Deployment is handled by gonf, a companion tool invoked via `./gonf.sh`, which can apply tasks locally or stream a plan over SSH to remote hosts, with dry-run and profile-override support.
+
+The architecture is task-based: each `home_*`, `pkg_*`, and `system_*` task is a gonf recipe guarded by OS profile and hostname checks (e.g., `pkg_fedora` runs only on Fedora, `system_wireguard` only on specific hosts). Guards are serializable and evaluated on the destination, so pushed plans adapt to the target machine automatically. Unprivileged tasks mostly symlink or copy files into `$HOME`, while privileged tasks handle system-level state like package installation, WireGuard units, `/etc/hosts` blocks, and login shells — all idempotently and without touching unrelated host configuration. Layout is one directory per tool, with dated notes and runbooks kept alongside the configs.
+
+=> https://git.buetow.org/dotfiles View on GitHub
+
+---
+
+### 8. human-coded
+
+* 💻 Languages: Go (97.5%), Make (1.4%), Config (1.1%)
+* 📚 Documentation: Markdown (100.0%)
+* 📊 Commits: 93
+* 📈 Lines of Code: 3013
+* 📄 Lines of Documentation: 830
+* 🏷️ Tags: 0
+* 📅 Development Period: 2020-07-12 to 2026-12-17
+* 🏆 Score: 30.4 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: No license found
+* 🧪 Status: Experimental (no releases yet)
+
+
+“Human coded” is a lightweight project or manifesto that highlights code written by hand rather than generated by AI. Its purpose is to preserve the value of manual coding for learning, skill maintenance, and creative experimentation, even in an era where AI can produce code quickly. It is useful because it encourages developers to stay sharp, understand the code they write, and enjoy programming as a hands-on practice rather than relying entirely on automated generation.
+
+The implementation is likely minimal and content-focused, probably consisting of a README, curated examples, or a simple static site rather than a complex application. Its architecture is intentionally simple, with the main features being the presentation of human-authored code, a short rationale for why hand-coding still matters, and possibly a collection of small projects or snippets that demonstrate the value of writing code manually.
+
+=> https://git.buetow.org/human-coded View on GitHub
+
+---
+
+### 9. einkframe-tools
 
 * 💻 Languages: JSON (65.8%), Python (30.1%), Shell (4.1%)
 * 📚 Documentation: Markdown (100.0%)
@@ -107,7 +225,7 @@ The project is structured as a monorepo with two components: a Go server (`playe
 * 📄 Lines of Documentation: 233
 * 🏷️ Tags: 0
 * 📅 Development Period: 2026-12-10 to 2026-12-10
-* 🏆 Score: 104.9 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 28.2 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: MIT
 * 🧪 Status: Experimental (no releases yet)
 
@@ -124,51 +242,7 @@ Implementation-wise, it's a small toolkit of shell and Python scripts. `generate
 
 ---
 
-### 5. conf
-
-* 💻 Languages: YAML (40.8%), Go (21.9%), Shell (19.0%), Python (12.6%), Perl (2.7%), Docker (0.8%), JSON (0.8%), Make (0.6%), Config (0.5%)
-* 📚 Documentation: Markdown (98.7%), Text (1.3%)
-* 📊 Commits: 2185
-* 📈 Lines of Code: 75311
-* 📄 Lines of Documentation: 21252
-* 🏷️ Tags: 3
-* 📅 Development Period: 2021-12-28 to 2026-12-12
-* 🏆 Score: 98.4 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: No license found
-* 🧪 Status: Experimental (no releases yet)
-
-
-`conf` is snonux's personal homelab and server configuration repository — a single source of truth that replaces ad-hoc server administration with declarative, repeatable automation across a deliberately heterogeneous fleet: two OpenBSD frontends, NetBSD and Rocky Linux Raspberry Pis, Rocky Linux k3s nodes, FreeBSD hosts, and Garage object-storage nodes. Its value is that everything from unattended upgrades on each OS, ACME certificate renewal, authoritative NSD DNS zones, OpenSMTPD/relayd/httpd, the PF firewall, WireGuard host entries, Gogios/DTail/foostats monitoring, Pi-hole, NFS mount repair, and Garage config is expressed as 61 idempotent tasks pushed over SSH with per-cluster parallelism, a `-n` dry-run preview mode, and recorded plans (plan.jsonl) you can review before anything touches a host.
-
-It's implemented on top of gonf, a Go configuration-management library (pinned in `go.mod`), with this repo holding only the recipes: a typed central inventory (`gonf/cluster/cluster.go`) maps each host to a cluster with per-host data like SSH target, privilege method, and schedules; tasks are registered per host group with prefixes and dependencies (`Needs`), so an aggregate like `./gonf.sh cluster frontends frontends` runs the whole group in dependency order. DRY helpers (`RegisterGroup`, `WithShellVars`, `EachHost`) keep recipes small, services restart via `OnChange` hooks when configs converge, and secrets resolve from a KeePass/foostore vault with local-file fallback. Beyond OS config, `f3s/` covers the Kubernetes side — k3s apps managed GitOps-style through ArgoCD with Helm charts for the Prometheus/Loki/Tempo monitoring stack, Forgejo, cert-manager, a private registry, Pi-hole, and media workloads like Immich and Navidrome — while `packages/` builds and uploads custom signed packages (gogios, f3sctl, DTail) to a private package repo, and most app directories share a common Justfile for ops shortcuts (status, logs, port-forward, ArgoCD sync/restart).
-
-=> https://git.buetow.org/conf View on GitHub
-
----
-
-### 6. dotfiles
-
-* 💻 Languages: Shell (78.0%), Python (9.0%), Go (7.7%), Config (1.3%), TOML (1.2%), CSS (1.1%), Ruby (0.8%), JSON (0.4%), YAML (0.4%)
-* 📚 Documentation: Markdown (100.0%)
-* 📊 Commits: 1713
-* 📈 Lines of Code: 30965
-* 📄 Lines of Documentation: 16110
-* 🏷️ Tags: 3
-* 📅 Development Period: 2023-07-30 to 2026-12-12
-* 🏆 Score: 78.0 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: No license found
-* 🧪 Status: Experimental (no releases yet)
-
-
-This is a personal dotfiles repository for a multi-machine Linux/macOS/FreeBSD fleet, covering shell configurations (bash, fish, zsh), editor and terminal tooling (helix, tmux, ghostty), a Wayland desktop (sway, waybar), git and task management configs, plus a collection of ~30 utility scripts (AI editor integration, backups, video stabilization, Immich sync, etc.). It also holds reusable agent prompts and skills that get symlinked into various AI coding tools (Cursor, Claude Code, Codex, OpenCode). Deployment is handled by gonf, a companion tool invoked via `./gonf.sh`, which can apply tasks locally or stream a plan over SSH to remote hosts, with dry-run and profile-override support.
-
-The architecture is task-based: each `home_*`, `pkg_*`, and `system_*` task is a gonf recipe guarded by OS profile and hostname checks (e.g., `pkg_fedora` runs only on Fedora, `system_wireguard` only on specific hosts). Guards are serializable and evaluated on the destination, so pushed plans adapt to the target machine automatically. Unprivileged tasks mostly symlink or copy files into `$HOME`, while privileged tasks handle system-level state like package installation, WireGuard units, `/etc/hosts` blocks, and login shells — all idempotently and without touching unrelated host configuration. Layout is one directory per tool, with dated notes and runbooks kept alongside the configs.
-
-=> https://git.buetow.org/dotfiles View on GitHub
-
----
-
-### 7. ggaze
+### 10. ggaze
 
 * 💻 Languages: C (90.3%), C/C++ (8.3%), Python (0.7%), Shell (0.4%), XML (0.2%)
 * 📚 Documentation: Markdown (97.1%), Text (2.9%)
@@ -177,7 +251,7 @@ The architecture is task-based: each `home_*`, `pkg_*`, and `system_*` task is a
 * 📄 Lines of Documentation: 5443
 * 🏷️ Tags: 7
 * 📅 Development Period: 2026-07-12 to 2026-12-10
-* 🏆 Score: 41.4 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 26.4 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: GPL-3.0
 * 🏷️ Latest Release: v0.2.2 (2026-12-10)
 
@@ -194,7 +268,7 @@ It's written in plain C on GTK4 and libadwaita, built with Meson/ninja, and orga
 
 ---
 
-### 8. gos
+### 11. gos
 
 * 💻 Languages: Go (99.7%), JSON (0.2%), Shell (0.2%)
 * 📚 Documentation: Markdown (100.0%)
@@ -203,7 +277,7 @@ It's written in plain C on GTK4 and libadwaita, built with Meson/ninja, and orga
 * 📄 Lines of Documentation: 507
 * 🏷️ Tags: 26
 * 📅 Development Period: 2024-05-04 to 2026-12-04
-* 🏆 Score: 31.5 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 21.7 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: Custom License
 * 🏷️ Latest Release: v1.5.1 (2026-12-04)
 
@@ -220,7 +294,7 @@ Posts are started via `gosc` (or `gos --compose`) which opens `$EDITOR` on a `.t
 
 ---
 
-### 9. snonux.foo
+### 12. snonux.foo
 
 * 💻 Languages: JavaScript (67.1%), JSON (15.7%), Go (8.7%), CSS (6.6%), Python (1.9%)
 * 📚 Documentation: Markdown (53.4%), Text (46.6%)
@@ -229,7 +303,7 @@ Posts are started via `gosc` (or `gos --compose`) which opens `$EDITOR` on a `.t
 * 📄 Lines of Documentation: 3085
 * 🏷️ Tags: 51
 * 📅 Development Period: 2026-04-06 to 2026-12-10
-* 🏆 Score: 24.1 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 18.6 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: MIT
 * 🏷️ Latest Release: v0.25.1 (2026-12-10)
 
@@ -242,18 +316,18 @@ The implementation is a single Go binary with all templates, themes, fonts, and 
 
 ---
 
-### 10. tasksamurai
+### 13. tasksamurai
 
 * 💻 Languages: Go (100.0%)
 * 📚 Documentation: Markdown (100.0%)
-* 📊 Commits: 436
-* 📈 Lines of Code: 33511
-* 📄 Lines of Documentation: 1453
-* 🏷️ Tags: 57
-* 📅 Development Period: 2025-06-19 to 2026-12-12
-* 🏆 Score: 21.5 (combines recent activity, code size, tags, and release status)
+* 📊 Commits: 438
+* 📈 Lines of Code: 33642
+* 📄 Lines of Documentation: 1467
+* 🏷️ Tags: 58
+* 📅 Development Period: 2025-06-19 to 2026-12-15
+* 🏆 Score: 17.8 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: BSD-2-Clause
-* 🏷️ Latest Release: v0.28.1 (2026-12-12)
+* 🏷️ Latest Release: v0.28.2 (2026-12-15)
 
 
 => showcase/tasksamurai/image-1.png tasksamurai screenshot
@@ -268,7 +342,33 @@ Architecturally, it acts as a rich wrapper around the `task` CLI rather than rei
 
 ---
 
-### 11. comicredr
+### 14. dtail
+
+* 💻 Languages: Go (96.7%), Shell (1.8%), Python (0.6%), JSON (0.4%), C (0.2%), Make (0.1%)
+* 📚 Documentation: Markdown (61.5%), Text (38.5%)
+* 📊 Commits: 504
+* 📈 Lines of Code: 183017
+* 📄 Lines of Documentation: 11362
+* 🏷️ Tags: 0
+* 📅 Development Period: 2020-01-09 to 2026-12-16
+* 🏆 Score: 15.0 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: Apache-2.0
+* 🧪 Status: Experimental (no releases yet)
+
+
+=> showcase/dtail/image-1.png dtail screenshot
+
+DTail is a distributed log-tailing tool written in Go that lets engineers follow, cat, and grep log files across many machines at once. It is useful for DevOps and SRE workflows because it reduces the need to manually SSH into individual hosts, supports compressed logs with gzip and zstd, and can scale to thousands of servers from a single client.
+
+=> showcase/dtail/image-2.gif dtail screenshot
+
+Architecturally, DTail runs as either a client or server binary. The server component is installed on target machines, while the client connects to many servers concurrently over SSH, using SSH for transport encryption and authorization. It respects standard UNIX file permissions and ACLs, and it can perform distributed MapReduce-style aggregations across hosts, making it a lightweight but powerful tool for large-scale log inspection and analysis.
+
+=> https://git.buetow.org/dtail View on GitHub
+
+---
+
+### 15. comicredr
 
 * 💻 Languages: Dart (74.5%), Shell (14.3%), Python (5.0%), TOML (2.4%), JSON (1.6%), YAML (0.5%), C++ (0.4%), Make (0.4%), Kotlin (0.3%), CMake (0.3%), XML (0.1%), C (0.1%)
 * 📚 Documentation: Markdown (96.5%), Text (3.5%)
@@ -277,7 +377,7 @@ Architecturally, it acts as a rich wrapper around the `task` CLI rather than rei
 * 📄 Lines of Documentation: 7994
 * 🏷️ Tags: 34
 * 📅 Development Period: 2026-09-24 to 2026-11-26
-* 🏆 Score: 18.4 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 15.0 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: Apache-2.0
 * 🏷️ Latest Release: v0.12.1 (2026-11-26)
 
@@ -294,7 +394,31 @@ The implementation centers on a small built-in detector model that runs locally 
 
 ---
 
-### 12. goprecords
+### 16. hypr
+
+* 💻 Languages: TypeScript (55.4%), Ruby (27.3%), JSON (9.1%), Shell (4.4%), TOML (3.2%), Python (0.7%)
+* 📚 Documentation: Markdown (100.0%)
+* 📊 Commits: 194
+* 📈 Lines of Code: 13465
+* 📄 Lines of Documentation: 3581
+* 🏷️ Tags: 0
+* 📅 Development Period: 2026-03-21 to 2026-12-20
+* 🏆 Score: 14.9 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: No license found
+* 🧪 Status: Experimental (no releases yet)
+
+
+=> showcase/hypr/image-1.svg hypr screenshot
+
+**hypr** is a Ruby-based automation tool that manages the full lifecycle of GPU cloud VMs on Hyperstack—from creation and provisioning through teardown—so you can run your own self-hosted LLM inference for coding agents. It provisions two concurrent A100 80GB VMs, each serving a different model via vLLM (e.g., Qwen3.8 27B FP8 on one and Qwen3.8 Flash Next AWQ-INT4 on the other), and connects Pi coding agents (running inside a tmux session on a Linux bhyve VM on a FreeBSD host) to each endpoint. The setup is useful for anyone who wants the speed and capability of a local-feeling LLM for coding—full 262K context, no per-token API costs, and control over model choice—without exposing inference endpoints to the public internet: vLLM listens only on a WireGuard overlay network (192.168.3.0/24), firewalled so just your machine's tunnel interface can reach it.
+
+Implementation-wise, a single CLI (`ruby hyperstack.rb --vm 1|2|both <command>`) drives everything via per-VM TOML configs: `create` boots the VM, runs `wg1-setup.sh` to wire up a single WireGuard interface with one peer block per VM, deploys vLLM as a Docker container on port 11434, and verifies with end-to-end inference tests. Named model presets in the TOML allow hot-switching models (including speculative decoding via Qwen's MTP head) without reprovisioning, and a `watch` command renders a live dashboard of GPU utilization, VRAM, throughput, and KV-cache stats. On the client side, Pi is configured through a symlinked `~/.pi` directory containing `models.json` (OpenAI-compatible providers pointing at each VM's tunnel IP), fish shell abbreviations for quick launches, and TypeScript extensions adding tools like web search, ask-mode, and loop scheduling. The project chooses vLLM over Ollama for its FlashAttention v2 prefill, block-level prefix caching, and better VRAM efficiency.
+
+=> https://git.buetow.org/hypr View on GitHub
+
+---
+
+### 17. goprecords
 
 * 💻 Languages: Go (97.7%), Shell (1.8%), Docker (0.5%)
 * 📚 Documentation: Markdown (100.0%)
@@ -303,7 +427,7 @@ The implementation centers on a small built-in detector model that runs locally 
 * 📄 Lines of Documentation: 1076
 * 🏷️ Tags: 23
 * 📅 Development Period: 2013-03-22 to 2026-12-04
-* 🏆 Score: 17.8 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 14.2 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: No license found
 * 🏷️ Latest Release: v0.7.1 (2026-12-04)
 
@@ -316,29 +440,7 @@ The implementation is architected around three interchangeable modes: direct rep
 
 ---
 
-### 13. wireguardmeshgenerator
-
-* 💻 Languages: Python (51.3%), Ruby (28.9%), YAML (19.8%)
-* 📚 Documentation: Markdown (100.0%)
-* 📊 Commits: 60
-* 📈 Lines of Code: 2635
-* 📄 Lines of Documentation: 622
-* 🏷️ Tags: 1
-* 📅 Development Period: 2025-04-18 to 2026-12-06
-* 🏆 Score: 16.9 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: Custom License
-* 🏷️ Latest Release: v1.0.0 (2025-05-11)
-
-
-The WireGuard Mesh Generator is a Ruby-based automation tool that creates WireGuard configuration files for an entire mesh network from a single YAML file (`wireguardmeshgenerator.yaml`). Building such a mesh by hand is tedious and error-prone, since every node needs its own keypair, address, and peer entries pointing to all others; this tool handles that generation automatically. It's driven by Rake tasks: `rake generate` produces the `.conf` files, `rake install` deploys them to remote machines (for example over SSH), and `rake clean` removes generated output. The project appears designed to support a home lab environment, as referenced by the linked blog post on running Kubernetes on FreeBSD.
-
-Architecturally, the tool separates configuration (YAML), orchestration (Rake), and output (per-host config files), and manages keypairs deterministically by storing them under `keys/<host>/` so configs can be regenerated without invalidating existing keys. It also includes mobile-friendly features: for Android hosts, it can emit multiple full-tunnel configurations—one per listed gateway—with Android-compatible 15-character names (e.g., `p7p-blowfish.conf`, `p7p-fishfinger.conf`). Users import these variants into the WireGuard app and switch gateways manually, while reusing the same host keypair rather than generating new keys on-device.
-
-=> https://git.buetow.org/wireguardmeshgenerator View on GitHub
-
----
-
-### 14. gemtexter
+### 18. gemtexter
 
 * 💻 Languages: CSS (51.7%), Shell (39.1%), HTML (7.5%), Config (1.6%)
 * 📚 Documentation: Text (74.3%), Markdown (25.7%)
@@ -347,7 +449,7 @@ Architecturally, the tool separates configuration (YAML), orchestration (Rake), 
 * 📄 Lines of Documentation: 1208
 * 🏷️ Tags: 6
 * 📅 Development Period: 2021-05-21 to 2026-12-10
-* 🏆 Score: 16.5 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 13.7 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: GPL-3.0
 * 🏷️ Latest Release: 3.0.0 (2024-10-01)
 
@@ -360,7 +462,29 @@ Architecturally, the project is a single large Bash script (chosen as an experim
 
 ---
 
-### 15. gitsyncer
+### 19. wireguardmeshgenerator
+
+* 💻 Languages: Python (51.3%), Ruby (28.8%), YAML (19.9%)
+* 📚 Documentation: Markdown (100.0%)
+* 📊 Commits: 61
+* 📈 Lines of Code: 2638
+* 📄 Lines of Documentation: 622
+* 🏷️ Tags: 1
+* 📅 Development Period: 2025-04-18 to 2026-12-15
+* 🏆 Score: 13.6 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: Custom License
+* 🏷️ Latest Release: v1.0.0 (2025-05-11)
+
+
+The WireGuard Mesh Generator is a Ruby-based automation tool that creates WireGuard configuration files for an entire mesh network from a single YAML file (`wireguardmeshgenerator.yaml`). Building such a mesh by hand is tedious and error-prone, since every node needs its own keypair, address, and peer entries pointing to all others; this tool handles that generation automatically. It's driven by Rake tasks: `rake generate` produces the `.conf` files, `rake install` deploys them to remote machines (for example over SSH), and `rake clean` removes generated output. The project appears designed to support a home lab environment, as referenced by the linked blog post on running Kubernetes on FreeBSD.
+
+Architecturally, the tool separates configuration (YAML), orchestration (Rake), and output (per-host config files), and manages keypairs deterministically by storing them under `keys/<host>/` so configs can be regenerated without invalidating existing keys. It also includes mobile-friendly features: for Android hosts, it can emit multiple full-tunnel configurations—one per listed gateway—with Android-compatible 15-character names (e.g., `p7p-blowfish.conf`, `p7p-fishfinger.conf`). Users import these variants into the WireGuard app and switch gateways manually, while reusing the same host keypair rather than generating new keys on-device.
+
+=> https://git.buetow.org/wireguardmeshgenerator View on GitHub
+
+---
+
+### 20. gitsyncer
 
 * 💻 Languages: Go (96.7%), Shell (3.2%), JSON (0.1%)
 * 📚 Documentation: Markdown (100.0%)
@@ -369,7 +493,7 @@ Architecturally, the project is a single large Bash script (chosen as an experim
 * 📄 Lines of Documentation: 2542
 * 🏷️ Tags: 62
 * 📅 Development Period: 2025-06-23 to 2026-12-04
-* 🏆 Score: 16.2 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 13.4 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: BSD-2-Clause
 * 🏷️ Latest Release: v0.23.0 (2026-12-04)
 
@@ -382,29 +506,7 @@ Architecturally, GitSyncer clones a repository from the first configured organiz
 
 ---
 
-### 16. ebpf-for-sres
-
-* 💻 Languages: Go (39.5%), C (27.9%), HTML (19.2%), Shell (9.3%), JSON (2.2%), Python (1.3%), Make (0.6%)
-* 📚 Documentation: Markdown (100.0%)
-* 📊 Commits: 41
-* 📈 Lines of Code: 3738
-* 📄 Lines of Documentation: 705
-* 🏷️ Tags: 0
-* 📅 Development Period: 2026-09-26 to 2026-12-04
-* 🏆 Score: 15.5 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: No license found
-* 🧪 Status: Experimental (no releases yet)
-
-
-**eBPF for SREs** is an educational project that introduces site reliability engineers to eBPF, covering what BPF is, why it's valuable during on-call incident response, and how it's applied in practice through [ior](https://github.com/snonux/ior) (I/O Riot NG), a tool that uses eBPF to trace I/O syscalls. The project pairs theory with hands-on learning: alongside the presentation, it ships every example from the slides as runnable scripts with a test harness, so learners can verify the concepts work on their own systems rather than just reading about them. This makes it useful both as conference/training material and as a self-serve lab for engineers wanting to build practical eBPF observability skills.
-
-Architecturally, the project is split into two main components. The `presentation/` directory holds a 23-slide deck implemented as individual HTML files (1920×1080, in the Claude Slides artifact format), with a `deck.json` defining slide order, sections, and fonts, plus speaker notes in markdown. The `examples/` directory contains the executable scripts and a test runner (`run-all.sh`) that runs each example for a few seconds under a synthetic file I/O workload and reports PASS/FAIL, targeting Rocky Linux 9 via a setup script. In verification on a 6.18 kernel with bpftrace 0.20.2, 7 of 9 examples passed; the kprobe-based variant and bcc tools could not run there due to the kernel lacking kprobe support and headers, and remain unverified on Rocky 9.
-
-=> https://git.buetow.org/ebpf-for-sres View on GitHub
-
----
-
-### 17. gogios
+### 21. gogios
 
 * 💻 Languages: Go (99.7%), JSON (0.3%)
 * 📚 Documentation: Markdown (97.1%), Text (2.9%)
@@ -413,7 +515,7 @@ Architecturally, the project is split into two main components. The `presentatio
 * 📄 Lines of Documentation: 692
 * 🏷️ Tags: 21
 * 📅 Development Period: 2023-04-17 to 2026-12-04
-* 🏆 Score: 15.0 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 12.4 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: Custom License
 * 🏷️ Latest Release: v1.9.0 (2026-12-04)
 
@@ -428,53 +530,7 @@ Architecturally, Gogios is invoked by CRON rather than running as a daemon, and 
 
 ---
 
-### 18. timesamurai
-
-* 💻 Languages: Go (98.6%), Shell (1.1%), JSON (0.3%)
-* 📚 Documentation: Markdown (100.0%)
-* 📊 Commits: 184
-* 📈 Lines of Code: 22353
-* 📄 Lines of Documentation: 223
-* 🏷️ Tags: 21
-* 📅 Development Period: 2025-06-25 to 2026-12-04
-* 🏆 Score: 14.0 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: BSD-2-Clause
-* 🏷️ Latest Release: v0.12.0 (2026-12-04)
-
-
-=> showcase/timesamurai/image-1.png timesamurai screenshot
-
-**timesamurai** is a command-line worktime tracker written in Go that records work sessions, breaks, and time off as an append-only JSONL log, with a separate log file per host. It supports the full lifecycle of time accounting: opening and closing work sessions (`work start/stop`), crediting or debiting durations (`add/sub`), logging full days off, and converting accumulated "self-development" buffer hours into work time (`usebuffer`). Entries can be listed, searched, modified, deleted, undone, or bulk-edited in `$EDITOR`, and an accounting report summarizes balances over a date range. The tool also handles data portability with one-shot migration from legacy `db.<host>.json` files, export back to that format, and import of legacy `report.txt` lines, plus generated shell completions.
-
-Architecturally, storage is a simple, durable append-only JSONL store, which keeps the data format transparent and easy to inspect or back up. Presentation is separated from data: all human-facing output is colorized on terminals (with themable roles via the `[colors]` section of `config.toml`), while machine-readable output (`--format json`, `--version`, completions) is never colored, and colors are disabled through `--no-color`, `NO_COLOR`, or non-TTY pipes. At v0.10.3, the project is feature-complete and in maintenance mode—all major subsystems (tracking, reporting, modifications, migration, completions) are implemented and tested, with ongoing work focused on small fixes rather than new features.
-
-=> https://git.buetow.org/timesamurai View on GitHub
-
----
-
-### 19. foo.zone
-
-* 💻 Languages: XML (98.2%), Shell (1.4%), Go (0.3%)
-* 📚 Documentation: Text (86.5%), Markdown (13.5%)
-* 📊 Commits: 2006
-* 📈 Lines of Code: 20197
-* 📄 Lines of Documentation: 178
-* 🏷️ Tags: 0
-* 📅 Development Period: 2021-04-29 to 2026-12-04
-* 🏆 Score: 13.8 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: No license found
-* 🧪 Status: Experimental (no releases yet)
-
-
-This repository hosts the static content for **foo.zone**, a personal site published in parallel on two protocols: the Gemini protocol (`gemini://foo.zone`) and the regular web (`https://foo.zone`). Gemini is a lightweight, privacy-focused alternative to HTTP/HTML, so maintaining both formats lets the author's writing reach readers across both ecosystems without duplicating effort. The key organizational feature is that each output format lives in its own dedicated Git branch — `content-gemtext` for Gemtext, `content-html` for HTML, `content-md` for Markdown, and so on — rather than being mixed into a single directory tree.
-
-In terms of architecture, the site is built with [gemtexter](https://codeberg.org/snonux/gemtexter), a static content generator written by the same author (also hosted on Codeberg). Gemtexter treats Gemtext — the plain-text markup format used by Gemini capsules — as the canonical source, from which it derives the other formats like HTML and Markdown. This branch-per-format approach keeps the generated artifacts cleanly separated while making it easy to publish identical content as both a Gemini capsule and a conventional website.
-
-=> https://git.buetow.org/foo.zone View on GitHub
-
----
-
-### 20. hexai
+### 22. hexai
 
 * 💻 Languages: Go (99.3%), Python (0.7%)
 * 📚 Documentation: Markdown (100.0%)
@@ -483,7 +539,7 @@ In terms of architecture, the site is built with [gemtexter](https://codeberg.or
 * 📄 Lines of Documentation: 2835
 * 🏷️ Tags: 130
 * 📅 Development Period: 2025-08-01 to 2026-12-04
-* 🏆 Score: 13.4 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 12.0 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: No license found
 * 🏷️ Latest Release: v0.46.0 (2026-12-04)
 
@@ -500,29 +556,31 @@ The project is written in Go and distributed as multiple binaries—most notably
 
 ---
 
-### 21. bgtutor-mcp
+### 23. timesamurai
 
-* 💻 Languages: Go (89.5%), JSON (9.0%), Docker (0.8%), YAML (0.7%)
-* 📚 Documentation: Markdown (98.6%), Text (1.4%)
-* 📊 Commits: 12
-* 📈 Lines of Code: 3660
-* 📄 Lines of Documentation: 633
-* 🏷️ Tags: 2
-* 📅 Development Period: 2026-09-30 to 2026-12-04
-* 🏆 Score: 13.3 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: MIT
-* 🏷️ Latest Release: v0.31.0 (2026-12-04)
+* 💻 Languages: Go (98.6%), Shell (1.1%), JSON (0.3%)
+* 📚 Documentation: Markdown (100.0%)
+* 📊 Commits: 184
+* 📈 Lines of Code: 22353
+* 📄 Lines of Documentation: 223
+* 🏷️ Tags: 21
+* 📅 Development Period: 2025-06-25 to 2026-12-04
+* 🏆 Score: 11.7 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: BSD-2-Clause
+* 🏷️ Latest Release: v0.12.0 (2026-12-04)
 
 
-bgtutor-mcp is a standalone MCP server, written in Go, that turns English podcasts into voice-guided Bulgarian listening lessons. Instead of building a custom voice app, it lets an off-the-shelf voice AI (Claude or ChatGPT voice mode) act as the tutor: the AI pulls prepared episode content paragraph by paragraph over MCP, translates it into Bulgarian live, reads it aloud, and teaches grammar and vocabulary along the way. Learners benefit from a persistent vocabulary notebook (saving words, phrases, and grammar rules across sessions) and an alternative citizenship mode that repurposes the same infrastructure for Bulgarian citizenship exam prep, with 36 grammar chapters, interview rehearsal, and mock exams with grading.
+=> showcase/timesamurai/image-1.png timesamurai screenshot
 
-The architecture separates offline preparation from runtime serving. During preparation, a coding agent (Claude Code, Codex, etc.) follows PREPARE.md to split a transcript into paragraphs, translate them, and write teaching notes into per-episode folders, which the CLI then validates and publishes. At runtime, `bgtutor serve` exposes a stateless Streamable HTTP MCP endpoint with tools like `list_episodes`, `get_paragraph` (English text, reference Bulgarian, grammar/vocab notes), and vocabulary management; errors return human-readable messages the AI can speak, and session instructions are sent on initialize. Bearer-token auth secures non-localhost deployments, learner data persists as JSON files, and the static binary ships as a distroless Docker container, with an HTTPS tunnel planned for connecting public voice-AI clients.
+**timesamurai** is a command-line worktime tracker written in Go that records work sessions, breaks, and time off as an append-only JSONL log, with a separate log file per host. It supports the full lifecycle of time accounting: opening and closing work sessions (`work start/stop`), crediting or debiting durations (`add/sub`), logging full days off, and converting accumulated "self-development" buffer hours into work time (`usebuffer`). Entries can be listed, searched, modified, deleted, undone, or bulk-edited in `$EDITOR`, and an accounting report summarizes balances over a date range. The tool also handles data portability with one-shot migration from legacy `db.<host>.json` files, export back to that format, and import of legacy `report.txt` lines, plus generated shell completions.
 
-=> https://git.buetow.org/bgtutor-mcp View on GitHub
+Architecturally, storage is a simple, durable append-only JSONL store, which keeps the data format transparent and easy to inspect or back up. Presentation is separated from data: all human-facing output is colorized on terminals (with themable roles via the `[colors]` section of `config.toml`), while machine-readable output (`--format json`, `--version`, completions) is never colored, and colors are disabled through `--no-color`, `NO_COLOR`, or non-TTY pipes. At v0.10.3, the project is feature-complete and in maintenance mode—all major subsystems (tracking, reporting, modifications, migration, completions) are implemented and tested, with ongoing work focused on small fixes rather than new features.
+
+=> https://git.buetow.org/timesamurai View on GitHub
 
 ---
 
-### 22. gunrunners
+### 24. gunrunners
 
 * 💻 Languages: C++ (92.3%), Python (4.3%), C (1.9%), Shell (0.4%), HTML (0.3%), CMake (0.2%), CSS (0.2%), JavaScript (0.2%)
 * 📚 Documentation: Text (84.9%), Markdown (15.1%)
@@ -531,7 +589,7 @@ The architecture separates offline preparation from runtime serving. During prep
 * 📄 Lines of Documentation: 13954
 * 🏷️ Tags: 26
 * 📅 Development Period: 2026-10-08 to 2026-10-23
-* 🏆 Score: 13.1 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 11.3 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: GPL-2.0
 * 🏷️ Latest Release: v0.11.7 (2026-10-23)
 
@@ -548,7 +606,51 @@ Architecturally, the game is a single C++ codebase (built with CMake) that compi
 
 ---
 
-### 23. f3sctl
+### 25. ebpf-for-sres
+
+* 💻 Languages: Go (39.5%), C (27.9%), HTML (19.2%), Shell (9.3%), JSON (2.2%), Python (1.3%), Make (0.6%)
+* 📚 Documentation: Markdown (100.0%)
+* 📊 Commits: 41
+* 📈 Lines of Code: 3738
+* 📄 Lines of Documentation: 705
+* 🏷️ Tags: 0
+* 📅 Development Period: 2026-09-26 to 2026-12-04
+* 🏆 Score: 11.2 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: No license found
+* 🧪 Status: Experimental (no releases yet)
+
+
+**eBPF for SREs** is an educational project that introduces site reliability engineers to eBPF, covering what BPF is, why it's valuable during on-call incident response, and how it's applied in practice through [ior](https://github.com/snonux/ior) (I/O Riot NG), a tool that uses eBPF to trace I/O syscalls. The project pairs theory with hands-on learning: alongside the presentation, it ships every example from the slides as runnable scripts with a test harness, so learners can verify the concepts work on their own systems rather than just reading about them. This makes it useful both as conference/training material and as a self-serve lab for engineers wanting to build practical eBPF observability skills.
+
+Architecturally, the project is split into two main components. The `presentation/` directory holds a 23-slide deck implemented as individual HTML files (1920×1080, in the Claude Slides artifact format), with a `deck.json` defining slide order, sections, and fonts, plus speaker notes in markdown. The `examples/` directory contains the executable scripts and a test runner (`run-all.sh`) that runs each example for a few seconds under a synthetic file I/O workload and reports PASS/FAIL, targeting Rocky Linux 9 via a setup script. In verification on a 6.18 kernel with bpftrace 0.20.2, 7 of 9 examples passed; the kprobe-based variant and bcc tools could not run there due to the kernel lacking kprobe support and headers, and remain unverified on Rocky 9.
+
+=> https://git.buetow.org/ebpf-for-sres View on GitHub
+
+---
+
+### 26. foostore
+
+* 💻 Languages: Go (100.0%)
+* 📚 Documentation: Markdown (100.0%)
+* 📊 Commits: 169
+* 📈 Lines of Code: 19414
+* 📄 Lines of Documentation: 515
+* 🏷️ Tags: 19
+* 📅 Development Period: 2018-05-26 to 2026-12-12
+* 🏆 Score: 11.0 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: No license found
+* 🏷️ Latest Release: v0.12.0 (2026-12-12)
+
+
+**foostore** is a Go-based tool for encrypting and storing text and binary documents— passwords, API tokens, PDFs, and other small files—in a KeePass database (`.kdbx`, secured by a password plus an optional key file). It's designed as a personal, cross-platform secret store (macOS, Linux, Android via Termux) built around Git: documents and their encrypted filename indices live in a Git repository that can synchronize with multiple remotes for geo-redundancy. The interactive experience emphasizes terminal workflows—fzf-based fuzzy search, an interactive shell with a customizable picker (with shortcuts for cat/paste/open/edit), editing via Helix or `$EDITOR`, clipboard support on macOS and GNOME, masked PIN entry, batch import/export with shredding, and fish shell tab completion with a `ge` shortcut wrapper.
+
+Architecturally, the project has two backends: the original `geheim` backend (AES-256-CBC encrypted `.index`/`.data` pairs in Git, with a static IV and no authentication tag) is deprecated and read-only—existing stores can be converted with `migrate-kdbx`—while the KeePass backend handles all writes. For automation, a dedicated `foostore read` command offers exact, non-interactive, byte-for-byte retrieval with a strict contract: well-defined exit codes for every failure mode, a configurable timeout, no secret leakage into environment variables (credentials resolve via an inherited file descriptor or a permission-checked config-specified pass file), and refusal to guess at ambiguous references. Configuration lives in `~/.config/foostore.json`. Note that this is pre-alpha, single-maintainer software intended for personal use.
+
+=> https://git.buetow.org/foostore View on GitHub
+
+---
+
+### 27. f3sctl
 
 * 💻 Languages: Go (98.9%), JavaScript (0.9%), YAML (0.1%)
 * 📚 Documentation: Markdown (100.0%)
@@ -557,7 +659,7 @@ Architecturally, the game is a single C++ codebase (built with CMake) that compi
 * 📄 Lines of Documentation: 1759
 * 🏷️ Tags: 34
 * 📅 Development Period: 2026-08-08 to 2026-12-04
-* 🏆 Score: 12.8 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 11.0 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: No license found
 * 🏷️ Latest Release: v0.13.0 (2026-12-04)
 
@@ -570,7 +672,29 @@ It's a single Go binary with three runtime modes: a CLI, a CGI handler under boz
 
 ---
 
-### 24. gonf
+### 28. bgtutor-mcp
+
+* 💻 Languages: Go (89.5%), JSON (9.0%), Docker (0.8%), YAML (0.7%)
+* 📚 Documentation: Markdown (98.6%), Text (1.4%)
+* 📊 Commits: 12
+* 📈 Lines of Code: 3660
+* 📄 Lines of Documentation: 633
+* 🏷️ Tags: 2
+* 📅 Development Period: 2026-09-30 to 2026-12-04
+* 🏆 Score: 10.8 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: MIT
+* 🏷️ Latest Release: v0.31.0 (2026-12-04)
+
+
+bgtutor-mcp is a standalone MCP server, written in Go, that turns English podcasts into voice-guided Bulgarian listening lessons. Instead of building a custom voice app, it lets an off-the-shelf voice AI (Claude or ChatGPT voice mode) act as the tutor: the AI pulls prepared episode content paragraph by paragraph over MCP, translates it into Bulgarian live, reads it aloud, and teaches grammar and vocabulary along the way. Learners benefit from a persistent vocabulary notebook (saving words, phrases, and grammar rules across sessions) and an alternative citizenship mode that repurposes the same infrastructure for Bulgarian citizenship exam prep, with 36 grammar chapters, interview rehearsal, and mock exams with grading.
+
+The architecture separates offline preparation from runtime serving. During preparation, a coding agent (Claude Code, Codex, etc.) follows PREPARE.md to split a transcript into paragraphs, translate them, and write teaching notes into per-episode folders, which the CLI then validates and publishes. At runtime, `bgtutor serve` exposes a stateless Streamable HTTP MCP endpoint with tools like `list_episodes`, `get_paragraph` (English text, reference Bulgarian, grammar/vocab notes), and vocabulary management; errors return human-readable messages the AI can speak, and session instructions are sent on initialize. Bearer-token auth secures non-localhost deployments, learner data persists as JSON files, and the static binary ships as a distroless Docker container, with an HTTPS tunnel planned for connecting public voice-AI clients.
+
+=> https://git.buetow.org/bgtutor-mcp View on GitHub
+
+---
+
+### 29. gonf
 
 * 💻 Languages: Go (99.6%), Config (0.3%)
 * 📚 Documentation: Markdown (99.9%)
@@ -579,7 +703,7 @@ It's a single Go binary with three runtime modes: a CLI, a CGI handler under boz
 * 📄 Lines of Documentation: 17263
 * 🏷️ Tags: 66
 * 📅 Development Period: 2026-07-04 to 2026-12-11
-* 🏆 Score: 12.4 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 10.8 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: No license found
 * 🏷️ Latest Release: v0.26.0 (2026-12-04)
 
@@ -594,7 +718,29 @@ Architecturally, execution is plan-based: registered tasks are recorded into a v
 
 ---
 
-### 25. comicforge
+### 30. foo.zone
+
+* 💻 Languages: XML (98.2%), Shell (1.4%), Go (0.3%)
+* 📚 Documentation: Text (86.5%), Markdown (13.5%)
+* 📊 Commits: 2006
+* 📈 Lines of Code: 20197
+* 📄 Lines of Documentation: 178
+* 🏷️ Tags: 0
+* 📅 Development Period: 2021-04-29 to 2026-12-04
+* 🏆 Score: 10.5 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: No license found
+* 🧪 Status: Experimental (no releases yet)
+
+
+This repository hosts the static content for **foo.zone**, a personal site published in parallel on two protocols: the Gemini protocol (`gemini://foo.zone`) and the regular web (`https://foo.zone`). Gemini is a lightweight, privacy-focused alternative to HTTP/HTML, so maintaining both formats lets the author's writing reach readers across both ecosystems without duplicating effort. The key organizational feature is that each output format lives in its own dedicated Git branch — `content-gemtext` for Gemtext, `content-html` for HTML, `content-md` for Markdown, and so on — rather than being mixed into a single directory tree.
+
+In terms of architecture, the site is built with [gemtexter](https://codeberg.org/snonux/gemtexter), a static content generator written by the same author (also hosted on Codeberg). Gemtexter treats Gemtext — the plain-text markup format used by Gemini capsules — as the canonical source, from which it derives the other formats like HTML and Markdown. This branch-per-format approach keeps the generated artifacts cleanly separated while making it easy to publish identical content as both a Gemini capsule and a conventional website.
+
+=> https://git.buetow.org/foo.zone View on GitHub
+
+---
+
+### 31. comicforge
 
 * 💻 Languages: Go (99.4%), YAML (0.6%)
 * 📚 Documentation: Markdown (96.7%), Text (3.3%)
@@ -603,7 +749,7 @@ Architecturally, execution is plan-based: registered tasks are recorded into a v
 * 📄 Lines of Documentation: 1239
 * 🏷️ Tags: 4
 * 📅 Development Period: 2026-04-19 to 2026-12-04
-* 🏆 Score: 11.2 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 9.5 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: No license found
 * 🏷️ Latest Release: v0.2.0 (2026-12-04)
 
@@ -618,7 +764,7 @@ The implementation follows a configurable, pipeline-based architecture: users su
 
 ---
 
-### 26. ior
+### 32. ior
 
 * 💻 Languages: Go (90.0%), C (9.3%), C/C++ (0.4%), Shell (0.2%)
 * 📚 Documentation: Markdown (63.4%), Text (36.6%)
@@ -627,7 +773,7 @@ The implementation follows a configurable, pipeline-based architecture: users su
 * 📄 Lines of Documentation: 10115
 * 🏷️ Tags: 13
 * 📅 Development Period: 2024-01-18 to 2026-12-04
-* 🏆 Score: 10.9 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 9.5 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: No license found
 * 🏷️ Latest Release: v1.4.0 (2026-12-04)
 
@@ -644,7 +790,7 @@ Implementation-wise, it targets Linux/amd64 on kernels with BTF and follows an e
 
 ---
 
-### 27. turbolaunch
+### 33. turbolaunch
 
 * 💻 Languages: Dart (74.6%), Shell (12.7%), Kotlin (9.6%), YAML (1.7%), XML (1.5%)
 * 📚 Documentation: Markdown (93.0%), Text (7.0%)
@@ -653,7 +799,7 @@ Implementation-wise, it targets Linux/amd64 on kernels with BTF and follows an e
 * 📄 Lines of Documentation: 1005
 * 🏷️ Tags: 15
 * 📅 Development Period: 2026-10-08 to 2026-10-21
-* 🏆 Score: 10.2 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 8.9 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: MIT
 * 🏷️ Latest Release: v0.3.12 (2026-10-20)
 
@@ -670,53 +816,7 @@ Privacy and multi-device consistency drive the design: there's no tracking and n
 
 ---
 
-### 28. foostore
-
-* 💻 Languages: Go (100.0%)
-* 📚 Documentation: Markdown (100.0%)
-* 📊 Commits: 162
-* 📈 Lines of Code: 18449
-* 📄 Lines of Documentation: 426
-* 🏷️ Tags: 18
-* 📅 Development Period: 2018-05-26 to 2026-12-04
-* 🏆 Score: 10.2 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: No license found
-* 🏷️ Latest Release: v0.11.0 (2026-12-04)
-
-
-**foostore** is a Go-based tool for encrypting and storing text and binary documents— passwords, API tokens, PDFs, and other small files—in a KeePass database (`.kdbx`, secured by a password plus an optional key file). It's designed as a personal, cross-platform secret store (macOS, Linux, Android via Termux) built around Git: documents and their encrypted filename indices live in a Git repository that can synchronize with multiple remotes for geo-redundancy. The interactive experience emphasizes terminal workflows—fzf-based fuzzy search, an interactive shell with a customizable picker (with shortcuts for cat/paste/open/edit), editing via Helix or `$EDITOR`, clipboard support on macOS and GNOME, masked PIN entry, batch import/export with shredding, and fish shell tab completion with a `ge` shortcut wrapper.
-
-Architecturally, the project has two backends: the original `geheim` backend (AES-256-CBC encrypted `.index`/`.data` pairs in Git, with a static IV and no authentication tag) is deprecated and read-only—existing stores can be converted with `migrate-kdbx`—while the KeePass backend handles all writes. For automation, a dedicated `foostore read` command offers exact, non-interactive, byte-for-byte retrieval with a strict contract: well-defined exit codes for every failure mode, a configurable timeout, no secret leakage into environment variables (credentials resolve via an inherited file descriptor or a permission-checked config-specified pass file), and refusal to guess at ambiguous references. Configuration lives in `~/.config/foostore.json`. Note that this is pre-alpha, single-maintainer software intended for personal use.
-
-=> https://git.buetow.org/foostore View on GitHub
-
----
-
-### 29. hypr
-
-* 💻 Languages: TypeScript (49.3%), Ruby (31.8%), JSON (9.3%), Shell (4.9%), TOML (4.0%), Python (0.8%)
-* 📚 Documentation: Markdown (100.0%)
-* 📊 Commits: 175
-* 📈 Lines of Code: 11570
-* 📄 Lines of Documentation: 3373
-* 🏷️ Tags: 0
-* 📅 Development Period: 2026-03-21 to 2026-12-06
-* 🏆 Score: 9.9 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: No license found
-* 🧪 Status: Experimental (no releases yet)
-
-
-=> showcase/hypr/image-1.svg hypr screenshot
-
-**hypr** is a Ruby-based automation tool that manages the full lifecycle of GPU cloud VMs on Hyperstack—from creation and provisioning through teardown—so you can run your own self-hosted LLM inference for coding agents. It provisions two concurrent A100 80GB VMs, each serving a different model via vLLM (e.g., Qwen3.8 27B FP8 on one and Qwen3.8 Flash Next AWQ-INT4 on the other), and connects Pi coding agents (running inside a tmux session on a Linux bhyve VM on a FreeBSD host) to each endpoint. The setup is useful for anyone who wants the speed and capability of a local-feeling LLM for coding—full 262K context, no per-token API costs, and control over model choice—without exposing inference endpoints to the public internet: vLLM listens only on a WireGuard overlay network (192.168.3.0/24), firewalled so just your machine's tunnel interface can reach it.
-
-Implementation-wise, a single CLI (`ruby hyperstack.rb --vm 1|2|both <command>`) drives everything via per-VM TOML configs: `create` boots the VM, runs `wg1-setup.sh` to wire up a single WireGuard interface with one peer block per VM, deploys vLLM as a Docker container on port 11434, and verifies with end-to-end inference tests. Named model presets in the TOML allow hot-switching models (including speculative decoding via Qwen's MTP head) without reprovisioning, and a `watch` command renders a live dashboard of GPU utilization, VRAM, throughput, and KV-cache stats. On the client side, Pi is configured through a symlinked `~/.pi` directory containing `models.json` (OpenAI-compatible providers pointing at each VM's tunnel IP), fish shell abbreviations for quick launches, and TypeScript extensions adding tools like web search, ask-mode, and loop scheduling. The project chooses vLLM over Ollama for its FlashAttention v2 prefill, block-level prefix caching, and better VRAM efficiency.
-
-=> https://git.buetow.org/hypr View on GitHub
-
----
-
-### 30. totalrecall
+### 34. totalrecall
 
 * 💻 Languages: Go (98.8%), HTML (0.4%), CSS (0.3%), Shell (0.3%), YAML (0.2%)
 * 📚 Documentation: Markdown (96.0%), Text (4.0%)
@@ -725,7 +825,7 @@ Implementation-wise, a single CLI (`ruby hyperstack.rb --vm 1|2|both <command>`)
 * 📄 Lines of Documentation: 400
 * 🏷️ Tags: 46
 * 📅 Development Period: 2025-07-14 to 2026-12-04
-* 🏆 Score: 9.9 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 8.8 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: MIT
 * 🏷️ Latest Release: v0.30.0 (2026-12-04)
 
@@ -742,33 +842,7 @@ Architecturally, the tool is built around pluggable AI backends selected via con
 
 ---
 
-### 31. turbonotes
-
-* 💻 Languages: Dart (84.8%), Kotlin (9.7%), XML (1.9%), CMake (1.3%), C++ (1.2%), Python (0.5%), YAML (0.4%), C/C++ (0.2%)
-* 📚 Documentation: Markdown (95.5%), Text (4.5%)
-* 📊 Commits: 24
-* 📈 Lines of Code: 18869
-* 📄 Lines of Documentation: 1074
-* 🏷️ Tags: 9
-* 📅 Development Period: 2026-10-07 to 2026-11-08
-* 🏆 Score: 9.8 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: MIT
-* 🏷️ Latest Release: v0.4.1 (2026-11-08)
-
-
-=> showcase/turbonotes/image-1.png turbonotes screenshot
-
-TurboNotes is a lightweight app for browsing and editing a folder of Markdown notes on Android, with an additional Linux desktop build. Each `.md` file in a pointed-at directory—say, one kept in sync with your laptop via Syncthing—is a note one tap away. As the sibling of Quicklog (which captures new notes), TurboNotes focuses on the notes you already have. Because it works on plain files rather than a proprietary store, it avoids lock-in, slots naturally into file-sync workflows, and keeps a privacy-first posture with no telemetry.
-
-=> showcase/turbonotes/image-2.png turbonotes screenshot
-
-The app is built around fast navigation and non-destructive editing. A sidebar file tree provides pinned and recent notes plus a tag tree for filtering, backed by a fuzzy finder and typo-tolerant full-text search. The same Markdown text can be edited in a raw editor or a WYSIWYG view that never rewrites the note and renders inline images added from the gallery, camera, or clipboard. Implementation-wise, it leans heavily on platform integration: files opened from other apps (such as a File Browser server) save back to where they came from, notes can be shared out as text, PDF, or image, and quick capture works from the home-screen widget or share sheet without opening the app. Autosave never silently overwrites changes made on disk while you edit, and an optional, off-by-default S3 sync merges independent edits while keeping conflict copies.
-
-=> https://git.buetow.org/turbonotes View on GitHub
-
----
-
-### 32. loadbars
+### 35. loadbars
 
 * 💻 Languages: Go (85.8%), Python (7.8%), Shell (6.4%)
 * 📚 Documentation: Markdown (100.0%)
@@ -777,7 +851,7 @@ The app is built around fast navigation and non-destructive editing. A sidebar f
 * 📄 Lines of Documentation: 591
 * 🏷️ Tags: 40
 * 📅 Development Period: 2010-11-05 to 2026-12-04
-* 🏆 Score: 9.8 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 8.6 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: Custom License
 * 🏷️ Latest Release: v0.14.0 (2026-12-04)
 
@@ -792,7 +866,7 @@ The project is implemented as a simple script rather than a daemon or GUI applic
 
 ---
 
-### 33. quicklog
+### 36. quicklog
 
 * 💻 Languages: Dart (89.7%), Kotlin (7.3%), CMake (0.9%), YAML (0.8%), C++ (0.6%), XML (0.6%), C/C++ (0.1%)
 * 📚 Documentation: Markdown (81.0%), Text (19.0%)
@@ -801,7 +875,7 @@ The project is implemented as a simple script rather than a daemon or GUI applic
 * 📄 Lines of Documentation: 1381
 * 🏷️ Tags: 26
 * 📅 Development Period: 2024-01-20 to 2026-10-21
-* 🏆 Score: 9.7 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 8.6 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: MIT
 * 🏷️ Latest Release: v0.5.4 (2026-10-16)
 
@@ -818,7 +892,57 @@ Architecturally, Quicklog supports three storage modes — **Local only** (defau
 
 ---
 
-### 34. s3tools
+### 37. turbonotes
+
+* 💻 Languages: Dart (84.8%), Kotlin (9.7%), XML (1.9%), CMake (1.3%), C++ (1.2%), Python (0.5%), YAML (0.4%), C/C++ (0.2%)
+* 📚 Documentation: Markdown (95.5%), Text (4.5%)
+* 📊 Commits: 24
+* 📈 Lines of Code: 18869
+* 📄 Lines of Documentation: 1074
+* 🏷️ Tags: 9
+* 📅 Development Period: 2026-10-07 to 2026-11-08
+* 🏆 Score: 8.6 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: MIT
+* 🏷️ Latest Release: v0.4.1 (2026-11-08)
+
+
+=> showcase/turbonotes/image-1.png turbonotes screenshot
+
+TurboNotes is a lightweight app for browsing and editing a folder of Markdown notes on Android, with an additional Linux desktop build. Each `.md` file in a pointed-at directory—say, one kept in sync with your laptop via Syncthing—is a note one tap away. As the sibling of Quicklog (which captures new notes), TurboNotes focuses on the notes you already have. Because it works on plain files rather than a proprietary store, it avoids lock-in, slots naturally into file-sync workflows, and keeps a privacy-first posture with no telemetry.
+
+=> showcase/turbonotes/image-2.png turbonotes screenshot
+
+The app is built around fast navigation and non-destructive editing. A sidebar file tree provides pinned and recent notes plus a tag tree for filtering, backed by a fuzzy finder and typo-tolerant full-text search. The same Markdown text can be edited in a raw editor or a WYSIWYG view that never rewrites the note and renders inline images added from the gallery, camera, or clipboard. Implementation-wise, it leans heavily on platform integration: files opened from other apps (such as a File Browser server) save back to where they came from, notes can be shared out as text, PDF, or image, and quick capture works from the home-screen widget or share sheet without opening the app. Autosave never silently overwrites changes made on disk while you edit, and an optional, off-by-default S3 sync merges independent edits while keeping conflict copies.
+
+=> https://git.buetow.org/turbonotes View on GitHub
+
+---
+
+### 38. restforge
+
+* 💻 Languages: Go (48.0%), Dart (31.5%), JavaScript (14.0%), C (3.1%), C/C++ (1.0%), Python (0.5%), Shell (0.5%), CMake (0.5%), C++ (0.3%), XML (0.3%), Kotlin (0.2%), YAML (0.2%)
+* 📚 Documentation: Markdown (99.6%), Text (0.4%)
+* 📊 Commits: 125
+* 📈 Lines of Code: 52847
+* 📄 Lines of Documentation: 3303
+* 🏷️ Tags: 9
+* 📅 Development Period: 2026-08-08 to 2026-12-04
+* 🏆 Score: 8.1 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: MIT
+* 🏷️ Latest Release: v0.7.0 (2026-09-26)
+
+
+=> showcase/restforge/image-1.svg restforge screenshot
+
+**RESTForge** is a generic client for [Siren](https://github.com/kevinswiber/siren) hypermedia APIs: you point it at a server and it renders whatever that API exposes — properties, sub-entities, links, and actions. From there you can follow links (it fetches them), trigger actions (after a confirmation prompt, then it re-reads the document to show what changed), and it will keep polling until the server reports that long-running work is finished. Its usefulness hinges on one strict rule: the client never constructs a URL and contains no server-specific code, so a single binary or app works unchanged against any Siren-conformant API. That generality is deliberately enforced — `just check` even greps the source for server vocabulary and leaked secrets, treating "a generic client that accidentally knows about one server" as a build-breaking bug.
+
+The repository implements the same browser three times, as sibling projects that intentionally share **no code**: a Pebble watchapp in C plus ES5 JavaScript (architecturally split, with the watch rendering frames and reporting button presses while PebbleKit JS on the phone does networking and orchestration), a Flutter/Dart Android app (which also runs on Linux desktop for development), and a Go CLI (an interactive Bubble Tea TUI plus scriptable `restforge get` / `restforge act` subcommands in one binary). What unifies them is not implementation but contract: all behavioural requirements and invariants are written down once in `docs/DESIGN.md`, which governs all three apps. Each app has its own `Justfile` for development, while a root `Justfile` forwards to them and owns the cross-cutting checks — `just test` runs all three test suites without emulators, and `just check` must print nothing to pass.
+
+=> https://git.buetow.org/restforge View on GitHub
+
+---
+
+### 39. s3tools
 
 * 💻 Languages: Go (99.5%), Docker (0.5%)
 * 📚 Documentation: Markdown (100.0%)
@@ -827,7 +951,7 @@ Architecturally, Quicklog supports three storage modes — **Local only** (defau
 * 📄 Lines of Documentation: 232
 * 🏷️ Tags: 6
 * 📅 Development Period: 2026-10-07 to 2026-12-04
-* 🏆 Score: 9.2 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 8.0 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: No license found
 * 🏷️ Latest Release: v0.2.0 (2026-12-04)
 
@@ -840,7 +964,7 @@ Architecturally, the project follows a conventional Go CLI layout with configura
 
 ---
 
-### 35. turbomon
+### 40. turbomon
 
 * 💻 Languages: Dart (82.8%), Kotlin (13.1%), XML (2.9%), YAML (0.7%), Python (0.4%), JavaScript (0.1%)
 * 📚 Documentation: Markdown (87.6%), Text (12.4%)
@@ -849,7 +973,7 @@ Architecturally, the project follows a conventional Go CLI layout with configura
 * 📄 Lines of Documentation: 1376
 * 🏷️ Tags: 3
 * 📅 Development Period: 2026-10-10 to 2026-10-21
-* 🏆 Score: 9.1 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 8.0 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: MIT
 * 🏷️ Latest Release: v0.2.1 (2026-10-15)
 
@@ -866,31 +990,7 @@ The project follows a layered architecture. Core functionality works out of the 
 
 ---
 
-### 36. restforge
-
-* 💻 Languages: Go (48.0%), Dart (31.5%), JavaScript (14.0%), C (3.1%), C/C++ (1.0%), Python (0.5%), Shell (0.5%), CMake (0.5%), C++ (0.3%), XML (0.3%), Kotlin (0.2%), YAML (0.2%)
-* 📚 Documentation: Markdown (99.6%), Text (0.4%)
-* 📊 Commits: 125
-* 📈 Lines of Code: 52847
-* 📄 Lines of Documentation: 3303
-* 🏷️ Tags: 9
-* 📅 Development Period: 2026-08-08 to 2026-12-04
-* 🏆 Score: 9.1 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: MIT
-* 🏷️ Latest Release: v0.7.0 (2026-09-26)
-
-
-=> showcase/restforge/image-1.svg restforge screenshot
-
-**RESTForge** is a generic client for [Siren](https://github.com/kevinswiber/siren) hypermedia APIs: you point it at a server and it renders whatever that API exposes — properties, sub-entities, links, and actions. From there you can follow links (it fetches them), trigger actions (after a confirmation prompt, then it re-reads the document to show what changed), and it will keep polling until the server reports that long-running work is finished. Its usefulness hinges on one strict rule: the client never constructs a URL and contains no server-specific code, so a single binary or app works unchanged against any Siren-conformant API. That generality is deliberately enforced — `just check` even greps the source for server vocabulary and leaked secrets, treating "a generic client that accidentally knows about one server" as a build-breaking bug.
-
-The repository implements the same browser three times, as sibling projects that intentionally share **no code**: a Pebble watchapp in C plus ES5 JavaScript (architecturally split, with the watch rendering frames and reporting button presses while PebbleKit JS on the phone does networking and orchestration), a Flutter/Dart Android app (which also runs on Linux desktop for development), and a Go CLI (an interactive Bubble Tea TUI plus scriptable `restforge get` / `restforge act` subcommands in one binary). What unifies them is not implementation but contract: all behavioural requirements and invariants are written down once in `docs/DESIGN.md`, which governs all three apps. Each app has its own `Justfile` for development, while a root `Justfile` forwards to them and owns the cross-cutting checks — `just test` runs all three test suites without emulators, and `just check` must print nothing to pass.
-
-=> https://git.buetow.org/restforge View on GitHub
-
----
-
-### 37. syncmaster
+### 41. syncmaster
 
 * 💻 Languages: Go (100.0%)
 * 📚 Documentation: Markdown (100.0%)
@@ -899,7 +999,7 @@ The repository implements the same browser three times, as sibling projects that
 * 📄 Lines of Documentation: 675
 * 🏷️ Tags: 10
 * 📅 Development Period: 2026-08-24 to 2026-12-04
-* 🏆 Score: 5.7 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 5.2 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: Custom License
 * 🏷️ Latest Release: v0.7.0 (2026-12-04)
 
@@ -912,7 +1012,7 @@ The implementation centers on a **pluggable driver architecture**: the orchestra
 
 ---
 
-### 38. comicredr-training-assets
+### 42. comicredr-training-assets
 
 * 💻 Languages: Python (52.1%), JSON (47.9%)
 * 📚 Documentation: Markdown (100.0%)
@@ -921,7 +1021,7 @@ The implementation centers on a **pluggable driver architecture**: the orchestra
 * 📄 Lines of Documentation: 682
 * 🏷️ Tags: 0
 * 📅 Development Period: 2026-10-10 to 2026-10-10
-* 🏆 Score: 5.4 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 4.7 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: No license found
 * 🧪 Status: Experimental (no releases yet)
 
@@ -934,7 +1034,7 @@ Implementation-wise, `border_pages.py` scans PDFs, CBZ/ZIP files and image folde
 
 ---
 
-### 39. bgtutor-assets
+### 43. bgtutor-assets
 
 * 💻 Languages: JSON (80.3%), Python (19.7%)
 * 📚 Documentation: Markdown (100.0%)
@@ -943,7 +1043,7 @@ Implementation-wise, `border_pages.py` scans PDFs, CBZ/ZIP files and image folde
 * 📄 Lines of Documentation: 4038
 * 🏷️ Tags: 0
 * 📅 Development Period: 2026-09-25 to 2026-10-03
-* 🏆 Score: 5.2 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 4.6 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: No license found
 * 🧪 Status: Experimental (no releases yet)
 
@@ -956,7 +1056,53 @@ Episodes follow a defined production workflow: they are prepared in a `totalreca
 
 ---
 
-### 40. fdroid
+### 44. shuriken.sh
+
+* 💻 Languages: Shell (98.9%), Config (0.4%), Perl (0.4%), Docker (0.2%), XML (0.1%)
+* 📚 Documentation: Markdown (100.0%)
+* 📊 Commits: 364
+* 📈 Lines of Code: 24266
+* 📄 Lines of Documentation: 954
+* 🏷️ Tags: 36
+* 📅 Development Period: 2011-11-19 to 2026-11-08
+* 🏆 Score: 4.2 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: No license found
+* 🏷️ Latest Release: v0.14.1 (2026-08-04)
+
+
+=> showcase/shuriken.sh/image-1.svg shuriken.sh screenshot
+
+shuriken is a Bash script for Unix-like systems that turns a directory of photos into a self-contained, static web photo album built entirely from HTML+CSS—no JavaScript. This makes the results fast, lightweight, and easy to host anywhere. Key features include a randomized splash page using a random album photo, per-photo EXIF details pages, an optional no-JavaScript EXIF stats site (camera leaderboard, shooting dates, and aspect-ration breakdowns as clickable filter mini-albums), thumbnail generation, chronological or shuffled ordering, and reproducible builds via a configurable random seed. Once generated, the album is published to remote hosts with rsync via a built-in sync command.
+
+The project is implemented in Bash (5.1+) with ImageMagick handling image processing (previews, thumbnails, backgrounds) and GNU findutils/coreutils supplying filesystem and EXIF metadata operations. For portability, shuriken automatically resolves each required tool to its GNU variant—preferring `g`-prefixed binaries like `gfind` and `gstat`—so it runs on Linux, macOS, and FreeBSD, exiting with a clear error if genuine GNU tools aren't found. Generation is configurable through a `shuriken.conf` file plus extensive CLI overrides, with a dry-run mode for safe previews, parallel image jobs with timeouts, EXIF caching and artifact reuse for incremental builds (`--force` for full rebuilds), and customizable HTML templates. The script is built from `src/` using `just`, and a live example site (irregular.ninja) serves as ready-to-read sample configuration.
+
+=> https://git.buetow.org/shuriken.sh View on GitHub
+
+---
+
+### 45. ychat
+
+* 💻 Languages: C++ (49.9%), Shell (21.3%), C/C++ (19.6%), Perl (2.7%), Config (2.1%), HTML (2.1%), Make (1.0%), CSS (0.9%), Docker (0.4%)
+* 📚 Documentation: Markdown (95.2%), Text (4.8%)
+* 📊 Commits: 67
+* 📈 Lines of Code: 42571
+* 📄 Lines of Documentation: 568
+* 🏷️ Tags: 11
+* 📅 Development Period: 2008-05-15 to 2026-10-04
+* 🏆 Score: 4.0 (combines recent activity, code size, tags, and release status)
+* ⚖️ License: No license found
+* 🏷️ Latest Release: v0.9.5 (2026-08-14)
+
+
+This repository revives three legacy C++ projects by Paul C. Buetow (originally ~2003–2007) that share a common socket/event/template engine: **ychat**, a browser-based web chat server; **yhttpd**, a tiny standalone HTTP server derived from ychat's socket/threading code; and **ycurses**, a curses terminal front-end demo. The centerpiece is ychat, which serves a complete chat application over plain HTTP using only HTML/CSS/JS in the browser — users register persistent nick/password accounts or join as guests, then chat in rooms through a frameset UI with a streaming message view, an online-user list, and an input box. The revival modernized the aging codebase with legacy build fixes, a from-scratch streaming chat layer, and a security sweep that removed the `/exec` command module (a shell-injection RCE risk) and now restricts operator privileges to database-authenticated registered accounts.
+
+Architecturally, ychat is a single C++ server built entirely inside a multi-stage Docker image (Rocky Linux 9 builder plus slim runtime), requiring no host toolchain, and listening on port 2000 by default. It mandatorily embeds SQLite, persisting registered accounts in a bind-mounted file (`/app/data/ychat.db`) across container restarts, while sessions, rooms, and online state remain in-memory (guests are wiped on restart). Behavior is governed by a config file baked into the image, with per-key runtime overrides via `-o key value`. The project's value is twofold: it's a lightweight, self-contained chat server deployable with a single `podman`/`docker` build-and-run, and it preserves working, buildable historical C++ code (GPL-2.0, with MIT-licensed Pico CSS vendored for styling).
+
+=> https://git.buetow.org/ychat View on GitHub
+
+---
+
+### 46. fdroid
 
 * 💻 Languages: YAML (70.2%), Python (28.8%), HTML (1.0%)
 * 📚 Documentation: Markdown (100.0%)
@@ -965,7 +1111,7 @@ Episodes follow a defined production workflow: they are prepared in a `totalreca
 * 📄 Lines of Documentation: 815
 * 🏷️ Tags: 0
 * 📅 Development Period: 2026-09-26 to 2026-10-21
-* 🏆 Score: 4.5 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 4.0 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: MIT
 * 🧪 Status: Experimental (no releases yet)
 
@@ -982,53 +1128,7 @@ The implementation is deliberately build-free: each app's own repository builds 
 
 ---
 
-### 41. shuriken.sh
-
-* 💻 Languages: Shell (98.9%), Config (0.4%), Perl (0.4%), Docker (0.2%), XML (0.1%)
-* 📚 Documentation: Markdown (100.0%)
-* 📊 Commits: 364
-* 📈 Lines of Code: 24266
-* 📄 Lines of Documentation: 954
-* 🏷️ Tags: 36
-* 📅 Development Period: 2011-11-19 to 2026-11-08
-* 🏆 Score: 4.4 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: No license found
-* 🏷️ Latest Release: v0.14.1 (2026-08-04)
-
-
-=> showcase/shuriken.sh/image-1.svg shuriken.sh screenshot
-
-shuriken is a Bash script for Unix-like systems that turns a directory of photos into a self-contained, static web photo album built entirely from HTML+CSS—no JavaScript. This makes the results fast, lightweight, and easy to host anywhere. Key features include a randomized splash page using a random album photo, per-photo EXIF details pages, an optional no-JavaScript EXIF stats site (camera leaderboard, shooting dates, and aspect-ration breakdowns as clickable filter mini-albums), thumbnail generation, chronological or shuffled ordering, and reproducible builds via a configurable random seed. Once generated, the album is published to remote hosts with rsync via a built-in sync command.
-
-The project is implemented in Bash (5.1+) with ImageMagick handling image processing (previews, thumbnails, backgrounds) and GNU findutils/coreutils supplying filesystem and EXIF metadata operations. For portability, shuriken automatically resolves each required tool to its GNU variant—preferring `g`-prefixed binaries like `gfind` and `gstat`—so it runs on Linux, macOS, and FreeBSD, exiting with a clear error if genuine GNU tools aren't found. Generation is configurable through a `shuriken.conf` file plus extensive CLI overrides, with a dry-run mode for safe previews, parallel image jobs with timeouts, EXIF caching and artifact reuse for incremental builds (`--force` for full rebuilds), and customizable HTML templates. The script is built from `src/` using `just`, and a live example site (irregular.ninja) serves as ready-to-read sample configuration.
-
-=> https://git.buetow.org/shuriken.sh View on GitHub
-
----
-
-### 42. ychat
-
-* 💻 Languages: C++ (49.9%), Shell (21.3%), C/C++ (19.6%), Perl (2.7%), Config (2.1%), HTML (2.1%), Make (1.0%), CSS (0.9%), Docker (0.4%)
-* 📚 Documentation: Markdown (95.2%), Text (4.8%)
-* 📊 Commits: 67
-* 📈 Lines of Code: 42571
-* 📄 Lines of Documentation: 568
-* 🏷️ Tags: 11
-* 📅 Development Period: 2008-05-15 to 2026-10-04
-* 🏆 Score: 4.2 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: No license found
-* 🏷️ Latest Release: v0.9.5 (2026-08-14)
-
-
-This repository revives three legacy C++ projects by Paul C. Buetow (originally ~2003–2007) that share a common socket/event/template engine: **ychat**, a browser-based web chat server; **yhttpd**, a tiny standalone HTTP server derived from ychat's socket/threading code; and **ycurses**, a curses terminal front-end demo. The centerpiece is ychat, which serves a complete chat application over plain HTTP using only HTML/CSS/JS in the browser — users register persistent nick/password accounts or join as guests, then chat in rooms through a frameset UI with a streaming message view, an online-user list, and an input box. The revival modernized the aging codebase with legacy build fixes, a from-scratch streaming chat layer, and a security sweep that removed the `/exec` command module (a shell-injection RCE risk) and now restricts operator privileges to database-authenticated registered accounts.
-
-Architecturally, ychat is a single C++ server built entirely inside a multi-stage Docker image (Rocky Linux 9 builder plus slim runtime), requiring no host toolchain, and listening on port 2000 by default. It mandatorily embeds SQLite, persisting registered accounts in a bind-mounted file (`/app/data/ychat.db`) across container restarts, while sessions, rooms, and online state remain in-memory (guests are wiped on restart). Behavior is governed by a config file baked into the image, with per-key runtime overrides via `-o key value`. The project's value is twofold: it's a lightweight, self-contained chat server deployable with a single `podman`/`docker` build-and-run, and it preserves working, buildable historical C++ code (GPL-2.0, with MIT-licensed Pico CSS vendored for styling).
-
-=> https://git.buetow.org/ychat View on GitHub
-
----
-
-### 43. fastforge
+### 47. fastforge
 
 * 💻 Languages: C (93.2%), C/C++ (5.4%), JavaScript (0.7%), Make (0.7%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1037,7 +1137,7 @@ Architecturally, ychat is a single C++ server built entirely inside a multi-stag
 * 📄 Lines of Documentation: 278
 * 🏷️ Tags: 9
 * 📅 Development Period: 2026-04-06 to 2026-09-10
-* 🏆 Score: 3.4 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 3.2 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: MIT
 * 🏷️ Latest Release: v1.6.0 (2026-09-10)
 
@@ -1054,7 +1154,7 @@ On the implementation side, the project targets Rebble SDK 4.9+ and uses the mod
 
 ---
 
-### 44. gt
+### 48. gt
 
 * 💻 Languages: Go (98.0%), Shell (2.0%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1063,7 +1163,7 @@ On the implementation side, the project targets Rebble SDK 4.9+ and uses the mod
 * 📄 Lines of Documentation: 4351
 * 🏷️ Tags: 9
 * 📅 Development Period: 2025-11-25 to 2026-12-04
-* 🏆 Score: 3.2 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 3.1 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: MIT
 * 🏷️ Latest Release: v0.6.0 (2026-12-04)
 
@@ -1078,7 +1178,7 @@ Architecturally, `gt` is a single Go binary with its entry point in `cmd/gt`, in
 
 ---
 
-### 45. ds-sim
+### 49. ds-sim
 
 * 💻 Languages: Java (98.6%), Shell (0.9%), CSS (0.4%)
 * 📚 Documentation: Markdown (98.7%), Text (1.3%)
@@ -1087,7 +1187,7 @@ Architecturally, `gt` is a single Go binary with its entry point in `cmd/gt`, in
 * 📄 Lines of Documentation: 3103
 * 🏷️ Tags: 2
 * 📅 Development Period: 2008-05-15 to 2026-10-21
-* 🏆 Score: 2.1 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 2.0 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: Custom License
 * 🏷️ Latest Release: 1.1.0 (2026-03-27)
 
@@ -1102,7 +1202,7 @@ The project is built on Java 21 and Maven, with a clean modular architecture: a 
 
 ---
 
-### 46. yoga
+### 50. yoga
 
 * 💻 Languages: Go (69.1%), HTML (30.9%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1126,7 +1226,7 @@ Architecturally, it's a single Go CLI application combining a filesystem scanner
 
 ---
 
-### 47. irregular.ninja
+### 51. irregular.ninja
 
 * 💻 Languages: Config (100.0%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1135,7 +1235,7 @@ Architecturally, it's a single Go CLI application combining a filesystem scanner
 * 📄 Lines of Documentation: 48
 * 🏷️ Tags: 0
 * 📅 Development Period: 2026-06-15 to 2026-07-18
-* 🏆 Score: 1.5 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 1.4 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: No license found
 * 🧪 Status: Experimental (no releases yet)
 
@@ -1148,7 +1248,7 @@ Architecturally, each album lives in its own directory containing a `shuriken.co
 
 ---
 
-### 48. rcm
+### 52. rcm
 
 * 💻 Languages: Ruby (99.6%), TOML (0.4%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1157,7 +1257,7 @@ Architecturally, each album lives in its own directory containing a `shuriken.co
 * 📄 Lines of Documentation: 778
 * 🏷️ Tags: 3
 * 📅 Development Period: 2024-12-05 to 2026-10-21
-* 🏆 Score: 1.5 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 1.4 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: Custom License
 * 🏷️ Latest Release: v0.1.1 (2026-03-01)
 
@@ -1172,7 +1272,7 @@ Architecturally, the project's centerpiece is Ruby metaprogramming: undefined me
 
 ---
 
-### 49. foostats
+### 53. foostats
 
 * 💻 Languages: Perl (100.0%)
 * 📚 Documentation: Markdown (57.7%), Text (42.3%)
@@ -1194,7 +1294,7 @@ The tool is written in Perl 5.38+ and organized as a modular pipeline: `Logreade
 
 ---
 
-### 50. timr
+### 54. timr
 
 * 💻 Languages: Go (96.0%), Shell (4.0%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1216,7 +1316,7 @@ Implementation-wise, the project follows a standard Go layout with the binary en
 
 ---
 
-### 51. scifi
+### 55. scifi
 
 * 💻 Languages: JSON (37.8%), JavaScript (29.6%), CSS (29.0%), HTML (3.6%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1225,7 +1325,7 @@ Implementation-wise, the project follows a standard Go layout with the binary en
 * 📄 Lines of Documentation: 901
 * 🏷️ Tags: 0
 * 📅 Development Period: 2026-01-25 to 2026-09-26
-* 🏆 Score: 1.2 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 1.1 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: No license found
 * 🧪 Status: Experimental (no releases yet)
 
@@ -1238,7 +1338,7 @@ Architecturally, the site uses vanilla HTML, CSS, and JavaScript with a clean se
 
 ---
 
-### 52. log4jbench
+### 56. log4jbench
 
 * 💻 Languages: Java (78.9%), XML (21.1%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1260,7 +1360,7 @@ The tool is implemented in Java 17 with Maven and packages as a self-contained e
 
 ---
 
-### 53. ioriot
+### 57. ioriot
 
 * 💻 Languages: C (58.7%), C/C++ (22.5%), Config (17.9%), Make (1.0%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1285,7 +1385,7 @@ The implementation follows a five-step workflow driven by a single `ioriot` CLI:
 
 ---
 
-### 54. quicklogger
+### 58. quicklogger
 
 * 💻 Languages: Go (84.1%), Shell (11.4%), Java (4.0%), TOML (0.4%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1294,7 +1394,7 @@ The implementation follows a five-step workflow driven by a single `ioriot` CLI:
 * 📄 Lines of Documentation: 472
 * 🏷️ Tags: 7
 * 📅 Development Period: 2024-01-20 to 2026-08-08
-* 🏆 Score: 0.8 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 0.7 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: MIT
 * 🏷️ Latest Release: v0.2.0 (2026-08-08)
 
@@ -1311,34 +1411,7 @@ Architecturally, the app is intentionally simple: a Fyne-based front end provide
 
 ---
 
-### 55. dtail
-
-* 💻 Languages: Go (94.7%), Shell (2.8%), Python (1.0%), JSON (0.7%), C (0.4%), Make (0.2%)
-* 📚 Documentation: Markdown (58.4%), Text (41.6%)
-* 📊 Commits: 473
-* 📈 Lines of Code: 106058
-* 📄 Lines of Documentation: 10405
-* 🏷️ Tags: 28
-* 📅 Development Period: 2020-01-09 to 2026-09-24
-* 🏆 Score: 0.6 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: Apache-2.0
-* 🏷️ Latest Release: v4.3.3 (2024-08-23)
-
-⚠️  **Notice**: This project appears to be inactive or no longer maintained. The average age of its recent commits exceeds 2 years. Use at your own risk.
-
-=> showcase/dtail/image-1.png dtail screenshot
-
-DTail is a distributed log-tailing tool written in Go that lets engineers follow, cat, and grep log files across many machines at once. It is useful for DevOps and SRE workflows because it reduces the need to manually SSH into individual hosts, supports compressed logs with gzip and zstd, and can scale to thousands of servers from a single client.
-
-=> showcase/dtail/image-2.gif dtail screenshot
-
-Architecturally, DTail runs as either a client or server binary. The server component is installed on target machines, while the client connects to many servers concurrently over SSH, using SSH for transport encryption and authorization. It respects standard UNIX file permissions and ACLs, and it can perform distributed MapReduce-style aggregations across hosts, making it a lightweight but powerful tool for large-scale log inspection and analysis.
-
-=> https://git.buetow.org/dtail View on GitHub
-
----
-
-### 56. sillybench
+### 59. sillybench
 
 * 💻 Languages: Go (90.9%), Shell (9.1%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1360,7 +1433,7 @@ From what's provided, the only things I can confidently say are:
 
 ---
 
-### 57. terraform
+### 60. terraform
 
 * 💻 Languages: HCL (96.6%), Make (1.9%), YAML (1.5%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1383,7 +1456,7 @@ The implementation is organized as a set of layered Terraform modules across sep
 
 ---
 
-### 58. photoalbum
+### 61. photoalbum
 
 * 💻 Languages: Shell (92.5%), Make (4.6%), Config (2.9%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1406,7 +1479,7 @@ Architecturally, the project is a single Bash script that delegates image proces
 
 ---
 
-### 59. guprecords
+### 62. guprecords
 
 * 💻 Languages: Raku (100.0%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1415,7 +1488,7 @@ Architecturally, the project is a single Bash script that delegates image proces
 * 📄 Lines of Documentation: 425
 * 🏷️ Tags: 1
 * 📅 Development Period: 2013-03-22 to 2026-03-07
-* 🏆 Score: 0.4 (combines recent activity, code size, tags, and release status)
+* 🏆 Score: 0.3 (combines recent activity, code size, tags, and release status)
 * ⚖️ License: No license found
 * 🏷️ Latest Release: v1.0.0 (2023-04-29)
 
@@ -1429,7 +1502,7 @@ The implementation follows a clean class-based architecture in Raku: an `Aggrega
 
 ---
 
-### 60. geheim
+### 63. geheim
 
 * 💻 Languages: Ruby (86.7%), Shell (13.3%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1452,7 +1525,7 @@ The tool is built for command-line use across macOS, Linux, and Android (via Ter
 
 ---
 
-### 61. gorum
+### 64. gorum
 
 * 💻 Languages: Go (91.3%), JSON (6.4%), YAML (2.3%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1475,7 +1548,7 @@ Beyond that, the README provides almost no detail on implementation or architect
 
 ---
 
-### 62. docker-radicale-server
+### 65. docker-radicale-server
 
 * 💻 Languages: Make (57.5%), Docker (42.5%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1498,7 +1571,7 @@ If you paste the full README or documentation, I'd be happy to write the 1-2 par
 
 ---
 
-### 63. randomjournalpage
+### 66. randomjournalpage
 
 * 💻 Languages: Shell (94.1%), Make (5.9%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1521,30 +1594,7 @@ Implementation-wise, the script is intentionally minimal and leans on two standa
 
 ---
 
-### 64. algorithms
-
-* 💻 Languages: Go (96.5%), Make (2.0%), Config (1.5%)
-* 📚 Documentation: Markdown (100.0%)
-* 📊 Commits: 86
-* 📈 Lines of Code: 2107
-* 📄 Lines of Documentation: 821
-* 🏷️ Tags: 0
-* 📅 Development Period: 2020-07-12 to 2026-12-04
-* 🏆 Score: 0.2 (combines recent activity, code size, tags, and release status)
-* ⚖️ License: Custom License
-* 🧪 Status: Experimental (no releases yet)
-
-⚠️  **Notice**: This project appears to be inactive or no longer maintained. The average age of its recent commits exceeds 2 years. Use at your own risk.
-
-This project is a small collection of algorithm exercises based on material from an algorithms lecture, intended primarily as a refresher to revisit and reinforce core algorithmic concepts. Its usefulness comes from a hands-on approach: rather than passively reviewing lecture notes, the user works through actual implementations, validating correctness with automated tests and gaining insight into runtime behavior through benchmarking.
-
-Implementation-wise, the project is driven by a Makefile with two main targets: `make test` runs the unit test suite to verify that each algorithm behaves correctly, and `make bench` executes benchmarks to measure performance. This suggests a codebase organized around three distinct concerns — algorithm implementations, unit tests, and a benchmark harness — a common structure for educational algorithm repositories. The presence of a dedicated benchmarking workflow implies the implementations are performance-conscious, possibly in a compiled language. That said, the README is fairly minimal and doesn't specify which particular algorithms are covered or the source language used.
-
-=> https://git.buetow.org/algorithms View on GitHub
-
----
-
-### 65. ipv6test
+### 67. ipv6test
 
 * 💻 Languages: Perl (60.9%), Docker (39.1%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1567,7 +1617,7 @@ Architecturally, the project leans heavily on DNS to make the protocol testing p
 
 ---
 
-### 66. staticfarm-apache-handlers
+### 68. staticfarm-apache-handlers
 
 * 💻 Languages: Perl (96.4%), Make (3.6%)
 * 📚 Documentation: Text (100.0%)
@@ -1590,7 +1640,7 @@ The most important takeaway is the project's status: it is **deprecated** and re
 
 ---
 
-### 67. sway-autorotate
+### 69. sway-autorotate
 
 * 💻 Languages: Shell (100.0%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1613,7 +1663,7 @@ Architecturally, the script works by consuming the event stream from `monitor-se
 
 ---
 
-### 68. mon
+### 70. mon
 
 * 💻 Languages: Perl (96.5%), Shell (1.8%), Make (1.2%), Config (0.4%)
 * 📚 Documentation: Text (100.0%)
@@ -1636,7 +1686,7 @@ The tool is designed with automation and safety in mind: it's useful both for in
 
 ---
 
-### 69. fapi
+### 71. fapi
 
 * 💻 Languages: Python (96.6%), Make (3.1%), Config (0.3%)
 * 📚 Documentation: Text (98.3%), Markdown (1.7%)
@@ -1659,7 +1709,7 @@ Architecturally, fapi is a Python application that delegates all BigIP communica
 
 ---
 
-### 70. pingdomfetch
+### 72. pingdomfetch
 
 * 💻 Languages: Perl (97.3%), Make (2.7%)
 * 📚 Documentation: Text (100.0%)
@@ -1682,7 +1732,7 @@ Architecturally, the tool is configured through layered INI-style config files �
 
 ---
 
-### 71. fype
+### 73. fype
 
 * 💻 Languages: C (77.3%), C/C++ (13.1%), HTML (7.5%), Make (2.1%)
 * 📚 Documentation: Text (65.8%), LaTeX (20.5%), Markdown (13.7%)
@@ -1705,7 +1755,7 @@ A notable architectural feature is its "synonym" system, where `\foo` creates an
 
 ---
 
-### 72. pwgrep
+### 74. pwgrep
 
 * 💻 Languages: Shell (85.0%), Make (15.0%)
 * 📚 Documentation: Text (75.0%), Markdown (25.0%)
@@ -1728,7 +1778,7 @@ The implementation is deliberately lean: a compact set of Bash scripts and GNU A
 
 ---
 
-### 73. xerl
+### 75. xerl
 
 * 💻 Languages: Perl (98.3%), Config (1.2%), Make (0.5%)
 * 📊 Commits: 143
@@ -1749,7 +1799,7 @@ Xerl was a Perl-based web framework (now deprecated and unmaintained) built arou
 
 ---
 
-### 74. gotop
+### 76. gotop
 
 * 💻 Languages: Go (98.0%), Make (2.0%)
 * 📚 Documentation: Markdown (60.0%), Text (40.0%)
@@ -1772,7 +1822,7 @@ On the implementation side, the README itself is sparse, but based on the descri
 
 ---
 
-### 75. japi
+### 77. japi
 
 * 💻 Languages: Perl (78.3%), Make (21.7%)
 * 📚 Documentation: Text (100.0%)
@@ -1795,7 +1845,7 @@ The tool is built on the `JIRA::REST` CPAN module (which must be installed manua
 
 ---
 
-### 76. awksite
+### 78. awksite
 
 * 💻 Languages: AWK (72.1%), HTML (16.4%), Config (11.5%)
 * 📚 Documentation: Markdown (50.0%), Text (50.0%)
@@ -1818,7 +1868,7 @@ The project's usefulness lies in this simplicity and portability: anyone with a 
 
 ---
 
-### 77. perldaemon
+### 79. perldaemon
 
 * 💻 Languages: Perl (72.7%), Shell (23.9%), Config (3.4%)
 * 📊 Commits: 111
@@ -1839,7 +1889,7 @@ Architecturally, the daemon runs an event loop with a configurable interval (e.g
 
 ---
 
-### 78. rubyfy
+### 80. rubyfy
 
 * 💻 Languages: Ruby (98.5%), JSON (1.5%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1862,7 +1912,7 @@ Implementation-wise, it's a single self-contained Ruby script (`rubyfy.rb`) with
 
 ---
 
-### 79. netdiff
+### 81. netdiff
 
 * 💻 Languages: Shell (52.2%), Make (46.3%), Config (1.5%)
 * 📚 Documentation: Text (100.0%)
@@ -1885,7 +1935,7 @@ Architecturally, the script uses a peer-to-peer client/server model: based on th
 
 ---
 
-### 80. muttdelay
+### 82. muttdelay
 
 * 💻 Languages: Make (47.1%), Shell (46.3%), Vim Script (5.9%), Config (0.7%)
 * 📚 Documentation: Text (100.0%)
@@ -1908,7 +1958,7 @@ The implementation relies on three coordinated components: a Vim plugin, a cron 
 
 ---
 
-### 81. cpuinfo
+### 83. cpuinfo
 
 * 💻 Languages: Shell (53.2%), Make (46.8%)
 * 📚 Documentation: Text (100.0%)
@@ -1931,7 +1981,7 @@ The implementation is strikingly simple and embodies the Unix philosophy of doin
 
 ---
 
-### 82. dyndns
+### 84. dyndns
 
 * 💻 Languages: Shell (100.0%)
 * 📚 Documentation: Text (100.0%)
@@ -1954,7 +2004,7 @@ Architecturally, the system consists of a server-side component and a client-sid
 
 ---
 
-### 83. debroid
+### 85. debroid
 
 * 💻 Languages: Shell (92.0%), Make (8.0%)
 * 📚 Documentation: Markdown (100.0%)
@@ -1979,7 +2029,7 @@ Implementation proceeds in two debootstrap stages. On a desktop Linux host, a 5G
 
 ---
 
-### 84. netcalendar
+### 86. netcalendar
 
 * 💻 Languages: Java (83.0%), HTML (12.9%), XML (3.0%), CSS (0.8%), Make (0.2%)
 * 📚 Documentation: Text (89.5%), Markdown (10.5%)
@@ -2006,7 +2056,7 @@ The implementation requires only a JRE 6+ and ships as a single executable JAR, 
 
 ---
 
-### 85. jsmstrade
+### 87. jsmstrade
 
 * 💻 Languages: Java (76.0%), Shell (15.4%), XML (8.6%)
 * 📚 Documentation: Markdown (100.0%)
@@ -2031,7 +2081,7 @@ Architecturally, the tool acts as a thin front-end over the smstrade.de API: bas
 
 ---
 
-### 86. template
+### 88. template
 
 * 💻 Languages: Make (89.2%), Shell (10.8%)
 * 📚 Documentation: Text (100.0%)
@@ -2054,7 +2104,7 @@ This project is a template (now deprecated and unmaintained) that provides a rea
 
 ---
 
-### 87. vs-sim
+### 89. vs-sim
 
 * 💻 Languages: Java (98.8%), Shell (0.7%), XML (0.4%)
 * 📚 Documentation: LaTeX (98.3%), Text (1.4%), Markdown (0.3%)
@@ -2079,7 +2129,7 @@ On the implementation side, VS-Sim is written entirely in Java, making it cross-
 
 ---
 
-### 88. perl-poetry
+### 90. perl-poetry
 
 * 💻 Languages: Perl (100.0%)
 * 📚 Documentation: Markdown (100.0%)
@@ -2102,7 +2152,7 @@ In terms of implementation, the project is deliberately minimal: there is no fra
 
 ---
 
-### 89. hsbot
+### 91. hsbot
 
 * 💻 Languages: Haskell (98.5%), Make (1.5%)
 * 📊 Commits: 81

@@ -38,7 +38,7 @@ Running a BPF tool inside a container needs privileges, plus access to the kerne
 
 ## The question: how slow is /store for this pod?
 
-The example I use is a pod with an EFS (NFS) volume mounted at `/store` that feels slow. I want to know how many IOPS, how much throughput and what latency this one pod sees on that volume. Without restarting the pod, and without installing anything on the node.
+The example I use is a pod with an EFS volume (NFS, managed by AWS) mounted at `/store` that feels slow. I want to know how many IOPS, how much throughput and what latency this one pod sees on that volume. Without restarting the pod, and without installing anything on the node.
 
 `storeiops` (example 13) answers that. It's one static binary with the BPF object embedded, and its output looks like this (illustrative numbers):
 
@@ -57,7 +57,9 @@ Here `fsync` and `close` are the slow operations. That's what you'd expect on NF
 
 ## The workflow: debug container plus static binary
 
-You need Kubernetes 1.25 or newer (for ephemeral containers), kubectl 1.27 or newer (for `--profile=sysadmin`), a namespace whose Pod Security level allows privileged containers, and node kernels with BTF.
+You need Kubernetes 1.25 or newer (for ephemeral containers), kubectl 1.30 or newer (for `--profile=sysadmin`), a namespace whose Pod Security level allows privileged containers, and node kernels with BTF.
+
+=> https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/ Debug running pods (Kubernetes documentation)
 
 => ./ebpf-for-sres/24-k8s-workflow.jpg The whole workflow on one slide
 
@@ -93,12 +95,12 @@ When you press Ctrl-C and exit, the BPF programs are unloaded with the process. 
 
 ### Gotchas
 
-* The debug image must run as root. `--profile=sysadmin` keeps the image's user, and a non-root user has no capabilities even in a privileged container. Chainguard's busybox runs as `nonroot`, for example, and then loading BPF fails. `--custom` with a `runAsUser: 0` security context fixes it.
+* The debug image must run as root. `--profile=sysadmin` keeps the image's user, and a non-root user has no capabilities even in a privileged container. Chainguard's busybox runs as `nonroot`, for example. `--custom` with a `runAsUser: 0` security context fixes it (kubectl 1.31 or newer).
 * Containers don't have tracefs mounted, and libbpf needs it to attach tracepoints. storeiops mounts it when it's missing.
 * Namespaces with the `baseline` or `restricted` Pod Security level reject privileged ephemeral containers. With node access, `kubectl debug node/<node> -it --profile=sysadmin` is the alternative. Then you pass the app's host PID.
 * arm64 nodes (Graviton and friends) need an arm64 binary.
 
-What storeiops doesn't see: I/O through `mmap`, `io_uring`, `sendfile` and `splice`, and metadata calls like `stat`. Each of those would be one more pair of tracepoints in the BPF file.
+storeiops doesn't see all I/O. `sendfile`, `splice` and metadata calls like `stat` are missing, but each of them would only be one more pair of tracepoints in the BPF file. I/O through `mmap` and `io_uring` is harder, because there's no syscall per read or write to hook.
 
 ## How storeiops filters
 
@@ -140,7 +142,7 @@ static __always_inline u32 fd_dev(struct task_struct *t, long fd)
 
 All of these are CO-RE reads (see part 2), so the same binary works on Rocky 9's 5.14 kernel and on newer ones.
 
-Only if both filters match does the entry handler record a start time. The exit handler computes the latency and adds it to a stats entry per PID and operation in a hash map. There's no ring buffer, so nothing can be dropped, and the cost stays low even for a busy app.
+Only if both filters match does the entry handler record a start time. (An `open` has no file descriptor yet, so its file system is checked on return.) The exit handler computes the latency and adds it to a stats entry per PID and operation in a hash map. There's no ring buffer, so a slow reader can't cause drops, and the cost stays low even for a busy app.
 
 ### The user side
 
@@ -164,7 +166,7 @@ After that it reads and clears the stats map once per interval and prints it.
 
 ## Rehearsing it with podman
 
-You don't need a cluster to try this. These commands reproduce the setup on one Rocky 9 box: an app container writing to a `/store` volume, a privileged debug container in the app's PID namespace, a copy of the binary, and then the trace.
+You don't need a cluster to try this. Once you have the static binary from part 2, these commands reproduce the setup on one Rocky 9 box: an app container writing to a `/store` volume, a privileged debug container in the app's PID namespace, a copy of the binary, and then the trace.
 
 ```sh
 cd examples/13-k8s-store-iops
@@ -176,10 +178,10 @@ sudo podman run -d --name debug --privileged --pid=container:app \
 sudo podman cp storeiops debug:/tmp/storeiops
 sudo podman exec debug ps
 sudo podman exec debug /tmp/storeiops -pid 1 -path /store -bycomm -duration 15s
-sudo podman rm -f -t 0 app debug
+sudo podman rm -f -t 0 --depend app   # removes debug too, it depends on app
 ```
 
-`ps` in the debug container shows the app's processes, and nothing from the host or from other containers shows up in the output, only the I/O on `/store`. `podman-demo.sh` in the same directory runs the same steps.
+`ps` in the debug container shows only the app's processes and its own. The trace shows nothing from the host or from other containers, only the app's I/O on `/store`. `podman-demo.sh` in the same directory runs the same steps.
 
 => ./ebpf-for-sres/gif-13-storeiops.gif podman-demo.sh: the app container, the debug container, and storeiops tracing only /store
 
@@ -200,7 +202,9 @@ sudo sysctl kernel.bpf_stats_enabled=1
 sudo bpftool prog show      # look for run_time_ns and run_cnt
 ```
 
-`run_time_ns` divided by `run_cnt` is the average cost per run. `overhead.sh` in example 10 does this for you. On my machine a program that counts syscalls by process name cost about 130 nanoseconds per run. Multiply that by the event rate and you have the CPU cost. Tracepoints and kprobes cost about the same. uprobes trap into the kernel and cost several times more.
+`run_time_ns` divided by `run_cnt` is the average cost per run. `overhead.sh` in example 10 does this for you. On the 6.18 kernel I wrote the examples on, a program that counts syscalls by process name cost about 130 nanoseconds per run. Multiply that by the event rate and you know what the program costs you.
+
+That's the lower limit, though, because the kernel only measures the program itself and not the way into it. The way in is the most expensive for uprobes. Each hit traps into the kernel, and that takes much longer than a small program like this one. If you need the real number, measure the traced application with and without the probe.
 
 ### Drops
 
@@ -214,7 +218,7 @@ received      420   dropped     8338 events/s
 
 On real hardware the gap is much bigger. This is the same program on my laptop:
 
-=> ./ebpf-for-sres/gif-10-drops.gif A slow reader: about 900 events received per second, 150,000 to 290,000 dropped
+=> ./ebpf-for-sres/gif-10-drops.gif A slow reader: 700 to 900 events received per second, 150,000 to 290,000 dropped
 
 bpftrace prints "Lost N events" in the same situation. A tool that streams every event must report its drops, and I look at them before I trust a latency percentile. That's also why I aggregate in the kernel wherever I can: a counter in a map can't be dropped.
 
@@ -226,35 +230,58 @@ Apart from that: loading BPF needs root, or `CAP_BPF` plus `CAP_PERFMON`. So tre
 
 BPF used to have a steep learning curve: the verifier, CO-RE, and all the build and deployment glue. LLMs flatten it. They write the BPF C and the loader from a plain description, they know the verifier's rules and can fix its error messages, and they handle the build plumbing that usually eats my afternoon.
 
-All examples in the repository were written that way and then tested on a real kernel. That includes finding the RHEL 9 tracepoint quirk from part 2. The caveat is the usual one: I'm still responsible for what runs on production.
+All examples in the repository were written that way and then tested on a real kernel, including the fix for the RHEL 9 tracepoint quirk from part 2. I'm still the one responsible for what runs on production, of course.
 
 The other half is analysis. An LLM that gets both a syscall trace and the source code can tell you which code path produces the pattern you see.
 
 ### From /store syscalls to the line of code
 
-ior, my I/O syscall tracer, is built on the same ideas as the examples in this series: libbpfgo, syscall tracepoints, CO-RE and a static binary built on Rocky 9. So it fits the same debug-container workflow.
+ior, my I/O syscall tracer, is built on the same ideas as the examples in this series: libbpfgo, syscall tracepoints, CO-RE and a static binary built on Rocky 9. So it runs in a debug container, too.
 
 => https://git.buetow.org/ior I/O Riot NG
 
-Upload the static ior binary into the debug container, trace the app for a minute, keep the `/store` lines and copy the file out:
+There's one difference to storeiops. ior filters by PID and not by mount namespace, and BPF sees the PID on the node, not the one inside the pod. With `-pid 1` in the pod's debug container, ior would wait for events from the node's PID 1 and record nothing from the app. So use a debug container on the node instead, which sees the node's PIDs:
 
 ```sh
-kubectl cp ior <pod>:/tmp/ior -c ebpf-debug
-# in the debug container:
-/tmp/ior -pid <PID> -plain -duration 60 > /tmp/io.csv
-grep ',/store/' /tmp/io.csv > /tmp/store.csv
-# back on the workstation:
-kubectl cp <pod>:/tmp/store.csv . -c ebpf-debug
+kubectl debug node/<node> -it --profile=sysadmin \
+    --image=docker.io/library/busybox:latest -- sh
 ```
 
-Every line is one file syscall with its duration and file name. Then I hand `store.csv` and the application's source tree to an LLM with a prompt like this:
+It prints the name of the debugger pod. Upload the static ior binary from another terminal:
+
+```sh
+kubectl cp ior <debugger-pod>:/tmp/ior
+```
+
+Then trace the app for a minute. Unlike storeiops, ior doesn't mount tracefs for you:
+
+```sh
+mount -t tracefs tracefs /sys/kernel/tracing
+ps | grep java                  # the app's PID on the node
+/tmp/ior -pid <PID> -path /store/ -plain -duration 60 > /tmp/store.csv
+```
+
+And copy the file out. The debugger pod stays around until you delete it:
+
+```sh
+kubectl cp <debugger-pod>:/tmp/store.csv store.csv
+kubectl delete pod <debugger-pod>
+```
+
+Every line is one file syscall with its duration in nanoseconds and its file. This is from a small shell loop writing to `/store`:
+
+```
+durationToPrevNs,durationNs,comm,pid.tid,name,ret,file
+00000000,00032067,sh,1367274.1367274,openat,3,"/store/data%(3,O_WRONLY|O_CREAT|O_TRUNC)"
+00006252,00008235,sh,1367274.1367274,write,2,"/store/data%(1,O_WRONLY|O_CREAT|O_TRUNC)"
+```
+
+Then I hand `store.csv` and the application's source tree to an LLM with a prompt like this:
 
 ```
 Here is 60 s of file I/O on /store and the app's source tree. Which code
 paths cause the fsync calls, and how would you batch them?
 ```
-
-=> ./ebpf-for-sres/30-ior-llm.jpg The ior and LLM workflow
 
 There's an alternative to matching the trace against the source afterwards. A more complex program could attach uprobes to the application's own functions, remember which function a thread is in, and tag every syscall with it. Then the trace itself names the code path. That's more work to build and it needs the app's symbols, so for a quick incident the LLM route is the cheaper first step.
 
@@ -275,7 +302,7 @@ On my Rocky 9.9 test box 12 of the 14 loaded programs were systemd's own cgroup 
 
 Two books and a few sites:
 
-* Liz Rice's "Learning eBPF" is short and current. It explains the mechanics from this series, including the verifier, maps and CO-RE.
+* Liz Rice's "Learning eBPF" is short. It explains the mechanics from this series, including the verifier, maps and CO-RE.
 * Brendan Gregg's "BPF Performance Tools" is the reference for what to measure and which tool answers which question.
 
 => https://www.brendangregg.com/ebpf.html Brendan Gregg's eBPF page
