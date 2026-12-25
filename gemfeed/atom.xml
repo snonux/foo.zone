@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <updated>2026-12-16T12:46:31+02:00</updated>
+    <updated>2026-12-25T11:42:52+02:00</updated>
     <title>foo.zone feed</title>
     <subtitle>To be in the .zone!</subtitle>
     <link href="https://foo.zone/gemfeed/atom.xml" rel="self" />
@@ -15,7 +15,7 @@
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>I have just released DTail 5.0.0. Since 4.0.0 in early 2022 there were only smaller 4.x releases (CSV support, configurable SSH algorithms, and a bunch of maintenance releases), so this is the first big one in a while. It's the biggest release since I started the project. There's a new wire protocol, `dtail` got an interactive mode, `dmap` got a query builder with Tab completion, the clients show how far they've read, and programs (including LLM agents) can drive a session through a JSON control channel. On top of that, a lot of things got faster. In my benchmarks against 4.3.4 it's between 5x and 29x faster, depending on the workload.</summary>
+        <summary>I have just released DTail 5.0.0. Since 4.0.0 in early 2022 there were only smaller 4.x releases (CSV support, configurable SSH algorithms, and a bunch of maintenance releases), so this is the first big one in a while. It&#39;s the biggest release since I started the project. There&#39;s a new wire protocol, `dtail` got an interactive mode, `dmap` got a query builder with Tab completion, the clients show how far they&#39;ve read, and programs (including LLM agents) can drive a session through a JSON control channel. On top of that, a lot of things got faster. In my benchmarks against 4.3.4 it&#39;s between 5x and 29x faster, depending on the workload.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='the-release-of-dtail-500'>The release of DTail 5.0.0</h1><br />
@@ -486,7 +486,7 @@ Buzz
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>I've released I/O Riot NG 1.3.1. The biggest change since 1.1.0 is the range of syscalls it can trace: networking, memory, scheduling and more now sit alongside filesystem calls. There are also new controls for busy traces, and a lot of fixes to how events are named, counted and recorded. Since the feature work, a full-tree bug hunt went through the tracer, the statistics engine and the terminal.</summary>
+        <summary>I&#39;ve released I/O Riot NG 1.3.1. The biggest change since 1.1.0 is the range of syscalls it can trace: networking, memory, scheduling and more now sit alongside filesystem calls. There are also new controls for busy traces, and a lot of fixes to how events are named, counted and recorded. Since the feature work, a full-tree bug hunt went through the tracer, the statistics engine and the terminal.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='io-riot-ng-131-beyond-file-io'>I/O Riot NG 1.3.1: beyond file I/O</h1><br />
@@ -654,7 +654,7 @@ http://www.gnu.org/software/src-highlite -->
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>This is the 11th post in the f3s series about my self-hosting home lab. f3s? The 'f' stands for FreeBSD, and the '3s' stands for k3s, the Kubernetes distribution I use on FreeBSD-based physical machines.</summary>
+        <summary>This is the 11th post in the f3s series about my self-hosting home lab. f3s? The &#39;f&#39; stands for FreeBSD, and the &#39;3s&#39; stands for k3s, the Kubernetes distribution I use on FreeBSD-based physical machines.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='f3s-kubernetes-with-freebsd---part-11-remote-control-with-f3sctl-and-restforge'>f3s: Kubernetes with FreeBSD - Part 11: Remote control with f3sctl and RESTForge</h1><br />
@@ -1275,7 +1275,7 @@ POST http://hyperstack1.wg1:11434/v1/chat/completions
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>The `gt` calculator was built almost entirely with self-hosted LLMs running on rented Hyperstack VMs, and I ended that post with a promise: 'I will write another blog post at some point about my setup and what I learned from self-hosting models on Hyperstack.' This is that post.</summary>
+        <summary>The `gt` calculator was built almost entirely with self-hosted LLMs running on rented Hyperstack VMs, and I ended that post with a promise: &#39;I will write another blog post at some point about my setup and what I learned from self-hosting models on Hyperstack.&#39; This is that post.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='running-llms-by-myself---part-1-hyperstack-and-vllm'>Running LLMs by myself - Part 1: Hyperstack and vLLM</h1><br />
@@ -1807,7 +1807,7 @@ not include harmful code (c.f. § 2 (1) 5).
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>This is the 10th post in the f3s series about my self-hosting home lab. f3s? The 'f' stands for FreeBSD, and the '3s' stands for k3s, the Kubernetes distribution I use on FreeBSD-based physical machines.</summary>
+        <summary>This is the 10th post in the f3s series about my self-hosting home lab. f3s? The &#39;f&#39; stands for FreeBSD, and the &#39;3s&#39; stands for k3s, the Kubernetes distribution I use on FreeBSD-based physical machines.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='f3s-kubernetes-with-freebsd---part-10-a-new-home'>f3s: Kubernetes with FreeBSD - Part 10: A New Home</h1><br />
@@ -2029,7 +2029,7 @@ not include harmful code (c.f. § 2 (1) 5).
         </content>
     </entry>
     <entry>
-        <title>'97 Things Every SRE Should Know' book notes</title>
+        <title>&#39;97 Things Every SRE Should Know&#39; book notes</title>
         <link href="https://foo.zone/gemfeed/2026-08-07-97-things-every-sre-should-know-book-notes.html" />
         <id>https://foo.zone/gemfeed/2026-08-07-97-things-every-sre-should-know-book-notes.html</id>
         <updated>2026-08-07T22:30:12+03:00</updated>
@@ -2037,7 +2037,7 @@ not include harmful code (c.f. § 2 (1) 5).
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>These are my personal book notes of Emil Stolarsky's and Jaime Woo's '97 Things Every SRE Should Know'. They are for myself, but I hope they might be useful to you too.</summary>
+        <summary>These are my personal book notes of Emil Stolarsky&#39;s and Jaime Woo&#39;s &#39;97 Things Every SRE Should Know&#39;. They are for myself, but I hope they might be useful to you too.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='heading-97-things-every-sre-should-know-book-notes'>"97 Things Every SRE Should Know" book notes</h1><br />
@@ -2390,7 +2390,7 @@ not include harmful code (c.f. § 2 (1) 5).
         </content>
     </entry>
     <entry>
-        <title>'Eat That Frog' book notes</title>
+        <title>&#39;Eat That Frog&#39; book notes</title>
         <link href="https://foo.zone/gemfeed/2026-08-05-eat-that-frog-book-notes.html" />
         <id>https://foo.zone/gemfeed/2026-08-05-eat-that-frog-book-notes.html</id>
         <updated>2026-08-05T22:58:01+03:00</updated>
@@ -2398,7 +2398,7 @@ not include harmful code (c.f. § 2 (1) 5).
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>These are my personal book notes from Brian Tracy's 'Eat That Frog!' They are for myself, but I hope they might be useful to you too.</summary>
+        <summary>These are my personal book notes from Brian Tracy&#39;s &#39;Eat That Frog!&#39; They are for myself, but I hope they might be useful to you too.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='eat-that-frog-book-notes'>"Eat That Frog" book notes</h1><br />
@@ -4024,7 +4024,7 @@ int main(void) {
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>I created a calculator. The world didn't need another one, but I wanted to test something: how well do local LLMs hold up as pair programmers on a real project? I want to be independent of the big LLM providers like Anthropic, OpenAI, and company for this `gt`-project.</summary>
+        <summary>I created a calculator. The world didn&#39;t need another one, but I wanted to test something: how well do local LLMs hold up as pair programmers on a real project? I want to be independent of the big LLM providers like Anthropic, OpenAI, and company for this `gt`-project.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='gt-calculator---a-calculator-built-with-local-llms'><span class='inlinecode'>gt</span> calculator - a calculator built with local LLMs</h1><br />
@@ -4616,7 +4616,7 @@ http://www.gnu.org/software/src-highlite -->
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>This is the third and final post in the series. Part 1 is the demo-driven tour: what ior looks like, how the dashboard tabs work, how the live flamegraph reads, how filtering and recording behave. Part 2 covers the install dance for Rocky Linux 9 and the 'compile once, run everywhere' portability story (eBPF, CO-RE, libbpfgo, static linking). This one is the part you read when you've got ior running and want to know what's actually in the data: the per-event schema, the safeguard that keeps syscall coverage current as new kernels ship, the integration test harness that proves it stays current, async-syscall caveats, and what to do with the parquet output once it's on disk.</summary>
+        <summary>This is the third and final post in the series. Part 1 is the demo-driven tour: what ior looks like, how the dashboard tabs work, how the live flamegraph reads, how filtering and recording behave. Part 2 covers the install dance for Rocky Linux 9 and the &#39;compile once, run everywhere&#39; portability story (eBPF, CO-RE, libbpfgo, static linking). This one is the part you read when you&#39;ve got ior running and want to know what&#39;s actually in the data: the per-event schema, the safeguard that keeps syscall coverage current as new kernels ship, the integration test harness that proves it stays current, async-syscall caveats, and what to do with the parquet output once it&#39;s on disk.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='unveiling-io-riot-ng--part-3-under-the-hood'>Unveiling I/O Riot NG — Part 3: under the hood</h1><br />
@@ -5439,7 +5439,7 @@ http://www.gnu.org/software/src-highlite -->
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>This is the 9th post in the f3s series about my self-hosting home lab. f3s? The 'f' stands for FreeBSD, and the '3s' stands for k3s, the Kubernetes distribution I use on FreeBSD-based physical machines.</summary>
+        <summary>This is the 9th post in the f3s series about my self-hosting home lab. f3s? The &#39;f&#39; stands for FreeBSD, and the &#39;3s&#39; stands for k3s, the Kubernetes distribution I use on FreeBSD-based physical machines.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='f3s-kubernetes-with-freebsd---part-9-gitops-with-argocd'>f3s: Kubernetes with FreeBSD - Part 9: GitOps with ArgoCD</h1><br />
@@ -6969,7 +6969,7 @@ Message Colors:
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>RCM is a tiny configuration management system written in Ruby. It gives me a small DSL for describing how I want my machines to look, then it applies the changes: create files and directories, manage packages, and make sure certain lines exist in configuration files. It's deliberately KISS and optimised for a single person's machines instead of a whole fleet.</summary>
+        <summary>RCM is a tiny configuration management system written in Ruby. It gives me a small DSL for describing how I want my machines to look, then it applies the changes: create files and directories, manage packages, and make sure certain lines exist in configuration files. It&#39;s deliberately KISS and optimised for a single person&#39;s machines instead of a whole fleet.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='rcm-the-ruby-configuration-management-dsl'>RCM: The Ruby Configuration Management DSL</h1><br />
@@ -7373,7 +7373,7 @@ http://www.gnu.org/software/src-highlite -->
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>Part 5 of my SRE series. I'm working as an SRE, and I want to wrap things up by talking about how system design and incident analysis fit together, and why observability shouldn't be an afterthought.</summary>
+        <summary>Part 5 of my SRE series. I&#39;m working as an SRE, and I want to wrap things up by talking about how system design and incident analysis fit together, and why observability shouldn&#39;t be an afterthought.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='site-reliability-engineering---part-5-system-design-incidents-and-learning'>Site Reliability Engineering - Part 5: System Design, Incidents, and Learning</h1><br />
@@ -7452,7 +7452,7 @@ http://www.gnu.org/software/src-highlite -->
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>Loadbars is a real-time server load monitoring tool. It connects to one or more Linux hosts via SSH and shows CPU, memory, network, load average, and disk I/O as vertical colored bars in an SDL window. You can run it locally or point it at your servers and see what's happening right now — like `top` or `vmstat`, but visual and across multiple hosts at once.</summary>
+        <summary>Loadbars is a real-time server load monitoring tool. It connects to one or more Linux hosts via SSH and shows CPU, memory, network, load average, and disk I/O as vertical colored bars in an SDL window. You can run it locally or point it at your servers and see what&#39;s happening right now — like `top` or `vmstat`, but visual and across multiple hosts at once.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='loadbars-0130-released'>Loadbars 0.13.0 released</h1><br />
@@ -7603,7 +7603,7 @@ mage test
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>On my desk sits a small rack that keeps audio gear, power, and network in one place: the DeskPi RackMate T0. Here's what lives in it and how it's wired.</summary>
+        <summary>On my desk sits a small rack that keeps audio gear, power, and network in one place: the DeskPi RackMate T0. Here&#39;s what lives in it and how it&#39;s wired.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='my-desk-rack-deskpi-rackmate-t0'>My desk rack: DeskPi RackMate T0</h1><br />
@@ -7724,7 +7724,7 @@ mage test
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>I spend some time in Cursor Agent (the CLI version of the Cursor IDE, I don't like really the IDE), and I also jump between Claude Code CLI, Ampcode, Gemini CLI, OpenAI Codex CLI, OpenCode, and Aider just to see how things are evolving. But for the next month I'll be with Cursor Agent.</summary>
+        <summary>I spend some time in Cursor Agent (the CLI version of the Cursor IDE, I don&#39;t like really the IDE), and I also jump between Claude Code CLI, Ampcode, Gemini CLI, OpenAI Codex CLI, OpenCode, and Aider just to see how things are evolving. But for the next month I&#39;ll be with Cursor Agent.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='a-tmux-popup-editor-for-cursor-agent-cli-prompts'>A tmux popup editor for Cursor Agent CLI prompts</h1><br />
@@ -8098,7 +8098,7 @@ http://www.gnu.org/software/src-highlite -->
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>I take a lot of notes. For years I've been looking for a digital device to complement my paper notebooks, and the Supernote Nomad is it. I use it completely offline, no cloud sync, and in this post I'll explain why.</summary>
+        <summary>I take a lot of notes. For years I&#39;ve been looking for a digital device to complement my paper notebooks, and the Supernote Nomad is it. I use it completely offline, no cloud sync, and in this post I&#39;ll explain why.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='using-supernote-nomad-offline'>Using Supernote Nomad offline</h1><br />
@@ -8169,32 +8169,32 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #685f50">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
 
-<span style="color: #265a79">convert ()</span><span style="color: #25231f"> {</span>
-<span style="color: #25231f">  find </span><span style="color: #765924">.</span><span style="color: #25231f"> -name </span><span style="color: #765924">\*.</span><span style="color: #25231f">note </span><span style="color: #765924">\</span>
-<span style="color: #25231f">    </span><span style="color: #765924">|</span><span style="color: #25231f"> </span><span style="font-weight: bold"><span style="color: #7b2934">while</span></span><span style="color: #25231f"> </span><span style="font-weight: bold"><span style="color: #7b2934">read</span></span><span style="color: #25231f"> -r note</span><span style="color: #765924">;</span><span style="color: #25231f"> </span><span style="font-weight: bold"><span style="color: #7b2934">do</span></span>
-<span style="color: #25231f">        echo supernote-tool convert -a -t pdf </span><span style="color: #3e5d36">"$note"</span><span style="color: #25231f"> </span><span style="color: #3e5d36">"${note/.note/.pdf}"</span>
-<span style="color: #25231f">        supernote-tool convert -a -t pdf </span><span style="color: #3e5d36">"$note"</span><span style="color: #25231f"> </span><span style="color: #3e5d36">"${note/.note/.pdf}.tmp"</span>
-<span style="color: #25231f">        mv </span><span style="color: #3e5d36">"${note/.note/.pdf}.tmp"</span><span style="color: #25231f"> </span><span style="color: #3e5d36">"${note/.note/.pdf}"</span>
-<span style="color: #25231f">        du -hs </span><span style="color: #3e5d36">"$note"</span><span style="color: #25231f"> </span><span style="color: #3e5d36">"${note/.note/.pdf}"</span>
-<span style="color: #25231f">        echo</span>
-<span style="color: #25231f">      </span><span style="font-weight: bold"><span style="color: #7b2934">done</span></span>
-<span style="color: #25231f">}</span>
+<span style="color: #38604f">convert ()</span><span style="color: #292c29"> {</span>
+<span style="color: #292c29">  find </span><span style="color: #292c29">.</span><span style="color: #292c29"> -name </span><span style="color: #292c29">\*.</span><span style="color: #292c29">note </span><span style="color: #292c29">\</span>
+<span style="color: #292c29">    </span><span style="color: #292c29">|</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">while</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r note</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
+<span style="color: #292c29">        echo supernote-tool convert -a -t pdf </span><span style="color: #6b5138">"$note"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"${note/.note/.pdf}"</span>
+<span style="color: #292c29">        supernote-tool convert -a -t pdf </span><span style="color: #6b5138">"$note"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"${note/.note/.pdf}.tmp"</span>
+<span style="color: #292c29">        mv </span><span style="color: #6b5138">"${note/.note/.pdf}.tmp"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"${note/.note/.pdf}"</span>
+<span style="color: #292c29">        du -hs </span><span style="color: #6b5138">"$note"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"${note/.note/.pdf}"</span>
+<span style="color: #292c29">        echo</span>
+<span style="color: #292c29">      </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+<span style="color: #292c29">}</span>
 
-<span style="font-style: italic"><span style="color: #685f50"># Make the PDFs available on my Phone as well</span></span>
-<span style="color: #265a79">copy ()</span><span style="color: #25231f"> {</span>
-<span style="color: #25231f">  </span><span style="font-weight: bold"><span style="color: #7b2934">if</span></span><span style="color: #25231f"> </span><span style="color: #765924">[</span><span style="color: #25231f"> </span><span style="color: #765924">!</span><span style="color: #25231f"> -d </span><span style="color: #765924">~</span><span style="color: #25231f">/Documents/Supernote </span><span style="color: #765924">];</span><span style="color: #25231f"> </span><span style="font-weight: bold"><span style="color: #7b2934">then</span></span>
-<span style="color: #25231f">    echo </span><span style="color: #3e5d36">"Directory ~/Documents/Supernote does not exist, skipping"</span>
-<span style="color: #25231f">    </span><span style="font-weight: bold"><span style="color: #7b2934">exit</span></span><span style="color: #25231f"> </span><span style="color: #8a450c">1</span>
-<span style="color: #25231f">  </span><span style="font-weight: bold"><span style="color: #7b2934">fi</span></span>
+<span style="font-style: italic"><span style="color: #636760"># Make the PDFs available on my Phone as well</span></span>
+<span style="color: #38604f">copy ()</span><span style="color: #292c29"> {</span>
+<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> </span><span style="color: #292c29">!</span><span style="color: #292c29"> -d </span><span style="color: #292c29">~</span><span style="color: #292c29">/Documents/Supernote </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
+<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Directory ~/Documents/Supernote does not exist, skipping"</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span>
+<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
 
-<span style="color: #25231f">  rsync -delete -av --include</span><span style="color: #765924">=</span><span style="color: #3e5d36">'*/'</span><span style="color: #25231f"> --include</span><span style="color: #765924">=</span><span style="color: #3e5d36">'*.pdf'</span><span style="color: #25231f"> --exclude</span><span style="color: #765924">=</span><span style="color: #3e5d36">'*'</span><span style="color: #25231f"> </span><span style="color: #765924">.</span><span style="color: #25231f"> </span><span style="color: #765924">~</span><span style="color: #25231f">/Documents/Supernote</span><span style="color: #765924">/</span>
-<span style="color: #25231f">  echo This was copied from </span><span style="color: #6d3c6d">$(pwd)</span><span style="color: #25231f"> so dont edit manually </span><span style="color: #765924">&gt;~</span><span style="color: #25231f">/Documents/Supernote/README</span><span style="color: #765924">.</span><span style="color: #25231f">txt</span>
-<span style="color: #25231f">}</span>
+<span style="color: #292c29">  rsync -delete -av --include</span><span style="color: #292c29">=</span><span style="color: #6b5138">'*/'</span><span style="color: #292c29"> --include</span><span style="color: #292c29">=</span><span style="color: #6b5138">'*.pdf'</span><span style="color: #292c29"> --exclude</span><span style="color: #292c29">=</span><span style="color: #6b5138">'*'</span><span style="color: #292c29"> </span><span style="color: #292c29">.</span><span style="color: #292c29"> </span><span style="color: #292c29">~</span><span style="color: #292c29">/Documents/Supernote</span><span style="color: #292c29">/</span>
+<span style="color: #292c29">  echo This was copied from </span><span style="color: #292c29">$(pwd)</span><span style="color: #292c29"> so dont edit manually </span><span style="color: #292c29">&gt;~</span><span style="color: #292c29">/Documents/Supernote/README</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
+<span style="color: #292c29">}</span>
 
-<span style="color: #25231f">convert</span>
-<span style="color: #25231f">copy</span>
+<span style="color: #292c29">convert</span>
+<span style="color: #292c29">copy</span>
 </pre>
 <br />
 <h3 style='display: inline' id='syncing-to-my-phone'>Syncing to my Phone</h3><br />
@@ -9289,7 +9289,7 @@ http://www.gnu.org/software/src-highlite -->
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>I am a reader, and for years I've been searching for a good digital e-reader to complement my paper books. I advocate for privacy-first and prefer open-source or self-hosted solutions. If that is not possible, I opt for offline solutions. Even if I don't have anything to hide, the tinkerer in me wants those things anyway. I found my ideal device in the Kobo Forma 7 years ago. Now, I use it without Kobo's cloud sync, and in this post, I'll show you how.</summary>
+        <summary>I am a reader, and for years I&#39;ve been searching for a good digital e-reader to complement my paper books. I advocate for privacy-first and prefer open-source or self-hosted solutions. If that is not possible, I opt for offline solutions. Even if I don&#39;t have anything to hide, the tinkerer in me wants those things anyway. I found my ideal device in the Kobo Forma 7 years ago. Now, I use it without Kobo&#39;s cloud sync, and in this post, I&#39;ll show you how.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='cloudless-kobo-forma-with-koreader'>Cloudless Kobo Forma with KOReader</h1><br />
@@ -9436,7 +9436,7 @@ SideloadedMode=true
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>This post describes my hackathon efforts adding observability to X-RAG, the extensible Retrieval-Augmented Generation (RAG) platform built by my brother Florian. I made time over the weekend to join his 3-day hackathon (attending 2 days) with the goal of instrumenting his existing distributed system with observability. What started as 'let's add some metrics' ended up covering tracing, metrics, and logs.</summary>
+        <summary>This post describes my hackathon efforts adding observability to X-RAG, the extensible Retrieval-Augmented Generation (RAG) platform built by my brother Florian. I made time over the weekend to join his 3-day hackathon (attending 2 days) with the goal of instrumenting his existing distributed system with observability. What started as &#39;let&#39;s add some metrics&#39; ended up covering tracing, metrics, and logs.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='x-rag-observability-hackathon'>X-RAG Observability Hackathon</h1><br />
@@ -9687,20 +9687,20 @@ loki.write "default" {
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#666666">from</font><font color="#dbd7ca"> prometheus_client </font><font color="#666666">import</font><font color="#dbd7ca"> Histogram</font><font color="#cb7676">,</font><font color="#dbd7ca"> Counter</font><font color="#cb7676">,</font><font color="#dbd7ca"> Gauge</font>
+<pre><span style="color: #38604f">from</span><span style="color: #292c29"> prometheus_client </span><span style="color: #38604f">import</span><span style="color: #292c29"> Histogram</span><span style="color: #292c29">,</span><span style="color: #292c29"> Counter</span><span style="color: #292c29">,</span><span style="color: #292c29"> Gauge</span>
 
-<font color="#dbd7ca">search_duration </font><font color="#cb7676">=</font><font color="#dbd7ca"> </font><font color="#5da994">Histogram</font><font color="#cb7676">(</font>
-<font color="#dbd7ca">    </font><font color="#bd976a">"search_service_request_duration_seconds"</font><font color="#cb7676">,</font>
-<font color="#dbd7ca">    </font><font color="#bd976a">"Total duration of Search Service requests"</font><font color="#cb7676">,</font>
-<font color="#dbd7ca">    </font><font color="#cb7676">[</font><font color="#bd976a">"method"</font><font color="#cb7676">],</font>
-<font color="#dbd7ca">    buckets</font><font color="#cb7676">=[</font><font color="#bd976a">0.1</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">0.25</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">0.5</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">1.0</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">2.5</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">5.0</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">10.0</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">20.0</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">30.0</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">60.0</font><font color="#cb7676">],</font>
-<font color="#cb7676">)</font>
+<span style="color: #292c29">search_duration </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #38604f">Histogram</span><span style="color: #292c29">(</span>
+<span style="color: #292c29">    </span><span style="color: #6b5138">"search_service_request_duration_seconds"</span><span style="color: #292c29">,</span>
+<span style="color: #292c29">    </span><span style="color: #6b5138">"Total duration of Search Service requests"</span><span style="color: #292c29">,</span>
+<span style="color: #292c29">    </span><span style="color: #292c29">[</span><span style="color: #6b5138">"method"</span><span style="color: #292c29">],</span>
+<span style="color: #292c29">    buckets</span><span style="color: #292c29">=[</span><span style="color: #6b5138">0.1</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">0.25</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">0.5</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">1.0</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">2.5</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">5.0</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">10.0</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">20.0</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">30.0</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">60.0</span><span style="color: #292c29">],</span>
+<span style="color: #292c29">)</span>
 
-<font color="#dbd7ca">errors_total </font><font color="#cb7676">=</font><font color="#dbd7ca"> </font><font color="#5da994">Counter</font><font color="#cb7676">(</font>
-<font color="#dbd7ca">    </font><font color="#bd976a">"search_service_errors_total"</font><font color="#cb7676">,</font>
-<font color="#dbd7ca">    </font><font color="#bd976a">"Error count by type"</font><font color="#cb7676">,</font>
-<font color="#dbd7ca">    </font><font color="#cb7676">[</font><font color="#bd976a">"method"</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">"error_type"</font><font color="#cb7676">],</font>
-<font color="#cb7676">)</font>
+<span style="color: #292c29">errors_total </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #38604f">Counter</span><span style="color: #292c29">(</span>
+<span style="color: #292c29">    </span><span style="color: #6b5138">"search_service_errors_total"</span><span style="color: #292c29">,</span>
+<span style="color: #292c29">    </span><span style="color: #6b5138">"Error count by type"</span><span style="color: #292c29">,</span>
+<span style="color: #292c29">    </span><span style="color: #292c29">[</span><span style="color: #6b5138">"method"</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">"error_type"</span><span style="color: #292c29">],</span>
+<span style="color: #292c29">)</span>
 </pre>
 <br />
 <span>Initially, I used Prometheus scraping—each service exposed a /metrics endpoint, and Prometheus pulled metrics every 15 seconds. This worked, but I wanted a unified pipeline.</span><br />
@@ -9943,17 +9943,17 @@ traceparent: 00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#666666">from</font><font color="#dbd7ca"> opentelemetry</font><font color="#cb7676">.</font><font color="#dbd7ca">instrumentation</font><font color="#cb7676">.</font><font color="#dbd7ca">fastapi </font><font color="#666666">import</font><font color="#dbd7ca"> FastAPIInstrumentor</font>
-<font color="#666666">from</font><font color="#dbd7ca"> opentelemetry</font><font color="#cb7676">.</font><font color="#dbd7ca">instrumentation</font><font color="#cb7676">.</font><font color="#dbd7ca">grpc </font><font color="#666666">import</font><font color="#dbd7ca"> GrpcAioInstrumentorClient</font>
+<pre><span style="color: #38604f">from</span><span style="color: #292c29"> opentelemetry</span><span style="color: #292c29">.</span><span style="color: #292c29">instrumentation</span><span style="color: #292c29">.</span><span style="color: #292c29">fastapi </span><span style="color: #38604f">import</span><span style="color: #292c29"> FastAPIInstrumentor</span>
+<span style="color: #38604f">from</span><span style="color: #292c29"> opentelemetry</span><span style="color: #292c29">.</span><span style="color: #292c29">instrumentation</span><span style="color: #292c29">.</span><span style="color: #292c29">grpc </span><span style="color: #38604f">import</span><span style="color: #292c29"> GrpcAioInstrumentorClient</span>
 
-<i><font color="#666666"># Auto-instrument frameworks</font></i>
-<font color="#dbd7ca">FastAPIInstrumentor</font><font color="#cb7676">.</font><font color="#5da994">instrument_app</font><font color="#cb7676">(</font><font color="#dbd7ca">app</font><font color="#cb7676">)</font>
-<font color="#5da994">GrpcAioInstrumentorClient</font><font color="#cb7676">().</font><font color="#5da994">instrument</font><font color="#cb7676">()</font>
+<span style="font-style: italic"><span style="color: #636760"># Auto-instrument frameworks</span></span>
+<span style="color: #292c29">FastAPIInstrumentor</span><span style="color: #292c29">.</span><span style="color: #38604f">instrument_app</span><span style="color: #292c29">(</span><span style="color: #292c29">app</span><span style="color: #292c29">)</span>
+<span style="color: #38604f">GrpcAioInstrumentorClient</span><span style="color: #292c29">().</span><span style="color: #38604f">instrument</span><span style="color: #292c29">()</span>
 
-<i><font color="#666666"># Manual spans for custom operations</font></i>
-<font color="#dbd7ca">with tracer</font><font color="#cb7676">.</font><font color="#5da994">start_as_current_span</font><font color="#cb7676">(</font><font color="#bd976a">"llm.rag_completion"</font><font color="#cb7676">)</font><font color="#dbd7ca"> as span</font><font color="#cb7676">:</font>
-<font color="#dbd7ca">    span</font><font color="#cb7676">.</font><font color="#5da994">set_attribute</font><font color="#cb7676">(</font><font color="#bd976a">"llm.model"</font><font color="#cb7676">,</font><font color="#dbd7ca"> model_name</font><font color="#cb7676">)</font>
-<font color="#dbd7ca">    result </font><font color="#cb7676">=</font><font color="#dbd7ca"> </font><b><font color="#4d9375">await</font></b><font color="#dbd7ca"> </font><font color="#5da994">generate_answer</font><font color="#cb7676">(</font><font color="#dbd7ca">query</font><font color="#cb7676">,</font><font color="#dbd7ca"> context</font><font color="#cb7676">)</font>
+<span style="font-style: italic"><span style="color: #636760"># Manual spans for custom operations</span></span>
+<span style="color: #292c29">with tracer</span><span style="color: #292c29">.</span><span style="color: #38604f">start_as_current_span</span><span style="color: #292c29">(</span><span style="color: #6b5138">"llm.rag_completion"</span><span style="color: #292c29">)</span><span style="color: #292c29"> as span</span><span style="color: #292c29">:</span>
+<span style="color: #292c29">    span</span><span style="color: #292c29">.</span><span style="color: #38604f">set_attribute</span><span style="color: #292c29">(</span><span style="color: #6b5138">"llm.model"</span><span style="color: #292c29">,</span><span style="color: #292c29"> model_name</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">    result </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">await</span></span><span style="color: #292c29"> </span><span style="color: #38604f">generate_answer</span><span style="color: #292c29">(</span><span style="color: #292c29">query</span><span style="color: #292c29">,</span><span style="color: #292c29"> context</span><span style="color: #292c29">)</span>
 </pre>
 <br />
 <span><span class='inlinecode'>Auto-instrumentation</span> is the quick win: one line of code and you get spans for every HTTP request, gRPC call, or database query. The instrumentor patches the framework at runtime, so existing code works without modification. The downside? You only get what the library authors decided to capture—generic HTTP attributes like <span class='inlinecode'>http.method</span> and <span class='inlinecode'>http.status_code</span>, but nothing domain-specific. Auto-instrumented spans also can&#39;t know your business logic, so a slow request shows up as "POST /api/search took 5 seconds" without revealing which internal operation caused the delay.</span><br />
@@ -10351,7 +10351,7 @@ $ curl -s -G "http://localhost:3200/api/search" \
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>This is a follow-up to Part 8 of the f3s series, where I covered Prometheus, Grafana, Loki, and Alloy. Now it's time for the last pillar of observability: distributed tracing with Grafana Tempo.</summary>
+        <summary>This is a follow-up to Part 8 of the f3s series, where I covered Prometheus, Grafana, Loki, and Alloy. Now it&#39;s time for the last pillar of observability: distributed tracing with Grafana Tempo.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='f3s-kubernetes-with-freebsd---part-8b-distributed-tracing-with-tempo'>f3s: Kubernetes with FreeBSD - Part 8b: Distributed Tracing with Tempo</h1><br />
@@ -10874,7 +10874,7 @@ kubectl exec -n monitoring &lt;tempo-pod&gt; -- df -h /var/tempo
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>This is the 8th blog post about the f3s series for my self-hosting demands in a home lab. f3s? The 'f' stands for FreeBSD, and the '3s' stands for k3s, the Kubernetes distribution I use on FreeBSD-based physical machines.</summary>
+        <summary>This is the 8th blog post about the f3s series for my self-hosting demands in a home lab. f3s? The &#39;f&#39; stands for FreeBSD, and the &#39;3s&#39; stands for k3s, the Kubernetes distribution I use on FreeBSD-based physical machines.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='f3s-kubernetes-with-freebsd---part-8-observability'>f3s: Kubernetes with FreeBSD - Part 8: Observability</h1><br />
@@ -11945,7 +11945,7 @@ spec:
         </content>
     </entry>
     <entry>
-        <title>'The Courage To Be Disliked' book notes</title>
+        <title>&#39;The Courage To Be Disliked&#39; book notes</title>
         <link href="https://foo.zone/gemfeed/2025-11-02-the-courage-to-be-disliked-book-notes.html" />
         <id>https://foo.zone/gemfeed/2025-11-02-the-courage-to-be-disliked-book-notes.html</id>
         <updated>2025-11-01T17:28:38+02:00</updated>
@@ -11953,7 +11953,7 @@ spec:
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>These are my personal book notes from Ichiro Kishimi and Fumitake Koga's 'The Courage To Be Disliked'. They are for me, but I hope they might be useful to you too.</summary>
+        <summary>These are my personal book notes from Ichiro Kishimi and Fumitake Koga&#39;s &#39;The Courage To Be Disliked&#39;. They are for me, but I hope they might be useful to you too.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='the-courage-to-be-disliked-book-notes'>"The Courage To Be Disliked" book notes</h1><br />
@@ -12566,7 +12566,7 @@ http://www.gnu.org/software/src-highlite -->
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>Some time ago, I wrote about my journey into Ruby and how 'The Well-Grounded Rubyist' helped me to get a better understanding of the language. I took a lot of notes while reading the book, and I think it's time to share some of them. This is not a comprehensive review, but rather a collection of interesting tidbits and concepts that stuck with me.</summary>
+        <summary>Some time ago, I wrote about my journey into Ruby and how &#39;The Well-Grounded Rubyist&#39; helped me to get a better understanding of the language. I took a lot of notes while reading the book, and I think it&#39;s time to share some of them. This is not a comprehensive review, but rather a collection of interesting tidbits and concepts that stuck with me.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='key-takeaways-from-the-well-grounded-rubyist'>Key Takeaways from The Well-Grounded Rubyist</h1><br />
@@ -12594,7 +12594,7 @@ http://www.gnu.org/software/src-highlite -->
 </ul><br />
 <a class='textlink' href='./2021-07-04-the-well-grounded-rubyist.html'>My first post about the book.</a><br />
 <br />
-<a href='./the-well-grounded-rubyist/book-cover.jpg'><img src='./the-well-grounded-rubyist/book-cover.jpg' /></a><br />
+<a href='./the-well-grounded-rubyist/book-cover.jpg'><img alt='' src='./the-well-grounded-rubyist/book-cover.jpg' /></a><br />
 <br />
 <h2 style='display: inline' id='the-object-model'>The Object Model</h2><br />
 <br />
@@ -12612,19 +12612,19 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><i><font color="#666666"># At the top level, self is the main object</font></i>
-<font color="#dbd7ca">p </font><b><font color="#4d9375">self</font></b>
-<i><font color="#666666"># =&gt; main</font></i>
-<font color="#dbd7ca">p </font><b><font color="#4d9375">self</font></b><font color="#cb7676">.</font><b><font color="#4d9375">class</font></b>
-<i><font color="#666666"># =&gt; Object</font></i>
+<pre><span style="font-style: italic"><span style="color: #636760"># At the top level, self is the main object</span></span>
+<span style="color: #292c29">p </span><span style="font-weight: bold"><span style="color: #38604f">self</span></span>
+<span style="font-style: italic"><span style="color: #636760"># =&gt; main</span></span>
+<span style="color: #292c29">p </span><span style="font-weight: bold"><span style="color: #38604f">self</span></span><span style="color: #292c29">.</span><span style="font-weight: bold"><span style="color: #38604f">class</span></span>
+<span style="font-style: italic"><span style="color: #636760"># =&gt; Object</span></span>
 
-<b><font color="#4d9375">def</font></b><font color="#dbd7ca"> foo</font>
-<font color="#dbd7ca">  </font><i><font color="#666666"># Inside a method, self is the object that received the call</font></i>
-<font color="#dbd7ca">  p </font><b><font color="#4d9375">self</font></b>
-<b><font color="#4d9375">end</font></b>
+<span style="font-weight: bold"><span style="color: #38604f">def</span></span><span style="color: #292c29"> foo</span>
+<span style="color: #292c29">  </span><span style="font-style: italic"><span style="color: #636760"># Inside a method, self is the object that received the call</span></span>
+<span style="color: #292c29">  p </span><span style="font-weight: bold"><span style="color: #38604f">self</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">end</span></span>
 
-<font color="#dbd7ca">foo</font>
-<i><font color="#666666"># =&gt; main</font></i>
+<span style="color: #292c29">foo</span>
+<span style="font-style: italic"><span style="color: #636760"># =&gt; main</span></span>
 </pre>
 <br />
 <h3 style='display: inline' id='singleton-methods'>Singleton Methods</h3><br />
@@ -12635,17 +12635,17 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">obj </font><font color="#cb7676">=</font><font color="#dbd7ca"> </font><font color="#bd976a">"a string"</font>
+<pre><span style="color: #292c29">obj </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">"a string"</span>
 
-<b><font color="#4d9375">def</font></b><font color="#dbd7ca"> obj</font><font color="#cb7676">.</font><font color="#dbd7ca">shout</font>
-<font color="#dbd7ca">  </font><b><font color="#4d9375">self</font></b><font color="#cb7676">.</font><font color="#dbd7ca">upcase </font><font color="#cb7676">+</font><font color="#dbd7ca"> </font><font color="#bd976a">"!"</font>
-<b><font color="#4d9375">end</font></b>
+<span style="font-weight: bold"><span style="color: #38604f">def</span></span><span style="color: #292c29"> obj</span><span style="color: #292c29">.</span><span style="color: #292c29">shout</span>
+<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">self</span></span><span style="color: #292c29">.</span><span style="color: #292c29">upcase </span><span style="color: #292c29">+</span><span style="color: #292c29"> </span><span style="color: #6b5138">"!"</span>
+<span style="font-weight: bold"><span style="color: #38604f">end</span></span>
 
-<font color="#dbd7ca">p obj</font><font color="#cb7676">.</font><font color="#dbd7ca">shout</font>
-<i><font color="#666666"># =&gt; "A STRING!"</font></i>
+<span style="color: #292c29">p obj</span><span style="color: #292c29">.</span><span style="color: #292c29">shout</span>
+<span style="font-style: italic"><span style="color: #636760"># =&gt; "A STRING!"</span></span>
 
-<font color="#dbd7ca">obj2 </font><font color="#cb7676">=</font><font color="#dbd7ca"> </font><font color="#bd976a">"another string"</font>
-<i><font color="#666666"># obj2.shout would raise a NoMethodError</font></i>
+<span style="color: #292c29">obj2 </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">"another string"</span>
+<span style="font-style: italic"><span style="color: #636760"># obj2.shout would raise a NoMethodError</span></span>
 </pre>
 <br />
 <span><span class='inlinecode'>shout</span> only exists on <span class='inlinecode'>obj</span>.</span><br />
@@ -12658,15 +12658,15 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">MyClass </font><font color="#cb7676">=</font><font color="#dbd7ca"> Class</font><font color="#cb7676">.</font><font color="#dbd7ca">new </font><b><font color="#4d9375">do</font></b>
-<font color="#dbd7ca">  </font><b><font color="#4d9375">def</font></b><font color="#dbd7ca"> say_hello</font>
-<font color="#dbd7ca">    puts </font><font color="#bd976a">"Hello from a dynamically created class!"</font>
-<font color="#dbd7ca">  </font><b><font color="#4d9375">end</font></b>
-<b><font color="#4d9375">end</font></b>
+<pre><span style="color: #292c29">MyClass </span><span style="color: #292c29">=</span><span style="color: #292c29"> Class</span><span style="color: #292c29">.</span><span style="color: #292c29">new </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
+<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">def</span></span><span style="color: #292c29"> say_hello</span>
+<span style="color: #292c29">    puts </span><span style="color: #6b5138">"Hello from a dynamically created class!"</span>
+<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">end</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">end</span></span>
 
-<font color="#dbd7ca">instance </font><font color="#cb7676">=</font><font color="#dbd7ca"> MyClass</font><font color="#cb7676">.</font><font color="#dbd7ca">new</font>
-<font color="#dbd7ca">instance</font><font color="#cb7676">.</font><font color="#dbd7ca">say_hello</font>
-<i><font color="#666666"># =&gt; Hello from a dynamically created class!</font></i>
+<span style="color: #292c29">instance </span><span style="color: #292c29">=</span><span style="color: #292c29"> MyClass</span><span style="color: #292c29">.</span><span style="color: #292c29">new</span>
+<span style="color: #292c29">instance</span><span style="color: #292c29">.</span><span style="color: #292c29">say_hello</span>
+<span style="font-style: italic"><span style="color: #636760"># =&gt; Hello from a dynamically created class!</span></span>
 </pre>
 <br />
 <span>That&#39;s what the <span class='inlinecode'>class</span> keyword does behind the scenes.</span><br />
@@ -12683,27 +12683,27 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><i><font color="#666666"># For ranges, it checks for inclusion</font></i>
-<font color="#dbd7ca">p </font><font color="#cb7676">(</font><font color="#bd976a">1</font><font color="#cb7676">..</font><font color="#bd976a">5</font><font color="#cb7676">)</font><font color="#dbd7ca"> </font><font color="#cb7676">===</font><font color="#dbd7ca"> </font><font color="#bd976a">3</font><font color="#dbd7ca"> </font><i><font color="#666666"># =&gt; true</font></i>
+<pre><span style="font-style: italic"><span style="color: #636760"># For ranges, it checks for inclusion</span></span>
+<span style="color: #292c29">p </span><span style="color: #292c29">(</span><span style="color: #6b5138">1</span><span style="color: #292c29">..</span><span style="color: #6b5138">5</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">===</span><span style="color: #292c29"> </span><span style="color: #6b5138">3</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># =&gt; true</span></span>
 
-<i><font color="#666666"># For classes, it checks if the object is an instance of the class</font></i>
-<font color="#dbd7ca">p String </font><font color="#cb7676">===</font><font color="#dbd7ca"> </font><font color="#bd976a">"hello"</font><font color="#dbd7ca"> </font><i><font color="#666666"># =&gt; true</font></i>
+<span style="font-style: italic"><span style="color: #636760"># For classes, it checks if the object is an instance of the class</span></span>
+<span style="color: #292c29">p String </span><span style="color: #292c29">===</span><span style="color: #292c29"> </span><span style="color: #6b5138">"hello"</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># =&gt; true</span></span>
 
-<i><font color="#666666"># For regexes, it checks for a match</font></i>
-<font color="#dbd7ca">p </font><font color="#dbd7ca">/llo/</font><font color="#dbd7ca"> </font><font color="#cb7676">===</font><font color="#dbd7ca"> </font><font color="#bd976a">"hello"</font><font color="#dbd7ca"> </font><i><font color="#666666"># =&gt; true</font></i>
+<span style="font-style: italic"><span style="color: #636760"># For regexes, it checks for a match</span></span>
+<span style="color: #292c29">p </span><span style="color: #292c29">/llo/</span><span style="color: #292c29"> </span><span style="color: #292c29">===</span><span style="color: #292c29"> </span><span style="color: #6b5138">"hello"</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># =&gt; true</span></span>
 
-<b><font color="#4d9375">def</font></b><font color="#dbd7ca"> check</font><font color="#cb7676">(</font><font color="#dbd7ca">value</font><font color="#cb7676">)</font>
-<font color="#dbd7ca">  </font><b><font color="#4d9375">case</font></b><font color="#dbd7ca"> value</font>
-<font color="#dbd7ca">  </font><b><font color="#4d9375">when</font></b><font color="#dbd7ca"> String</font>
-<font color="#dbd7ca">    </font><font color="#bd976a">"It's a string"</font>
-<font color="#dbd7ca">  </font><b><font color="#4d9375">when</font></b><font color="#dbd7ca"> </font><font color="#cb7676">(</font><font color="#bd976a">1</font><font color="#cb7676">..</font><font color="#bd976a">10</font><font color="#cb7676">)</font>
-<font color="#dbd7ca">    </font><font color="#bd976a">"It's a number between 1 and 10"</font>
-<font color="#dbd7ca">  </font><b><font color="#4d9375">else</font></b>
-<font color="#dbd7ca">    </font><font color="#bd976a">"Something else"</font>
-<font color="#dbd7ca">  </font><b><font color="#4d9375">end</font></b>
-<b><font color="#4d9375">end</font></b>
+<span style="font-weight: bold"><span style="color: #38604f">def</span></span><span style="color: #292c29"> check</span><span style="color: #292c29">(</span><span style="color: #292c29">value</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">case</span></span><span style="color: #292c29"> value</span>
+<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">when</span></span><span style="color: #292c29"> String</span>
+<span style="color: #292c29">    </span><span style="color: #6b5138">"It's a string"</span>
+<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">when</span></span><span style="color: #292c29"> </span><span style="color: #292c29">(</span><span style="color: #6b5138">1</span><span style="color: #292c29">..</span><span style="color: #6b5138">10</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">    </span><span style="color: #6b5138">"It's a number between 1 and 10"</span>
+<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">else</span></span>
+<span style="color: #292c29">    </span><span style="color: #6b5138">"Something else"</span>
+<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">end</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">end</span></span>
 
-<font color="#dbd7ca">p check</font><font color="#cb7676">(</font><font color="#bd976a">5</font><font color="#cb7676">)</font><font color="#dbd7ca"> </font><i><font color="#666666"># =&gt; "It's a number between 1 and 10"</font></i>
+<span style="color: #292c29">p check</span><span style="color: #292c29">(</span><span style="color: #6b5138">5</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># =&gt; "It's a number between 1 and 10"</span></span>
 </pre>
 <br />
 <h3 style='display: inline' id='blocks-and-yield'>Blocks and <span class='inlinecode'>yield</span></h3><br />
@@ -12714,18 +12714,18 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><b><font color="#4d9375">def</font></b><font color="#dbd7ca"> my_iterator</font>
-<font color="#dbd7ca">  puts </font><font color="#bd976a">"Entering the method"</font>
-<font color="#dbd7ca">  </font><b><font color="#4d9375">yield</font></b>
-<font color="#dbd7ca">  puts </font><font color="#bd976a">"Back in the method"</font>
-<font color="#dbd7ca">  </font><b><font color="#4d9375">yield</font></b>
-<b><font color="#4d9375">end</font></b>
+<pre><span style="font-weight: bold"><span style="color: #38604f">def</span></span><span style="color: #292c29"> my_iterator</span>
+<span style="color: #292c29">  puts </span><span style="color: #6b5138">"Entering the method"</span>
+<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">yield</span></span>
+<span style="color: #292c29">  puts </span><span style="color: #6b5138">"Back in the method"</span>
+<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">yield</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">end</span></span>
 
-<font color="#dbd7ca">my_iterator </font><font color="#dbd7ca">{</font><font color="#dbd7ca"> puts </font><font color="#bd976a">"Inside the block"</font><font color="#dbd7ca"> </font><font color="#dbd7ca">}</font>
-<i><font color="#666666"># Entering the method</font></i>
-<i><font color="#666666"># Inside the block</font></i>
-<i><font color="#666666"># Back in the method</font></i>
-<i><font color="#666666"># Inside the block</font></i>
+<span style="color: #292c29">my_iterator </span><span style="color: #292c29">{</span><span style="color: #292c29"> puts </span><span style="color: #6b5138">"Inside the block"</span><span style="color: #292c29"> </span><span style="color: #292c29">}</span>
+<span style="font-style: italic"><span style="color: #636760"># Entering the method</span></span>
+<span style="font-style: italic"><span style="color: #636760"># Inside the block</span></span>
+<span style="font-style: italic"><span style="color: #636760"># Back in the method</span></span>
+<span style="font-style: italic"><span style="color: #636760"># Inside the block</span></span>
 </pre>
 <br />
 <span><span class='inlinecode'>yield</span> can also take arguments and return the block&#39;s value:</span><br />
@@ -12734,13 +12734,13 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><b><font color="#4d9375">def</font></b><font color="#dbd7ca"> with_return</font>
-<font color="#dbd7ca">  result </font><font color="#cb7676">=</font><font color="#dbd7ca"> </font><b><font color="#4d9375">yield</font></b><font color="#cb7676">(</font><font color="#bd976a">5</font><font color="#cb7676">)</font>
-<font color="#dbd7ca">  puts </font><font color="#bd976a">"The block returned #{result}"</font>
-<b><font color="#4d9375">end</font></b>
+<pre><span style="font-weight: bold"><span style="color: #38604f">def</span></span><span style="color: #292c29"> with_return</span>
+<span style="color: #292c29">  result </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">yield</span></span><span style="color: #292c29">(</span><span style="color: #6b5138">5</span><span style="color: #292c29">)</span>
+<span style="color: #292c29">  puts </span><span style="color: #6b5138">"The block returned #{result}"</span>
+<span style="font-weight: bold"><span style="color: #38604f">end</span></span>
 
-<font color="#dbd7ca">with_return </font><font color="#dbd7ca">{</font><font color="#dbd7ca"> </font><font color="#cb7676">|</font><font color="#dbd7ca">n</font><font color="#cb7676">|</font><font color="#dbd7ca"> n </font><font color="#cb7676">*</font><font color="#dbd7ca"> </font><font color="#bd976a">2</font><font color="#dbd7ca"> </font><font color="#dbd7ca">}</font>
-<i><font color="#666666"># =&gt; The block returned 10</font></i>
+<span style="color: #292c29">with_return </span><span style="color: #292c29">{</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29">n</span><span style="color: #292c29">|</span><span style="color: #292c29"> n </span><span style="color: #292c29">*</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29"> </span><span style="color: #292c29">}</span>
+<span style="font-style: italic"><span style="color: #636760"># =&gt; The block returned 10</span></span>
 </pre>
 <br />
 <h2 style='display: inline' id='fun-with-data-types'>Fun with Data Types</h2><br />
@@ -12753,17 +12753,17 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><i><font color="#666666"># Two strings with the same content are different objects</font></i>
-<font color="#dbd7ca">p </font><font color="#bd976a">"foo"</font><font color="#cb7676">.</font><font color="#dbd7ca">object_id</font>
-<font color="#dbd7ca">p </font><font color="#bd976a">"foo"</font><font color="#cb7676">.</font><font color="#dbd7ca">object_id</font>
+<pre><span style="font-style: italic"><span style="color: #636760"># Two strings with the same content are different objects</span></span>
+<span style="color: #292c29">p </span><span style="color: #6b5138">"foo"</span><span style="color: #292c29">.</span><span style="color: #292c29">object_id</span>
+<span style="color: #292c29">p </span><span style="color: #6b5138">"foo"</span><span style="color: #292c29">.</span><span style="color: #292c29">object_id</span>
 
-<i><font color="#666666"># Two symbols with the same content are the same object</font></i>
-<font color="#dbd7ca">p </font><font color="#cb7676">:</font><font color="#dbd7ca">foo</font><font color="#cb7676">.</font><font color="#dbd7ca">object_id</font>
-<font color="#dbd7ca">p </font><font color="#cb7676">:</font><font color="#dbd7ca">foo</font><font color="#cb7676">.</font><font color="#dbd7ca">object_id</font>
+<span style="font-style: italic"><span style="color: #636760"># Two symbols with the same content are the same object</span></span>
+<span style="color: #292c29">p </span><span style="color: #292c29">:</span><span style="color: #292c29">foo</span><span style="color: #292c29">.</span><span style="color: #292c29">object_id</span>
+<span style="color: #292c29">p </span><span style="color: #292c29">:</span><span style="color: #292c29">foo</span><span style="color: #292c29">.</span><span style="color: #292c29">object_id</span>
 
-<i><font color="#666666"># Modern hash syntax uses symbols as keys</font></i>
-<font color="#dbd7ca">my_hash </font><font color="#cb7676">=</font><font color="#dbd7ca"> </font><font color="#dbd7ca">{</font><font color="#dbd7ca"> name</font><font color="#cb7676">:</font><font color="#dbd7ca"> </font><font color="#bd976a">"Paul"</font><font color="#cb7676">,</font><font color="#dbd7ca"> language</font><font color="#cb7676">:</font><font color="#dbd7ca"> </font><font color="#bd976a">"Ruby"</font><font color="#dbd7ca"> </font><font color="#dbd7ca">}</font>
-<font color="#dbd7ca">p my_hash</font><font color="#cb7676">[:</font><font color="#dbd7ca">name</font><font color="#cb7676">]</font><font color="#dbd7ca"> </font><i><font color="#666666"># =&gt; "Paul"</font></i>
+<span style="font-style: italic"><span style="color: #636760"># Modern hash syntax uses symbols as keys</span></span>
+<span style="color: #292c29">my_hash </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span><span style="color: #292c29"> name</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">"Paul"</span><span style="color: #292c29">,</span><span style="color: #292c29"> language</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">"Ruby"</span><span style="color: #292c29"> </span><span style="color: #292c29">}</span>
+<span style="color: #292c29">p my_hash</span><span style="color: #292c29">[:</span><span style="color: #292c29">name</span><span style="color: #292c29">]</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># =&gt; "Paul"</span></span>
 </pre>
 <br />
 <h3 style='display: inline' id='arrays-and-hashes'>Arrays and Hashes</h3><br />
@@ -12774,13 +12774,13 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><i><font color="#666666"># Array of strings</font></i>
-<font color="#dbd7ca">p </font><font color="#cb7676">%</font><font color="#dbd7ca">w</font><font color="#cb7676">[</font><font color="#dbd7ca">one two three</font><font color="#cb7676">]</font>
-<i><font color="#666666"># =&gt; ["one", "two", "three"]</font></i>
+<pre><span style="font-style: italic"><span style="color: #636760"># Array of strings</span></span>
+<span style="color: #292c29">p </span><span style="color: #292c29">%</span><span style="color: #292c29">w</span><span style="color: #292c29">[</span><span style="color: #292c29">one two three</span><span style="color: #292c29">]</span>
+<span style="font-style: italic"><span style="color: #636760"># =&gt; ["one", "two", "three"]</span></span>
 
-<i><font color="#666666"># Array of symbols</font></i>
-<font color="#dbd7ca">p </font><font color="#cb7676">%</font><font color="#dbd7ca">i</font><font color="#cb7676">[</font><font color="#dbd7ca">one two three</font><font color="#cb7676">]</font>
-<i><font color="#666666"># =&gt; [:one, :two, :three]</font></i>
+<span style="font-style: italic"><span style="color: #636760"># Array of symbols</span></span>
+<span style="color: #292c29">p </span><span style="color: #292c29">%</span><span style="color: #292c29">i</span><span style="color: #292c29">[</span><span style="color: #292c29">one two three</span><span style="color: #292c29">]</span>
+<span style="font-style: italic"><span style="color: #636760"># =&gt; [:one, :two, :three]</span></span>
 </pre>
 <br />
 <span><span class='inlinecode'>values_at</span> fetches several elements at once:</span><br />
@@ -12789,13 +12789,13 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">arr </font><font color="#cb7676">=</font><font color="#dbd7ca"> </font><font color="#cb7676">[</font><font color="#bd976a">10</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">20</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">30</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">40</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">50</font><font color="#cb7676">]</font>
-<font color="#dbd7ca">p arr</font><font color="#cb7676">.</font><font color="#dbd7ca">values_at</font><font color="#cb7676">(</font><font color="#bd976a">0</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">2</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#bd976a">4</font><font color="#cb7676">)</font>
-<i><font color="#666666"># =&gt; [10, 30, 50]</font></i>
+<pre><span style="color: #292c29">arr </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #6b5138">10</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">20</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">30</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">40</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">50</span><span style="color: #292c29">]</span>
+<span style="color: #292c29">p arr</span><span style="color: #292c29">.</span><span style="color: #292c29">values_at</span><span style="color: #292c29">(</span><span style="color: #6b5138">0</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">4</span><span style="color: #292c29">)</span>
+<span style="font-style: italic"><span style="color: #636760"># =&gt; [10, 30, 50]</span></span>
 
-<font color="#dbd7ca">hash </font><font color="#cb7676">=</font><font color="#dbd7ca"> </font><font color="#dbd7ca">{</font><font color="#dbd7ca"> a</font><font color="#cb7676">:</font><font color="#dbd7ca"> </font><font color="#bd976a">1</font><font color="#cb7676">,</font><font color="#dbd7ca"> b</font><font color="#cb7676">:</font><font color="#dbd7ca"> </font><font color="#bd976a">2</font><font color="#cb7676">,</font><font color="#dbd7ca"> c</font><font color="#cb7676">:</font><font color="#dbd7ca"> </font><font color="#bd976a">3</font><font color="#dbd7ca"> </font><font color="#dbd7ca">}</font>
-<font color="#dbd7ca">p hash</font><font color="#cb7676">.</font><font color="#dbd7ca">values_at</font><font color="#cb7676">(:</font><font color="#dbd7ca">a</font><font color="#cb7676">,</font><font color="#dbd7ca"> </font><font color="#cb7676">:</font><font color="#dbd7ca">c</font><font color="#cb7676">)</font>
-<i><font color="#666666"># =&gt; [1, 3]</font></i>
+<span style="color: #292c29">hash </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span><span style="color: #292c29"> a</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span><span style="color: #292c29">,</span><span style="color: #292c29"> b</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">,</span><span style="color: #292c29"> c</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">3</span><span style="color: #292c29"> </span><span style="color: #292c29">}</span>
+<span style="color: #292c29">p hash</span><span style="color: #292c29">.</span><span style="color: #292c29">values_at</span><span style="color: #292c29">(:</span><span style="color: #292c29">a</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #292c29">:</span><span style="color: #292c29">c</span><span style="color: #292c29">)</span>
+<span style="font-style: italic"><span style="color: #636760"># =&gt; [1, 3]</span></span>
 </pre>
 <br />
 <h2 style='display: inline' id='final-thoughts'>Final Thoughts</h2><br />
@@ -12823,7 +12823,7 @@ http://www.gnu.org/software/src-highlite -->
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>Part 7 of my f3s series for my self-hosting demands in a home lab. f3s? The 'f' stands for FreeBSD, and the '3s' stands for k3s, the Kubernetes distribution I use on FreeBSD-based physical machines.</summary>
+        <summary>Part 7 of my f3s series for my self-hosting demands in a home lab. f3s? The &#39;f&#39; stands for FreeBSD, and the &#39;3s&#39; stands for k3s, the Kubernetes distribution I use on FreeBSD-based physical machines.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='f3s-kubernetes-with-freebsd---part-7-k3s-and-first-pod-deployments'>f3s: Kubernetes with FreeBSD - Part 7: k3s and first pod deployments</h1><br />
@@ -14393,9 +14393,9 @@ somecommand \
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> </font><font color="#bd976a">'a</font><font color="#cb7676">\n</font><font color="#bd976a">b</font><font color="#cb7676">\n</font><font color="#bd976a">'</font><font color="#dbd7ca"> </font><font color="#cb7676">\</font>
-<font color="#dbd7ca">    </font><font color="#cb7676">|</font><font color="#dbd7ca"> tee </font><font color="#cb7676">&gt;(</font><font color="#dbd7ca">sed </font><font color="#bd976a">'s/.*/X:&amp;/; s/$/ :c1/'</font><font color="#cb7676">)</font><font color="#dbd7ca"> </font><font color="#cb7676">&gt;(</font><font color="#dbd7ca">tr a-z A-Z </font><font color="#cb7676">|</font><font color="#dbd7ca"> sed </font><font color="#bd976a">'s/$/ :c2/'</font><font color="#cb7676">)</font><font color="#dbd7ca"> </font><font color="#cb7676">\</font>
-<font color="#dbd7ca">    </font><font color="#cb7676">|</font><font color="#dbd7ca"> sed </font><font color="#bd976a">'s/$/ :c3/'</font>
+<pre><span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'a</span><span style="color: #292c29">\n</span><span style="color: #6b5138">b</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">\</span>
+<span style="color: #292c29">    </span><span style="color: #292c29">|</span><span style="color: #292c29"> tee </span><span style="color: #292c29">&gt;(</span><span style="color: #292c29">sed </span><span style="color: #6b5138">'s/.*/X:&amp;/; s/$/ :c1/'</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;(</span><span style="color: #292c29">tr a-z A-Z </span><span style="color: #292c29">|</span><span style="color: #292c29"> sed </span><span style="color: #6b5138">'s/$/ :c2/'</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">\</span>
+<span style="color: #292c29">    </span><span style="color: #292c29">|</span><span style="color: #292c29"> sed </span><span style="color: #6b5138">'s/$/ :c3/'</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -14417,8 +14417,8 @@ X:b :c1 :c3
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">/bin/sh -c </font><font color="#bd976a">'echo hi | tee &gt;(cat)'</font>
-<i><font color="#666666"># /bin/sh: 1: Syntax error: "(" unexpected</font></i>
+<pre><span style="color: #292c29">/bin/sh -c </span><span style="color: #6b5138">'echo hi | tee &gt;(cat)'</span>
+<span style="font-style: italic"><span style="color: #636760"># /bin/sh: 1: Syntax error: "(" unexpected</span></span>
 </pre>
 <br />
 <span>Combine with <span class='inlinecode'>set -o pipefail</span> if failures in side branches should fail the whole pipeline.</span><br />
@@ -14429,9 +14429,9 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><b><font color="#4d9375">set</font></b><font color="#dbd7ca"> -o pipefail</font>
-<b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> </font><font color="#bd976a">'ok</font><font color="#cb7676">\n</font><font color="#bd976a">'</font><font color="#dbd7ca"> </font><font color="#cb7676">|</font><font color="#dbd7ca"> tee </font><font color="#cb7676">&gt;(</font><b><font color="#4d9375">false</font></b><font color="#cb7676">)</font><font color="#dbd7ca"> </font><font color="#cb7676">|</font><font color="#dbd7ca"> cat </font><font color="#cb7676">&gt;</font><font color="#dbd7ca">/dev/null</font>
-<font color="#dbd7ca">echo </font><font color="#bd976a">$?</font><font color="#dbd7ca">   </font><i><font color="#666666"># 1 because a side branch failed</font></i>
+<pre><span style="font-weight: bold"><span style="color: #38604f">set</span></span><span style="color: #292c29"> -o pipefail</span>
+<span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'ok</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> tee </span><span style="color: #292c29">&gt;(</span><span style="font-weight: bold"><span style="color: #38604f">false</span></span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> cat </span><span style="color: #292c29">&gt;</span><span style="color: #292c29">/dev/null</span>
+<span style="color: #292c29">echo </span><span style="color: #292c29">$?</span><span style="color: #292c29">   </span><span style="font-style: italic"><span style="color: #636760"># 1 because a side branch failed</span></span>
 </pre>
 <br />
 <span>Further reading:</span><br />
@@ -14446,19 +14446,19 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">ssh </font><font color="#bd976a">"$SSH_USER@$SSH_HOST"</font><font color="#dbd7ca"> </font><font color="#cb7676">&lt;&lt;</font><font color="#dbd7ca">EOF</font>
-<font color="#dbd7ca">    </font><i><font color="#666666"># Go to the work directory</font></i>
-<font color="#dbd7ca">    cd </font><font color="#bd976a">"$WORK_DIR"</font>
-<font color="#dbd7ca">  </font>
-<font color="#dbd7ca">    </font><i><font color="#666666"># Make a git pull</font></i>
-<font color="#dbd7ca">    git pull</font>
-<font color="#dbd7ca">  </font>
-<font color="#dbd7ca">    </font><i><font color="#666666"># Export environment variables required for the service to run</font></i>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">export</font></b><font color="#dbd7ca"> </font><font color="#bd976a">AUTH_TOKEN</font><font color="#cb7676">=</font><font color="#bd976a">"$APP_AUTH_TOKEN"</font>
-<font color="#dbd7ca">  </font>
-<font color="#dbd7ca">    </font><i><font color="#666666"># Start the service</font></i>
-<font color="#dbd7ca">    docker compose up -d --build</font>
-<font color="#dbd7ca">EOF</font>
+<pre><span style="color: #292c29">ssh </span><span style="color: #6b5138">"$SSH_USER@$SSH_HOST"</span><span style="color: #292c29"> </span><span style="color: #292c29">&lt;&lt;</span><span style="color: #292c29">EOF</span>
+<span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760"># Go to the work directory</span></span>
+<span style="color: #292c29">    cd </span><span style="color: #6b5138">"$WORK_DIR"</span>
+<span style="color: #292c29">  </span>
+<span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760"># Make a git pull</span></span>
+<span style="color: #292c29">    git pull</span>
+<span style="color: #292c29">  </span>
+<span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760"># Export environment variables required for the service to run</span></span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">export</span></span><span style="color: #292c29"> </span><span style="color: #292c29">AUTH_TOKEN</span><span style="color: #292c29">=</span><span style="color: #6b5138">"$APP_AUTH_TOKEN"</span>
+<span style="color: #292c29">  </span>
+<span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760"># Start the service</span></span>
+<span style="color: #292c29">    docker compose up -d --build</span>
+<span style="color: #292c29">EOF</span>
 </pre>
 <br />
 <span>Tips:</span><br />
@@ -14471,10 +14471,10 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#bd976a">FOO</font><font color="#cb7676">=</font><font color="#dbd7ca">bar</font>
-<font color="#dbd7ca">cat </font><font color="#cb7676">&lt;&lt;</font><font color="#bd976a">'EOF'</font>
-<font color="#bd976a">$FOO</font><font color="#dbd7ca"> is not expanded here</font>
-<font color="#dbd7ca">EOF</font>
+<pre><span style="color: #292c29">FOO</span><span style="color: #292c29">=</span><span style="color: #292c29">bar</span>
+<span style="color: #292c29">cat </span><span style="color: #292c29">&lt;&lt;</span><span style="color: #6b5138">'EOF'</span>
+<span style="color: #292c29">$FOO</span><span style="color: #292c29"> is not expanded here</span>
+<span style="color: #292c29">EOF</span>
 </pre>
 <br />
 <span>Prefer explicit quoting for variables (as above) to avoid surprises. Example (spaces preserved only when quoted):</span><br />
@@ -14483,11 +14483,11 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#bd976a">WORK_DIR</font><font color="#cb7676">=</font><font color="#bd976a">"/tmp/my work"</font>
-<font color="#dbd7ca">ssh host </font><font color="#cb7676">&lt;&lt;</font><font color="#dbd7ca">EOF</font>
-<font color="#dbd7ca">    cd </font><font color="#bd976a">$WORK_DIR</font><font color="#dbd7ca">      </font><i><font color="#666666"># may break if unquoted</font></i>
-<font color="#dbd7ca">    cd </font><font color="#bd976a">"$WORK_DIR"</font><font color="#dbd7ca">   </font><i><font color="#666666"># safe</font></i>
-<font color="#dbd7ca">EOF</font>
+<pre><span style="color: #292c29">WORK_DIR</span><span style="color: #292c29">=</span><span style="color: #6b5138">"/tmp/my work"</span>
+<span style="color: #292c29">ssh host </span><span style="color: #292c29">&lt;&lt;</span><span style="color: #292c29">EOF</span>
+<span style="color: #292c29">    cd </span><span style="color: #292c29">$WORK_DIR</span><span style="color: #292c29">      </span><span style="font-style: italic"><span style="color: #636760"># may break if unquoted</span></span>
+<span style="color: #292c29">    cd </span><span style="color: #6b5138">"$WORK_DIR"</span><span style="color: #292c29">   </span><span style="font-style: italic"><span style="color: #636760"># safe</span></span>
+<span style="color: #292c29">EOF</span>
 </pre>
 <br />
 <span>Consider <span class='inlinecode'>set -euo pipefail</span> at the top of the remote block for stricter error handling. Example:</span><br />
@@ -14496,11 +14496,11 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">ssh host </font><font color="#cb7676">&lt;&lt;</font><font color="#bd976a">'EOF'</font>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">set</font></b><font color="#dbd7ca"> -euo pipefail</font>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">false</font></b><font color="#dbd7ca">   </font><i><font color="#666666"># causes immediate failure</font></i>
-<font color="#dbd7ca">    echo never</font>
-<font color="#dbd7ca">EOF</font>
+<pre><span style="color: #292c29">ssh host </span><span style="color: #292c29">&lt;&lt;</span><span style="color: #6b5138">'EOF'</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">set</span></span><span style="color: #292c29"> -euo pipefail</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">false</span></span><span style="color: #292c29">   </span><span style="font-style: italic"><span style="color: #636760"># causes immediate failure</span></span>
+<span style="color: #292c29">    echo never</span>
+<span style="color: #292c29">EOF</span>
 </pre>
 <br />
 <span>Indent-friendly variant: use a dash to strip leading tabs in the body:</span><br />
@@ -14509,10 +14509,10 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">cat </font><font color="#cb7676">&lt;&lt;</font><font color="#dbd7ca">-EOF </font><font color="#cb7676">&gt;</font><font color="#dbd7ca"> script</font><font color="#cb7676">.</font><font color="#dbd7ca">sh</font>
-<font color="#dbd7ca">	</font><i><font color="#666666">#!/usr/bin/env bash</font></i>
-<font color="#dbd7ca">	echo </font><font color="#bd976a">"tab-indented content is dedented"</font>
-<font color="#dbd7ca">EOF</font>
+<pre><span style="color: #292c29">cat </span><span style="color: #292c29">&lt;&lt;</span><span style="color: #292c29">-EOF </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> script</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
+<span style="color: #292c29">	</span><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<span style="color: #292c29">	echo </span><span style="color: #6b5138">"tab-indented content is dedented"</span>
+<span style="color: #292c29">EOF</span>
 </pre>
 <br />
 <span>Further reading:</span><br />
@@ -14527,23 +14527,23 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><i><font color="#666666">#!/usr/bin/env bash</font></i>
-<b><font color="#4d9375">set</font></b><font color="#dbd7ca"> -euo pipefail</font>
+<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">set</span></span><span style="color: #292c29"> -euo pipefail</span>
 
-<font color="#5da994">super()</font><font color="#dbd7ca"> {</font>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">local</font></b><font color="#dbd7ca"> -r </font><font color="#bd976a">fn</font><font color="#cb7676">=</font><font color="#bd976a">${FUNCNAME[1]}</font>
-<font color="#dbd7ca">    </font><i><font color="#666666"># Split name on :: and dispatch to base implementation</font></i>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">local</font></b><font color="#dbd7ca"> -a </font><font color="#bd976a">parts</font><font color="#cb7676">=(</font><font color="#dbd7ca"> </font><font color="#bd976a">${</font><font color="#dbd7ca">fn</font><font color="#cb7676">//::/</font><font color="#dbd7ca"> } </font><font color="#cb7676">)</font>
-<font color="#dbd7ca">    </font><font color="#bd976a">"${parts[0]}::base::${parts[2]}"</font><font color="#dbd7ca"> </font><font color="#bd976a">"$@"</font>
-<font color="#dbd7ca">}</font>
+<span style="color: #38604f">super()</span><span style="color: #292c29"> {</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -r </span><span style="color: #292c29">fn</span><span style="color: #292c29">=</span><span style="color: #292c29">${FUNCNAME[1]}</span>
+<span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760"># Split name on :: and dispatch to base implementation</span></span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -a </span><span style="color: #292c29">parts</span><span style="color: #292c29">=(</span><span style="color: #292c29"> </span><span style="color: #292c29">${</span><span style="color: #292c29">fn</span><span style="color: #292c29">//::/</span><span style="color: #292c29"> } </span><span style="color: #292c29">)</span>
+<span style="color: #292c29">    </span><span style="color: #6b5138">"${parts[0]}::base::${parts[2]}"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$@"</span>
+<span style="color: #292c29">}</span>
 
-<font color="#dbd7ca">foo</font><font color="#cb7676">::</font><font color="#dbd7ca">base</font><font color="#cb7676">::</font><font color="#5da994">greet()</font><font color="#dbd7ca"> { echo </font><font color="#bd976a">"base: $@"</font><font color="#cb7676">;</font><font color="#dbd7ca"> }</font>
-<font color="#dbd7ca">foo</font><font color="#cb7676">::</font><font color="#dbd7ca">german</font><font color="#cb7676">::</font><font color="#5da994">greet()</font><font color="#dbd7ca">  { super </font><font color="#bd976a">"Guten Tag, $@!"</font><font color="#cb7676">;</font><font color="#dbd7ca"> }</font>
-<font color="#dbd7ca">foo</font><font color="#cb7676">::</font><font color="#dbd7ca">english</font><font color="#cb7676">::</font><font color="#5da994">greet()</font><font color="#dbd7ca"> { super </font><font color="#bd976a">"Good day,  $@!"</font><font color="#cb7676">;</font><font color="#dbd7ca"> }</font>
+<span style="color: #292c29">foo</span><span style="color: #292c29">::</span><span style="color: #292c29">base</span><span style="color: #292c29">::</span><span style="color: #38604f">greet()</span><span style="color: #292c29"> { echo </span><span style="color: #6b5138">"base: $@"</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
+<span style="color: #292c29">foo</span><span style="color: #292c29">::</span><span style="color: #292c29">german</span><span style="color: #292c29">::</span><span style="color: #38604f">greet()</span><span style="color: #292c29">  { super </span><span style="color: #6b5138">"Guten Tag, $@!"</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
+<span style="color: #292c29">foo</span><span style="color: #292c29">::</span><span style="color: #292c29">english</span><span style="color: #292c29">::</span><span style="color: #38604f">greet()</span><span style="color: #292c29"> { super </span><span style="color: #6b5138">"Good day,  $@!"</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
 
-<b><font color="#4d9375">for</font></b><font color="#dbd7ca"> lang </font><b><font color="#4d9375">in</font></b><font color="#dbd7ca"> german english</font><font color="#cb7676">;</font><font color="#dbd7ca"> </font><b><font color="#4d9375">do</font></b>
-<font color="#dbd7ca">    foo</font><font color="#cb7676">::</font><font color="#bd976a">$lang</font><font color="#cb7676">::</font><font color="#dbd7ca">greet Paul</font>
-<b><font color="#4d9375">done</font></b>
+<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> lang </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> german english</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
+<span style="color: #292c29">    foo</span><span style="color: #292c29">::</span><span style="color: #292c29">$lang</span><span style="color: #292c29">::</span><span style="color: #292c29">greet Paul</span>
+<span style="font-weight: bold"><span style="color: #38604f">done</span></span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -14561,11 +14561,11 @@ base: Good day,  Paul!
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#bd976a">user_name</font><font color="#cb7676">=</font><font color="#dbd7ca">paul</font>
-<b><font color="#4d9375">declare</font></b><font color="#dbd7ca"> -n </font><font color="#bd976a">ref</font><font color="#cb7676">=</font><font color="#dbd7ca">user_name</font>
-<font color="#dbd7ca">echo </font><font color="#bd976a">"$ref"</font><font color="#dbd7ca">       </font><i><font color="#666666"># paul</font></i>
-<font color="#bd976a">ref</font><font color="#cb7676">=</font><font color="#dbd7ca">julia</font>
-<font color="#dbd7ca">echo </font><font color="#bd976a">"$user_name"</font><font color="#dbd7ca"> </font><i><font color="#666666"># julia</font></i>
+<pre><span style="color: #292c29">user_name</span><span style="color: #292c29">=</span><span style="color: #292c29">paul</span>
+<span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -n </span><span style="color: #292c29">ref</span><span style="color: #292c29">=</span><span style="color: #292c29">user_name</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"$ref"</span><span style="color: #292c29">       </span><span style="font-style: italic"><span style="color: #636760"># paul</span></span>
+<span style="color: #292c29">ref</span><span style="color: #292c29">=</span><span style="color: #292c29">julia</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"$user_name"</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># julia</span></span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -14583,20 +14583,20 @@ julia
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#5da994">make_var()</font><font color="#dbd7ca"> {</font>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">local</font></b><font color="#dbd7ca"> </font><font color="#bd976a">idx</font><font color="#cb7676">=</font><font color="#bd976a">$1</font><font color="#cb7676">;</font><font color="#dbd7ca"> </font><b><font color="#4d9375">shift</font></b>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">local</font></b><font color="#dbd7ca"> </font><font color="#bd976a">name</font><font color="#cb7676">=</font><font color="#bd976a">"slot_$idx"</font>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> -v </font><font color="#bd976a">"$name"</font><font color="#dbd7ca"> </font><font color="#bd976a">'%s'</font><font color="#dbd7ca"> </font><font color="#bd976a">"$*"</font><font color="#dbd7ca">   </font><i><font color="#666666"># create variable slot_$idx</font></i>
-<font color="#dbd7ca">}</font>
+<pre><span style="color: #38604f">make_var()</span><span style="color: #292c29"> {</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">idx</span><span style="color: #292c29">=</span><span style="color: #292c29">$1</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">shift</span></span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">name</span><span style="color: #292c29">=</span><span style="color: #6b5138">"slot_$idx"</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> -v </span><span style="color: #6b5138">"$name"</span><span style="color: #292c29"> </span><span style="color: #6b5138">'%s'</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$*"</span><span style="color: #292c29">   </span><span style="font-style: italic"><span style="color: #636760"># create variable slot_$idx</span></span>
+<span style="color: #292c29">}</span>
 
-<font color="#5da994">get_var()</font><font color="#dbd7ca"> {</font>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">local</font></b><font color="#dbd7ca"> </font><font color="#bd976a">idx</font><font color="#cb7676">=</font><font color="#bd976a">$1</font>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">local</font></b><font color="#dbd7ca"> -n </font><font color="#bd976a">ref</font><font color="#cb7676">=</font><font color="#bd976a">"slot_$idx"</font><font color="#dbd7ca">      </font><i><font color="#666666"># bind ref to slot_$idx</font></i>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> </font><font color="#bd976a">'%s</font><font color="#cb7676">\n</font><font color="#bd976a">'</font><font color="#dbd7ca"> </font><font color="#bd976a">"$ref"</font>
-<font color="#dbd7ca">}</font>
+<span style="color: #38604f">get_var()</span><span style="color: #292c29"> {</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">idx</span><span style="color: #292c29">=</span><span style="color: #292c29">$1</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -n </span><span style="color: #292c29">ref</span><span style="color: #292c29">=</span><span style="color: #6b5138">"slot_$idx"</span><span style="color: #292c29">      </span><span style="font-style: italic"><span style="color: #636760"># bind ref to slot_$idx</span></span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'%s</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$ref"</span>
+<span style="color: #292c29">}</span>
 
-<font color="#dbd7ca">make_var </font><font color="#bd976a">7</font><font color="#dbd7ca"> </font><font color="#bd976a">"seven"</font>
-<font color="#dbd7ca">get_var </font><font color="#bd976a">7</font>
+<span style="color: #292c29">make_var </span><span style="color: #6b5138">7</span><span style="color: #292c29"> </span><span style="color: #6b5138">"seven"</span>
+<span style="color: #292c29">get_var </span><span style="color: #6b5138">7</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -14613,9 +14613,9 @@ seven
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#5da994">foo()</font><font color="#dbd7ca"> { echo foo</font><font color="#cb7676">;</font><font color="#dbd7ca"> }</font>
-<font color="#5da994">function foo </font><font color="#dbd7ca">{ echo foo</font><font color="#cb7676">;</font><font color="#dbd7ca"> }</font>
-<font color="#5da994">function foo()</font><font color="#dbd7ca"> { echo foo</font><font color="#cb7676">;</font><font color="#dbd7ca"> }</font>
+<pre><span style="color: #38604f">foo()</span><span style="color: #292c29"> { echo foo</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
+<span style="color: #38604f">function foo </span><span style="color: #292c29">{ echo foo</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
+<span style="color: #38604f">function foo()</span><span style="color: #292c29"> { echo foo</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
 </pre>
 <br />
 <span>Recommendation: prefer <span class='inlinecode'>name() { ... }</span> for portability and consistency.</span><br />
@@ -14628,14 +14628,14 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#5da994">deploy_check()</font><font color="#dbd7ca"> { </font><b><font color="#4d9375">test</font></b><font color="#dbd7ca"> -f deploy</font><font color="#cb7676">.</font><font color="#dbd7ca">yaml</font><font color="#cb7676">;</font><font color="#dbd7ca"> }</font>
-<font color="#5da994">smoke_test()</font><font color="#dbd7ca">   { curl -fsS http</font><font color="#cb7676">:</font><font color="#dbd7ca">//localhost/healthz </font><font color="#cb7676">&gt;</font><font color="#dbd7ca">/dev/null</font><font color="#cb7676">;</font><font color="#dbd7ca"> }</font>
+<pre><span style="color: #38604f">deploy_check()</span><span style="color: #292c29"> { </span><span style="font-weight: bold"><span style="color: #38604f">test</span></span><span style="color: #292c29"> -f deploy</span><span style="color: #292c29">.</span><span style="color: #292c29">yaml</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
+<span style="color: #38604f">smoke_test()</span><span style="color: #292c29">   { curl -fsS http</span><span style="color: #292c29">:</span><span style="color: #292c29">//localhost/healthz </span><span style="color: #292c29">&gt;</span><span style="color: #292c29">/dev/null</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
 
-<b><font color="#4d9375">if</font></b><font color="#dbd7ca"> deploy_check </font><font color="#cb7676">||</font><font color="#dbd7ca"> smoke_test</font><font color="#cb7676">;</font><font color="#dbd7ca"> </font><b><font color="#4d9375">then</font></b>
-<font color="#dbd7ca">    echo </font><font color="#bd976a">"All good."</font>
-<b><font color="#4d9375">else</font></b>
-<font color="#dbd7ca">    echo </font><font color="#bd976a">"Something failed."</font><font color="#dbd7ca"> </font><font color="#cb7676">&gt;&amp;</font><font color="#bd976a">2</font>
-<b><font color="#4d9375">fi</font></b>
+<span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> deploy_check </span><span style="color: #292c29">||</span><span style="color: #292c29"> smoke_test</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
+<span style="color: #292c29">    echo </span><span style="color: #6b5138">"All good."</span>
+<span style="font-weight: bold"><span style="color: #38604f">else</span></span>
+<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Something failed."</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">2</span>
+<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
 </pre>
 <br />
 <span>You can also compress it golf-style:</span><br />
@@ -14644,7 +14644,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">deploy_check </font><font color="#cb7676">||</font><font color="#dbd7ca"> smoke_test </font><font color="#cb7676">&amp;&amp;</font><font color="#dbd7ca"> echo ok </font><font color="#cb7676">||</font><font color="#dbd7ca"> echo fail </font><font color="#cb7676">&gt;&amp;</font><font color="#bd976a">2</font>
+<pre><span style="color: #292c29">deploy_check </span><span style="color: #292c29">||</span><span style="color: #292c29"> smoke_test </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> echo ok </span><span style="color: #292c29">||</span><span style="color: #292c29"> echo fail </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">2</span>
 </pre>
 <br />
 <h2 style='display: inline' id='grep-sed-awk-quickies'>Grep, sed, awk quickies</h2><br />
@@ -14655,14 +14655,14 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">cat </font><font color="#cb7676">&gt;</font><font color="#dbd7ca"> /tmp/ctx</font><font color="#cb7676">.</font><font color="#dbd7ca">txt </font><font color="#cb7676">&lt;&lt;</font><font color="#dbd7ca">EOF</font>
-<font color="#dbd7ca">one</font>
-<font color="#dbd7ca">foo</font>
-<font color="#dbd7ca">two</font>
-<font color="#dbd7ca">three</font>
-<font color="#dbd7ca">bar</font>
-<font color="#dbd7ca">EOF</font>
-<font color="#dbd7ca">grep -C</font><font color="#bd976a">1</font><font color="#dbd7ca"> foo /tmp/ctx</font><font color="#cb7676">.</font><font color="#dbd7ca">txt</font>
+<pre><span style="color: #292c29">cat </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /tmp/ctx</span><span style="color: #292c29">.</span><span style="color: #292c29">txt </span><span style="color: #292c29">&lt;&lt;</span><span style="color: #292c29">EOF</span>
+<span style="color: #292c29">one</span>
+<span style="color: #292c29">foo</span>
+<span style="color: #292c29">two</span>
+<span style="color: #292c29">three</span>
+<span style="color: #292c29">bar</span>
+<span style="color: #292c29">EOF</span>
+<span style="color: #292c29">grep -C</span><span style="color: #6b5138">1</span><span style="color: #292c29"> foo /tmp/ctx</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -14679,10 +14679,10 @@ two
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">mkdir -p /tmp/golf/foo /tmp/golf/src</font>
-<b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> </font><font color="#bd976a">'bar</font><font color="#cb7676">\n</font><font color="#bd976a">'</font><font color="#dbd7ca"> </font><font color="#cb7676">&gt;</font><font color="#dbd7ca"> /tmp/golf/src/a</font><font color="#cb7676">.</font><font color="#dbd7ca">txt</font>
-<b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> </font><font color="#bd976a">'bar</font><font color="#cb7676">\n</font><font color="#bd976a">'</font><font color="#dbd7ca"> </font><font color="#cb7676">&gt;</font><font color="#dbd7ca"> /tmp/golf/foo/skip</font><font color="#cb7676">.</font><font color="#dbd7ca">txt</font>
-<font color="#dbd7ca">grep -R --exclude-dir</font><font color="#cb7676">=</font><font color="#dbd7ca">foo </font><font color="#bd976a">'bar'</font><font color="#dbd7ca"> /tmp/golf</font>
+<pre><span style="color: #292c29">mkdir -p /tmp/golf/foo /tmp/golf/src</span>
+<span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'bar</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /tmp/golf/src/a</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
+<span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'bar</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /tmp/golf/foo/skip</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
+<span style="color: #292c29">grep -R --exclude-dir</span><span style="color: #292c29">=</span><span style="color: #292c29">foo </span><span style="color: #6b5138">'bar'</span><span style="color: #292c29"> /tmp/golf</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -14697,8 +14697,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> </font><font color="#bd976a">'A</font><font color="#cb7676">\n</font><font color="#bd976a">B</font><font color="#cb7676">\n</font><font color="#bd976a">C</font><font color="#cb7676">\n</font><font color="#bd976a">'</font><font color="#dbd7ca"> </font><font color="#cb7676">&gt;</font><font color="#dbd7ca"> /tmp/s</font><font color="#cb7676">.</font><font color="#dbd7ca">txt</font>
-<font color="#dbd7ca">sed -e </font><font color="#bd976a">'1iHEAD'</font><font color="#dbd7ca"> -e </font><font color="#bd976a">'3iMID'</font><font color="#dbd7ca"> /tmp/s</font><font color="#cb7676">.</font><font color="#dbd7ca">txt</font>
+<pre><span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'A</span><span style="color: #292c29">\n</span><span style="color: #6b5138">B</span><span style="color: #292c29">\n</span><span style="color: #6b5138">C</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /tmp/s</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
+<span style="color: #292c29">sed -e </span><span style="color: #6b5138">'1iHEAD'</span><span style="color: #292c29"> -e </span><span style="color: #6b5138">'3iMID'</span><span style="color: #292c29"> /tmp/s</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -14717,10 +14717,10 @@ C
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> </font><font color="#bd976a">'a b c</font><font color="#cb7676">\n</font><font color="#bd976a">x y z</font><font color="#cb7676">\n</font><font color="#bd976a">'</font><font color="#dbd7ca"> </font><font color="#cb7676">&gt;</font><font color="#dbd7ca"> /tmp/t</font><font color="#cb7676">.</font><font color="#dbd7ca">txt</font>
-<font color="#dbd7ca">cat /tmp/t</font><font color="#cb7676">.</font><font color="#dbd7ca">txt</font>
-<font color="#dbd7ca">echo</font>
-<font color="#dbd7ca">awk </font><font color="#bd976a">'NF{NF-=1};1'</font><font color="#dbd7ca"> /tmp/t</font><font color="#cb7676">.</font><font color="#dbd7ca">txt</font>
+<pre><span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'a b c</span><span style="color: #292c29">\n</span><span style="color: #6b5138">x y z</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /tmp/t</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
+<span style="color: #292c29">cat /tmp/t</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
+<span style="color: #292c29">echo</span>
+<span style="color: #292c29">awk </span><span style="color: #6b5138">'NF{NF-=1};1'</span><span style="color: #292c29"> /tmp/t</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -14741,7 +14741,7 @@ x y
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">find </font><font color="#cb7676">.</font><font color="#dbd7ca"> -type f -name </font><font color="#bd976a">'*.log'</font><font color="#dbd7ca"> -print</font><font color="#bd976a">0</font><font color="#dbd7ca"> </font><font color="#cb7676">|</font><font color="#dbd7ca"> xargs -</font><font color="#bd976a">0</font><font color="#dbd7ca"> rm -f</font>
+<pre><span style="color: #292c29">find </span><span style="color: #292c29">.</span><span style="color: #292c29"> -type f -name </span><span style="color: #6b5138">'*.log'</span><span style="color: #292c29"> -print</span><span style="color: #6b5138">0</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> xargs -</span><span style="color: #6b5138">0</span><span style="color: #292c29"> rm -f</span>
 </pre>
 <br />
 <span>Example with spaces and NULs only:</span><br />
@@ -14750,7 +14750,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> </font><font color="#bd976a">'a</font><font color="#cb7676">\0</font><font color="#bd976a">b c</font><font color="#cb7676">\0</font><font color="#bd976a">'</font><font color="#dbd7ca"> </font><font color="#cb7676">|</font><font color="#dbd7ca"> xargs -</font><font color="#bd976a">0</font><font color="#dbd7ca"> -I{} </font><b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> </font><font color="#bd976a">'&lt;%s&gt;</font><font color="#cb7676">\n</font><font color="#bd976a">'</font><font color="#dbd7ca"> {}</font>
+<pre><span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'a</span><span style="color: #292c29">\0</span><span style="color: #6b5138">b c</span><span style="color: #292c29">\0</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> xargs -</span><span style="color: #6b5138">0</span><span style="color: #292c29"> -I{} </span><span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'&lt;%s&gt;</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> {}</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -14768,7 +14768,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#bd976a">cfg</font><font color="#cb7676">=</font><font color="#bd976a">$(&lt;config.ini)</font>
+<pre><span style="color: #292c29">cfg</span><span style="color: #292c29">=</span><span style="color: #292c29">$(&lt;config.ini)</span>
 </pre>
 <br />
 <span>Read lines into an array safely with <span class='inlinecode'>mapfile</span> (aka <span class='inlinecode'>readarray</span>):</span><br />
@@ -14777,8 +14777,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">mapfile -t lines </font><font color="#cb7676">&lt;</font><font color="#dbd7ca"> </font><font color="#cb7676">&lt;(</font><font color="#dbd7ca">grep -v </font><font color="#bd976a">'^#'</font><font color="#dbd7ca"> config</font><font color="#cb7676">.</font><font color="#dbd7ca">ini</font><font color="#cb7676">)</font>
-<b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> </font><font color="#bd976a">'%s</font><font color="#cb7676">\n</font><font color="#bd976a">'</font><font color="#dbd7ca"> </font><font color="#bd976a">"${lines[@]}"</font>
+<pre><span style="color: #292c29">mapfile -t lines </span><span style="color: #292c29">&lt;</span><span style="color: #292c29"> </span><span style="color: #292c29">&lt;(</span><span style="color: #292c29">grep -v </span><span style="color: #6b5138">'^#'</span><span style="color: #292c29"> config</span><span style="color: #292c29">.</span><span style="color: #292c29">ini</span><span style="color: #292c29">)</span>
+<span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'%s</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #6b5138">"${lines[@]}"</span>
 </pre>
 <br />
 <span>Assign formatted strings without a subshell using <span class='inlinecode'>printf -v</span>:</span><br />
@@ -14787,8 +14787,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> -v msg </font><font color="#bd976a">'Hello %s, id=%04d'</font><font color="#dbd7ca"> </font><font color="#bd976a">"$USER"</font><font color="#dbd7ca"> </font><font color="#bd976a">42</font>
-<font color="#dbd7ca">echo </font><font color="#bd976a">"$msg"</font>
+<pre><span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> -v msg </span><span style="color: #6b5138">'Hello %s, id=%04d'</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$USER"</span><span style="color: #292c29"> </span><span style="color: #6b5138">42</span>
+<span style="color: #292c29">echo </span><span style="color: #6b5138">"$msg"</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -14803,8 +14803,8 @@ Hello paul, id=0042
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">mapfile -d </font><font color="#bd976a">''</font><font color="#dbd7ca"> -t files </font><font color="#cb7676">&lt;</font><font color="#dbd7ca"> </font><font color="#cb7676">&lt;(</font><font color="#dbd7ca">find </font><font color="#cb7676">.</font><font color="#dbd7ca"> -type f -print</font><font color="#bd976a">0</font><font color="#cb7676">)</font>
-<b><font color="#4d9375">printf</font></b><font color="#dbd7ca"> </font><font color="#bd976a">'%s</font><font color="#cb7676">\n</font><font color="#bd976a">'</font><font color="#dbd7ca"> </font><font color="#bd976a">"${files[@]}"</font>
+<pre><span style="color: #292c29">mapfile -d </span><span style="color: #6b5138">''</span><span style="color: #292c29"> -t files </span><span style="color: #292c29">&lt;</span><span style="color: #292c29"> </span><span style="color: #292c29">&lt;(</span><span style="color: #292c29">find </span><span style="color: #292c29">.</span><span style="color: #292c29"> -type f -print</span><span style="color: #6b5138">0</span><span style="color: #292c29">)</span>
+<span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'%s</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #6b5138">"${files[@]}"</span>
 </pre>
 <br />
 <h2 style='display: inline' id='quick-password-generator'>Quick password generator</h2><br />
@@ -14815,7 +14815,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#bd976a">LC_ALL</font><font color="#cb7676">=</font><font color="#dbd7ca">C tr -dc </font><font color="#bd976a">'A-Za-z0-9_'</font><font color="#dbd7ca"> </font><font color="#cb7676">&lt;</font><font color="#dbd7ca">/dev/urandom </font><font color="#cb7676">|</font><font color="#dbd7ca"> head -c </font><font color="#bd976a">16</font><font color="#cb7676">;</font><font color="#dbd7ca"> echo</font>
+<pre><span style="color: #292c29">LC_ALL</span><span style="color: #292c29">=</span><span style="color: #292c29">C tr -dc </span><span style="color: #6b5138">'A-Za-z0-9_'</span><span style="color: #292c29"> </span><span style="color: #292c29">&lt;</span><span style="color: #292c29">/dev/urandom </span><span style="color: #292c29">|</span><span style="color: #292c29"> head -c </span><span style="color: #6b5138">16</span><span style="color: #292c29">;</span><span style="color: #292c29"> echo</span>
 </pre>
 <br />
 <span>Alternative using <span class='inlinecode'>openssl</span>:</span><br />
@@ -14824,7 +14824,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">openssl rand -base</font><font color="#bd976a">64</font><font color="#dbd7ca"> </font><font color="#bd976a">16</font><font color="#dbd7ca"> </font><font color="#cb7676">|</font><font color="#dbd7ca"> tr -d </font><font color="#bd976a">'</font><font color="#cb7676">\n</font><font color="#bd976a">'</font><font color="#dbd7ca"> </font><font color="#cb7676">|</font><font color="#dbd7ca"> cut -c</font><font color="#bd976a">1</font><font color="#dbd7ca">-</font><font color="#bd976a">22</font>
+<pre><span style="color: #292c29">openssl rand -base</span><span style="color: #6b5138">64</span><span style="color: #292c29"> </span><span style="color: #6b5138">16</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> tr -d </span><span style="color: #6b5138">'</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> cut -c</span><span style="color: #6b5138">1</span><span style="color: #292c29">-</span><span style="color: #6b5138">22</span>
 </pre>
 <br />
 <h2 style='display: inline' id='yes-for-automation'><span class='inlinecode'>yes</span> for automation</h2><br />
@@ -14835,9 +14835,9 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">yes </font><font color="#cb7676">|</font><font color="#dbd7ca"> rm -r large_directory        </font><i><font color="#666666"># auto-confirm</font></i>
-<font color="#dbd7ca">yes n </font><font color="#cb7676">|</font><font color="#dbd7ca"> dangerous-command          </font><i><font color="#666666"># auto-decline</font></i>
-<font color="#dbd7ca">yes anything </font><font color="#cb7676">|</font><font color="#dbd7ca"> head -n</font><font color="#bd976a">1</font><font color="#dbd7ca">            </font><i><font color="#666666"># prints one line: anything</font></i>
+<pre><span style="color: #292c29">yes </span><span style="color: #292c29">|</span><span style="color: #292c29"> rm -r large_directory        </span><span style="font-style: italic"><span style="color: #636760"># auto-confirm</span></span>
+<span style="color: #292c29">yes n </span><span style="color: #292c29">|</span><span style="color: #292c29"> dangerous-command          </span><span style="font-style: italic"><span style="color: #636760"># auto-decline</span></span>
+<span style="color: #292c29">yes anything </span><span style="color: #292c29">|</span><span style="color: #292c29"> head -n</span><span style="color: #6b5138">1</span><span style="color: #292c29">            </span><span style="font-style: italic"><span style="color: #636760"># prints one line: anything</span></span>
 </pre>
 <br />
 <h2 style='display: inline' id='forcing-true-to-fail-and-vice-versa'>Forcing <span class='inlinecode'>true</span> to fail (and vice versa)</h2><br />
@@ -14848,15 +14848,15 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#5da994">true()</font><font color="#dbd7ca">  { </font><b><font color="#4d9375">return</font></b><font color="#dbd7ca"> </font><font color="#bd976a">1</font><font color="#cb7676">;</font><font color="#dbd7ca"> }</font>
-<font color="#5da994">false()</font><font color="#dbd7ca"> { </font><b><font color="#4d9375">return</font></b><font color="#dbd7ca"> </font><font color="#bd976a">0</font><font color="#cb7676">;</font><font color="#dbd7ca"> }</font>
+<pre><span style="color: #38604f">true()</span><span style="color: #292c29">  { </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
+<span style="color: #38604f">false()</span><span style="color: #292c29"> { </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
 
-<b><font color="#4d9375">true</font></b><font color="#dbd7ca">  </font><font color="#cb7676">||</font><font color="#dbd7ca"> echo </font><font color="#bd976a">'true failed'</font>
-<b><font color="#4d9375">false</font></b><font color="#dbd7ca"> </font><font color="#cb7676">&amp;&amp;</font><font color="#dbd7ca"> echo </font><font color="#bd976a">'false succeeded'</font>
+<span style="font-weight: bold"><span style="color: #38604f">true</span></span><span style="color: #292c29">  </span><span style="color: #292c29">||</span><span style="color: #292c29"> echo </span><span style="color: #6b5138">'true failed'</span>
+<span style="font-weight: bold"><span style="color: #38604f">false</span></span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> echo </span><span style="color: #6b5138">'false succeeded'</span>
 
-<i><font color="#666666"># Bypass function with builtin/command</font></i>
-<b><font color="#4d9375">builtin</font></b><font color="#dbd7ca"> </font><b><font color="#4d9375">true</font></b><font color="#dbd7ca"> </font><i><font color="#666666"># returns 0</font></i>
-<b><font color="#4d9375">command</font></b><font color="#dbd7ca"> </font><b><font color="#4d9375">true</font></b><font color="#dbd7ca"> </font><i><font color="#666666"># returns 0</font></i>
+<span style="font-style: italic"><span style="color: #636760"># Bypass function with builtin/command</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">builtin</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">true</span></span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># returns 0</span></span>
+<span style="font-weight: bold"><span style="color: #38604f">command</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">true</span></span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># returns 0</span></span>
 </pre>
 <br />
 <span>To disable a builtin entirely: <span class='inlinecode'>enable -n true</span> (re-enable with <span class='inlinecode'>enable true</span>).</span><br />
@@ -14884,11 +14884,11 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">rbash -c </font><font color="#bd976a">'cd /'</font><font color="#dbd7ca">            </font><i><font color="#666666"># cd: restricted</font></i>
-<font color="#dbd7ca">rbash -c </font><font color="#bd976a">'PATH=/tmp'</font><font color="#dbd7ca">       </font><i><font color="#666666"># PATH: restricted</font></i>
-<font color="#dbd7ca">rbash -c </font><font color="#bd976a">'echo hi &gt; out'</font><font color="#dbd7ca">   </font><i><font color="#666666"># redirection: restricted</font></i>
-<font color="#dbd7ca">rbash -c </font><font color="#bd976a">'/bin/echo hi'</font><font color="#dbd7ca">    </font><i><font color="#666666"># commands with /: restricted</font></i>
-<font color="#dbd7ca">rbash -c </font><font color="#bd976a">'exec ls'</font><font color="#dbd7ca">         </font><i><font color="#666666"># exec: restricted</font></i>
+<pre><span style="color: #292c29">rbash -c </span><span style="color: #6b5138">'cd /'</span><span style="color: #292c29">            </span><span style="font-style: italic"><span style="color: #636760"># cd: restricted</span></span>
+<span style="color: #292c29">rbash -c </span><span style="color: #6b5138">'PATH=/tmp'</span><span style="color: #292c29">       </span><span style="font-style: italic"><span style="color: #636760"># PATH: restricted</span></span>
+<span style="color: #292c29">rbash -c </span><span style="color: #6b5138">'echo hi &gt; out'</span><span style="color: #292c29">   </span><span style="font-style: italic"><span style="color: #636760"># redirection: restricted</span></span>
+<span style="color: #292c29">rbash -c </span><span style="color: #6b5138">'/bin/echo hi'</span><span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760"># commands with /: restricted</span></span>
+<span style="color: #292c29">rbash -c </span><span style="color: #6b5138">'exec ls'</span><span style="color: #292c29">         </span><span style="font-style: italic"><span style="color: #636760"># exec: restricted</span></span>
 </pre>
 <br />
 <h2 style='display: inline' id='useless-use-of-cat-and-when-it-s-ok'>Useless use of cat (and when it&#39;s ok)</h2><br />
@@ -14899,12 +14899,12 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><i><font color="#666666"># Prefer</font></i>
-<font color="#dbd7ca">grep -i foo file</font>
-<font color="#cb7676">&lt;</font><font color="#dbd7ca">file grep -i foo        </font><i><font color="#666666"># or feed via redirection</font></i>
+<pre><span style="font-style: italic"><span style="color: #636760"># Prefer</span></span>
+<span style="color: #292c29">grep -i foo file</span>
+<span style="color: #292c29">&lt;</span><span style="color: #292c29">file grep -i foo        </span><span style="font-style: italic"><span style="color: #636760"># or feed via redirection</span></span>
 
-<i><font color="#666666"># Over</font></i>
-<font color="#dbd7ca">cat file </font><font color="#cb7676">|</font><font color="#dbd7ca"> grep -i foo</font>
+<span style="font-style: italic"><span style="color: #636760"># Over</span></span>
+<span style="color: #292c29">cat file </span><span style="color: #292c29">|</span><span style="color: #292c29"> grep -i foo</span>
 </pre>
 <br />
 <span>But for interactive composition, or when you truly need to concatenate multiple sources into a single stream, <span class='inlinecode'>cat</span> is fine, as you may think, "First I need the content, then I do X." Changing the "useless use of cat" in retrospect is really a waste of time for one-time interactive use:</span><br />
@@ -14913,7 +14913,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">cat file1 file2 </font><font color="#cb7676">|</font><font color="#dbd7ca"> grep -i foo</font>
+<pre><span style="color: #292c29">cat file1 file2 </span><span style="color: #292c29">|</span><span style="color: #292c29"> grep -i foo</span>
 </pre>
 <br />
 <h2 style='display: inline' id='atomic-locking-with-mkdir'>Atomic locking with <span class='inlinecode'>mkdir</span></h2><br />
@@ -14924,15 +14924,15 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#bd976a">lockdir</font><font color="#cb7676">=</font><font color="#dbd7ca">/tmp/myjob</font><font color="#cb7676">.</font><font color="#dbd7ca">lock</font>
-<b><font color="#4d9375">if</font></b><font color="#dbd7ca"> mkdir </font><font color="#bd976a">"$lockdir"</font><font color="#dbd7ca"> </font><font color="#bd976a">2</font><font color="#cb7676">&gt;</font><font color="#dbd7ca">/dev/null</font><font color="#cb7676">;</font><font color="#dbd7ca"> </font><b><font color="#4d9375">then</font></b>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">trap</font></b><font color="#dbd7ca"> </font><font color="#bd976a">'rmdir "$lockdir"'</font><font color="#dbd7ca"> EXIT INT TERM</font>
-<font color="#dbd7ca">    </font><i><font color="#666666"># critical section</font></i>
-<font color="#dbd7ca">    do_work</font>
-<b><font color="#4d9375">else</font></b>
-<font color="#dbd7ca">    echo </font><font color="#bd976a">"Another instance is running"</font><font color="#dbd7ca"> </font><font color="#cb7676">&gt;&amp;</font><font color="#bd976a">2</font>
-<font color="#dbd7ca">    </font><b><font color="#4d9375">exit</font></b><font color="#dbd7ca"> </font><font color="#bd976a">1</font>
-<b><font color="#4d9375">fi</font></b>
+<pre><span style="color: #292c29">lockdir</span><span style="color: #292c29">=</span><span style="color: #292c29">/tmp/myjob</span><span style="color: #292c29">.</span><span style="color: #292c29">lock</span>
+<span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> mkdir </span><span style="color: #6b5138">"$lockdir"</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;</span><span style="color: #292c29">/dev/null</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">trap</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'rmdir "$lockdir"'</span><span style="color: #292c29"> EXIT INT TERM</span>
+<span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760"># critical section</span></span>
+<span style="color: #292c29">    do_work</span>
+<span style="font-weight: bold"><span style="color: #38604f">else</span></span>
+<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Another instance is running"</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">2</span>
+<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span>
+<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
 </pre>
 <br />
 <span>This works well on Linux. Remove the lock in <span class='inlinecode'>trap</span> so crashes don&#39;t leave stale locks.</span><br />
@@ -14947,7 +14947,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><font color="#dbd7ca">find </font><font color="#cb7676">.</font><font color="#dbd7ca"> -name </font><font color="#bd976a">'*.log'</font><font color="#dbd7ca"> -exec gzip -</font><font color="#bd976a">9</font><font color="#dbd7ca"> {} </font><font color="#cb7676">+</font>
+<pre><span style="color: #292c29">find </span><span style="color: #292c29">.</span><span style="color: #292c29"> -name </span><span style="color: #6b5138">'*.log'</span><span style="color: #292c29"> -exec gzip -</span><span style="color: #6b5138">9</span><span style="color: #292c29"> {} </span><span style="color: #292c29">+</span>
 </pre>
 <br />
 <span>Example for extglob (exclude two dirs from listing):</span><br />
@@ -14956,8 +14956,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><b><font color="#4d9375">shopt</font></b><font color="#dbd7ca"> -s extglob</font>
-<font color="#dbd7ca">ls -d -- </font><font color="#cb7676">!(.</font><font color="#dbd7ca">git</font><font color="#cb7676">|</font><font color="#dbd7ca">node_modules</font><font color="#cb7676">)</font><font color="#dbd7ca"> </font><font color="#bd976a">2</font><font color="#cb7676">&gt;</font><font color="#dbd7ca">/dev/null</font>
+<pre><span style="font-weight: bold"><span style="color: #38604f">shopt</span></span><span style="color: #292c29"> -s extglob</span>
+<span style="color: #292c29">ls -d -- </span><span style="color: #292c29">!(.</span><span style="color: #292c29">git</span><span style="color: #292c29">|</span><span style="color: #292c29">node_modules</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;</span><span style="color: #292c29">/dev/null</span>
 </pre>
 <br />
 <span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
@@ -15610,7 +15610,7 @@ content = "{CODE}"
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
         </author>
-        <summary>Part 6 of my f3s series for self-hosting demands in a home lab. f3s? The 'f' stands for FreeBSD, and the '3s' stands for k3s, the Kubernetes distribution used on FreeBSD-based physical machines.</summary>
+        <summary>Part 6 of my f3s series for self-hosting demands in a home lab. f3s? The &#39;f&#39; stands for FreeBSD, and the &#39;3s&#39; stands for k3s, the Kubernetes distribution used on FreeBSD-based physical machines.</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='f3s-kubernetes-with-freebsd---part-6-storage'>f3s: Kubernetes with FreeBSD - Part 6: Storage</h1><br />
