@@ -25,7 +25,6 @@
 
 Stuff I'm currently up to:
 
-* Listening to the Audiobook "The Daily Dad"
 * Reading the eBook "Designing Data Intensive Applications 2nd Edition"
 * Refurbishment of our old Family house in nothern Bulgaria
 * Learning Bulgarian for the bulgarian citizenship
@@ -33,7 +32,7 @@ Stuff I'm currently up to:
 * Building my own FUSE-powered distributed file system HomelabFS on top of ZFS
 * Reading how to manage your home without losing your mind
 * Since I miss manual coding I am doing some of the coding exercises on neetcode.io now
-* Reading "The Daily Dad" Januray chapters
+* Reading "The Daily Dad" January chapters
 
 ## Next
 
