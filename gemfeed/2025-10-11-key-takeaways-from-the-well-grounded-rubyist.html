@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='key-takeaways-from-the-well-grounded-rubyist'>Key Takeaways from The Well-Grounded Rubyist</h1><br />
 <br />
 <span class='quote'>Published at 2025-10-11T15:25:14+03:00</span><br />
@@ -62,19 +62,19 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># At the top level, self is the main object</span></span>
-<span style="color: #292c29">p </span><span style="font-weight: bold"><span style="color: #38604f">self</span></span>
-<span style="font-style: italic"><span style="color: #636760"># =&gt; main</span></span>
-<span style="color: #292c29">p </span><span style="font-weight: bold"><span style="color: #38604f">self</span></span><span style="color: #292c29">.</span><span style="font-weight: bold"><span style="color: #38604f">class</span></span>
-<span style="font-style: italic"><span style="color: #636760"># =&gt; Object</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># At the top level, self is the main object</span></span>
+<span style="color: #1d1f21">p </span><span style="font-weight: bold"><span style="color: #005fd7">self</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># =&gt; main</span></span>
+<span style="color: #1d1f21">p </span><span style="font-weight: bold"><span style="color: #005fd7">self</span></span><span style="color: #1d1f21">.</span><span style="font-weight: bold"><span style="color: #005fd7">class</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># =&gt; Object</span></span>
 
-<span style="font-weight: bold"><span style="color: #38604f">def</span></span><span style="color: #292c29"> foo</span>
-<span style="color: #292c29">  </span><span style="font-style: italic"><span style="color: #636760"># Inside a method, self is the object that received the call</span></span>
-<span style="color: #292c29">  p </span><span style="font-weight: bold"><span style="color: #38604f">self</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">end</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">def</span></span><span style="color: #1d1f21"> foo</span>
+<span style="color: #1d1f21">  </span><span style="font-style: italic"><span style="color: #666a6d"># Inside a method, self is the object that received the call</span></span>
+<span style="color: #1d1f21">  p </span><span style="font-weight: bold"><span style="color: #005fd7">self</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">end</span></span>
 
-<span style="color: #292c29">foo</span>
-<span style="font-style: italic"><span style="color: #636760"># =&gt; main</span></span>
+<span style="color: #1d1f21">foo</span>
+<span style="font-style: italic"><span style="color: #666a6d"># =&gt; main</span></span>
 </pre>
 <br />
 <h3 style='display: inline' id='singleton-methods'>Singleton Methods</h3><br />
@@ -85,17 +85,17 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">obj </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">"a string"</span>
+<pre><span style="color: #1d1f21">obj </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"a string"</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">def</span></span><span style="color: #292c29"> obj</span><span style="color: #292c29">.</span><span style="color: #292c29">shout</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">self</span></span><span style="color: #292c29">.</span><span style="color: #292c29">upcase </span><span style="color: #292c29">+</span><span style="color: #292c29"> </span><span style="color: #6b5138">"!"</span>
-<span style="font-weight: bold"><span style="color: #38604f">end</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">def</span></span><span style="color: #1d1f21"> obj</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">shout</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">self</span></span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">upcase </span><span style="color: #1d1f21">+</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"!"</span>
+<span style="font-weight: bold"><span style="color: #005fd7">end</span></span>
 
-<span style="color: #292c29">p obj</span><span style="color: #292c29">.</span><span style="color: #292c29">shout</span>
-<span style="font-style: italic"><span style="color: #636760"># =&gt; "A STRING!"</span></span>
+<span style="color: #1d1f21">p obj</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">shout</span>
+<span style="font-style: italic"><span style="color: #666a6d"># =&gt; "A STRING!"</span></span>
 
-<span style="color: #292c29">obj2 </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">"another string"</span>
-<span style="font-style: italic"><span style="color: #636760"># obj2.shout would raise a NoMethodError</span></span>
+<span style="color: #1d1f21">obj2 </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"another string"</span>
+<span style="font-style: italic"><span style="color: #666a6d"># obj2.shout would raise a NoMethodError</span></span>
 </pre>
 <br />
 <span><span class='inlinecode'>shout</span> only exists on <span class='inlinecode'>obj</span>.</span><br />
@@ -108,15 +108,15 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">MyClass </span><span style="color: #292c29">=</span><span style="color: #292c29"> Class</span><span style="color: #292c29">.</span><span style="color: #292c29">new </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">def</span></span><span style="color: #292c29"> say_hello</span>
-<span style="color: #292c29">    puts </span><span style="color: #6b5138">"Hello from a dynamically created class!"</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">end</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">end</span></span>
+<pre><span style="color: #1d1f21">MyClass </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> Class</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">new </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">def</span></span><span style="color: #1d1f21"> say_hello</span>
+<span style="color: #1d1f21">    puts </span><span style="color: #8a1f1f">"Hello from a dynamically created class!"</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">end</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">end</span></span>
 
-<span style="color: #292c29">instance </span><span style="color: #292c29">=</span><span style="color: #292c29"> MyClass</span><span style="color: #292c29">.</span><span style="color: #292c29">new</span>
-<span style="color: #292c29">instance</span><span style="color: #292c29">.</span><span style="color: #292c29">say_hello</span>
-<span style="font-style: italic"><span style="color: #636760"># =&gt; Hello from a dynamically created class!</span></span>
+<span style="color: #1d1f21">instance </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> MyClass</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">new</span>
+<span style="color: #1d1f21">instance</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">say_hello</span>
+<span style="font-style: italic"><span style="color: #666a6d"># =&gt; Hello from a dynamically created class!</span></span>
 </pre>
 <br />
 <span>That&#39;s what the <span class='inlinecode'>class</span> keyword does behind the scenes.</span><br />
@@ -133,27 +133,27 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># For ranges, it checks for inclusion</span></span>
-<span style="color: #292c29">p </span><span style="color: #292c29">(</span><span style="color: #6b5138">1</span><span style="color: #292c29">..</span><span style="color: #6b5138">5</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">===</span><span style="color: #292c29"> </span><span style="color: #6b5138">3</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># =&gt; true</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># For ranges, it checks for inclusion</span></span>
+<span style="color: #1d1f21">p </span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">..</span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">===</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">3</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># =&gt; true</span></span>
 
-<span style="font-style: italic"><span style="color: #636760"># For classes, it checks if the object is an instance of the class</span></span>
-<span style="color: #292c29">p String </span><span style="color: #292c29">===</span><span style="color: #292c29"> </span><span style="color: #6b5138">"hello"</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># =&gt; true</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># For classes, it checks if the object is an instance of the class</span></span>
+<span style="color: #1d1f21">p String </span><span style="color: #1d1f21">===</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"hello"</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># =&gt; true</span></span>
 
-<span style="font-style: italic"><span style="color: #636760"># For regexes, it checks for a match</span></span>
-<span style="color: #292c29">p </span><span style="color: #292c29">/llo/</span><span style="color: #292c29"> </span><span style="color: #292c29">===</span><span style="color: #292c29"> </span><span style="color: #6b5138">"hello"</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># =&gt; true</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># For regexes, it checks for a match</span></span>
+<span style="color: #1d1f21">p </span><span style="color: #1d1f21">/llo/</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">===</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"hello"</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># =&gt; true</span></span>
 
-<span style="font-weight: bold"><span style="color: #38604f">def</span></span><span style="color: #292c29"> check</span><span style="color: #292c29">(</span><span style="color: #292c29">value</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">case</span></span><span style="color: #292c29"> value</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">when</span></span><span style="color: #292c29"> String</span>
-<span style="color: #292c29">    </span><span style="color: #6b5138">"It's a string"</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">when</span></span><span style="color: #292c29"> </span><span style="color: #292c29">(</span><span style="color: #6b5138">1</span><span style="color: #292c29">..</span><span style="color: #6b5138">10</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">    </span><span style="color: #6b5138">"It's a number between 1 and 10"</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">else</span></span>
-<span style="color: #292c29">    </span><span style="color: #6b5138">"Something else"</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">end</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">end</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">def</span></span><span style="color: #1d1f21"> check</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">value</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">case</span></span><span style="color: #1d1f21"> value</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">when</span></span><span style="color: #1d1f21"> String</span>
+<span style="color: #1d1f21">    </span><span style="color: #8a1f1f">"It's a string"</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">when</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">..</span><span style="color: #8a1f1f">10</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">    </span><span style="color: #8a1f1f">"It's a number between 1 and 10"</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">else</span></span>
+<span style="color: #1d1f21">    </span><span style="color: #8a1f1f">"Something else"</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">end</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">end</span></span>
 
-<span style="color: #292c29">p check</span><span style="color: #292c29">(</span><span style="color: #6b5138">5</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># =&gt; "It's a number between 1 and 10"</span></span>
+<span style="color: #1d1f21">p check</span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># =&gt; "It's a number between 1 and 10"</span></span>
 </pre>
 <br />
 <h3 style='display: inline' id='blocks-and-yield'>Blocks and <span class='inlinecode'>yield</span></h3><br />
@@ -164,18 +164,18 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">def</span></span><span style="color: #292c29"> my_iterator</span>
-<span style="color: #292c29">  puts </span><span style="color: #6b5138">"Entering the method"</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">yield</span></span>
-<span style="color: #292c29">  puts </span><span style="color: #6b5138">"Back in the method"</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">yield</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">end</span></span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">def</span></span><span style="color: #1d1f21"> my_iterator</span>
+<span style="color: #1d1f21">  puts </span><span style="color: #8a1f1f">"Entering the method"</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">yield</span></span>
+<span style="color: #1d1f21">  puts </span><span style="color: #8a1f1f">"Back in the method"</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">yield</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">end</span></span>
 
-<span style="color: #292c29">my_iterator </span><span style="color: #292c29">{</span><span style="color: #292c29"> puts </span><span style="color: #6b5138">"Inside the block"</span><span style="color: #292c29"> </span><span style="color: #292c29">}</span>
-<span style="font-style: italic"><span style="color: #636760"># Entering the method</span></span>
-<span style="font-style: italic"><span style="color: #636760"># Inside the block</span></span>
-<span style="font-style: italic"><span style="color: #636760"># Back in the method</span></span>
-<span style="font-style: italic"><span style="color: #636760"># Inside the block</span></span>
+<span style="color: #1d1f21">my_iterator </span><span style="color: #1d1f21">{</span><span style="color: #1d1f21"> puts </span><span style="color: #8a1f1f">"Inside the block"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">}</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Entering the method</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># Inside the block</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># Back in the method</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># Inside the block</span></span>
 </pre>
 <br />
 <span><span class='inlinecode'>yield</span> can also take arguments and return the block&#39;s value:</span><br />
@@ -184,13 +184,13 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">def</span></span><span style="color: #292c29"> with_return</span>
-<span style="color: #292c29">  result </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">yield</span></span><span style="color: #292c29">(</span><span style="color: #6b5138">5</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">  puts </span><span style="color: #6b5138">"The block returned #{result}"</span>
-<span style="font-weight: bold"><span style="color: #38604f">end</span></span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">def</span></span><span style="color: #1d1f21"> with_return</span>
+<span style="color: #1d1f21">  result </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">yield</span></span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">  puts </span><span style="color: #8a1f1f">"The block returned #{result}"</span>
+<span style="font-weight: bold"><span style="color: #005fd7">end</span></span>
 
-<span style="color: #292c29">with_return </span><span style="color: #292c29">{</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29">n</span><span style="color: #292c29">|</span><span style="color: #292c29"> n </span><span style="color: #292c29">*</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29"> </span><span style="color: #292c29">}</span>
-<span style="font-style: italic"><span style="color: #636760"># =&gt; The block returned 10</span></span>
+<span style="color: #1d1f21">with_return </span><span style="color: #1d1f21">{</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21">n</span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> n </span><span style="color: #1d1f21">*</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">}</span>
+<span style="font-style: italic"><span style="color: #666a6d"># =&gt; The block returned 10</span></span>
 </pre>
 <br />
 <h2 style='display: inline' id='fun-with-data-types'>Fun with Data Types</h2><br />
@@ -203,17 +203,17 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># Two strings with the same content are different objects</span></span>
-<span style="color: #292c29">p </span><span style="color: #6b5138">"foo"</span><span style="color: #292c29">.</span><span style="color: #292c29">object_id</span>
-<span style="color: #292c29">p </span><span style="color: #6b5138">"foo"</span><span style="color: #292c29">.</span><span style="color: #292c29">object_id</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># Two strings with the same content are different objects</span></span>
+<span style="color: #1d1f21">p </span><span style="color: #8a1f1f">"foo"</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">object_id</span>
+<span style="color: #1d1f21">p </span><span style="color: #8a1f1f">"foo"</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">object_id</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Two symbols with the same content are the same object</span></span>
-<span style="color: #292c29">p </span><span style="color: #292c29">:</span><span style="color: #292c29">foo</span><span style="color: #292c29">.</span><span style="color: #292c29">object_id</span>
-<span style="color: #292c29">p </span><span style="color: #292c29">:</span><span style="color: #292c29">foo</span><span style="color: #292c29">.</span><span style="color: #292c29">object_id</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Two symbols with the same content are the same object</span></span>
+<span style="color: #1d1f21">p </span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">foo</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">object_id</span>
+<span style="color: #1d1f21">p </span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">foo</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">object_id</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Modern hash syntax uses symbols as keys</span></span>
-<span style="color: #292c29">my_hash </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span><span style="color: #292c29"> name</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">"Paul"</span><span style="color: #292c29">,</span><span style="color: #292c29"> language</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">"Ruby"</span><span style="color: #292c29"> </span><span style="color: #292c29">}</span>
-<span style="color: #292c29">p my_hash</span><span style="color: #292c29">[:</span><span style="color: #292c29">name</span><span style="color: #292c29">]</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># =&gt; "Paul"</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># Modern hash syntax uses symbols as keys</span></span>
+<span style="color: #1d1f21">my_hash </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">{</span><span style="color: #1d1f21"> name</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"Paul"</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> language</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"Ruby"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">}</span>
+<span style="color: #1d1f21">p my_hash</span><span style="color: #1d1f21">[:</span><span style="color: #1d1f21">name</span><span style="color: #1d1f21">]</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># =&gt; "Paul"</span></span>
 </pre>
 <br />
 <h3 style='display: inline' id='arrays-and-hashes'>Arrays and Hashes</h3><br />
@@ -224,13 +224,13 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># Array of strings</span></span>
-<span style="color: #292c29">p </span><span style="color: #292c29">%</span><span style="color: #292c29">w</span><span style="color: #292c29">[</span><span style="color: #292c29">one two three</span><span style="color: #292c29">]</span>
-<span style="font-style: italic"><span style="color: #636760"># =&gt; ["one", "two", "three"]</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># Array of strings</span></span>
+<span style="color: #1d1f21">p </span><span style="color: #1d1f21">%</span><span style="color: #1d1f21">w</span><span style="color: #1d1f21">[</span><span style="color: #1d1f21">one two three</span><span style="color: #1d1f21">]</span>
+<span style="font-style: italic"><span style="color: #666a6d"># =&gt; ["one", "two", "three"]</span></span>
 
-<span style="font-style: italic"><span style="color: #636760"># Array of symbols</span></span>
-<span style="color: #292c29">p </span><span style="color: #292c29">%</span><span style="color: #292c29">i</span><span style="color: #292c29">[</span><span style="color: #292c29">one two three</span><span style="color: #292c29">]</span>
-<span style="font-style: italic"><span style="color: #636760"># =&gt; [:one, :two, :three]</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># Array of symbols</span></span>
+<span style="color: #1d1f21">p </span><span style="color: #1d1f21">%</span><span style="color: #1d1f21">i</span><span style="color: #1d1f21">[</span><span style="color: #1d1f21">one two three</span><span style="color: #1d1f21">]</span>
+<span style="font-style: italic"><span style="color: #666a6d"># =&gt; [:one, :two, :three]</span></span>
 </pre>
 <br />
 <span><span class='inlinecode'>values_at</span> fetches several elements at once:</span><br />
@@ -239,13 +239,13 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">arr </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #6b5138">10</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">20</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">30</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">40</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">50</span><span style="color: #292c29">]</span>
-<span style="color: #292c29">p arr</span><span style="color: #292c29">.</span><span style="color: #292c29">values_at</span><span style="color: #292c29">(</span><span style="color: #6b5138">0</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">4</span><span style="color: #292c29">)</span>
-<span style="font-style: italic"><span style="color: #636760"># =&gt; [10, 30, 50]</span></span>
+<pre><span style="color: #1d1f21">arr </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #8a1f1f">10</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">20</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">30</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">40</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">50</span><span style="color: #1d1f21">]</span>
+<span style="color: #1d1f21">p arr</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">values_at</span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">4</span><span style="color: #1d1f21">)</span>
+<span style="font-style: italic"><span style="color: #666a6d"># =&gt; [10, 30, 50]</span></span>
 
-<span style="color: #292c29">hash </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span><span style="color: #292c29"> a</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span><span style="color: #292c29">,</span><span style="color: #292c29"> b</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">,</span><span style="color: #292c29"> c</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">3</span><span style="color: #292c29"> </span><span style="color: #292c29">}</span>
-<span style="color: #292c29">p hash</span><span style="color: #292c29">.</span><span style="color: #292c29">values_at</span><span style="color: #292c29">(:</span><span style="color: #292c29">a</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #292c29">:</span><span style="color: #292c29">c</span><span style="color: #292c29">)</span>
-<span style="font-style: italic"><span style="color: #636760"># =&gt; [1, 3]</span></span>
+<span style="color: #1d1f21">hash </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">{</span><span style="color: #1d1f21"> a</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> b</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> c</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">3</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">}</span>
+<span style="color: #1d1f21">p hash</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">values_at</span><span style="color: #1d1f21">(:</span><span style="color: #1d1f21">a</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">c</span><span style="color: #1d1f21">)</span>
+<span style="font-style: italic"><span style="color: #666a6d"># =&gt; [1, 3]</span></span>
 </pre>
 <br />
 <h2 style='display: inline' id='final-thoughts'>Final Thoughts</h2><br />
@@ -265,7 +265,7 @@ http://www.gnu.org/software/src-highlite -->
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

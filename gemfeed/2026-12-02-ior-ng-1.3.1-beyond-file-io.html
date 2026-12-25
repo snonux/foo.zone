@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='io-riot-ng-131-beyond-file-io'>I/O Riot NG 1.3.1: beyond file I/O</h1><br />
 <br />
 <span class='quote'>Published at 2026-12-02T00:00:00+02:00</span><br />
@@ -54,7 +54,7 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior -trace-families FS</span><span style="color: #292c29">,</span><span style="color: #292c29">Network</span>
+<pre><span style="color: #1d1f21">sudo </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/ior -trace-families FS</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">Network</span>
 </pre>
 <br />
 <span>Or look at time and polling calls:</span><br />
@@ -63,7 +63,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior -trace-families Time</span><span style="color: #292c29">,</span><span style="color: #292c29">Polling</span>
+<pre><span style="color: #1d1f21">sudo </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/ior -trace-families Time</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">Polling</span>
 </pre>
 <br />
 <span>You can also select individual syscalls or kinds of syscall, and exclude matches. That&#39;s useful when one noisy call is getting in the way of the question you&#39;re trying to answer.</span><br />
@@ -92,7 +92,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior -trace-families FS -syscall-sampling-families </span><span style="color: #292c29">FS</span><span style="color: #292c29">=</span><span style="color: #6b5138">10</span>
+<pre><span style="color: #1d1f21">sudo </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/ior -trace-families FS -syscall-sampling-families </span><span style="color: #1d1f21">FS</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">10</span>
 </pre>
 <br />
 <span><span class='inlinecode'>-trace-families FS</span> is the default anyway; I only spell it out because it goes with the sampling flag.</span><br />
@@ -145,11 +145,11 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/ior</span><span style="color: #292c29">.</span><span style="color: #292c29">git</span>
-<span style="color: #292c29">cd ior</span>
-<span style="color: #292c29">git checkout v1</span><span style="color: #292c29">.</span><span style="color: #6b5138">3.1</span>
-<span style="color: #292c29">.</span><span style="color: #292c29">/scripts/build-with-docker</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
-<span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior</span>
+<pre><span style="color: #1d1f21">git clone https</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//git</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org/ior</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">git</span>
+<span style="color: #1d1f21">cd ior</span>
+<span style="color: #1d1f21">git checkout v1</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">3.1</span>
+<span style="color: #1d1f21">.</span><span style="color: #1d1f21">/scripts/build-with-docker</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh</span>
+<span style="color: #1d1f21">sudo </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/ior</span>
 </pre>
 <br />
 <span>You&#39;ll need Docker for that build, and a Linux/amd64 host with kernel BTF support to run the tracer (on most current distros the file /sys/kernel/btf/vmlinux simply exists). The README has the native build instructions too.</span><br />
@@ -176,7 +176,7 @@ http://www.gnu.org/software/src-highlite -->
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='local-llm-for-coding-with-ollama-on-macos'>Local LLM for Coding with Ollama on macOS</h1><br />
 <br />
 <span class='quote'>Published at 2025-08-04T16:43:39+03:00, last updated Sat 03 Oct 18:26:24 EEST 2026</span><br />
@@ -111,9 +111,9 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">brew install ollama</span>
-<span style="color: #292c29">rehash</span>
-<span style="color: #292c29">ollama serve</span>
+<pre><span style="color: #1d1f21">brew install ollama</span>
+<span style="color: #1d1f21">rehash</span>
+<span style="color: #1d1f21">ollama serve</span>
 </pre>
 <br />
 <span>Which started up the Ollama server with something like this (the screenshots shows already some requests made):</span><br />
@@ -126,7 +126,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">ollama pull qwen2</span><span style="color: #292c29">.</span><span style="color: #6b5138">5</span><span style="color: #292c29">-coder</span><span style="color: #292c29">:</span><span style="color: #292c29">14b-instruct</span>
+<pre><span style="color: #1d1f21">ollama pull qwen2</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21">-coder</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">14b-instruct</span>
 </pre>
 <br />
 <span>Now, I was ready to go! It wasn&#39;t so difficult. Now, let&#39;s see how I used this model for coding tasks.</span><br />
@@ -139,27 +139,27 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">time echo </span><span style="color: #6b5138">"Write a function in golang to print out the Nth fibonacci number, \</span>
-<span style="color: #6b5138">  only the function without the boilerplate"</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> ollama run qwen2</span><span style="color: #292c29">.</span><span style="color: #6b5138">5</span><span style="color: #292c29">-coder</span><span style="color: #292c29">:</span><span style="color: #292c29">14b-instruct</span>
+<pre><span style="color: #1d1f21">time echo </span><span style="color: #8a1f1f">"Write a function in golang to print out the Nth fibonacci number, \</span>
+<span style="color: #8a1f1f">  only the function without the boilerplate"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> ollama run qwen2</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21">-coder</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">14b-instruct</span>
 
-<span style="color: #292c29">Output</span><span style="color: #292c29">:</span>
+<span style="color: #1d1f21">Output</span><span style="color: #1d1f21">:</span>
 
-<span style="color: #292c29">func fibonacci</span><span style="color: #292c29">(</span><span style="color: #292c29">n int</span><span style="color: #292c29">)</span><span style="color: #292c29"> int {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> n </span><span style="color: #292c29">&lt;=</span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> n</span>
-<span style="color: #292c29">    }</span>
-<span style="color: #292c29">    a</span><span style="color: #292c29">,</span><span style="color: #292c29"> b </span><span style="color: #292c29">:=</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> i </span><span style="color: #292c29">:=</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">;</span><span style="color: #292c29"> i </span><span style="color: #292c29">&lt;=</span><span style="color: #292c29"> n</span><span style="color: #292c29">;</span><span style="color: #292c29"> i</span><span style="color: #292c29">++</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">        a</span><span style="color: #292c29">,</span><span style="color: #292c29"> b </span><span style="color: #292c29">=</span><span style="color: #292c29"> b</span><span style="color: #292c29">,</span><span style="color: #292c29"> a</span><span style="color: #292c29">+</span><span style="color: #292c29">b</span>
-<span style="color: #292c29">    }</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> b</span>
-<span style="color: #292c29">}</span>
+<span style="color: #1d1f21">func fibonacci</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">n int</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> int {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> n </span><span style="color: #1d1f21">&lt;=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">        </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> n</span>
+<span style="color: #1d1f21">    }</span>
+<span style="color: #1d1f21">    a</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> b </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> i </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> i </span><span style="color: #1d1f21">&lt;=</span><span style="color: #1d1f21"> n</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> i</span><span style="color: #1d1f21">++</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">        a</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> b </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> b</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> a</span><span style="color: #1d1f21">+</span><span style="color: #1d1f21">b</span>
+<span style="color: #1d1f21">    }</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> b</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">Execution Metrics</span><span style="color: #292c29">:</span>
+<span style="color: #1d1f21">Execution Metrics</span><span style="color: #1d1f21">:</span>
 
-<span style="color: #292c29">Executed </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29">    </span><span style="color: #6b5138">4.90</span><span style="color: #292c29"> secs      fish           external</span>
-<span style="color: #292c29">   usr time   </span><span style="color: #6b5138">15.54</span><span style="color: #292c29"> millis    </span><span style="color: #6b5138">0.31</span><span style="color: #292c29"> millis   </span><span style="color: #6b5138">15.24</span><span style="color: #292c29"> millis</span>
-<span style="color: #292c29">   sys time   </span><span style="color: #6b5138">19.68</span><span style="color: #292c29"> millis    </span><span style="color: #6b5138">1.02</span><span style="color: #292c29"> millis   </span><span style="color: #6b5138">18.66</span><span style="color: #292c29"> millis</span>
+<span style="color: #1d1f21">Executed </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21">    </span><span style="color: #8a1f1f">4.90</span><span style="color: #1d1f21"> secs      fish           external</span>
+<span style="color: #1d1f21">   usr time   </span><span style="color: #8a1f1f">15.54</span><span style="color: #1d1f21"> millis    </span><span style="color: #8a1f1f">0.31</span><span style="color: #1d1f21"> millis   </span><span style="color: #8a1f1f">15.24</span><span style="color: #1d1f21"> millis</span>
+<span style="color: #1d1f21">   sys time   </span><span style="color: #8a1f1f">19.68</span><span style="color: #1d1f21"> millis    </span><span style="color: #8a1f1f">1.02</span><span style="color: #1d1f21"> millis   </span><span style="color: #8a1f1f">18.66</span><span style="color: #1d1f21"> millis</span>
 </pre>
 <br />
 <span class='quote'>Note, after writing this, I tried the same with the newer model <span class='inlinecode'>qwen3-coder:30b-a3b-q4_K_M</span> (which "just" came out, and it&#39;s a quantised 30B model), and it was much faster:</span><br />
@@ -184,9 +184,9 @@ Executed in    1.83 secs      fish           external
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">brew install aider</span>
-<span style="color: #292c29">mkdir -p </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/aitest </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> cd </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/aitest </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> git init</span>
-<span style="color: #292c29">aider --model ollama_chat/qwen</span><span style="color: #6b5138">2.5</span><span style="color: #292c29">-coder</span><span style="color: #292c29">:</span><span style="color: #292c29">14b-instruct</span>
+<pre><span style="color: #1d1f21">brew install aider</span>
+<span style="color: #1d1f21">mkdir -p </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/git/aitest </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> cd </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/git/aitest </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> git init</span>
+<span style="color: #1d1f21">aider --model ollama_chat/qwen</span><span style="color: #8a1f1f">2.5</span><span style="color: #1d1f21">-coder</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">14b-instruct</span>
 </pre>
 <br />
 <a class='textlink' href='https://aider.chat'>https://aider.chat</a><br />
@@ -229,11 +229,11 @@ Create a Go project with these files:
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">go build cmd/aitest/main</span><span style="color: #292c29">.</span><span style="color: #292c29">go</span>
-<span style="color: #292c29">.</span><span style="color: #292c29">/main -v</span>
-<span style="color: #6b5138">0.0</span><span style="color: #292c29">.</span><span style="color: #6b5138">0</span>
-<span style="color: #292c29">.</span><span style="color: #292c29">/main -dir </span><span style="color: #292c29">.</span>
-<span style="color: #292c29">Number of files </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> directory </span><span style="color: #292c29">.:</span><span style="color: #292c29"> </span><span style="color: #6b5138">4</span>
+<pre><span style="color: #1d1f21">go build cmd/aitest/main</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">go</span>
+<span style="color: #1d1f21">.</span><span style="color: #1d1f21">/main -v</span>
+<span style="color: #8a1f1f">0.0</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">0</span>
+<span style="color: #1d1f21">.</span><span style="color: #1d1f21">/main -dir </span><span style="color: #1d1f21">.</span>
+<span style="color: #1d1f21">Number of files </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21"> directory </span><span style="color: #1d1f21">.:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">4</span>
 </pre>
 <br />
 <h3 style='display: inline' id='the-code'>The code</h3><br />
@@ -244,38 +244,38 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">package</span></span><span style="color: #292c29"> main</span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">package</span></span><span style="color: #1d1f21"> main</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">import</span></span><span style="color: #292c29"> </span><span style="color: #292c29">(</span>
-<span style="color: #292c29">	</span><span style="color: #6b5138">"flag"</span>
-<span style="color: #292c29">	</span><span style="color: #6b5138">"fmt"</span>
-<span style="color: #292c29">	</span><span style="color: #6b5138">"os"</span>
+<span style="font-weight: bold"><span style="color: #005fd7">import</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">(</span>
+<span style="color: #1d1f21">	</span><span style="color: #8a1f1f">"flag"</span>
+<span style="color: #1d1f21">	</span><span style="color: #8a1f1f">"fmt"</span>
+<span style="color: #1d1f21">	</span><span style="color: #8a1f1f">"os"</span>
 
-<span style="color: #292c29">	</span><span style="color: #6b5138">"aitest/internal"</span>
-<span style="color: #292c29">)</span>
+<span style="color: #1d1f21">	</span><span style="color: #8a1f1f">"aitest/internal"</span>
+<span style="color: #1d1f21">)</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">func</span></span><span style="color: #292c29"> </span><span style="color: #38604f">main</span><span style="color: #292c29">()</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span>
-<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">var</span></span><span style="color: #292c29"> versionFlag </span><span style="color: #38604f">bool</span>
-<span style="color: #292c29">	flag</span><span style="color: #292c29">.</span><span style="color: #38604f">BoolVar</span><span style="color: #292c29">(&amp;</span><span style="color: #292c29">versionFlag</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">"v"</span><span style="color: #292c29">,</span><span style="color: #292c29"> false</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">"print version"</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">	dir </span><span style="color: #292c29">:=</span><span style="color: #292c29"> flag</span><span style="color: #292c29">.</span><span style="color: #38604f">String</span><span style="color: #292c29">(</span><span style="color: #6b5138">"dir"</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">""</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">"directory to count files in"</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">	flag</span><span style="color: #292c29">.</span><span style="color: #38604f">Parse</span><span style="color: #292c29">()</span>
+<span style="font-weight: bold"><span style="color: #005fd7">func</span></span><span style="color: #1d1f21"> </span><span style="color: #005fd7">main</span><span style="color: #1d1f21">()</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">	</span><span style="font-weight: bold"><span style="color: #005fd7">var</span></span><span style="color: #1d1f21"> versionFlag </span><span style="color: #005fd7">bool</span>
+<span style="color: #1d1f21">	flag</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">BoolVar</span><span style="color: #1d1f21">(&amp;</span><span style="color: #1d1f21">versionFlag</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"v"</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> false</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"print version"</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">	dir </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> flag</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">String</span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">"dir"</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">""</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"directory to count files in"</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">	flag</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">Parse</span><span style="color: #1d1f21">()</span>
 
-<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> versionFlag </span><span style="color: #292c29">{</span>
-<span style="color: #292c29">		fmt</span><span style="color: #292c29">.</span><span style="color: #38604f">Println</span><span style="color: #292c29">(</span><span style="color: #292c29">internal</span><span style="color: #292c29">.</span><span style="color: #38604f">GetVersion</span><span style="color: #292c29">())</span>
-<span style="color: #292c29">		</span><span style="font-weight: bold"><span style="color: #38604f">return</span></span>
-<span style="color: #292c29">	</span><span style="color: #292c29">}</span>
+<span style="color: #1d1f21">	</span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> versionFlag </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">		fmt</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">Println</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">internal</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">GetVersion</span><span style="color: #1d1f21">())</span>
+<span style="color: #1d1f21">		</span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span>
+<span style="color: #1d1f21">	</span><span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">dir </span><span style="color: #292c29">!=</span><span style="color: #292c29"> </span><span style="color: #6b5138">""</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span>
-<span style="color: #292c29">		fileCount</span><span style="color: #292c29">,</span><span style="color: #292c29"> err </span><span style="color: #292c29">:=</span><span style="color: #292c29"> internal</span><span style="color: #292c29">.</span><span style="color: #38604f">CountFiles</span><span style="color: #292c29">(*</span><span style="color: #292c29">dir</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">		</span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> err </span><span style="color: #292c29">!=</span><span style="color: #292c29"> nil </span><span style="color: #292c29">{</span>
-<span style="color: #292c29">			fmt</span><span style="color: #292c29">.</span><span style="color: #38604f">Fprintf</span><span style="color: #292c29">(</span><span style="color: #292c29">os</span><span style="color: #292c29">.</span><span style="color: #292c29">Stderr</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">"Error counting files: %v\n"</span><span style="color: #292c29">,</span><span style="color: #292c29"> err</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">			os</span><span style="color: #292c29">.</span><span style="color: #38604f">Exit</span><span style="color: #292c29">(</span><span style="color: #6b5138">1</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">		</span><span style="color: #292c29">}</span>
-<span style="color: #292c29">		fmt</span><span style="color: #292c29">.</span><span style="color: #38604f">Printf</span><span style="color: #292c29">(</span><span style="color: #6b5138">"Number of files in directory %s: %d\n"</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">dir</span><span style="color: #292c29">,</span><span style="color: #292c29"> fileCount</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">	</span><span style="color: #292c29">}</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">else</span></span><span style="color: #292c29"> </span><span style="color: #292c29">{</span>
-<span style="color: #292c29">		fmt</span><span style="color: #292c29">.</span><span style="color: #38604f">Println</span><span style="color: #292c29">(</span><span style="color: #6b5138">"No directory specified. No count given."</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">	</span><span style="color: #292c29">}</span>
-<span style="color: #292c29">}</span>
+<span style="color: #1d1f21">	</span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">*</span><span style="color: #1d1f21">dir </span><span style="color: #1d1f21">!=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">""</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">		fileCount</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> err </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> internal</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">CountFiles</span><span style="color: #1d1f21">(*</span><span style="color: #1d1f21">dir</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">		</span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> err </span><span style="color: #1d1f21">!=</span><span style="color: #1d1f21"> nil </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">			fmt</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">Fprintf</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">os</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">Stderr</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"Error counting files: %v\n"</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> err</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">			os</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">Exit</span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">		</span><span style="color: #1d1f21">}</span>
+<span style="color: #1d1f21">		fmt</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">Printf</span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">"Number of files in directory %s: %d\n"</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">*</span><span style="color: #1d1f21">dir</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> fileCount</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">	</span><span style="color: #1d1f21">}</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">else</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">		fmt</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">Println</span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">"No directory specified. No count given."</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">	</span><span style="color: #1d1f21">}</span>
+<span style="color: #1d1f21">}</span>
 </pre>
 <br />
 <span>The <span class='inlinecode'>./internal/version.go</span> file:</span><br />
@@ -284,13 +284,13 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">package</span></span><span style="color: #292c29"> internal</span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">package</span></span><span style="color: #1d1f21"> internal</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">var</span></span><span style="color: #292c29"> Version </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">"0.0.0"</span>
+<span style="font-weight: bold"><span style="color: #005fd7">var</span></span><span style="color: #1d1f21"> Version </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"0.0.0"</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">func</span></span><span style="color: #292c29"> </span><span style="color: #38604f">GetVersion</span><span style="color: #292c29">()</span><span style="color: #292c29"> </span><span style="color: #38604f">string</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span>
-<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> Version</span>
-<span style="color: #292c29">}</span>
+<span style="font-weight: bold"><span style="color: #005fd7">func</span></span><span style="color: #1d1f21"> </span><span style="color: #005fd7">GetVersion</span><span style="color: #1d1f21">()</span><span style="color: #1d1f21"> </span><span style="color: #005fd7">string</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">	</span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> Version</span>
+<span style="color: #1d1f21">}</span>
 </pre>
 <br />
 <span>The <span class='inlinecode'>./internal/count.go</span> file:</span><br />
@@ -299,27 +299,27 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">package</span></span><span style="color: #292c29"> internal</span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">package</span></span><span style="color: #1d1f21"> internal</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">import</span></span><span style="color: #292c29"> </span><span style="color: #292c29">(</span>
-<span style="color: #292c29">	</span><span style="color: #6b5138">"os"</span>
-<span style="color: #292c29">)</span>
+<span style="font-weight: bold"><span style="color: #005fd7">import</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">(</span>
+<span style="color: #1d1f21">	</span><span style="color: #8a1f1f">"os"</span>
+<span style="color: #1d1f21">)</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">func</span></span><span style="color: #292c29"> </span><span style="color: #38604f">CountFiles</span><span style="color: #292c29">(</span><span style="color: #292c29">dir </span><span style="color: #38604f">string</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">(</span><span style="color: #292c29">int</span><span style="color: #292c29">,</span><span style="color: #292c29"> error</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span>
-<span style="color: #292c29">	files</span><span style="color: #292c29">,</span><span style="color: #292c29"> err </span><span style="color: #292c29">:=</span><span style="color: #292c29"> os</span><span style="color: #292c29">.</span><span style="color: #38604f">ReadDir</span><span style="color: #292c29">(</span><span style="color: #292c29">dir</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> err </span><span style="color: #292c29">!=</span><span style="color: #292c29"> nil </span><span style="color: #292c29">{</span>
-<span style="color: #292c29">		</span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">,</span><span style="color: #292c29"> err</span>
-<span style="color: #292c29">	</span><span style="color: #292c29">}</span>
+<span style="font-weight: bold"><span style="color: #005fd7">func</span></span><span style="color: #1d1f21"> </span><span style="color: #005fd7">CountFiles</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">dir </span><span style="color: #005fd7">string</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">int</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> error</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">	files</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> err </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> os</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">ReadDir</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">dir</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">	</span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> err </span><span style="color: #1d1f21">!=</span><span style="color: #1d1f21"> nil </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">		</span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> err</span>
+<span style="color: #1d1f21">	</span><span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">	count </span><span style="color: #292c29">:=</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span>
-<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> _</span><span style="color: #292c29">,</span><span style="color: #292c29"> file </span><span style="color: #292c29">:=</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">range</span></span><span style="color: #292c29"> files </span><span style="color: #292c29">{</span>
-<span style="color: #292c29">		</span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">!</span><span style="color: #292c29">file</span><span style="color: #292c29">.</span><span style="color: #38604f">IsDir</span><span style="color: #292c29">()</span><span style="color: #292c29"> </span><span style="color: #292c29">{</span>
-<span style="color: #292c29">			count</span><span style="color: #292c29">++</span>
-<span style="color: #292c29">		</span><span style="color: #292c29">}</span>
-<span style="color: #292c29">	</span><span style="color: #292c29">}</span>
+<span style="color: #1d1f21">	count </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span>
+<span style="color: #1d1f21">	</span><span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> _</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> file </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">range</span></span><span style="color: #1d1f21"> files </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">		</span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">!</span><span style="color: #1d1f21">file</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">IsDir</span><span style="color: #1d1f21">()</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">			count</span><span style="color: #1d1f21">++</span>
+<span style="color: #1d1f21">		</span><span style="color: #1d1f21">}</span>
+<span style="color: #1d1f21">	</span><span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> count</span><span style="color: #292c29">,</span><span style="color: #292c29"> nil</span>
-<span style="color: #292c29">}</span>
+<span style="color: #1d1f21">	</span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> count</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> nil</span>
+<span style="color: #1d1f21">}</span>
 </pre>
 <br />
 <span>The code is quite straightforward, especially for generating boilerplate code this will be useful for many use cases!</span><br />
@@ -339,7 +339,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">cargo install lsp-ai</span>
+<pre><span style="color: #1d1f21">cargo install lsp-ai</span>
 </pre>
 <br />
 <h3 style='display: inline' id='helix-configuration'>Helix Configuration</h3><br />
@@ -482,7 +482,7 @@ content = "{CODE}"
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

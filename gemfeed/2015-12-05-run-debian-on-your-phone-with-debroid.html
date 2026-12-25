@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='run-debian-on-your-phone-with-debroid'>Run Debian on your phone with Debroid</h1><br />
 <br />
 <span class='quote'>Published at 2015-12-05T16:12:57+00:00; Updated at 2021-05-16</span><br />
@@ -64,24 +64,24 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">sudo dnf install debootstrap</span>
-<span style="font-style: italic"><span style="color: #636760"># 5g</span></span>
-<span style="color: #292c29">dd </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29">=</span><span style="color: #292c29">/dev/zero </span><span style="color: #292c29">of</span><span style="color: #292c29">=</span><span style="color: #292c29">jessie</span><span style="color: #292c29">.</span><span style="color: #292c29">img </span><span style="color: #292c29">bs</span><span style="color: #292c29">=</span><span style="color: #292c29">$[</span><span style="color: #292c29"> </span><span style="color: #6b5138">1024</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29"> </span><span style="color: #6b5138">1024</span><span style="color: #292c29"> </span><span style="color: #292c29">]</span><span style="color: #292c29"> </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">count</span><span style="color: #292c29">=</span><span style="color: #292c29">$[</span><span style="color: #292c29"> </span><span style="color: #6b5138">1024</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29"> </span><span style="color: #6b5138">5</span><span style="color: #292c29"> </span><span style="color: #292c29">]</span>
+<pre><span style="color: #1d1f21">sudo dnf install debootstrap</span>
+<span style="font-style: italic"><span style="color: #666a6d"># 5g</span></span>
+<span style="color: #1d1f21">dd </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">/dev/zero </span><span style="color: #1d1f21">of</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">jessie</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">img </span><span style="color: #1d1f21">bs</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$[</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1024</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">*</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1024</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">]</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">count</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$[</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1024</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">*</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">]</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Show used loop devices</span></span>
-<span style="color: #292c29">sudo losetup -f</span>
-<span style="font-style: italic"><span style="color: #636760"># Store the next free one to $loop</span></span>
-<span style="color: #292c29">loop</span><span style="color: #292c29">=</span><span style="color: #292c29">loopN</span>
-<span style="color: #292c29">sudo losetup /dev</span><span style="color: #292c29">/</span><span style="color: #292c29">$loop</span><span style="color: #292c29"> jessie</span><span style="color: #292c29">.</span><span style="color: #292c29">img</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Show used loop devices</span></span>
+<span style="color: #1d1f21">sudo losetup -f</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Store the next free one to $loop</span></span>
+<span style="color: #1d1f21">loop</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">loopN</span>
+<span style="color: #1d1f21">sudo losetup /dev</span><span style="color: #1d1f21">/</span><span style="color: #1d1f21">$loop</span><span style="color: #1d1f21"> jessie</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">img</span>
 
-<span style="color: #292c29">mkdir jessie</span>
-<span style="color: #292c29">sudo mkfs</span><span style="color: #292c29">.</span><span style="color: #292c29">ext4 /dev</span><span style="color: #292c29">/</span><span style="color: #292c29">$loop</span>
-<span style="color: #292c29">sudo mount /dev</span><span style="color: #292c29">/</span><span style="color: #292c29">$loop</span><span style="color: #292c29"> jessie</span>
-<span style="color: #292c29">sudo debootstrap --foreign --variant</span><span style="color: #292c29">=</span><span style="color: #292c29">minbase </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">  --arch armel jessie jessie</span><span style="color: #292c29">/</span><span style="color: #292c29"> </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">  http</span><span style="color: #292c29">:</span><span style="color: #292c29">//http</span><span style="color: #292c29">.</span><span style="color: #292c29">debian</span><span style="color: #292c29">.</span><span style="color: #292c29">net/debian</span>
-<span style="color: #292c29">sudo umount jessie</span>
+<span style="color: #1d1f21">mkdir jessie</span>
+<span style="color: #1d1f21">sudo mkfs</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">ext4 /dev</span><span style="color: #1d1f21">/</span><span style="color: #1d1f21">$loop</span>
+<span style="color: #1d1f21">sudo mount /dev</span><span style="color: #1d1f21">/</span><span style="color: #1d1f21">$loop</span><span style="color: #1d1f21"> jessie</span>
+<span style="color: #1d1f21">sudo debootstrap --foreign --variant</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">minbase </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">  --arch armel jessie jessie</span><span style="color: #1d1f21">/</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">  http</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//http</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">debian</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">net/debian</span>
+<span style="color: #1d1f21">sudo umount jessie</span>
 </pre>
 <br />
 <h3 style='display: inline' id='copy-debian-image-to-the-phone'>Copy Debian image to the phone</h3><br />
@@ -92,42 +92,42 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">adb root </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> adb wait-for-device </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> adb shell</span>
-<span style="color: #292c29">mkdir -p /storage/sdcard</span><span style="color: #6b5138">1</span><span style="color: #292c29">/Linux/jessie</span>
-<span style="font-weight: bold"><span style="color: #38604f">exit</span></span>
+<pre><span style="color: #1d1f21">adb root </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> adb wait-for-device </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> adb shell</span>
+<span style="color: #1d1f21">mkdir -p /storage/sdcard</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">/Linux/jessie</span>
+<span style="font-weight: bold"><span style="color: #005fd7">exit</span></span>
 
-<span style="font-style: italic"><span style="color: #636760"># Sparse image problem, may be too big for copying otherwise</span></span>
-<span style="color: #292c29">gzip jessie</span><span style="color: #292c29">.</span><span style="color: #292c29">img</span>
-<span style="font-style: italic"><span style="color: #636760"># Copy over</span></span>
-<span style="color: #292c29">adb push jessie</span><span style="color: #292c29">.</span><span style="color: #292c29">img</span><span style="color: #292c29">.</span><span style="color: #292c29">gz /storage/sdcard</span><span style="color: #6b5138">1</span><span style="color: #292c29">/Linux/jessie</span><span style="color: #292c29">.</span><span style="color: #292c29">img</span><span style="color: #292c29">.</span><span style="color: #292c29">gz</span>
-<span style="color: #292c29">adb shell</span>
-<span style="color: #292c29">cd /storage/sdcard</span><span style="color: #6b5138">1</span><span style="color: #292c29">/Linux</span>
-<span style="color: #292c29">gunzip jessie</span><span style="color: #292c29">.</span><span style="color: #292c29">img</span><span style="color: #292c29">.</span><span style="color: #292c29">gz</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Sparse image problem, may be too big for copying otherwise</span></span>
+<span style="color: #1d1f21">gzip jessie</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">img</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Copy over</span></span>
+<span style="color: #1d1f21">adb push jessie</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">img</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">gz /storage/sdcard</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">/Linux/jessie</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">img</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">gz</span>
+<span style="color: #1d1f21">adb shell</span>
+<span style="color: #1d1f21">cd /storage/sdcard</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">/Linux</span>
+<span style="color: #1d1f21">gunzip jessie</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">img</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">gz</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Show used loop devices</span></span>
-<span style="color: #292c29">losetup -f</span>
-<span style="font-style: italic"><span style="color: #636760"># Store the next free one to $loop</span></span>
-<span style="color: #292c29">loop</span><span style="color: #292c29">=</span><span style="color: #292c29">loopN</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Show used loop devices</span></span>
+<span style="color: #1d1f21">losetup -f</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Store the next free one to $loop</span></span>
+<span style="color: #1d1f21">loop</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">loopN</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Use the next free one (replace the loop number)</span></span>
-<span style="color: #292c29">losetup /dev/block</span><span style="color: #292c29">/</span><span style="color: #292c29">$loop</span><span style="color: #292c29"> </span><span style="color: #292c29">$(pwd)</span><span style="color: #292c29">/jessie</span><span style="color: #292c29">.</span><span style="color: #292c29">img</span>
-<span style="color: #292c29">mount -t ext4 /dev/block</span><span style="color: #292c29">/</span><span style="color: #292c29">$loop</span><span style="color: #292c29"> </span><span style="color: #292c29">$(pwd)</span><span style="color: #292c29">/jessie</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Use the next free one (replace the loop number)</span></span>
+<span style="color: #1d1f21">losetup /dev/block</span><span style="color: #1d1f21">/</span><span style="color: #1d1f21">$loop</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$(pwd)</span><span style="color: #1d1f21">/jessie</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">img</span>
+<span style="color: #1d1f21">mount -t ext4 /dev/block</span><span style="color: #1d1f21">/</span><span style="color: #1d1f21">$loop</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$(pwd)</span><span style="color: #1d1f21">/jessie</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Bind-Mound proc, dev, sys`</span></span>
-<span style="color: #292c29">busybox mount --bind /proc </span><span style="color: #292c29">$(pwd)</span><span style="color: #292c29">/jessie/proc</span>
-<span style="color: #292c29">busybox mount --bind /dev </span><span style="color: #292c29">$(pwd)</span><span style="color: #292c29">/jessie/dev</span>
-<span style="color: #292c29">busybox mount --bind /dev/pts </span><span style="color: #292c29">$(pwd)</span><span style="color: #292c29">/jessie/dev/pts</span>
-<span style="color: #292c29">busybox mount --bind /sys </span><span style="color: #292c29">$(pwd)</span><span style="color: #292c29">/jessie/sys</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Bind-Mound proc, dev, sys`</span></span>
+<span style="color: #1d1f21">busybox mount --bind /proc </span><span style="color: #1d1f21">$(pwd)</span><span style="color: #1d1f21">/jessie/proc</span>
+<span style="color: #1d1f21">busybox mount --bind /dev </span><span style="color: #1d1f21">$(pwd)</span><span style="color: #1d1f21">/jessie/dev</span>
+<span style="color: #1d1f21">busybox mount --bind /dev/pts </span><span style="color: #1d1f21">$(pwd)</span><span style="color: #1d1f21">/jessie/dev/pts</span>
+<span style="color: #1d1f21">busybox mount --bind /sys </span><span style="color: #1d1f21">$(pwd)</span><span style="color: #1d1f21">/jessie/sys</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Bind-Mound the rest of Android</span></span>
-<span style="color: #292c29">mkdir -p </span><span style="color: #292c29">$(pwd)</span><span style="color: #292c29">/jessie/storage/sdcard{</span><span style="color: #6b5138">0</span><span style="color: #292c29">,</span><span style="color: #6b5138">1</span><span style="color: #292c29">}</span>
-<span style="color: #292c29">busybox mount --bind /storage/emulated </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">$(pwd)</span><span style="color: #292c29">/jessie/storage/sdcard</span><span style="color: #6b5138">0</span>
-<span style="color: #292c29">busybox mount --bind /storage/sdcard</span><span style="color: #6b5138">1</span><span style="color: #292c29"> </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">$(pwd)</span><span style="color: #292c29">/jessie/storage/sdcard</span><span style="color: #6b5138">1</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Bind-Mound the rest of Android</span></span>
+<span style="color: #1d1f21">mkdir -p </span><span style="color: #1d1f21">$(pwd)</span><span style="color: #1d1f21">/jessie/storage/sdcard{</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">,</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">}</span>
+<span style="color: #1d1f21">busybox mount --bind /storage/emulated </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">$(pwd)</span><span style="color: #1d1f21">/jessie/storage/sdcard</span><span style="color: #8a1f1f">0</span>
+<span style="color: #1d1f21">busybox mount --bind /storage/sdcard</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">$(pwd)</span><span style="color: #1d1f21">/jessie/storage/sdcard</span><span style="color: #8a1f1f">1</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Check mounts</span></span>
-<span style="color: #292c29">mount </span><span style="color: #292c29">|</span><span style="color: #292c29"> grep jessie</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Check mounts</span></span>
+<span style="color: #1d1f21">mount </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> grep jessie</span>
 </pre>
 <br />
 <h3 style='display: inline' id='second-debootstrap-stage'>Second debootstrap stage</h3><br />
@@ -138,11 +138,11 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">chroot </span><span style="color: #292c29">$(pwd)</span><span style="color: #292c29">/jessie /bin/bash -l</span>
-<span style="font-weight: bold"><span style="color: #38604f">export</span></span><span style="color: #292c29"> </span><span style="color: #292c29">PATH</span><span style="color: #292c29">=</span><span style="color: #292c29">/bin</span><span style="color: #292c29">:</span><span style="color: #292c29">/usr/bin</span><span style="color: #292c29">:</span><span style="color: #292c29">/usr/local/bin</span><span style="color: #292c29">:</span><span style="color: #292c29">/sbin</span><span style="color: #292c29">:</span><span style="color: #292c29">/usr/sbin</span><span style="color: #292c29">:</span><span style="color: #292c29">/usr/local/sbin</span>
-<span style="color: #292c29">/debootstrap/debootstrap --second-stage</span>
-<span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># Leave chroot</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># Leave adb shell</span></span>
+<pre><span style="color: #1d1f21">chroot </span><span style="color: #1d1f21">$(pwd)</span><span style="color: #1d1f21">/jessie /bin/bash -l</span>
+<span style="font-weight: bold"><span style="color: #005fd7">export</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">PATH</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">/bin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/usr/bin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/usr/local/bin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/sbin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/usr/sbin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/usr/local/sbin</span>
+<span style="color: #1d1f21">/debootstrap/debootstrap --second-stage</span>
+<span style="font-weight: bold"><span style="color: #005fd7">exit</span></span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># Leave chroot</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">exit</span></span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># Leave adb shell</span></span>
 </pre>
 <br />
 <h3 style='display: inline' id='setup-of-various-scripts'>Setup of various scripts</h3><br />
@@ -153,36 +153,36 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># Install script jessie.sh</span></span>
-<span style="color: #292c29">adb push storage/sdcard</span><span style="color: #6b5138">1</span><span style="color: #292c29">/Linux/jessie</span><span style="color: #292c29">.</span><span style="color: #292c29">sh /storage/sdcard/Linux/jessie</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
-<span style="color: #292c29">adb shell</span>
-<span style="color: #292c29">cd /storage/sdcard</span><span style="color: #6b5138">1</span><span style="color: #292c29">/Linux</span>
-<span style="color: #292c29">sh jessie</span><span style="color: #292c29">.</span><span style="color: #292c29">sh enter</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># Install script jessie.sh</span></span>
+<span style="color: #1d1f21">adb push storage/sdcard</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">/Linux/jessie</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh /storage/sdcard/Linux/jessie</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh</span>
+<span style="color: #1d1f21">adb shell</span>
+<span style="color: #1d1f21">cd /storage/sdcard</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">/Linux</span>
+<span style="color: #1d1f21">sh jessie</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh enter</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Bashrc</span></span>
-<span style="color: #292c29">cat </span><span style="color: #292c29">&lt;&lt;</span><span style="color: #292c29">END </span><span style="color: #292c29">&gt;~/.</span><span style="color: #292c29">bashrc</span>
-<span style="font-weight: bold"><span style="color: #38604f">export</span></span><span style="color: #292c29"> </span><span style="color: #292c29">PATH</span><span style="color: #292c29">=</span><span style="color: #292c29">/usr/local/sbin</span><span style="color: #292c29">:</span><span style="color: #292c29">/usr/local/bin</span><span style="color: #292c29">:</span><span style="color: #292c29">/usr/sbin</span><span style="color: #292c29">:</span><span style="color: #292c29">/usr/bin</span><span style="color: #292c29">:</span><span style="color: #292c29">/sbin</span><span style="color: #292c29">:</span><span style="color: #292c29">/bin</span><span style="color: #292c29">:</span><span style="color: #292c29">$PATH</span>
-<span style="font-weight: bold"><span style="color: #38604f">export</span></span><span style="color: #292c29"> </span><span style="color: #292c29">EDITOR</span><span style="color: #292c29">=</span><span style="color: #292c29">vim</span>
-<span style="color: #292c29">hostname </span><span style="color: #292c29">$(</span><span style="color: #292c29">cat /etc/hostname</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">END</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Bashrc</span></span>
+<span style="color: #1d1f21">cat </span><span style="color: #1d1f21">&lt;&lt;</span><span style="color: #1d1f21">END </span><span style="color: #1d1f21">&gt;~/.</span><span style="color: #1d1f21">bashrc</span>
+<span style="font-weight: bold"><span style="color: #005fd7">export</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">PATH</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">/usr/local/sbin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/usr/local/bin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/usr/sbin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/usr/bin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/sbin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/bin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">$PATH</span>
+<span style="font-weight: bold"><span style="color: #005fd7">export</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">EDITOR</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">vim</span>
+<span style="color: #1d1f21">hostname </span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">cat /etc/hostname</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">END</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Fixing an error message while loading the profile</span></span>
-<span style="color: #292c29">sed -i s</span><span style="font-style: italic"><span style="color: #636760">#id#/usr/bin/id# /etc/profile</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># Fixing an error message while loading the profile</span></span>
+<span style="color: #1d1f21">sed -i s</span><span style="font-style: italic"><span style="color: #666a6d">#id#/usr/bin/id# /etc/profile</span></span>
 
-<span style="font-style: italic"><span style="color: #636760"># Setting the hostname</span></span>
-<span style="color: #292c29">echo phobos </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /etc/hostname</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">127.0</span><span style="color: #292c29">.</span><span style="color: #6b5138">0.1</span><span style="color: #292c29"> phobos </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /etc/hosts</span>
-<span style="color: #292c29">hostname phobos</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Setting the hostname</span></span>
+<span style="color: #1d1f21">echo phobos </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> /etc/hostname</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">127.0</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">0.1</span><span style="color: #1d1f21"> phobos </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> /etc/hosts</span>
+<span style="color: #1d1f21">hostname phobos</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Apt-sources</span></span>
-<span style="color: #292c29">cat </span><span style="color: #292c29">&lt;&lt;</span><span style="color: #292c29">END </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> sources</span><span style="color: #292c29">.</span><span style="color: #292c29">list</span>
-<span style="color: #292c29">deb http</span><span style="color: #292c29">:</span><span style="color: #292c29">//ftp</span><span style="color: #292c29">.</span><span style="color: #292c29">uk</span><span style="color: #292c29">.</span><span style="color: #292c29">debian</span><span style="color: #292c29">.</span><span style="color: #292c29">org/debian</span><span style="color: #292c29">/</span><span style="color: #292c29"> jessie main contrib non-free</span>
-<span style="color: #292c29">deb-src http</span><span style="color: #292c29">:</span><span style="color: #292c29">//ftp</span><span style="color: #292c29">.</span><span style="color: #292c29">uk</span><span style="color: #292c29">.</span><span style="color: #292c29">debian</span><span style="color: #292c29">.</span><span style="color: #292c29">org/debian</span><span style="color: #292c29">/</span><span style="color: #292c29"> jessie main contrib non-free</span>
-<span style="color: #292c29">END</span>
-<span style="color: #292c29">apt-get update</span>
-<span style="color: #292c29">apt-get upgrade</span>
-<span style="color: #292c29">apt-get dist-upgrade</span>
-<span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># Exit chroot</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># Apt-sources</span></span>
+<span style="color: #1d1f21">cat </span><span style="color: #1d1f21">&lt;&lt;</span><span style="color: #1d1f21">END </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> sources</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">list</span>
+<span style="color: #1d1f21">deb http</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//ftp</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">uk</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">debian</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org/debian</span><span style="color: #1d1f21">/</span><span style="color: #1d1f21"> jessie main contrib non-free</span>
+<span style="color: #1d1f21">deb-src http</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//ftp</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">uk</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">debian</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org/debian</span><span style="color: #1d1f21">/</span><span style="color: #1d1f21"> jessie main contrib non-free</span>
+<span style="color: #1d1f21">END</span>
+<span style="color: #1d1f21">apt-get update</span>
+<span style="color: #1d1f21">apt-get upgrade</span>
+<span style="color: #1d1f21">apt-get dist-upgrade</span>
+<span style="font-weight: bold"><span style="color: #005fd7">exit</span></span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># Exit chroot</span></span>
 </pre>
 <br />
 <h3 style='display: inline' id='entering-debroid-and-enable-a-service'>Entering Debroid and enable a service</h3><br />
@@ -193,19 +193,19 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">sh jessie</span><span style="color: #292c29">.</span><span style="color: #292c29">sh enter</span>
+<pre><span style="color: #1d1f21">sh jessie</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh enter</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Setup example serice uptimed</span></span>
-<span style="color: #292c29">apt-get install uptimed</span>
-<span style="color: #292c29">cat </span><span style="color: #292c29">&lt;&lt;</span><span style="color: #292c29">END </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /etc/rc</span><span style="color: #292c29">.</span><span style="color: #292c29">debroid</span>
-<span style="font-weight: bold"><span style="color: #38604f">export</span></span><span style="color: #292c29"> </span><span style="color: #292c29">PATH</span><span style="color: #292c29">=</span><span style="color: #292c29">/usr/local/sbin</span><span style="color: #292c29">:</span><span style="color: #292c29">/usr/local/bin</span><span style="color: #292c29">:</span><span style="color: #292c29">/usr/sbin</span><span style="color: #292c29">:</span><span style="color: #292c29">/usr/bin</span><span style="color: #292c29">:</span><span style="color: #292c29">/sbin</span><span style="color: #292c29">:</span><span style="color: #292c29">/bin</span><span style="color: #292c29">:</span><span style="color: #292c29">$PATH</span>
-<span style="color: #292c29">service uptimed status </span><span style="color: #292c29">&amp;&gt;</span><span style="color: #292c29">/dev/null </span><span style="color: #292c29">||</span><span style="color: #292c29"> service uptimed start</span>
-<span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span>
-<span style="color: #292c29">END</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Setup example serice uptimed</span></span>
+<span style="color: #1d1f21">apt-get install uptimed</span>
+<span style="color: #1d1f21">cat </span><span style="color: #1d1f21">&lt;&lt;</span><span style="color: #1d1f21">END </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> /etc/rc</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">debroid</span>
+<span style="font-weight: bold"><span style="color: #005fd7">export</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">PATH</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">/usr/local/sbin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/usr/local/bin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/usr/sbin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/usr/bin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/sbin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/bin</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">$PATH</span>
+<span style="color: #1d1f21">service uptimed status </span><span style="color: #1d1f21">&amp;&gt;</span><span style="color: #1d1f21">/dev/null </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> service uptimed start</span>
+<span style="font-weight: bold"><span style="color: #005fd7">exit</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span>
+<span style="color: #1d1f21">END</span>
 
-<span style="color: #292c29">chmod </span><span style="color: #6b5138">0755</span><span style="color: #292c29"> /etc/rc</span><span style="color: #292c29">.</span><span style="color: #292c29">debroid</span>
-<span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># Exit chroot</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># Exit adb shell</span></span>
+<span style="color: #1d1f21">chmod </span><span style="color: #8a1f1f">0755</span><span style="color: #1d1f21"> /etc/rc</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">debroid</span>
+<span style="font-weight: bold"><span style="color: #005fd7">exit</span></span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># Exit chroot</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">exit</span></span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># Exit adb shell</span></span>
 </pre>
 <br />
 <h3 style='display: inline' id='include-to-android-startup'>Include to Android startup:</h3><br />
@@ -216,10 +216,10 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">adb push data/local/userinit</span><span style="color: #292c29">.</span><span style="color: #292c29">sh /data/local/userinit</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
-<span style="color: #292c29">adb shell</span>
-<span style="color: #292c29">chmod </span><span style="color: #292c29">+</span><span style="color: #292c29">x /data/local/userinit</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
-<span style="font-weight: bold"><span style="color: #38604f">exit</span></span>
+<pre><span style="color: #1d1f21">adb push data/local/userinit</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh /data/local/userinit</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh</span>
+<span style="color: #1d1f21">adb shell</span>
+<span style="color: #1d1f21">chmod </span><span style="color: #1d1f21">+</span><span style="color: #1d1f21">x /data/local/userinit</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh</span>
+<span style="font-weight: bold"><span style="color: #005fd7">exit</span></span>
 </pre>
 <br />
 <span>Reboot &amp; test! Enjoy!</span><br />
@@ -231,7 +231,7 @@ http://www.gnu.org/software/src-highlite -->
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

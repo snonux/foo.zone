@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='this-is-a-test-page'>This is a <span class='inlinecode'>test</span> page!</h1><br />
 <br />
 <span class='quote'>A <span class='inlinecode'>test</span> page this is!</span><br />
@@ -57,31 +57,31 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> -f </span><span style="color: #6b5138">"foo"</span><span style="color: #292c29"> </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">    echo foo</span>
-<span style="font-weight: bold"><span style="color: #38604f">else</span></span>
-<span style="color: #292c29">    echo bar</span>
-<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> -f </span><span style="color: #8a1f1f">"foo"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">    echo foo</span>
+<span style="font-weight: bold"><span style="color: #005fd7">else</span></span>
+<span style="color: #1d1f21">    echo bar</span>
+<span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 </pre>
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># Jo</span></span>
-<span style="color: #292c29">❯ </span><span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">5</span><span style="color: #292c29">&lt;&gt;</span><span style="color: #292c29">/dev/tcp/google</span><span style="color: #292c29">.</span><span style="color: #292c29">de</span><span style="color: #292c29">/</span><span style="color: #6b5138">80</span>
-<span style="color: #292c29">❯ echo -e </span><span style="color: #6b5138">"GET / HTTP/1.1</span><span style="color: #292c29">\n</span><span style="color: #6b5138">host: google.de</span><span style="color: #292c29">\n\n</span><span style="color: #6b5138">"</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">5</span>
-<span style="color: #292c29">❯ cat </span><span style="color: #292c29">&lt;&amp;</span><span style="color: #6b5138">5</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> head</span>
-<span style="color: #292c29">HTTP</span><span style="color: #292c29">/</span><span style="color: #6b5138">1.1</span><span style="color: #292c29"> </span><span style="color: #6b5138">301</span><span style="color: #292c29"> Moved Permanently</span>
-<span style="color: #292c29">Location</span><span style="color: #292c29">:</span><span style="color: #292c29"> http</span><span style="color: #292c29">:</span><span style="color: #292c29">//www</span><span style="color: #292c29">.</span><span style="color: #292c29">google</span><span style="color: #292c29">.</span><span style="color: #292c29">de</span><span style="color: #292c29">/</span>
-<span style="color: #292c29">Content-Type</span><span style="color: #292c29">:</span><span style="color: #292c29"> text/html</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="color: #292c29">charset</span><span style="color: #292c29">=</span><span style="color: #292c29">UTF-</span><span style="color: #6b5138">8</span>
-<span style="color: #292c29">Date</span><span style="color: #292c29">:</span><span style="color: #292c29"> Thu</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">18</span><span style="color: #292c29"> Nov </span><span style="color: #6b5138">2021</span><span style="color: #292c29"> </span><span style="color: #6b5138">08</span><span style="color: #292c29">:</span><span style="color: #6b5138">27</span><span style="color: #292c29">:</span><span style="color: #6b5138">18</span><span style="color: #292c29"> GMT</span>
-<span style="color: #292c29">Expires</span><span style="color: #292c29">:</span><span style="color: #292c29"> Sat</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">18</span><span style="color: #292c29"> Dec </span><span style="color: #6b5138">2021</span><span style="color: #292c29"> </span><span style="color: #6b5138">08</span><span style="color: #292c29">:</span><span style="color: #6b5138">27</span><span style="color: #292c29">:</span><span style="color: #6b5138">18</span><span style="color: #292c29"> GMT</span>
-<span style="color: #292c29">Cache-Control</span><span style="color: #292c29">:</span><span style="color: #292c29"> public</span><span style="color: #292c29">,</span><span style="color: #292c29"> max-age</span><span style="color: #292c29">=</span><span style="color: #6b5138">2592000</span>
-<span style="color: #292c29">Server</span><span style="color: #292c29">:</span><span style="color: #292c29"> gws</span>
-<span style="color: #292c29">Content-Length</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">218</span>
-<span style="color: #292c29">X-XSS-Protection</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span>
-<span style="color: #292c29">X-Frame-Options</span><span style="color: #292c29">:</span><span style="color: #292c29"> SAMEORIGIN</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># Jo</span></span>
+<span style="color: #1d1f21">❯ </span><span style="font-weight: bold"><span style="color: #005fd7">exec</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21">&lt;&gt;</span><span style="color: #1d1f21">/dev/tcp/google</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">de</span><span style="color: #1d1f21">/</span><span style="color: #8a1f1f">80</span>
+<span style="color: #1d1f21">❯ echo -e </span><span style="color: #8a1f1f">"GET / HTTP/1.1</span><span style="color: #1d1f21">\n</span><span style="color: #8a1f1f">host: google.de</span><span style="color: #1d1f21">\n\n</span><span style="color: #8a1f1f">"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;&amp;</span><span style="color: #8a1f1f">5</span>
+<span style="color: #1d1f21">❯ cat </span><span style="color: #1d1f21">&lt;&amp;</span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> head</span>
+<span style="color: #1d1f21">HTTP</span><span style="color: #1d1f21">/</span><span style="color: #8a1f1f">1.1</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">301</span><span style="color: #1d1f21"> Moved Permanently</span>
+<span style="color: #1d1f21">Location</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> http</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//www</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">google</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">de</span><span style="color: #1d1f21">/</span>
+<span style="color: #1d1f21">Content-Type</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> text/html</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">charset</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">UTF-</span><span style="color: #8a1f1f">8</span>
+<span style="color: #1d1f21">Date</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> Thu</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">18</span><span style="color: #1d1f21"> Nov </span><span style="color: #8a1f1f">2021</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">08</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">27</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">18</span><span style="color: #1d1f21"> GMT</span>
+<span style="color: #1d1f21">Expires</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> Sat</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">18</span><span style="color: #1d1f21"> Dec </span><span style="color: #8a1f1f">2021</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">08</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">27</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">18</span><span style="color: #1d1f21"> GMT</span>
+<span style="color: #1d1f21">Cache-Control</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> public</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> max-age</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">2592000</span>
+<span style="color: #1d1f21">Server</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> gws</span>
+<span style="color: #1d1f21">Content-Length</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">218</span>
+<span style="color: #1d1f21">X-XSS-Protection</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span>
+<span style="color: #1d1f21">X-Frame-Options</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> SAMEORIGIN</span>
 </pre>
 <br />
 <pre>
@@ -113,7 +113,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

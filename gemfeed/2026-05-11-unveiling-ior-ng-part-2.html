@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='unveiling-io-riot-ng--part-2-install-and-compile-once-run-everywhere'>Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere</h1><br />
 <br />
 <span class='quote'>Published at 2026-05-10T22:53:35+03:00</span><br />
@@ -56,9 +56,9 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/ior </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/ior</span>
-<span style="color: #292c29">cd </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/ior</span>
-<span style="color: #292c29">mage buildDocker</span>
+<pre><span style="color: #1d1f21">git clone https</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//git</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org/ior </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/git/ior</span>
+<span style="color: #1d1f21">cd </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/git/ior</span>
+<span style="color: #1d1f21">mage buildDocker</span>
 </pre>
 <br />
 <span>First run builds a Rocky Linux 9 builder image (~15–20 minutes). Subsequent runs reuse the cached image and finish in under a minute. The resulting static binary is <span class='inlinecode'>./ior</span>. That&#39;s the officially supported install path, and it&#39;s the right one for anyone who just wants to run <span class='inlinecode'>ior</span> without living in its build system.</span><br />
@@ -81,58 +81,58 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># 1) Enable repos and install build dependencies. CRB ships zlib-static / glibc-static.</span></span>
-<span style="color: #292c29">sudo dnf config-manager --set-enabled crb</span>
-<span style="color: #292c29">sudo dnf install -y epel-release</span>
-<span style="color: #292c29">sudo dnf install -y gcc clang bpftool elfutils-libelf-devel zlib-static </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">    glibc-static libzstd-devel git make cmake wget rpmdevtools strace bpftrace</span>
-<span style="color: #292c29">sudo dnf builddep -y elfutils</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># 1) Enable repos and install build dependencies. CRB ships zlib-static / glibc-static.</span></span>
+<span style="color: #1d1f21">sudo dnf config-manager --set-enabled crb</span>
+<span style="color: #1d1f21">sudo dnf install -y epel-release</span>
+<span style="color: #1d1f21">sudo dnf install -y gcc clang bpftool elfutils-libelf-devel zlib-static </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">    glibc-static libzstd-devel git make cmake wget rpmdevtools strace bpftrace</span>
+<span style="color: #1d1f21">sudo dnf builddep -y elfutils</span>
 
-<span style="font-style: italic"><span style="color: #636760"># 2) Install Go 1.26 from go.dev. Rocky 9 ships only Go 1.25.x, ior needs 1.26+.</span></span>
-<span style="color: #292c29">cd /tmp</span>
-<span style="color: #292c29">wget -q https</span><span style="color: #292c29">:</span><span style="color: #292c29">//go</span><span style="color: #292c29">.</span><span style="color: #292c29">dev/dl/go</span><span style="color: #6b5138">1.26</span><span style="color: #292c29">.</span><span style="color: #6b5138">2</span><span style="color: #292c29">.</span><span style="color: #292c29">linux-amd</span><span style="color: #6b5138">64</span><span style="color: #292c29">.</span><span style="color: #292c29">tar</span><span style="color: #292c29">.</span><span style="color: #292c29">gz</span>
-<span style="color: #292c29">sudo tar -C /usr/local -xf go1</span><span style="color: #292c29">.</span><span style="color: #6b5138">26.2</span><span style="color: #292c29">.</span><span style="color: #292c29">linux-amd</span><span style="color: #6b5138">64</span><span style="color: #292c29">.</span><span style="color: #292c29">tar</span><span style="color: #292c29">.</span><span style="color: #292c29">gz</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">'export PATH=/usr/local/go/bin:$HOME/go/bin:$PATH'</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> sudo tee /etc/profile</span><span style="color: #292c29">.</span><span style="color: #292c29">d/go</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
-<span style="font-weight: bold"><span style="color: #38604f">source</span></span><span style="color: #292c29"> /etc/profile</span><span style="color: #292c29">.</span><span style="color: #292c29">d/go</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
+<span style="font-style: italic"><span style="color: #666a6d"># 2) Install Go 1.26 from go.dev. Rocky 9 ships only Go 1.25.x, ior needs 1.26+.</span></span>
+<span style="color: #1d1f21">cd /tmp</span>
+<span style="color: #1d1f21">wget -q https</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//go</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">dev/dl/go</span><span style="color: #8a1f1f">1.26</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">linux-amd</span><span style="color: #8a1f1f">64</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">tar</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">gz</span>
+<span style="color: #1d1f21">sudo tar -C /usr/local -xf go1</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">26.2</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">linux-amd</span><span style="color: #8a1f1f">64</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">tar</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">gz</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">'export PATH=/usr/local/go/bin:$HOME/go/bin:$PATH'</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> sudo tee /etc/profile</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">d/go</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh</span>
+<span style="font-weight: bold"><span style="color: #005fd7">source</span></span><span style="color: #1d1f21"> /etc/profile</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">d/go</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh</span>
 
-<span style="font-style: italic"><span style="color: #636760"># 3) Build libelf.a from the elfutils source RPM.</span></span>
-<span style="color: #292c29">mkdir -p </span><span style="color: #292c29">~</span><span style="color: #292c29">/src </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> cd </span><span style="color: #292c29">~</span>
-<span style="color: #292c29">dnf download --source elfutils-libelf</span>
-<span style="color: #292c29">rpm -ivh elfutils-</span><span style="color: #292c29">*.</span><span style="color: #292c29">src</span><span style="color: #292c29">.</span><span style="color: #292c29">rpm</span>
-<span style="color: #292c29">tar -C </span><span style="color: #292c29">~</span><span style="color: #292c29">/src -xjf rpmbuild/SOURCES/elfutils-</span><span style="color: #292c29">*.</span><span style="color: #292c29">tar</span><span style="color: #292c29">.</span><span style="color: #292c29">bz2</span>
-<span style="color: #292c29">cd </span><span style="color: #292c29">~</span><span style="color: #292c29">/src/elfutils-</span><span style="color: #292c29">*</span>
-<span style="color: #292c29">.</span><span style="color: #292c29">/configure --enable-deterministic-archives --disable-debuginfod --disable-libdebuginfod</span>
-<span style="color: #292c29">make -C lib -j</span><span style="color: #292c29">$(nproc)</span>
-<span style="color: #292c29">make -C libelf -j</span><span style="color: #292c29">$(nproc)</span>
-<span style="color: #292c29">sudo cp -v libelf/libelf</span><span style="color: #292c29">.</span><span style="color: #292c29">a /usr/lib</span><span style="color: #6b5138">64</span><span style="color: #292c29">/</span>
+<span style="font-style: italic"><span style="color: #666a6d"># 3) Build libelf.a from the elfutils source RPM.</span></span>
+<span style="color: #1d1f21">mkdir -p </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/src </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> cd </span><span style="color: #1d1f21">~</span>
+<span style="color: #1d1f21">dnf download --source elfutils-libelf</span>
+<span style="color: #1d1f21">rpm -ivh elfutils-</span><span style="color: #1d1f21">*.</span><span style="color: #1d1f21">src</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">rpm</span>
+<span style="color: #1d1f21">tar -C </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/src -xjf rpmbuild/SOURCES/elfutils-</span><span style="color: #1d1f21">*.</span><span style="color: #1d1f21">tar</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">bz2</span>
+<span style="color: #1d1f21">cd </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/src/elfutils-</span><span style="color: #1d1f21">*</span>
+<span style="color: #1d1f21">.</span><span style="color: #1d1f21">/configure --enable-deterministic-archives --disable-debuginfod --disable-libdebuginfod</span>
+<span style="color: #1d1f21">make -C lib -j</span><span style="color: #1d1f21">$(nproc)</span>
+<span style="color: #1d1f21">make -C libelf -j</span><span style="color: #1d1f21">$(nproc)</span>
+<span style="color: #1d1f21">sudo cp -v libelf/libelf</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">a /usr/lib</span><span style="color: #8a1f1f">64</span><span style="color: #1d1f21">/</span>
 
-<span style="font-style: italic"><span style="color: #636760"># 4) Build libzstd.a from upstream (libzstd-devel doesn't ship the static archive).</span></span>
-<span style="color: #292c29">cd /tmp</span>
-<span style="color: #292c29">wget -q https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/facebook/zstd/releases/download/v</span><span style="color: #6b5138">1.5</span><span style="color: #292c29">.</span><span style="color: #6b5138">5</span><span style="color: #292c29">/zstd-</span><span style="color: #6b5138">1.5</span><span style="color: #292c29">.</span><span style="color: #6b5138">5</span><span style="color: #292c29">.</span><span style="color: #292c29">tar</span><span style="color: #292c29">.</span><span style="color: #292c29">gz</span>
-<span style="color: #292c29">tar xzf zstd-</span><span style="color: #6b5138">1.5</span><span style="color: #292c29">.</span><span style="color: #6b5138">5</span><span style="color: #292c29">.</span><span style="color: #292c29">tar</span><span style="color: #292c29">.</span><span style="color: #292c29">gz</span>
-<span style="color: #292c29">make -C zstd-</span><span style="color: #6b5138">1.5</span><span style="color: #292c29">.</span><span style="color: #6b5138">5</span><span style="color: #292c29">/lib -j</span><span style="color: #292c29">$(nproc)</span><span style="color: #292c29"> libzstd</span><span style="color: #292c29">.</span><span style="color: #292c29">a</span>
-<span style="color: #292c29">sudo cp -v zstd-</span><span style="color: #6b5138">1.5</span><span style="color: #292c29">.</span><span style="color: #6b5138">5</span><span style="color: #292c29">/lib/libzstd</span><span style="color: #292c29">.</span><span style="color: #292c29">a /usr/lib</span><span style="color: #6b5138">64</span><span style="color: #292c29">/</span>
+<span style="font-style: italic"><span style="color: #666a6d"># 4) Build libzstd.a from upstream (libzstd-devel doesn't ship the static archive).</span></span>
+<span style="color: #1d1f21">cd /tmp</span>
+<span style="color: #1d1f21">wget -q https</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//github</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">com/facebook/zstd/releases/download/v</span><span style="color: #8a1f1f">1.5</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21">/zstd-</span><span style="color: #8a1f1f">1.5</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">tar</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">gz</span>
+<span style="color: #1d1f21">tar xzf zstd-</span><span style="color: #8a1f1f">1.5</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">tar</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">gz</span>
+<span style="color: #1d1f21">make -C zstd-</span><span style="color: #8a1f1f">1.5</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21">/lib -j</span><span style="color: #1d1f21">$(nproc)</span><span style="color: #1d1f21"> libzstd</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">a</span>
+<span style="color: #1d1f21">sudo cp -v zstd-</span><span style="color: #8a1f1f">1.5</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21">/lib/libzstd</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">a /usr/lib</span><span style="color: #8a1f1f">64</span><span style="color: #1d1f21">/</span>
 
-<span style="font-style: italic"><span style="color: #636760"># 5) Clone ior + libbpfgo, pin libbpfgo, build the static libbpf archive, install mage.</span></span>
-<span style="color: #292c29">mkdir -p </span><span style="color: #292c29">~</span><span style="color: #292c29">/git</span>
-<span style="color: #292c29">git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/ior </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/ior</span>
-<span style="color: #292c29">git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/aquasecurity/libbpfgo </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/libbpfgo</span>
-<span style="color: #292c29">git -C </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/libbpfgo checkout v0</span><span style="color: #292c29">.</span><span style="color: #6b5138">9.2</span><span style="color: #292c29">-libbpf-</span><span style="color: #6b5138">1.5</span><span style="color: #292c29">.</span><span style="color: #6b5138">1</span>
-<span style="color: #292c29">git -C </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/libbpfgo submodule update --init --recursive</span>
-<span style="color: #292c29">make -C </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/libbpfgo libbpfgo-static</span>
-<span style="color: #292c29">go install github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/magefile/mage@latest</span>
+<span style="font-style: italic"><span style="color: #666a6d"># 5) Clone ior + libbpfgo, pin libbpfgo, build the static libbpf archive, install mage.</span></span>
+<span style="color: #1d1f21">mkdir -p </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/git</span>
+<span style="color: #1d1f21">git clone https</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//git</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org/ior </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/git/ior</span>
+<span style="color: #1d1f21">git clone https</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//github</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">com/aquasecurity/libbpfgo </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/git/libbpfgo</span>
+<span style="color: #1d1f21">git -C </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/git/libbpfgo checkout v0</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">9.2</span><span style="color: #1d1f21">-libbpf-</span><span style="color: #8a1f1f">1.5</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">1</span>
+<span style="color: #1d1f21">git -C </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/git/libbpfgo submodule update --init --recursive</span>
+<span style="color: #1d1f21">make -C </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/git/libbpfgo libbpfgo-static</span>
+<span style="color: #1d1f21">go install github</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">com/magefile/mage@latest</span>
 
-<span style="font-style: italic"><span style="color: #636760"># 6) Generate the syscall-coverage handlers against THIS kernel and build.</span></span>
-<span style="font-style: italic"><span style="color: #636760"># IOR_FORCE_GENERATE bypasses the strict diff against the committed audit file</span></span>
-<span style="font-style: italic"><span style="color: #636760"># (the committed audit was generated against a different kernel build, and the</span></span>
-<span style="font-style: italic"><span style="color: #636760"># generator's safeguard would otherwise refuse to overwrite it).</span></span>
-<span style="color: #292c29">cd </span><span style="color: #292c29">~</span><span style="color: #292c29">/git/ior</span>
-<span style="color: #292c29">env </span><span style="color: #292c29">IOR_FORCE_GENERATE</span><span style="color: #292c29">=</span><span style="color: #6b5138">1</span><span style="color: #292c29"> </span><span style="color: #292c29">GOTOOLCHAIN</span><span style="color: #292c29">=</span><span style="color: #292c29">auto mage generate</span>
-<span style="font-style: italic"><span style="color: #636760"># GOTOOLCHAIN=auto only required for an older version than 1.26 of GO.</span></span>
-<span style="color: #292c29">env </span><span style="color: #292c29">GOTOOLCHAIN</span><span style="color: #292c29">=</span><span style="color: #292c29">auto mage all</span>
+<span style="font-style: italic"><span style="color: #666a6d"># 6) Generate the syscall-coverage handlers against THIS kernel and build.</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># IOR_FORCE_GENERATE bypasses the strict diff against the committed audit file</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># (the committed audit was generated against a different kernel build, and the</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># generator's safeguard would otherwise refuse to overwrite it).</span></span>
+<span style="color: #1d1f21">cd </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/git/ior</span>
+<span style="color: #1d1f21">env </span><span style="color: #1d1f21">IOR_FORCE_GENERATE</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">GOTOOLCHAIN</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">auto mage generate</span>
+<span style="font-style: italic"><span style="color: #666a6d"># GOTOOLCHAIN=auto only required for an older version than 1.26 of GO.</span></span>
+<span style="color: #1d1f21">env </span><span style="color: #1d1f21">GOTOOLCHAIN</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">auto mage all</span>
 
-<span style="font-style: italic"><span style="color: #636760"># 7) Smoke test.</span></span>
-<span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/ior -plain -duration </span><span style="color: #6b5138">5</span>
+<span style="font-style: italic"><span style="color: #666a6d"># 7) Smoke test.</span></span>
+<span style="color: #1d1f21">sudo </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/ior -plain -duration </span><span style="color: #8a1f1f">5</span>
 </pre>
 <br />
 <span>If you see <span class='inlinecode'>Probing for 5s</span> followed by CSV rows, the build is good. <span class='inlinecode'>mage buildDocker</span> runs all of this inside a container and hands you back just the final binary — the 15-minute first-run cost buys you never having to think about any of the above again.</span><br />
@@ -308,7 +308,7 @@ Old I/O Riot (Systemtap)                 New ior (libbpf + CO-RE)
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

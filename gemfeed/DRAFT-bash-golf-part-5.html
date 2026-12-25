@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='bash-golf-part-5'>Bash Golf Part 5</h1><br />
 <br />
 <span>This is the fifth blog post about my Bash Golf series. This series is random Bash tips, tricks, and weirdnesses I have encountered over time. </span><br />
@@ -69,10 +69,10 @@ jgs^^^^^^^`^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">❯ bash -c </span><span style="color: #6b5138">'foox() { echo $( echo $RANDOM ); }; foox; foox; foox'</span>
-<span style="color: #6b5138">2585</span>
-<span style="color: #6b5138">11777</span>
-<span style="color: #6b5138">26535</span>
+<pre><span style="color: #1d1f21">❯ bash -c </span><span style="color: #8a1f1f">'foox() { echo $( echo $RANDOM ); }; foox; foox; foox'</span>
+<span style="color: #8a1f1f">2585</span>
+<span style="color: #8a1f1f">11777</span>
+<span style="color: #8a1f1f">26535</span>
 </pre>
 <br />
 <span>Now the same in zsh:</span><br />
@@ -103,8 +103,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">❯ echo </span><span style="color: #292c29">$SRANDOM</span>
-<span style="color: #6b5138">36752192</span>
+<pre><span style="color: #1d1f21">❯ echo </span><span style="color: #1d1f21">$SRANDOM</span>
+<span style="color: #8a1f1f">36752192</span>
 </pre>
 <br />
 <h2 style='display: inline' id='collapsing-functions'>Collapsing functions</h2><br />
@@ -115,20 +115,20 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
 
-<span style="color: #38604f">chatter()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[[</span><span style="color: #292c29"> -n </span><span style="color: #292c29">$VERBOSE</span><span style="color: #292c29"> </span><span style="color: #292c29">]];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">        </span><span style="color: #38604f">chatter()</span><span style="color: #292c29"> { echo </span><span style="color: #6b5138">"$@"</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">else</span></span>
-<span style="color: #292c29">        </span><span style="color: #38604f">chatter()</span><span style="color: #292c29"> { </span><span style="color: #292c29">:;</span><span style="color: #292c29"> }</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
-<span style="color: #292c29">    chatter </span><span style="color: #6b5138">"$@"</span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">chatter()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[[</span><span style="color: #1d1f21"> -n </span><span style="color: #1d1f21">$VERBOSE</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">]];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">        </span><span style="color: #005fd7">chatter()</span><span style="color: #1d1f21"> { echo </span><span style="color: #8a1f1f">"$@"</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> }</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">else</span></span>
+<span style="color: #1d1f21">        </span><span style="color: #005fd7">chatter()</span><span style="color: #1d1f21"> { </span><span style="color: #1d1f21">:;</span><span style="color: #1d1f21"> }</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
+<span style="color: #1d1f21">    chatter </span><span style="color: #8a1f1f">"$@"</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">chatter </span><span style="color: #6b5138">'first call'</span>
-<span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -f chatter</span>
-<span style="color: #292c29">chatter </span><span style="color: #6b5138">'second call'</span>
+<span style="color: #1d1f21">chatter </span><span style="color: #8a1f1f">'first call'</span>
+<span style="font-weight: bold"><span style="color: #005fd7">declare</span></span><span style="color: #1d1f21"> -f chatter</span>
+<span style="color: #1d1f21">chatter </span><span style="color: #8a1f1f">'second call'</span>
 </pre>
 <br />
 <span>The first call checks <span class='inlinecode'>$VERBOSE</span>, replaces <span class='inlinecode'>chatter</span> with the right implementation, and then calls the new version with the original arguments. All later calls go straight to the new body, with no more checks:</span><br />
@@ -160,20 +160,20 @@ chatter ()
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -A matrix</span>
-<span style="color: #292c29">matrix</span><span style="color: #292c29">[</span><span style="color: #6b5138">0</span><span style="color: #292c29">,</span><span style="color: #6b5138">0</span><span style="color: #292c29">]=</span><span style="color: #6b5138">10</span>
-<span style="color: #292c29">matrix</span><span style="color: #292c29">[</span><span style="color: #6b5138">0</span><span style="color: #292c29">,</span><span style="color: #6b5138">1</span><span style="color: #292c29">]=</span><span style="color: #6b5138">20</span>
-<span style="color: #292c29">matrix</span><span style="color: #292c29">[</span><span style="color: #6b5138">1</span><span style="color: #292c29">,</span><span style="color: #6b5138">0</span><span style="color: #292c29">]=</span><span style="color: #6b5138">30</span>
-<span style="color: #292c29">matrix</span><span style="color: #292c29">[</span><span style="color: #6b5138">1</span><span style="color: #292c29">,</span><span style="color: #6b5138">1</span><span style="color: #292c29">]=</span><span style="color: #6b5138">40</span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">declare</span></span><span style="color: #1d1f21"> -A matrix</span>
+<span style="color: #1d1f21">matrix</span><span style="color: #1d1f21">[</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">,</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">]=</span><span style="color: #8a1f1f">10</span>
+<span style="color: #1d1f21">matrix</span><span style="color: #1d1f21">[</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">,</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">]=</span><span style="color: #8a1f1f">20</span>
+<span style="color: #1d1f21">matrix</span><span style="color: #1d1f21">[</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">,</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">]=</span><span style="color: #8a1f1f">30</span>
+<span style="color: #1d1f21">matrix</span><span style="color: #1d1f21">[</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">,</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">]=</span><span style="color: #8a1f1f">40</span>
 
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"Matrix element [1,1]: ${matrix[1,1]}"</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"Matrix element [1,1]: ${matrix[1,1]}"</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> </span><span style="color: #292c29">((</span><span style="color: #292c29">row </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span><span style="color: #292c29"> row </span><span style="color: #292c29">&lt;</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">;</span><span style="color: #292c29"> row</span><span style="color: #292c29">++));</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> </span><span style="color: #292c29">((</span><span style="color: #292c29">col </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span><span style="color: #292c29"> col </span><span style="color: #292c29">&lt;</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">;</span><span style="color: #292c29"> col</span><span style="color: #292c29">++));</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
-<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'%4d'</span><span style="color: #292c29"> </span><span style="color: #6b5138">"${matrix[$row,$col]}"</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span>
-<span style="color: #292c29">    echo</span>
-<span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">((</span><span style="color: #1d1f21">row </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> row </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> row</span><span style="color: #1d1f21">++));</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">((</span><span style="color: #1d1f21">col </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> col </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> col</span><span style="color: #1d1f21">++));</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span>
+<span style="color: #1d1f21">        </span><span style="font-weight: bold"><span style="color: #005fd7">printf</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">'%4d'</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"${matrix[$row,$col]}"</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">done</span></span>
+<span style="color: #1d1f21">    echo</span>
+<span style="font-weight: bold"><span style="color: #005fd7">done</span></span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -194,11 +194,11 @@ Matrix element [1,1]: 40
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">log_entry</span><span style="color: #292c29">=</span><span style="color: #6b5138">'Error: Connection timed out at 14:25:30'</span>
-<span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[[</span><span style="color: #292c29"> </span><span style="color: #292c29">$log_entry</span><span style="color: #292c29"> </span><span style="color: #292c29">=~</span><span style="color: #292c29"> Error</span><span style="color: #292c29">:\</span><span style="color: #292c29"> </span><span style="color: #292c29">(.+)\</span><span style="color: #292c29"> at</span><span style="color: #292c29">\</span><span style="color: #292c29"> </span><span style="color: #292c29">([</span><span style="color: #6b5138">0</span><span style="color: #292c29">-</span><span style="color: #6b5138">9</span><span style="color: #292c29">:]+)</span><span style="color: #292c29"> </span><span style="color: #292c29">]];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Message: ${BASH_REMATCH[1]}"</span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Time: ${BASH_REMATCH[2]}"</span>
-<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<pre><span style="color: #1d1f21">log_entry</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">'Error: Connection timed out at 14:25:30'</span>
+<span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[[</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$log_entry</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=~</span><span style="color: #1d1f21"> Error</span><span style="color: #1d1f21">:\</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">(.+)\</span><span style="color: #1d1f21"> at</span><span style="color: #1d1f21">\</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">([</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">-</span><span style="color: #8a1f1f">9</span><span style="color: #1d1f21">:]+)</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">]];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">"Message: ${BASH_REMATCH[1]}"</span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">"Time: ${BASH_REMATCH[2]}"</span>
+<span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -214,9 +214,9 @@ Time: 14:25:30
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">re</span><span style="color: #292c29">=</span><span style="color: #6b5138">'^Error: (.+) at ([0-9:]+)$'</span>
-<span style="color: #292c29">[[</span><span style="color: #292c29"> </span><span style="color: #292c29">$log_entry</span><span style="color: #292c29"> </span><span style="color: #292c29">=~</span><span style="color: #292c29"> </span><span style="color: #292c29">$re</span><span style="color: #292c29"> </span><span style="color: #292c29">]]</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -p BASH_REMATCH</span>
-<span style="color: #292c29">[[</span><span style="color: #292c29"> </span><span style="color: #292c29">$log_entry</span><span style="color: #292c29"> </span><span style="color: #292c29">=~</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$re"</span><span style="color: #292c29"> </span><span style="color: #292c29">]]</span><span style="color: #292c29"> </span><span style="color: #292c29">||</span><span style="color: #292c29"> echo </span><span style="color: #6b5138">'quoted: no match'</span>
+<pre><span style="color: #1d1f21">re</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">'^Error: (.+) at ([0-9:]+)$'</span>
+<span style="color: #1d1f21">[[</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$log_entry</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=~</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$re</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">]]</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">declare</span></span><span style="color: #1d1f21"> -p BASH_REMATCH</span>
+<span style="color: #1d1f21">[[</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$log_entry</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=~</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$re"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">]]</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> echo </span><span style="color: #8a1f1f">'quoted: no match'</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -234,15 +234,15 @@ quoted: no match
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">set</span></span><span style="color: #292c29"> -e</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">set</span></span><span style="color: #1d1f21"> -e</span>
 
-<span style="color: #292c29">tmp</span><span style="color: #292c29">=</span><span style="color: #292c29">$(mktemp)</span>
-<span style="font-weight: bold"><span style="color: #38604f">trap</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'rm -f "$tmp"; echo cleaned up &gt;&amp;2'</span><span style="color: #292c29"> EXIT</span>
+<span style="color: #1d1f21">tmp</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$(mktemp)</span>
+<span style="font-weight: bold"><span style="color: #005fd7">trap</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">'rm -f "$tmp"; echo cleaned up &gt;&amp;2'</span><span style="color: #1d1f21"> EXIT</span>
 
-<span style="color: #292c29">echo hi </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$tmp"</span>
-<span style="font-weight: bold"><span style="color: #38604f">false</span></span><span style="color: #292c29">        </span><span style="font-style: italic"><span style="color: #636760"># set -e terminates the script here</span></span>
-<span style="color: #292c29">echo never</span>
+<span style="color: #1d1f21">echo hi </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$tmp"</span>
+<span style="font-weight: bold"><span style="color: #005fd7">false</span></span><span style="color: #1d1f21">        </span><span style="font-style: italic"><span style="color: #666a6d"># set -e terminates the script here</span></span>
+<span style="color: #1d1f21">echo never</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -257,8 +257,8 @@ cleaned up
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">❯ bash -c </span><span style="color: #6b5138">'trap "echo one" EXIT; trap "echo two" EXIT'</span>
-<span style="color: #292c29">two</span>
+<pre><span style="color: #1d1f21">❯ bash -c </span><span style="color: #8a1f1f">'trap "echo one" EXIT; trap "echo two" EXIT'</span>
+<span style="color: #1d1f21">two</span>
 </pre>
 <br />
 <span>So keep all your cleanup in a single function and trap that one.</span><br />
@@ -271,11 +271,11 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;(</span><span style="color: #292c29">tee </span><span style="color: #292c29">.</span><span style="color: #292c29">/myscript</span><span style="color: #292c29">.</span><span style="color: #292c29">log</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">1</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">exec</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;(</span><span style="color: #1d1f21">tee </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/myscript</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">log</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">&gt;&amp;</span><span style="color: #8a1f1f">1</span>
 
-<span style="color: #292c29">echo </span><span style="color: #6b5138">'to stdout'</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">'to stderr'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">2</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">'to stdout'</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">'to stderr'</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;&amp;</span><span style="color: #8a1f1f">2</span>
 </pre>
 <br />
 <span>Both lines show up on the terminal and in <span class='inlinecode'>myscript.log</span>. Use <span class='inlinecode'>tee -a</span> to append instead of overwriting the log. I&#39;d use that for cron jobs or long-running provisioning scripts, where you want to look at the log afterwards.</span><br />
@@ -286,16 +286,16 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;(</span><span style="color: #292c29">tee </span><span style="color: #292c29">.</span><span style="color: #292c29">/myscript</span><span style="color: #292c29">.</span><span style="color: #292c29">log</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">1</span>
-<span style="color: #292c29">tee_pid</span><span style="color: #292c29">=</span><span style="color: #292c29">$!</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">exec</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;(</span><span style="color: #1d1f21">tee </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/myscript</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">log</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">&gt;&amp;</span><span style="color: #8a1f1f">1</span>
+<span style="color: #1d1f21">tee_pid</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$!</span>
 
-<span style="color: #292c29">echo </span><span style="color: #6b5138">'to stdout'</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">'to stderr'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">2</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">'to stdout'</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">'to stderr'</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;&amp;</span><span style="color: #8a1f1f">2</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Close our end of the pipe, so tee sees EOF, and let it finish</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #292c29">- </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;&amp;</span><span style="color: #292c29">-</span>
-<span style="font-weight: bold"><span style="color: #38604f">wait</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">"$tee_pid"</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Close our end of the pipe, so tee sees EOF, and let it finish</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">exec</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;&amp;</span><span style="color: #1d1f21">- </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">&gt;&amp;</span><span style="color: #1d1f21">-</span>
+<span style="font-weight: bold"><span style="color: #005fd7">wait</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$tee_pid"</span>
 </pre>
 <br />
 <h2 style='display: inline' id='better-set--x-traces-with-ps4'>Better <span class='inlinecode'>set -x</span> traces with <span class='inlinecode'>PS4</span></h2><br />
@@ -306,16 +306,16 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
-<span style="color: #292c29">PS4</span><span style="color: #292c29">=</span><span style="color: #6b5138">'+ ${BASH_SOURCE##*/}:${LINENO}:${FUNCNAME[0]:-main}: '</span>
-<span style="font-weight: bold"><span style="color: #38604f">set</span></span><span style="color: #292c29"> -x</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
+<span style="color: #1d1f21">PS4</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">'+ ${BASH_SOURCE##*/}:${LINENO}:${FUNCNAME[0]:-main}: '</span>
+<span style="font-weight: bold"><span style="color: #005fd7">set</span></span><span style="color: #1d1f21"> -x</span>
 
-<span style="color: #38604f">greet()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">name</span><span style="color: #292c29">=</span><span style="color: #292c29">$1</span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Hello $name"</span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">greet()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">name</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$1</span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">"Hello $name"</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">greet Paul</span>
+<span style="color: #1d1f21">greet Paul</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -337,13 +337,13 @@ Hello Paul
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">5</span><span style="color: #292c29">&gt;.</span><span style="color: #292c29">/trace</span><span style="color: #292c29">.</span><span style="color: #292c29">log</span>
-<span style="color: #292c29">BASH_XTRACEFD</span><span style="color: #292c29">=</span><span style="color: #6b5138">5</span>
-<span style="font-weight: bold"><span style="color: #38604f">set</span></span><span style="color: #292c29"> -x</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">exec</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21">&gt;.</span><span style="color: #1d1f21">/trace</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">log</span>
+<span style="color: #1d1f21">BASH_XTRACEFD</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">5</span>
+<span style="font-weight: bold"><span style="color: #005fd7">set</span></span><span style="color: #1d1f21"> -x</span>
 
-<span style="color: #292c29">echo </span><span style="color: #6b5138">'normal output'</span>
-<span style="color: #292c29">ls /nonexistent </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;</span><span style="color: #292c29">/dev/null </span><span style="color: #292c29">||</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">true</span></span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">'normal output'</span>
+<span style="color: #1d1f21">ls /nonexistent </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21">/dev/null </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">true</span></span>
 </pre>
 <br />
 <span>The terminal shows only <span class='inlinecode'>normal output</span>, and <span class='inlinecode'>trace.log</span> contains:</span><br />
@@ -362,20 +362,20 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">file</span><span style="color: #292c29">=</span><span style="color: #6b5138">"my file's name.txt"</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"${file@Q}"</span><span style="color: #292c29">        </span><span style="font-style: italic"><span style="color: #636760"># quoted for re-use as shell input</span></span>
-<span style="color: #292c29">name</span><span style="color: #292c29">=</span><span style="color: #292c29">paul</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"${name@U} ${name@u}"</span>
-<span style="color: #292c29">upper</span><span style="color: #292c29">=</span><span style="color: #292c29">PAUL</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"${upper@L}"</span>
-<span style="color: #292c29">tabbed</span><span style="color: #292c29">=</span><span style="color: #6b5138">'col1</span><span style="color: #292c29">\t</span><span style="color: #6b5138">col2'</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"${tabbed@E}"</span><span style="color: #292c29">      </span><span style="font-style: italic"><span style="color: #636760"># expand backslash escapes like $'...'</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -a </span><span style="color: #292c29">arr</span><span style="color: #292c29">=(</span><span style="color: #292c29">a </span><span style="color: #6b5138">'b c'</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"${arr[@]@Q}"</span>
-<span style="color: #292c29">x</span><span style="color: #292c29">=</span><span style="color: #6b5138">5</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"${x@A}"</span><span style="color: #292c29">           </span><span style="font-style: italic"><span style="color: #636760"># an assignment statement recreating x</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -i </span><span style="color: #292c29">n</span><span style="color: #292c29">=</span><span style="color: #6b5138">3</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"${n@a}"</span><span style="color: #292c29">           </span><span style="font-style: italic"><span style="color: #636760"># the variable's attributes</span></span>
+<pre><span style="color: #1d1f21">file</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"my file's name.txt"</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"${file@Q}"</span><span style="color: #1d1f21">        </span><span style="font-style: italic"><span style="color: #666a6d"># quoted for re-use as shell input</span></span>
+<span style="color: #1d1f21">name</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">paul</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"${name@U} ${name@u}"</span>
+<span style="color: #1d1f21">upper</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">PAUL</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"${upper@L}"</span>
+<span style="color: #1d1f21">tabbed</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">'col1</span><span style="color: #1d1f21">\t</span><span style="color: #8a1f1f">col2'</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"${tabbed@E}"</span><span style="color: #1d1f21">      </span><span style="font-style: italic"><span style="color: #666a6d"># expand backslash escapes like $'...'</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">declare</span></span><span style="color: #1d1f21"> -a </span><span style="color: #1d1f21">arr</span><span style="color: #1d1f21">=(</span><span style="color: #1d1f21">a </span><span style="color: #8a1f1f">'b c'</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"${arr[@]@Q}"</span>
+<span style="color: #1d1f21">x</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">5</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"${x@A}"</span><span style="color: #1d1f21">           </span><span style="font-style: italic"><span style="color: #666a6d"># an assignment statement recreating x</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">declare</span></span><span style="color: #1d1f21"> -i </span><span style="color: #1d1f21">n</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">3</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"${n@a}"</span><span style="color: #1d1f21">           </span><span style="font-style: italic"><span style="color: #666a6d"># the variable's attributes</span></span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -396,8 +396,8 @@ i
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">❯ </span><span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'%q</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #6b5138">"my file's name.txt"</span>
-<span style="color: #292c29">my</span><span style="color: #292c29">\</span><span style="color: #292c29"> file\'s</span><span style="color: #292c29">\</span><span style="color: #292c29"> name</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
+<pre><span style="color: #1d1f21">❯ </span><span style="font-weight: bold"><span style="color: #005fd7">printf</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">'%q</span><span style="color: #1d1f21">\n</span><span style="color: #8a1f1f">'</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"my file's name.txt"</span>
+<span style="color: #1d1f21">my</span><span style="color: #1d1f21">\</span><span style="color: #1d1f21"> file\'s</span><span style="color: #1d1f21">\</span><span style="color: #1d1f21"> name</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">txt</span>
 </pre>
 <br />
 <h2 style='display: inline' id='timing-with-seconds-and-epochrealtime'>Timing with <span class='inlinecode'>SECONDS</span> and <span class='inlinecode'>EPOCHREALTIME</span></h2><br />
@@ -408,9 +408,9 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">SECONDS</span><span style="color: #292c29">=</span><span style="color: #6b5138">0</span>
-<span style="color: #292c29">sleep </span><span style="color: #6b5138">2</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"took ${SECONDS}s"</span>
+<pre><span style="color: #1d1f21">SECONDS</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">0</span>
+<span style="color: #1d1f21">sleep </span><span style="color: #8a1f1f">2</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"took ${SECONDS}s"</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -425,10 +425,10 @@ took 2s
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">start</span><span style="color: #292c29">=</span><span style="color: #292c29">${EPOCHREALTIME/[^0-9]/}</span>
-<span style="color: #292c29">sleep </span><span style="color: #6b5138">0.25</span>
-<span style="color: #292c29">end</span><span style="color: #292c29">=</span><span style="color: #292c29">${EPOCHREALTIME/[^0-9]/}</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"took $(( (end - start) / 1000 ))ms"</span>
+<pre><span style="color: #1d1f21">start</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">${EPOCHREALTIME/[^0-9]/}</span>
+<span style="color: #1d1f21">sleep </span><span style="color: #8a1f1f">0.25</span>
+<span style="color: #1d1f21">end</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">${EPOCHREALTIME/[^0-9]/}</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"took $(( (end - start) / 1000 ))ms"</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -447,9 +447,9 @@ took 251ms
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">count</span><span style="color: #292c29">=</span><span style="color: #6b5138">0</span>
-<span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'a</span><span style="color: #292c29">\n</span><span style="color: #6b5138">b</span><span style="color: #292c29">\n</span><span style="color: #6b5138">c</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">while</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r line</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span><span style="color: #292c29"> </span><span style="color: #292c29">((</span><span style="color: #292c29">count</span><span style="color: #292c29">++));</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"without lastpipe: $count"</span>
+<pre><span style="color: #1d1f21">count</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">0</span>
+<span style="font-weight: bold"><span style="color: #005fd7">printf</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">'a</span><span style="color: #1d1f21">\n</span><span style="color: #8a1f1f">b</span><span style="color: #1d1f21">\n</span><span style="color: #8a1f1f">c</span><span style="color: #1d1f21">\n</span><span style="color: #8a1f1f">'</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">while</span></span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">read</span></span><span style="color: #1d1f21"> -r line</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">((</span><span style="color: #1d1f21">count</span><span style="color: #1d1f21">++));</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">done</span></span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"without lastpipe: $count"</span>
 </pre>
 <br />
 <span>It prints <span class='inlinecode'>0</span>, because each part of a pipeline runs in a subshell, the <span class='inlinecode'>while</span> loop included. The loop increments its own copy of <span class='inlinecode'>count</span>. <span class='inlinecode'>shopt -s lastpipe</span> runs the last part of the pipeline in the current shell instead:</span><br />
@@ -458,10 +458,10 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">shopt</span></span><span style="color: #292c29"> -s lastpipe</span>
-<span style="color: #292c29">count</span><span style="color: #292c29">=</span><span style="color: #6b5138">0</span>
-<span style="font-weight: bold"><span style="color: #38604f">printf</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">'a</span><span style="color: #292c29">\n</span><span style="color: #6b5138">b</span><span style="color: #292c29">\n</span><span style="color: #6b5138">c</span><span style="color: #292c29">\n</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">while</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r line</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span><span style="color: #292c29"> </span><span style="color: #292c29">((</span><span style="color: #292c29">count</span><span style="color: #292c29">++));</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"with lastpipe: $count"</span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">shopt</span></span><span style="color: #1d1f21"> -s lastpipe</span>
+<span style="color: #1d1f21">count</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">0</span>
+<span style="font-weight: bold"><span style="color: #005fd7">printf</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">'a</span><span style="color: #1d1f21">\n</span><span style="color: #8a1f1f">b</span><span style="color: #1d1f21">\n</span><span style="color: #8a1f1f">c</span><span style="color: #1d1f21">\n</span><span style="color: #8a1f1f">'</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">while</span></span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">read</span></span><span style="color: #1d1f21"> -r line</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">((</span><span style="color: #1d1f21">count</span><span style="color: #1d1f21">++));</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">done</span></span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"with lastpipe: $count"</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -480,15 +480,15 @@ with lastpipe: 3
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> secs </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">3</span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
-<span style="color: #292c29">    { sleep </span><span style="color: #6b5138">"$secs"</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">"$secs"</span><span style="color: #292c29">;</span><span style="color: #292c29"> } </span><span style="color: #292c29">&amp;</span>
-<span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> secs </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">3</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span>
+<span style="color: #1d1f21">    { sleep </span><span style="color: #8a1f1f">"$secs"</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">exit</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$secs"</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> } </span><span style="color: #1d1f21">&amp;</span>
+<span style="font-weight: bold"><span style="color: #005fd7">done</span></span>
 
-<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> _ </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29"> </span><span style="color: #6b5138">3</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">wait</span></span><span style="color: #292c29"> -n</span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">"a job finished with status $?"</span>
-<span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> _ </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">3</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">wait</span></span><span style="color: #1d1f21"> -n</span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">"a job finished with status $?"</span>
+<span style="font-weight: bold"><span style="color: #005fd7">done</span></span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -505,16 +505,16 @@ a job finished with status 3
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
-<span style="color: #292c29">max_jobs</span><span style="color: #292c29">=</span><span style="color: #6b5138">2</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
+<span style="color: #1d1f21">max_jobs</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">2</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> host </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> alpha beta gamma delta</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">while</span></span><span style="color: #292c29"> </span><span style="color: #292c29">((</span><span style="color: #292c29"> </span><span style="color: #292c29">$(</span><span style="font-weight: bold"><span style="color: #38604f">jobs</span></span><span style="color: #292c29"> -rp </span><span style="color: #292c29">|</span><span style="color: #292c29"> wc -l</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;=</span><span style="color: #292c29"> max_jobs </span><span style="color: #292c29">));</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
-<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">wait</span></span><span style="color: #292c29"> -n</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span>
-<span style="color: #292c29">    { sleep </span><span style="color: #6b5138">1</span><span style="color: #292c29">;</span><span style="color: #292c29"> echo </span><span style="color: #6b5138">"done: $host"</span><span style="color: #292c29">;</span><span style="color: #292c29"> } </span><span style="color: #292c29">&amp;</span>
-<span style="font-weight: bold"><span style="color: #38604f">done</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">wait</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> host </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21"> alpha beta gamma delta</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">while</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">((</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$(</span><span style="font-weight: bold"><span style="color: #005fd7">jobs</span></span><span style="color: #1d1f21"> -rp </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> wc -l</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;=</span><span style="color: #1d1f21"> max_jobs </span><span style="color: #1d1f21">));</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span>
+<span style="color: #1d1f21">        </span><span style="font-weight: bold"><span style="color: #005fd7">wait</span></span><span style="color: #1d1f21"> -n</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">done</span></span>
+<span style="color: #1d1f21">    { sleep </span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> echo </span><span style="color: #8a1f1f">"done: $host"</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> } </span><span style="color: #1d1f21">&amp;</span>
+<span style="font-weight: bold"><span style="color: #005fd7">done</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">wait</span></span>
 </pre>
 <br />
 <span>That runs the four one-second jobs in about two seconds instead of four. Good enough for many cases where you&#39;d otherwise reach for <span class='inlinecode'>xargs -P</span> or GNU <span class='inlinecode'>parallel</span>.</span><br />
@@ -527,12 +527,12 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r -t </span><span style="color: #6b5138">10</span><span style="color: #292c29"> -p </span><span style="color: #6b5138">'Continue? [y/N] '</span><span style="color: #292c29"> answer</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">"got: $answer"</span>
-<span style="font-weight: bold"><span style="color: #38604f">else</span></span>
-<span style="color: #292c29">    echo</span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">'timed out, assuming no'</span>
-<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">read</span></span><span style="color: #1d1f21"> -r -t </span><span style="color: #8a1f1f">10</span><span style="color: #1d1f21"> -p </span><span style="color: #8a1f1f">'Continue? [y/N] '</span><span style="color: #1d1f21"> answer</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">"got: $answer"</span>
+<span style="font-weight: bold"><span style="color: #005fd7">else</span></span>
+<span style="color: #1d1f21">    echo</span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">'timed out, assuming no'</span>
+<span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 </pre>
 <br />
 <span>So a script you started in a <span class='inlinecode'>tmux</span> session and forgot about doesn&#39;t sit there all night waiting for a <span class='inlinecode'>y</span>. It&#39;s no problem in a cron job either. Standard input is usually empty there, so <span class='inlinecode'>read</span> fails right away without waiting for the timeout, and you end up in the same <span class='inlinecode'>else</span> branch.</span><br />
@@ -545,17 +545,17 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">coproc BC { bc -l</span><span style="color: #292c29">;</span><span style="color: #292c29"> }</span>
+<pre><span style="color: #1d1f21">coproc BC { bc -l</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> }</span>
 
-<span style="color: #292c29">echo </span><span style="color: #6b5138">'scale=3; 22/7'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">"${BC[1]}"</span>
-<span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r result </span><span style="color: #292c29">&lt;&amp;</span><span style="color: #6b5138">"${BC[0]}"</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"pi-ish: $result"</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">'scale=3; 22/7'</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;&amp;</span><span style="color: #8a1f1f">"${BC[1]}"</span>
+<span style="font-weight: bold"><span style="color: #005fd7">read</span></span><span style="color: #1d1f21"> -r result </span><span style="color: #1d1f21">&lt;&amp;</span><span style="color: #8a1f1f">"${BC[0]}"</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"pi-ish: $result"</span>
 
-<span style="color: #292c29">echo </span><span style="color: #6b5138">'sqrt(2)'</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">"${BC[1]}"</span>
-<span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r result </span><span style="color: #292c29">&lt;&amp;</span><span style="color: #6b5138">"${BC[0]}"</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"sqrt(2): $result"</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">'sqrt(2)'</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;&amp;</span><span style="color: #8a1f1f">"${BC[1]}"</span>
+<span style="font-weight: bold"><span style="color: #005fd7">read</span></span><span style="color: #1d1f21"> -r result </span><span style="color: #1d1f21">&lt;&amp;</span><span style="color: #8a1f1f">"${BC[0]}"</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"sqrt(2): $result"</span>
 
-<span style="color: #292c29">kill </span><span style="color: #6b5138">"$BC_PID"</span>
+<span style="color: #1d1f21">kill </span><span style="color: #8a1f1f">"$BC_PID"</span>
 </pre>
 <br />
 <span>Output:</span><br />
@@ -598,7 +598,7 @@ sqrt(2): 1.414
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

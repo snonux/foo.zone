@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='f3s-kubernetes-with-freebsd---part-2-hardware-and-base-installation'>f3s: Kubernetes with FreeBSD - Part 2: Hardware and base installation</h1><br />
 <br />
 <span class='quote'>Published at 2024-12-02T23:48:21+02:00, last updated Sun 11 Jan 10:30:00 EET 2026</span><br />
@@ -142,9 +142,9 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">[</span><span style="color: #292c29">paul@earth</span><span style="color: #292c29">]~</span><span style="color: #292c29">/Downloads</span><span style="color: #292c29">%</span><span style="color: #292c29"> sudo dd </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29">=</span><span style="color: #292c29">FreeBSD-</span><span style="color: #6b5138">14.1</span><span style="color: #292c29">-RELEASE-amd</span><span style="color: #6b5138">64</span><span style="color: #292c29">-bootonly</span><span style="color: #292c29">.</span><span style="color: #292c29">iso </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">of</span><span style="color: #292c29">=</span><span style="color: #292c29">/dev/sda </span><span style="color: #292c29">conv</span><span style="color: #292c29">=</span><span style="color: #292c29">sync</span>
+<pre><span style="color: #1d1f21">[</span><span style="color: #1d1f21">paul@earth</span><span style="color: #1d1f21">]~</span><span style="color: #1d1f21">/Downloads</span><span style="color: #1d1f21">%</span><span style="color: #1d1f21"> sudo dd </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">FreeBSD-</span><span style="color: #8a1f1f">14.1</span><span style="color: #1d1f21">-RELEASE-amd</span><span style="color: #8a1f1f">64</span><span style="color: #1d1f21">-bootonly</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">iso </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">of</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">/dev/sda </span><span style="color: #1d1f21">conv</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">sync</span>
 </pre>
 <br />
 <span>Next, I plugged the Beelinks (one after another) into my monitor via HDMI (the resolution of the FreeBSD text console seems strangely stretched, as I am using the LG Dual Up monitor), connected Ethernet, an external USB keyboard, and the FreeBSD USB stick, and booted the devices up. With F7, I entered the boot menu and selected the USB stick for the FreeBSD installation.</span><br />
@@ -170,9 +170,9 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">root@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># freebsd-update fetch</span></span>
-<span style="color: #292c29">root@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># freebsd-update install</span></span>
-<span style="color: #292c29">root@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># freebsd-update reboot</span></span>
+<pre><span style="color: #1d1f21">root@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># freebsd-update fetch</span></span>
+<span style="color: #1d1f21">root@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># freebsd-update install</span></span>
+<span style="color: #1d1f21">root@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># freebsd-update reboot</span></span>
 </pre>
 <br />
 <span>I also added the following entries for the three FreeBSD boxes to the <span class='inlinecode'>/etc/hosts</span> file:</span><br />
@@ -181,11 +181,11 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">root@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># cat &lt;&lt;END &gt;&gt;/etc/hosts</span></span>
-<span style="color: #6b5138">192.168</span><span style="color: #292c29">.</span><span style="color: #6b5138">1.130</span><span style="color: #292c29"> f0 f0</span><span style="color: #292c29">.</span><span style="color: #292c29">lan f0</span><span style="color: #292c29">.</span><span style="color: #292c29">lan</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org</span>
-<span style="color: #6b5138">192.168</span><span style="color: #292c29">.</span><span style="color: #6b5138">1.131</span><span style="color: #292c29"> f1 f1</span><span style="color: #292c29">.</span><span style="color: #292c29">lan f1</span><span style="color: #292c29">.</span><span style="color: #292c29">lan</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org</span>
-<span style="color: #6b5138">192.168</span><span style="color: #292c29">.</span><span style="color: #6b5138">1.132</span><span style="color: #292c29"> f2 f2</span><span style="color: #292c29">.</span><span style="color: #292c29">lan f2</span><span style="color: #292c29">.</span><span style="color: #292c29">lan</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org</span>
-<span style="color: #292c29">END</span>
+<pre><span style="color: #1d1f21">root@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># cat &lt;&lt;END &gt;&gt;/etc/hosts</span></span>
+<span style="color: #8a1f1f">192.168</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">1.130</span><span style="color: #1d1f21"> f0 f0</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">lan f0</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">lan</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org</span>
+<span style="color: #8a1f1f">192.168</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">1.131</span><span style="color: #1d1f21"> f1 f1</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">lan f1</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">lan</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org</span>
+<span style="color: #8a1f1f">192.168</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">1.132</span><span style="color: #1d1f21"> f2 f2</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">lan f2</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">lan</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org</span>
+<span style="color: #1d1f21">END</span>
 </pre>
 <br />
 <span>You might wonder why bother using the hosts file? Why not use DNS properly? The reason is simplicity. I don&#39;t manage 100 hosts, only a few here and there. Having an OpenWRT router in my home, I could also configure everything there, but maybe I&#39;ll do that later. For now, keep it simple and straightforward.</span><br />
@@ -198,7 +198,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">root@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># pkg install helix doas zfs-periodic uptimed</span></span>
+<pre><span style="color: #1d1f21">root@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># pkg install helix doas zfs-periodic uptimed</span></span>
 </pre>
 <br />
 <h3 style='display: inline' id='helix-editor'>Helix editor</h3><br />
@@ -215,7 +215,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">root@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># cp /usr/local/etc/doas.conf.sample /usr/local/etc/doas.conf</span></span>
+<pre><span style="color: #1d1f21">root@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># cp /usr/local/etc/doas.conf.sample /usr/local/etc/doas.conf</span></span>
 </pre>
 <br />
 <a class='textlink' href='https://man.openbsd.org/doas'>https://man.openbsd.org/doas</a><br />
@@ -228,17 +228,17 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">root@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># cat &lt;&lt;END &gt;&gt;/etc/periodic.conf</span></span>
-<span style="color: #292c29">daily_zfs_snapshot_enable</span><span style="color: #292c29">=</span><span style="color: #6b5138">"YES"</span>
-<span style="color: #292c29">daily_zfs_snapshot_pools</span><span style="color: #292c29">=</span><span style="color: #6b5138">"zroot"</span>
-<span style="color: #292c29">daily_zfs_snapshot_keep</span><span style="color: #292c29">=</span><span style="color: #6b5138">"7"</span>
-<span style="color: #292c29">weekly_zfs_snapshot_enable</span><span style="color: #292c29">=</span><span style="color: #6b5138">"YES"</span>
-<span style="color: #292c29">weekly_zfs_snapshot_pools</span><span style="color: #292c29">=</span><span style="color: #6b5138">"zroot"</span>
-<span style="color: #292c29">weekly_zfs_snapshot_keep</span><span style="color: #292c29">=</span><span style="color: #6b5138">"5"</span>
-<span style="color: #292c29">monthly_zfs_snapshot_enable</span><span style="color: #292c29">=</span><span style="color: #6b5138">"YES"</span>
-<span style="color: #292c29">monthly_zfs_snapshot_pools</span><span style="color: #292c29">=</span><span style="color: #6b5138">"zroot"</span>
-<span style="color: #292c29">monthly_zfs_snapshot_keep</span><span style="color: #292c29">=</span><span style="color: #6b5138">"6"</span>
-<span style="color: #292c29">END</span>
+<pre><span style="color: #1d1f21">root@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># cat &lt;&lt;END &gt;&gt;/etc/periodic.conf</span></span>
+<span style="color: #1d1f21">daily_zfs_snapshot_enable</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"YES"</span>
+<span style="color: #1d1f21">daily_zfs_snapshot_pools</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"zroot"</span>
+<span style="color: #1d1f21">daily_zfs_snapshot_keep</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"7"</span>
+<span style="color: #1d1f21">weekly_zfs_snapshot_enable</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"YES"</span>
+<span style="color: #1d1f21">weekly_zfs_snapshot_pools</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"zroot"</span>
+<span style="color: #1d1f21">weekly_zfs_snapshot_keep</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"5"</span>
+<span style="color: #1d1f21">monthly_zfs_snapshot_enable</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"YES"</span>
+<span style="color: #1d1f21">monthly_zfs_snapshot_pools</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"zroot"</span>
+<span style="color: #1d1f21">monthly_zfs_snapshot_keep</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"6"</span>
+<span style="color: #1d1f21">END</span>
 </pre>
 <br />
 <a class='textlink' href='https://github.com/ross/zfs-periodic'>https://github.com/ross/zfs-periodic</a><br />
@@ -253,9 +253,9 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">root@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># cp /usr/local/mimecast/etc/uptimed.conf-dist \</span></span>
-<span style="color: #292c29">  /usr/local/mimecast/etc/uptimed</span><span style="color: #292c29">.</span><span style="color: #292c29">conf </span>
-<span style="color: #292c29">root@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># hx /usr/local/mimecast/etc/uptimed.conf</span></span>
+<pre><span style="color: #1d1f21">root@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># cp /usr/local/mimecast/etc/uptimed.conf-dist \</span></span>
+<span style="color: #1d1f21">  /usr/local/mimecast/etc/uptimed</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">conf </span>
+<span style="color: #1d1f21">root@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># hx /usr/local/mimecast/etc/uptimed.conf</span></span>
 </pre>
 <br />
 <span>In the Helix editor session, I changed <span class='inlinecode'>LOG_MAXIMUM_ENTRIES</span> to <span class='inlinecode'>0</span> to keep all uptime entries forever and not cut off at 50 (the default config). After that, I enabled and started <span class='inlinecode'>uptimed</span>:</span><br />
@@ -264,8 +264,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">root@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># service uptimed enable</span></span>
-<span style="color: #292c29">root@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># service uptimed start</span></span>
+<pre><span style="color: #1d1f21">root@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># service uptimed enable</span></span>
+<span style="color: #1d1f21">root@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># service uptimed start</span></span>
 </pre>
 <br />
 <span>To check the current uptime stats, I can now run <span class='inlinecode'>uprecords</span>:</span><br />
@@ -274,15 +274,15 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29"> root@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># uprecords</span></span>
-<span style="color: #292c29">     </span><span style="font-style: italic"><span style="color: #636760">#               Uptime | System                                     Boot up</span></span>
-<span style="color: #292c29">----------------------------</span><span style="color: #292c29">+</span><span style="color: #292c29">---------------------------------------------------</span>
-<span style="color: #292c29">-</span><span style="color: #292c29">&gt;</span><span style="color: #292c29">   </span><span style="color: #6b5138">1</span><span style="color: #292c29">     </span><span style="color: #6b5138">0</span><span style="color: #292c29"> days</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">00</span><span style="color: #292c29">:</span><span style="color: #6b5138">07</span><span style="color: #292c29">:</span><span style="color: #6b5138">34</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> FreeBSD </span><span style="color: #6b5138">14.1</span><span style="color: #292c29">-RELEASE      Mon Dec  </span><span style="color: #6b5138">2</span><span style="color: #292c29"> </span><span style="color: #6b5138">12</span><span style="color: #292c29">:</span><span style="color: #6b5138">21</span><span style="color: #292c29">:</span><span style="color: #6b5138">44</span><span style="color: #292c29"> </span><span style="color: #6b5138">2024</span>
-<span style="color: #292c29">----------------------------</span><span style="color: #292c29">+</span><span style="color: #292c29">---------------------------------------------------</span>
-<span style="color: #292c29">NewRec     </span><span style="color: #6b5138">0</span><span style="color: #292c29"> days</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">00</span><span style="color: #292c29">:</span><span style="color: #6b5138">07</span><span style="color: #292c29">:</span><span style="color: #6b5138">33</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> since                     Mon Dec  </span><span style="color: #6b5138">2</span><span style="color: #292c29"> </span><span style="color: #6b5138">12</span><span style="color: #292c29">:</span><span style="color: #6b5138">21</span><span style="color: #292c29">:</span><span style="color: #6b5138">44</span><span style="color: #292c29"> </span><span style="color: #6b5138">2024</span>
-<span style="color: #292c29">    up     </span><span style="color: #6b5138">0</span><span style="color: #292c29"> days</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">00</span><span style="color: #292c29">:</span><span style="color: #6b5138">07</span><span style="color: #292c29">:</span><span style="color: #6b5138">34</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> since                     Mon Dec  </span><span style="color: #6b5138">2</span><span style="color: #292c29"> </span><span style="color: #6b5138">12</span><span style="color: #292c29">:</span><span style="color: #6b5138">21</span><span style="color: #292c29">:</span><span style="color: #6b5138">44</span><span style="color: #292c29"> </span><span style="color: #6b5138">2024</span>
-<span style="color: #292c29">  down     </span><span style="color: #6b5138">0</span><span style="color: #292c29"> days</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">00</span><span style="color: #292c29">:</span><span style="color: #6b5138">00</span><span style="color: #292c29">:</span><span style="color: #6b5138">00</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> since                     Mon Dec  </span><span style="color: #6b5138">2</span><span style="color: #292c29"> </span><span style="color: #6b5138">12</span><span style="color: #292c29">:</span><span style="color: #6b5138">21</span><span style="color: #292c29">:</span><span style="color: #6b5138">44</span><span style="color: #292c29"> </span><span style="color: #6b5138">2024</span>
-<span style="color: #292c29">   </span><span style="color: #292c29">%</span><span style="color: #292c29">up              </span><span style="color: #6b5138">100.000</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> since                     Mon Dec  </span><span style="color: #6b5138">2</span><span style="color: #292c29"> </span><span style="color: #6b5138">12</span><span style="color: #292c29">:</span><span style="color: #6b5138">21</span><span style="color: #292c29">:</span><span style="color: #6b5138">44</span><span style="color: #292c29"> </span><span style="color: #6b5138">2024</span>
+<pre><span style="color: #1d1f21"> root@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># uprecords</span></span>
+<span style="color: #1d1f21">     </span><span style="font-style: italic"><span style="color: #666a6d">#               Uptime | System                                     Boot up</span></span>
+<span style="color: #1d1f21">----------------------------</span><span style="color: #1d1f21">+</span><span style="color: #1d1f21">---------------------------------------------------</span>
+<span style="color: #1d1f21">-</span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21">   </span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">     </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21"> days</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">00</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">07</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">34</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> FreeBSD </span><span style="color: #8a1f1f">14.1</span><span style="color: #1d1f21">-RELEASE      Mon Dec  </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">12</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">21</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">44</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2024</span>
+<span style="color: #1d1f21">----------------------------</span><span style="color: #1d1f21">+</span><span style="color: #1d1f21">---------------------------------------------------</span>
+<span style="color: #1d1f21">NewRec     </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21"> days</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">00</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">07</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">33</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> since                     Mon Dec  </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">12</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">21</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">44</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2024</span>
+<span style="color: #1d1f21">    up     </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21"> days</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">00</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">07</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">34</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> since                     Mon Dec  </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">12</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">21</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">44</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2024</span>
+<span style="color: #1d1f21">  down     </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21"> days</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">00</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">00</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">00</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> since                     Mon Dec  </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">12</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">21</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">44</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2024</span>
+<span style="color: #1d1f21">   </span><span style="color: #1d1f21">%</span><span style="color: #1d1f21">up              </span><span style="color: #8a1f1f">100.000</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> since                     Mon Dec  </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">12</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">21</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">44</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2024</span>
 </pre>
 <br />
 <span>This is how I track the uptimes for all of my host:</span><br />
@@ -300,17 +300,17 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">paul@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="color: #292c29">%</span><span style="color: #292c29"> ifconfig re0</span>
-<span style="color: #292c29">re0</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #292c29">flags</span><span style="color: #292c29">=</span><span style="color: #6b5138">1008843</span><span style="color: #292c29">&lt;</span><span style="color: #292c29">UP</span><span style="color: #292c29">,</span><span style="color: #292c29">BROADCAST</span><span style="color: #292c29">,</span><span style="color: #292c29">RUNNING</span><span style="color: #292c29">,</span><span style="color: #292c29">SIMPLEX</span><span style="color: #292c29">,</span><span style="color: #292c29">MULTICAST</span><span style="color: #292c29">,</span><span style="color: #292c29">LOWER_UP</span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> metric </span><span style="color: #6b5138">0</span><span style="color: #292c29"> mtu </span><span style="color: #6b5138">1500</span>
-<span style="color: #292c29">        </span><span style="color: #292c29">options</span><span style="color: #292c29">=</span><span style="color: #292c29">8209b</span><span style="color: #292c29">&lt;</span><span style="color: #292c29">RXCSUM</span><span style="color: #292c29">,</span><span style="color: #292c29">TXCSUM</span><span style="color: #292c29">,</span><span style="color: #292c29">VLAN_MTU</span><span style="color: #292c29">,</span><span style="color: #292c29">VLAN_HWTAGGING</span><span style="color: #292c29">,</span><span style="color: #292c29">VLAN_HWCSUM</span><span style="color: #292c29">,</span><span style="color: #292c29">WOL_MAGIC</span><span style="color: #292c29">,</span><span style="color: #292c29">LINKSTATE</span><span style="color: #292c29">&gt;</span>
-<span style="color: #292c29">        ether e8</span><span style="color: #292c29">:</span><span style="color: #292c29">ff</span><span style="color: #292c29">:</span><span style="color: #292c29">1e</span><span style="color: #292c29">:</span><span style="color: #292c29">d7</span><span style="color: #292c29">:</span><span style="color: #292c29">1c</span><span style="color: #292c29">:</span><span style="color: #292c29">ac</span>
-<span style="color: #292c29">        inet </span><span style="color: #6b5138">192.168</span><span style="color: #292c29">.</span><span style="color: #6b5138">1.130</span><span style="color: #292c29"> netmask </span><span style="color: #6b5138">0xffffff00</span><span style="color: #292c29"> broadcast </span><span style="color: #6b5138">192.168</span><span style="color: #292c29">.</span><span style="color: #6b5138">1.255</span>
-<span style="color: #292c29">        inet6 fe80</span><span style="color: #292c29">::</span><span style="color: #292c29">eaff</span><span style="color: #292c29">:</span><span style="color: #292c29">1eff</span><span style="color: #292c29">:</span><span style="color: #292c29">fed7</span><span style="color: #292c29">:</span><span style="color: #292c29">1cac</span><span style="color: #292c29">%</span><span style="color: #292c29">re0 prefixlen </span><span style="color: #6b5138">64</span><span style="color: #292c29"> scopeid </span><span style="color: #6b5138">0x1</span>
-<span style="color: #292c29">        inet6 fd22</span><span style="color: #292c29">:</span><span style="color: #292c29">c702</span><span style="color: #292c29">:</span><span style="color: #292c29">acb7</span><span style="color: #292c29">:</span><span style="color: #6b5138">0</span><span style="color: #292c29">:</span><span style="color: #292c29">eaff</span><span style="color: #292c29">:</span><span style="color: #292c29">1eff</span><span style="color: #292c29">:</span><span style="color: #292c29">fed7</span><span style="color: #292c29">:</span><span style="color: #292c29">1cac prefixlen </span><span style="color: #6b5138">64</span><span style="color: #292c29"> detached autoconf</span>
-<span style="color: #292c29">        inet6 2a01</span><span style="color: #292c29">:</span><span style="color: #292c29">5a8</span><span style="color: #292c29">:</span><span style="color: #6b5138">304</span><span style="color: #292c29">:</span><span style="color: #292c29">1d5c</span><span style="color: #292c29">:</span><span style="color: #292c29">eaff</span><span style="color: #292c29">:</span><span style="color: #292c29">1eff</span><span style="color: #292c29">:</span><span style="color: #292c29">fed7</span><span style="color: #292c29">:</span><span style="color: #292c29">1cac prefixlen </span><span style="color: #6b5138">64</span><span style="color: #292c29"> autoconf pltime </span><span style="color: #6b5138">10800</span><span style="color: #292c29"> vltime </span><span style="color: #6b5138">14400</span>
-<span style="color: #292c29">        media</span><span style="color: #292c29">:</span><span style="color: #292c29"> Ethernet autoselect </span><span style="color: #292c29">(</span><span style="color: #292c29">1000baseT </span><span style="color: #292c29">&lt;</span><span style="color: #292c29">full-duplex</span><span style="color: #292c29">&gt;)</span>
-<span style="color: #292c29">        status</span><span style="color: #292c29">:</span><span style="color: #292c29"> active</span>
-<span style="color: #292c29">        nd6 </span><span style="color: #292c29">options</span><span style="color: #292c29">=</span><span style="color: #6b5138">23</span><span style="color: #292c29">&lt;</span><span style="color: #292c29">PERFORMNUD</span><span style="color: #292c29">,</span><span style="color: #292c29">ACCEPT_RTADV</span><span style="color: #292c29">,</span><span style="color: #292c29">AUTO_LINKLOCAL</span><span style="color: #292c29">&gt;</span>
+<pre><span style="color: #1d1f21">paul@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">%</span><span style="color: #1d1f21"> ifconfig re0</span>
+<span style="color: #1d1f21">re0</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">flags</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">1008843</span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21">UP</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">BROADCAST</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">RUNNING</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">SIMPLEX</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">MULTICAST</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">LOWER_UP</span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> metric </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21"> mtu </span><span style="color: #8a1f1f">1500</span>
+<span style="color: #1d1f21">        </span><span style="color: #1d1f21">options</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">8209b</span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21">RXCSUM</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">TXCSUM</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">VLAN_MTU</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">VLAN_HWTAGGING</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">VLAN_HWCSUM</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">WOL_MAGIC</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">LINKSTATE</span><span style="color: #1d1f21">&gt;</span>
+<span style="color: #1d1f21">        ether e8</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">ff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1e</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">d7</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1c</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">ac</span>
+<span style="color: #1d1f21">        inet </span><span style="color: #8a1f1f">192.168</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">1.130</span><span style="color: #1d1f21"> netmask </span><span style="color: #8a1f1f">0xffffff00</span><span style="color: #1d1f21"> broadcast </span><span style="color: #8a1f1f">192.168</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">1.255</span>
+<span style="color: #1d1f21">        inet6 fe80</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">eaff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1eff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">fed7</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1cac</span><span style="color: #1d1f21">%</span><span style="color: #1d1f21">re0 prefixlen </span><span style="color: #8a1f1f">64</span><span style="color: #1d1f21"> scopeid </span><span style="color: #8a1f1f">0x1</span>
+<span style="color: #1d1f21">        inet6 fd22</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">c702</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">acb7</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">eaff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1eff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">fed7</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1cac prefixlen </span><span style="color: #8a1f1f">64</span><span style="color: #1d1f21"> detached autoconf</span>
+<span style="color: #1d1f21">        inet6 2a01</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">5a8</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">304</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1d5c</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">eaff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1eff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">fed7</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1cac prefixlen </span><span style="color: #8a1f1f">64</span><span style="color: #1d1f21"> autoconf pltime </span><span style="color: #8a1f1f">10800</span><span style="color: #1d1f21"> vltime </span><span style="color: #8a1f1f">14400</span>
+<span style="color: #1d1f21">        media</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> Ethernet autoselect </span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">1000baseT </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21">full-duplex</span><span style="color: #1d1f21">&gt;)</span>
+<span style="color: #1d1f21">        status</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> active</span>
+<span style="color: #1d1f21">        nd6 </span><span style="color: #1d1f21">options</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">23</span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21">PERFORMNUD</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">ACCEPT_RTADV</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">AUTO_LINKLOCAL</span><span style="color: #1d1f21">&gt;</span>
 </pre>
 <br />
 <h2 style='display: inline' id='ram'>RAM</h2><br />
@@ -321,8 +321,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">paul@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="color: #292c29">%</span><span style="color: #292c29"> sysctl hw</span><span style="color: #292c29">.</span><span style="color: #292c29">physmem</span>
-<span style="color: #292c29">hw</span><span style="color: #292c29">.</span><span style="color: #292c29">physmem</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">16902905856</span>
+<pre><span style="color: #1d1f21">paul@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">%</span><span style="color: #1d1f21"> sysctl hw</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">physmem</span>
+<span style="color: #1d1f21">hw</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">physmem</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">16902905856</span>
 
 </pre>
 <br />
@@ -334,11 +334,11 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">paul@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="color: #292c29">%</span><span style="color: #292c29"> sysctl dev</span><span style="color: #292c29">.</span><span style="color: #292c29">cpu </span><span style="color: #292c29">|</span><span style="color: #292c29"> grep freq</span><span style="color: #292c29">:</span>
-<span style="color: #292c29">dev</span><span style="color: #292c29">.</span><span style="color: #292c29">cpu</span><span style="color: #292c29">.</span><span style="color: #6b5138">3</span><span style="color: #292c29">.</span><span style="color: #292c29">freq</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">705</span>
-<span style="color: #292c29">dev</span><span style="color: #292c29">.</span><span style="color: #292c29">cpu</span><span style="color: #292c29">.</span><span style="color: #6b5138">2</span><span style="color: #292c29">.</span><span style="color: #292c29">freq</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">705</span>
-<span style="color: #292c29">dev</span><span style="color: #292c29">.</span><span style="color: #292c29">cpu</span><span style="color: #292c29">.</span><span style="color: #6b5138">1</span><span style="color: #292c29">.</span><span style="color: #292c29">freq</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">604</span>
-<span style="color: #292c29">dev</span><span style="color: #292c29">.</span><span style="color: #292c29">cpu</span><span style="color: #292c29">.</span><span style="color: #6b5138">0</span><span style="color: #292c29">.</span><span style="color: #292c29">freq</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">604</span>
+<pre><span style="color: #1d1f21">paul@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">%</span><span style="color: #1d1f21"> sysctl dev</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">cpu </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> grep freq</span><span style="color: #1d1f21">:</span>
+<span style="color: #1d1f21">dev</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">cpu</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">3</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">freq</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">705</span>
+<span style="color: #1d1f21">dev</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">cpu</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">freq</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">705</span>
+<span style="color: #1d1f21">dev</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">cpu</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">freq</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">604</span>
+<span style="color: #1d1f21">dev</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">cpu</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">freq</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">604</span>
 </pre>
 <br />
 <h2 style='display: inline' id='cpu-throttling'>CPU throttling</h2><br />
@@ -349,14 +349,14 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">paul@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="color: #292c29">%</span><span style="color: #292c29"> doas pkg install ubench</span>
-<span style="color: #292c29">paul@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="color: #292c29">%</span><span style="color: #292c29"> rehash </span><span style="font-style: italic"><span style="color: #636760"># For tcsh to find the newly installed command</span></span>
-<span style="color: #292c29">paul@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="color: #292c29">%</span><span style="color: #292c29"> ubench </span><span style="color: #292c29">&amp;</span>
-<span style="color: #292c29">paul@f0</span><span style="color: #292c29">:~</span><span style="color: #292c29"> </span><span style="color: #292c29">%</span><span style="color: #292c29"> sysctl dev</span><span style="color: #292c29">.</span><span style="color: #292c29">cpu </span><span style="color: #292c29">|</span><span style="color: #292c29"> grep freq</span><span style="color: #292c29">:</span>
-<span style="color: #292c29">dev</span><span style="color: #292c29">.</span><span style="color: #292c29">cpu</span><span style="color: #292c29">.</span><span style="color: #6b5138">3</span><span style="color: #292c29">.</span><span style="color: #292c29">freq</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">2922</span>
-<span style="color: #292c29">dev</span><span style="color: #292c29">.</span><span style="color: #292c29">cpu</span><span style="color: #292c29">.</span><span style="color: #6b5138">2</span><span style="color: #292c29">.</span><span style="color: #292c29">freq</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">2922</span>
-<span style="color: #292c29">dev</span><span style="color: #292c29">.</span><span style="color: #292c29">cpu</span><span style="color: #292c29">.</span><span style="color: #6b5138">1</span><span style="color: #292c29">.</span><span style="color: #292c29">freq</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">2923</span>
-<span style="color: #292c29">dev</span><span style="color: #292c29">.</span><span style="color: #292c29">cpu</span><span style="color: #292c29">.</span><span style="color: #6b5138">0</span><span style="color: #292c29">.</span><span style="color: #292c29">freq</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">2922</span>
+<pre><span style="color: #1d1f21">paul@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">%</span><span style="color: #1d1f21"> doas pkg install ubench</span>
+<span style="color: #1d1f21">paul@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">%</span><span style="color: #1d1f21"> rehash </span><span style="font-style: italic"><span style="color: #666a6d"># For tcsh to find the newly installed command</span></span>
+<span style="color: #1d1f21">paul@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">%</span><span style="color: #1d1f21"> ubench </span><span style="color: #1d1f21">&amp;</span>
+<span style="color: #1d1f21">paul@f0</span><span style="color: #1d1f21">:~</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">%</span><span style="color: #1d1f21"> sysctl dev</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">cpu </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> grep freq</span><span style="color: #1d1f21">:</span>
+<span style="color: #1d1f21">dev</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">cpu</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">3</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">freq</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2922</span>
+<span style="color: #1d1f21">dev</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">cpu</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">freq</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2922</span>
+<span style="color: #1d1f21">dev</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">cpu</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">freq</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2923</span>
+<span style="color: #1d1f21">dev</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">cpu</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">freq</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2922</span>
 </pre>
 <br />
 <span>Idle, all three Beelinks plus the switch consumed 26.2W. But with <span class='inlinecode'>ubench</span> stressing all the CPUs, it went up to 38.8W.</span><br />
@@ -379,7 +379,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">[</span><span style="color: #292c29">paul@earth</span><span style="color: #292c29">]~%</span><span style="color: #292c29"> sudo dnf install -y wol</span>
+<pre><span style="color: #1d1f21">[</span><span style="color: #1d1f21">paul@earth</span><span style="color: #1d1f21">]~%</span><span style="color: #1d1f21"> sudo dnf install -y wol</span>
 </pre>
 <br />
 <span>Next, I created a simple script (<span class='inlinecode'>~/bin/wol-f3s</span>) to wake and shutdown the machines:</span><br />
@@ -388,68 +388,68 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/bin/bash</span></span>
-<span style="font-style: italic"><span style="color: #636760"># Wake-on-LAN and shutdown script for f3s cluster (f0, f1, f2)</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/bin/bash</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># Wake-on-LAN and shutdown script for f3s cluster (f0, f1, f2)</span></span>
 
-<span style="font-style: italic"><span style="color: #636760"># MAC addresses</span></span>
-<span style="color: #292c29">F0_MAC</span><span style="color: #292c29">=</span><span style="color: #6b5138">"e8:ff:1e:d7:1c:ac"</span><span style="color: #292c29">  </span><span style="font-style: italic"><span style="color: #636760"># f0 (192.168.1.130)</span></span>
-<span style="color: #292c29">F1_MAC</span><span style="color: #292c29">=</span><span style="color: #6b5138">"e8:ff:1e:d7:1e:44"</span><span style="color: #292c29">  </span><span style="font-style: italic"><span style="color: #636760"># f1 (192.168.1.131)</span></span>
-<span style="color: #292c29">F2_MAC</span><span style="color: #292c29">=</span><span style="color: #6b5138">"e8:ff:1e:d7:1c:a0"</span><span style="color: #292c29">  </span><span style="font-style: italic"><span style="color: #636760"># f2 (192.168.1.132)</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># MAC addresses</span></span>
+<span style="color: #1d1f21">F0_MAC</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"e8:ff:1e:d7:1c:ac"</span><span style="color: #1d1f21">  </span><span style="font-style: italic"><span style="color: #666a6d"># f0 (192.168.1.130)</span></span>
+<span style="color: #1d1f21">F1_MAC</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"e8:ff:1e:d7:1e:44"</span><span style="color: #1d1f21">  </span><span style="font-style: italic"><span style="color: #666a6d"># f1 (192.168.1.131)</span></span>
+<span style="color: #1d1f21">F2_MAC</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"e8:ff:1e:d7:1c:a0"</span><span style="color: #1d1f21">  </span><span style="font-style: italic"><span style="color: #666a6d"># f2 (192.168.1.132)</span></span>
 
-<span style="font-style: italic"><span style="color: #636760"># IP addresses</span></span>
-<span style="color: #292c29">F0_IP</span><span style="color: #292c29">=</span><span style="color: #6b5138">"192.168.1.130"</span>
-<span style="color: #292c29">F1_IP</span><span style="color: #292c29">=</span><span style="color: #6b5138">"192.168.1.131"</span>
-<span style="color: #292c29">F2_IP</span><span style="color: #292c29">=</span><span style="color: #6b5138">"192.168.1.132"</span>
+<span style="font-style: italic"><span style="color: #666a6d"># IP addresses</span></span>
+<span style="color: #1d1f21">F0_IP</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"192.168.1.130"</span>
+<span style="color: #1d1f21">F1_IP</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"192.168.1.131"</span>
+<span style="color: #1d1f21">F2_IP</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"192.168.1.132"</span>
 
-<span style="font-style: italic"><span style="color: #636760"># SSH user</span></span>
-<span style="color: #292c29">SSH_USER</span><span style="color: #292c29">=</span><span style="color: #6b5138">"paul"</span>
+<span style="font-style: italic"><span style="color: #666a6d"># SSH user</span></span>
+<span style="color: #1d1f21">SSH_USER</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"paul"</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Broadcast address for your LAN</span></span>
-<span style="color: #292c29">BROADCAST</span><span style="color: #292c29">=</span><span style="color: #6b5138">"192.168.1.255"</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Broadcast address for your LAN</span></span>
+<span style="color: #1d1f21">BROADCAST</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"192.168.1.255"</span>
 
-<span style="color: #38604f">wake()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">name</span><span style="color: #292c29">=</span><span style="color: #292c29">$1</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">mac</span><span style="color: #292c29">=</span><span style="color: #292c29">$2</span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Sending WoL packet to $name ($mac)..."</span>
-<span style="color: #292c29">    wol -i </span><span style="color: #6b5138">"$BROADCAST"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$mac"</span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">wake()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">name</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$1</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">mac</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$2</span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">"Sending WoL packet to $name ($mac)..."</span>
+<span style="color: #1d1f21">    wol -i </span><span style="color: #8a1f1f">"$BROADCAST"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$mac"</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #38604f">shutdown_host()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">name</span><span style="color: #292c29">=</span><span style="color: #292c29">$1</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">ip</span><span style="color: #292c29">=</span><span style="color: #292c29">$2</span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Shutting down $name ($ip)..."</span>
-<span style="color: #292c29">    ssh -o </span><span style="color: #292c29">ConnectTimeout</span><span style="color: #292c29">=</span><span style="color: #6b5138">5</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$SSH_USER@$ip"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"doas poweroff"</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;</span><span style="color: #292c29">/dev/null </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">        echo </span><span style="color: #6b5138">"  ✓ Shutdown command sent to $name"</span><span style="color: #292c29"> </span><span style="color: #292c29">||</span><span style="color: #292c29"> </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">        echo </span><span style="color: #6b5138">"  ✗ Failed to reach $name (already down?)"</span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">shutdown_host()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">name</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$1</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">ip</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$2</span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">"Shutting down $name ($ip)..."</span>
+<span style="color: #1d1f21">    ssh -o </span><span style="color: #1d1f21">ConnectTimeout</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">5</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$SSH_USER@$ip"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"doas poweroff"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21">/dev/null </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">        echo </span><span style="color: #8a1f1f">"  ✓ Shutdown command sent to $name"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">        echo </span><span style="color: #8a1f1f">"  ✗ Failed to reach $name (already down?)"</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">ACTION</span><span style="color: #292c29">=</span><span style="color: #6b5138">"${1:-all}"</span>
+<span style="color: #1d1f21">ACTION</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"${1:-all}"</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">case</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">"$ACTION"</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span>
-<span style="color: #292c29">    f0</span><span style="color: #292c29">)</span><span style="color: #292c29"> wake </span><span style="color: #6b5138">"f0"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$F0_MAC"</span><span style="color: #292c29"> </span><span style="color: #292c29">;;</span>
-<span style="color: #292c29">    f1</span><span style="color: #292c29">)</span><span style="color: #292c29"> wake </span><span style="color: #6b5138">"f1"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$F1_MAC"</span><span style="color: #292c29"> </span><span style="color: #292c29">;;</span>
-<span style="color: #292c29">    f2</span><span style="color: #292c29">)</span><span style="color: #292c29"> wake </span><span style="color: #6b5138">"f2"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$F2_MAC"</span><span style="color: #292c29"> </span><span style="color: #292c29">;;</span>
-<span style="color: #292c29">    all</span><span style="color: #292c29">|</span><span style="color: #6b5138">""</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">        wake </span><span style="color: #6b5138">"f0"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$F0_MAC"</span>
-<span style="color: #292c29">        wake </span><span style="color: #6b5138">"f1"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$F1_MAC"</span>
-<span style="color: #292c29">        wake </span><span style="color: #6b5138">"f2"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$F2_MAC"</span>
-<span style="color: #292c29">        </span><span style="color: #292c29">;;</span>
-<span style="color: #292c29">    shutdown</span><span style="color: #292c29">|</span><span style="color: #292c29">poweroff</span><span style="color: #292c29">|</span><span style="color: #292c29">down</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">        shutdown_host </span><span style="color: #6b5138">"f0"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$F0_IP"</span>
-<span style="color: #292c29">        shutdown_host </span><span style="color: #6b5138">"f1"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$F1_IP"</span>
-<span style="color: #292c29">        shutdown_host </span><span style="color: #6b5138">"f2"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$F2_IP"</span>
-<span style="color: #292c29">        echo </span><span style="color: #6b5138">""</span>
-<span style="color: #292c29">        echo </span><span style="color: #6b5138">"✓ Shutdown commands sent to all machines."</span>
-<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span>
-<span style="color: #292c29">        </span><span style="color: #292c29">;;</span>
-<span style="color: #292c29">    </span><span style="color: #292c29">*)</span>
-<span style="color: #292c29">        echo </span><span style="color: #6b5138">"Usage: $0 [f0|f1|f2|all|shutdown]"</span>
-<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span>
-<span style="color: #292c29">        </span><span style="color: #292c29">;;</span>
-<span style="font-weight: bold"><span style="color: #38604f">esac</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">case</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$ACTION"</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span>
+<span style="color: #1d1f21">    f0</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> wake </span><span style="color: #8a1f1f">"f0"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$F0_MAC"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">;;</span>
+<span style="color: #1d1f21">    f1</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> wake </span><span style="color: #8a1f1f">"f1"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$F1_MAC"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">;;</span>
+<span style="color: #1d1f21">    f2</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> wake </span><span style="color: #8a1f1f">"f2"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$F2_MAC"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">;;</span>
+<span style="color: #1d1f21">    all</span><span style="color: #1d1f21">|</span><span style="color: #8a1f1f">""</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">        wake </span><span style="color: #8a1f1f">"f0"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$F0_MAC"</span>
+<span style="color: #1d1f21">        wake </span><span style="color: #8a1f1f">"f1"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$F1_MAC"</span>
+<span style="color: #1d1f21">        wake </span><span style="color: #8a1f1f">"f2"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$F2_MAC"</span>
+<span style="color: #1d1f21">        </span><span style="color: #1d1f21">;;</span>
+<span style="color: #1d1f21">    shutdown</span><span style="color: #1d1f21">|</span><span style="color: #1d1f21">poweroff</span><span style="color: #1d1f21">|</span><span style="color: #1d1f21">down</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">        shutdown_host </span><span style="color: #8a1f1f">"f0"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$F0_IP"</span>
+<span style="color: #1d1f21">        shutdown_host </span><span style="color: #8a1f1f">"f1"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$F1_IP"</span>
+<span style="color: #1d1f21">        shutdown_host </span><span style="color: #8a1f1f">"f2"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$F2_IP"</span>
+<span style="color: #1d1f21">        echo </span><span style="color: #8a1f1f">""</span>
+<span style="color: #1d1f21">        echo </span><span style="color: #8a1f1f">"✓ Shutdown commands sent to all machines."</span>
+<span style="color: #1d1f21">        </span><span style="font-weight: bold"><span style="color: #005fd7">exit</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span>
+<span style="color: #1d1f21">        </span><span style="color: #1d1f21">;;</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">*)</span>
+<span style="color: #1d1f21">        echo </span><span style="color: #8a1f1f">"Usage: $0 [f0|f1|f2|all|shutdown]"</span>
+<span style="color: #1d1f21">        </span><span style="font-weight: bold"><span style="color: #005fd7">exit</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1</span>
+<span style="color: #1d1f21">        </span><span style="color: #1d1f21">;;</span>
+<span style="font-weight: bold"><span style="color: #005fd7">esac</span></span>
 
-<span style="color: #292c29">echo </span><span style="color: #6b5138">""</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"✓ WoL packets sent. Machines should boot in a few seconds."</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">""</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"✓ WoL packets sent. Machines should boot in a few seconds."</span>
 </pre>
 <br />
 <span>After making the script executable with <span class='inlinecode'>chmod +x ~/bin/wol-f3s</span>, I can now control the machines with simple commands:</span><br />
@@ -458,9 +458,9 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">[</span><span style="color: #292c29">paul@earth</span><span style="color: #292c29">]~%</span><span style="color: #292c29"> wol-f3s          </span><span style="font-style: italic"><span style="color: #636760"># Wake all three</span></span>
-<span style="color: #292c29">[</span><span style="color: #292c29">paul@earth</span><span style="color: #292c29">]~%</span><span style="color: #292c29"> wol-f3s f0       </span><span style="font-style: italic"><span style="color: #636760"># Wake only f0</span></span>
-<span style="color: #292c29">[</span><span style="color: #292c29">paul@earth</span><span style="color: #292c29">]~%</span><span style="color: #292c29"> wol-f3s shutdown </span><span style="font-style: italic"><span style="color: #636760"># Shutdown all three via SSH</span></span>
+<pre><span style="color: #1d1f21">[</span><span style="color: #1d1f21">paul@earth</span><span style="color: #1d1f21">]~%</span><span style="color: #1d1f21"> wol-f3s          </span><span style="font-style: italic"><span style="color: #666a6d"># Wake all three</span></span>
+<span style="color: #1d1f21">[</span><span style="color: #1d1f21">paul@earth</span><span style="color: #1d1f21">]~%</span><span style="color: #1d1f21"> wol-f3s f0       </span><span style="font-style: italic"><span style="color: #666a6d"># Wake only f0</span></span>
+<span style="color: #1d1f21">[</span><span style="color: #1d1f21">paul@earth</span><span style="color: #1d1f21">]~%</span><span style="color: #1d1f21"> wol-f3s shutdown </span><span style="font-style: italic"><span style="color: #666a6d"># Shutdown all three via SSH</span></span>
 </pre>
 <br />
 <h2 style='display: inline' id='testing-wol-and-shutdown'>Testing WoL and Shutdown</h2><br />
@@ -471,15 +471,15 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">[</span><span style="color: #292c29">paul@earth</span><span style="color: #292c29">]~%</span><span style="color: #292c29"> wol-f3s shutdown</span>
-<span style="color: #292c29">Shutting down f0 </span><span style="color: #292c29">(</span><span style="color: #6b5138">192.168</span><span style="color: #292c29">.</span><span style="color: #6b5138">1.130</span><span style="color: #292c29">)...</span>
-<span style="color: #292c29">  ✓ Shutdown </span><span style="font-weight: bold"><span style="color: #38604f">command</span></span><span style="color: #292c29"> sent to f0</span>
-<span style="color: #292c29">Shutting down f1 </span><span style="color: #292c29">(</span><span style="color: #6b5138">192.168</span><span style="color: #292c29">.</span><span style="color: #6b5138">1.131</span><span style="color: #292c29">)...</span>
-<span style="color: #292c29">  ✓ Shutdown </span><span style="font-weight: bold"><span style="color: #38604f">command</span></span><span style="color: #292c29"> sent to f1</span>
-<span style="color: #292c29">Shutting down f2 </span><span style="color: #292c29">(</span><span style="color: #6b5138">192.168</span><span style="color: #292c29">.</span><span style="color: #6b5138">1.132</span><span style="color: #292c29">)...</span>
-<span style="color: #292c29">  ✓ Shutdown </span><span style="font-weight: bold"><span style="color: #38604f">command</span></span><span style="color: #292c29"> sent to f2</span>
+<pre><span style="color: #1d1f21">[</span><span style="color: #1d1f21">paul@earth</span><span style="color: #1d1f21">]~%</span><span style="color: #1d1f21"> wol-f3s shutdown</span>
+<span style="color: #1d1f21">Shutting down f0 </span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">192.168</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">1.130</span><span style="color: #1d1f21">)...</span>
+<span style="color: #1d1f21">  ✓ Shutdown </span><span style="font-weight: bold"><span style="color: #005fd7">command</span></span><span style="color: #1d1f21"> sent to f0</span>
+<span style="color: #1d1f21">Shutting down f1 </span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">192.168</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">1.131</span><span style="color: #1d1f21">)...</span>
+<span style="color: #1d1f21">  ✓ Shutdown </span><span style="font-weight: bold"><span style="color: #005fd7">command</span></span><span style="color: #1d1f21"> sent to f1</span>
+<span style="color: #1d1f21">Shutting down f2 </span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">192.168</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">1.132</span><span style="color: #1d1f21">)...</span>
+<span style="color: #1d1f21">  ✓ Shutdown </span><span style="font-weight: bold"><span style="color: #005fd7">command</span></span><span style="color: #1d1f21"> sent to f2</span>
 
-<span style="color: #292c29">✓ Shutdown commands sent to all machines</span><span style="color: #292c29">.</span>
+<span style="color: #1d1f21">✓ Shutdown commands sent to all machines</span><span style="color: #1d1f21">.</span>
 </pre>
 <br />
 <span>After waiting for them to fully power down (about 1 minute), I sent the WoL magic packets:</span><br />
@@ -488,15 +488,15 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">[</span><span style="color: #292c29">paul@earth</span><span style="color: #292c29">]~%</span><span style="color: #292c29"> wol-f3s</span>
-<span style="color: #292c29">Sending WoL packet to f0 </span><span style="color: #292c29">(</span><span style="color: #292c29">e8</span><span style="color: #292c29">:</span><span style="color: #292c29">ff</span><span style="color: #292c29">:</span><span style="color: #292c29">1e</span><span style="color: #292c29">:</span><span style="color: #292c29">d7</span><span style="color: #292c29">:</span><span style="color: #292c29">1c</span><span style="color: #292c29">:</span><span style="color: #292c29">ac</span><span style="color: #292c29">)...</span>
-<span style="color: #292c29">Waking up e8</span><span style="color: #292c29">:</span><span style="color: #292c29">ff</span><span style="color: #292c29">:</span><span style="color: #292c29">1e</span><span style="color: #292c29">:</span><span style="color: #292c29">d7</span><span style="color: #292c29">:</span><span style="color: #292c29">1c</span><span style="color: #292c29">:</span><span style="color: #292c29">ac</span><span style="color: #292c29">...</span>
-<span style="color: #292c29">Sending WoL packet to f1 </span><span style="color: #292c29">(</span><span style="color: #292c29">e8</span><span style="color: #292c29">:</span><span style="color: #292c29">ff</span><span style="color: #292c29">:</span><span style="color: #292c29">1e</span><span style="color: #292c29">:</span><span style="color: #292c29">d7</span><span style="color: #292c29">:</span><span style="color: #292c29">1e</span><span style="color: #292c29">:</span><span style="color: #6b5138">44</span><span style="color: #292c29">)...</span>
-<span style="color: #292c29">Waking up e8</span><span style="color: #292c29">:</span><span style="color: #292c29">ff</span><span style="color: #292c29">:</span><span style="color: #292c29">1e</span><span style="color: #292c29">:</span><span style="color: #292c29">d7</span><span style="color: #292c29">:</span><span style="color: #292c29">1e</span><span style="color: #292c29">:</span><span style="color: #6b5138">44</span><span style="color: #292c29">...</span>
-<span style="color: #292c29">Sending WoL packet to f2 </span><span style="color: #292c29">(</span><span style="color: #292c29">e8</span><span style="color: #292c29">:</span><span style="color: #292c29">ff</span><span style="color: #292c29">:</span><span style="color: #292c29">1e</span><span style="color: #292c29">:</span><span style="color: #292c29">d7</span><span style="color: #292c29">:</span><span style="color: #292c29">1c</span><span style="color: #292c29">:</span><span style="color: #292c29">a0</span><span style="color: #292c29">)...</span>
-<span style="color: #292c29">Waking up e8</span><span style="color: #292c29">:</span><span style="color: #292c29">ff</span><span style="color: #292c29">:</span><span style="color: #292c29">1e</span><span style="color: #292c29">:</span><span style="color: #292c29">d7</span><span style="color: #292c29">:</span><span style="color: #292c29">1c</span><span style="color: #292c29">:</span><span style="color: #292c29">a0</span><span style="color: #292c29">...</span>
+<pre><span style="color: #1d1f21">[</span><span style="color: #1d1f21">paul@earth</span><span style="color: #1d1f21">]~%</span><span style="color: #1d1f21"> wol-f3s</span>
+<span style="color: #1d1f21">Sending WoL packet to f0 </span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">e8</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">ff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1e</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">d7</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1c</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">ac</span><span style="color: #1d1f21">)...</span>
+<span style="color: #1d1f21">Waking up e8</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">ff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1e</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">d7</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1c</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">ac</span><span style="color: #1d1f21">...</span>
+<span style="color: #1d1f21">Sending WoL packet to f1 </span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">e8</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">ff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1e</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">d7</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1e</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">44</span><span style="color: #1d1f21">)...</span>
+<span style="color: #1d1f21">Waking up e8</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">ff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1e</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">d7</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1e</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">44</span><span style="color: #1d1f21">...</span>
+<span style="color: #1d1f21">Sending WoL packet to f2 </span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">e8</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">ff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1e</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">d7</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1c</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">a0</span><span style="color: #1d1f21">)...</span>
+<span style="color: #1d1f21">Waking up e8</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">ff</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1e</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">d7</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">1c</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">a0</span><span style="color: #1d1f21">...</span>
 
-<span style="color: #292c29">✓ WoL packets sent</span><span style="color: #292c29">.</span><span style="color: #292c29"> Machines should boot </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> a few seconds</span><span style="color: #292c29">.</span>
+<span style="color: #1d1f21">✓ WoL packets sent</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21"> Machines should boot </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21"> a few seconds</span><span style="color: #1d1f21">.</span>
 </pre>
 <br />
 <span>After 30-50 seconds, all three were up and reachable via SSH.</span><br />
@@ -551,7 +551,7 @@ http://www.gnu.org/software/src-highlite -->
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

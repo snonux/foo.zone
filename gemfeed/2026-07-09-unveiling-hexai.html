@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='unveiling-hexai-an-ai-companion-for-helix-and-the-terminal-in-general'>Unveiling Hexai: An AI companion for Helix and the terminal in general</h1><br />
 <br />
 <span class='quote'>Published at 2026-07-08T17:10:52+03:00</span><br />
@@ -70,10 +70,10 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">go install git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/hexai/cmd/hexai@latest</span>
-<span style="color: #292c29">go install git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/hexai/cmd/hexai-lsp-server@latest</span>
-<span style="color: #292c29">go install git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/hexai/cmd/hexai-tmux-action@latest</span>
-<span style="color: #292c29">go install git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/hexai/cmd/ask@latest</span>
+<pre><span style="color: #1d1f21">go install git</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org/hexai/cmd/hexai@latest</span>
+<span style="color: #1d1f21">go install git</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org/hexai/cmd/hexai-lsp-server@latest</span>
+<span style="color: #1d1f21">go install git</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org/hexai/cmd/hexai-tmux-action@latest</span>
+<span style="color: #1d1f21">go install git</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org/hexai/cmd/ask@latest</span>
 </pre>
 <br />
 <span>If you prefer to build from a checkout, Hexai uses Mage:</span><br />
@@ -82,9 +82,9 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">go install github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/magefile/mage@latest</span>
-<span style="color: #292c29">mage build</span>
-<span style="color: #292c29">mage install</span>
+<pre><span style="color: #1d1f21">go install github</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">com/magefile/mage@latest</span>
+<span style="color: #1d1f21">mage build</span>
+<span style="color: #1d1f21">mage install</span>
 </pre>
 <br />
 <span>That drops <span class='inlinecode'>hexai</span>, <span class='inlinecode'>hexai-lsp-server</span>, <span class='inlinecode'>hexai-tmux-action</span>, and <span class='inlinecode'>ask</span> into your <span class='inlinecode'>GOPATH/bin</span>.</span><br />
@@ -180,15 +180,15 @@ What is a Go slice?
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">&gt;&gt;!</span><span style="color: #292c29">document this function</span><span style="color: #292c29">&gt;</span>
+<pre><span style="color: #1d1f21">&gt;&gt;!</span><span style="color: #1d1f21">document this function</span><span style="color: #1d1f21">&gt;</span>
 </pre>
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">// Foo returns the square of n.</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">func</span></span><span style="color: #292c29"> </span><span style="color: #38604f">Foo</span><span style="color: #292c29">(</span><span style="color: #292c29">n int</span><span style="color: #292c29">)</span><span style="color: #292c29"> int </span><span style="color: #292c29">{</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> n </span><span style="color: #292c29">*</span><span style="color: #292c29"> n </span><span style="color: #292c29">}</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">// Foo returns the square of n.</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">func</span></span><span style="color: #1d1f21"> </span><span style="color: #005fd7">Foo</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">n int</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> int </span><span style="color: #1d1f21">{</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> n </span><span style="color: #1d1f21">*</span><span style="color: #1d1f21"> n </span><span style="color: #1d1f21">}</span>
 </pre>
 <br />
 <span>Context is included automatically. Follow-ups keep the last few Q/A pairs above the cursor in mind.</span><br />
@@ -228,8 +228,8 @@ s  Skip
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">tmux new -s hx</span>
-<span style="color: #292c29">hx some-file</span><span style="color: #292c29">.</span><span style="color: #292c29">go</span>
+<pre><span style="color: #1d1f21">tmux new -s hx</span>
+<span style="color: #1d1f21">hx some-file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">go</span>
 </pre>
 <br />
 <span>Then select code and hit Alt-a. No special <span class='inlinecode'>tmux.conf</span> is required for the popup itself; the only hard requirement is that Helix lives inside tmux (and tmux 3.2 or newer, since the popup uses tmux&#39;s popup feature).</span><br />
@@ -280,20 +280,20 @@ set -g status-right-length 120
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># Ask from stdin</span></span>
-<span style="color: #292c29">cat some-file</span><span style="color: #292c29">.</span><span style="color: #292c29">go </span><span style="color: #292c29">|</span><span style="color: #292c29"> hexai</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># Ask from stdin</span></span>
+<span style="color: #1d1f21">cat some-file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">go </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> hexai</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Ask from an argument</span></span>
-<span style="color: #292c29">hexai </span><span style="color: #6b5138">'explain this function'</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Ask from an argument</span></span>
+<span style="color: #1d1f21">hexai </span><span style="color: #8a1f1f">'explain this function'</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Both stdin and argument are concatenated</span></span>
-<span style="color: #292c29">cat some-file</span><span style="color: #292c29">.</span><span style="color: #292c29">go </span><span style="color: #292c29">|</span><span style="color: #292c29"> hexai </span><span style="color: #6b5138">'write unit tests for this'</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Both stdin and argument are concatenated</span></span>
+<span style="color: #1d1f21">cat some-file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">go </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> hexai </span><span style="color: #8a1f1f">'write unit tests for this'</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Open the global config in $HEXAI_EDITOR or $EDITOR</span></span>
-<span style="color: #292c29">hexai config</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Open the global config in $HEXAI_EDITOR or $EDITOR</span></span>
+<span style="color: #1d1f21">hexai config</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Simulate how fast a model feels without calling a provider</span></span>
-<span style="color: #292c29">hexai --tps-simulation </span><span style="color: #6b5138">12</span><span style="color: #292c29">-</span><span style="color: #6b5138">18</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Simulate how fast a model feels without calling a provider</span></span>
+<span style="color: #1d1f21">hexai --tps-simulation </span><span style="color: #8a1f1f">12</span><span style="color: #1d1f21">-</span><span style="color: #8a1f1f">18</span>
 </pre>
 <br />
 <span>A real one-shot looks like this (only stdout is shown):</span><br />
@@ -317,9 +317,9 @@ sudo dnf install ripgrep
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># Same tasks, raw Taskwarrior</span></span>
-<span style="color: #292c29">task project</span><span style="color: #292c29">:</span><span style="color: #292c29">hexai list</span>
-<span style="color: #292c29">task project</span><span style="color: #292c29">:</span><span style="color: #292c29">hexai </span><span style="color: #292c29">+</span><span style="color: #292c29">agent next</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># Same tasks, raw Taskwarrior</span></span>
+<span style="color: #1d1f21">task project</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">hexai list</span>
+<span style="color: #1d1f21">task project</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">hexai </span><span style="color: #1d1f21">+</span><span style="color: #1d1f21">agent next</span>
 </pre>
 <br />
 <span><span class='inlinecode'>ask</span> just hides the project filter, the <span class='inlinecode'>+agent</span> tag, and the raw UUIDs so the day-to-day output stays small and project-local.</span><br />
@@ -330,18 +330,18 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># Add a task for the current project</span></span>
-<span style="color: #292c29">ask add priority</span><span style="color: #292c29">:</span><span style="color: #292c29">H </span><span style="color: #6b5138">"implement config reload"</span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># Add a task for the current project</span></span>
+<span style="color: #1d1f21">ask add priority</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">H </span><span style="color: #8a1f1f">"implement config reload"</span>
 
-<span style="font-style: italic"><span style="color: #636760"># List pending agent tasks</span></span>
-<span style="color: #292c29">ask list</span>
+<span style="font-style: italic"><span style="color: #666a6d"># List pending agent tasks</span></span>
+<span style="color: #1d1f21">ask list</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Start and finish work (ask add prints the alias, e.g. os0)</span></span>
-<span style="color: #292c29">ask start os0</span>
-<span style="color: #292c29">ask </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span><span style="color: #292c29"> os0</span>
+<span style="font-style: italic"><span style="color: #666a6d"># Start and finish work (ask add prints the alias, e.g. os0)</span></span>
+<span style="color: #1d1f21">ask start os0</span>
+<span style="color: #1d1f21">ask </span><span style="font-weight: bold"><span style="color: #005fd7">done</span></span><span style="color: #1d1f21"> os0</span>
 
-<span style="font-style: italic"><span style="color: #636760"># See details without exposing raw UUIDs</span></span>
-<span style="color: #292c29">ask info os0</span>
+<span style="font-style: italic"><span style="color: #666a6d"># See details without exposing raw UUIDs</span></span>
+<span style="color: #1d1f21">ask info os0</span>
 </pre>
 <br />
 <span>The IDs shown are stable local aliases, not Taskwarrior&#39;s numeric IDs. Taskwarrior gives you two built-in identifiers: a numeric ID that isn&#39;t stable across syncs and exports, and a UUID that is stable but far too long to type by hand. <span class='inlinecode'>ask</span> keeps its own mapping from each task&#39;s UUID to a short, permanent alias (cached under Hexai&#39;s cache dir). The alias doesn&#39;t change when tasks above it get completed or deleted. <span class='inlinecode'>ask info</span> hides the raw UUID unless <span class='inlinecode'>HEXAI_DEBUG</span> is set, so the short alias is the one you actually use day to day.</span><br />
@@ -438,7 +438,7 @@ Reads a file and echoes each line. Returns early on open errors.
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

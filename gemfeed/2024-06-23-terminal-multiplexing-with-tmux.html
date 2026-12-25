@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='terminal-multiplexing-with-tmux---z-shell-edition'>Terminal multiplexing with <span class='inlinecode'>tmux</span> - Z-Shell edition</h1><br />
 <br />
 <span class='quote'>Published at 2024-06-23T22:41:59+03:00, last updated Fri 02 May 00:10:49 EEST 2025</span><br />
@@ -92,13 +92,13 @@ jgs   `-=========-`()
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">alias</span></span><span style="color: #292c29"> </span><span style="color: #292c29">tm</span><span style="color: #292c29">=</span><span style="color: #292c29">tmux</span>
-<span style="font-weight: bold"><span style="color: #38604f">alias</span></span><span style="color: #292c29"> </span><span style="color: #292c29">tl</span><span style="color: #292c29">=</span><span style="color: #6b5138">'tmux list-sessions'</span>
-<span style="font-weight: bold"><span style="color: #38604f">alias</span></span><span style="color: #292c29"> </span><span style="color: #292c29">tn</span><span style="color: #292c29">=</span><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">new</span>
-<span style="font-weight: bold"><span style="color: #38604f">alias</span></span><span style="color: #292c29"> </span><span style="color: #292c29">ta</span><span style="color: #292c29">=</span><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">attach</span>
-<span style="font-weight: bold"><span style="color: #38604f">alias</span></span><span style="color: #292c29"> </span><span style="color: #292c29">tx</span><span style="color: #292c29">=</span><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">remote</span>
-<span style="font-weight: bold"><span style="color: #38604f">alias</span></span><span style="color: #292c29"> </span><span style="color: #292c29">ts</span><span style="color: #292c29">=</span><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">search</span>
-<span style="font-weight: bold"><span style="color: #38604f">alias</span></span><span style="color: #292c29"> </span><span style="color: #292c29">tssh</span><span style="color: #292c29">=</span><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">cluster_ssh</span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">alias</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">tm</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmux</span>
+<span style="font-weight: bold"><span style="color: #005fd7">alias</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">tl</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">'tmux list-sessions'</span>
+<span style="font-weight: bold"><span style="color: #005fd7">alias</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">tn</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">new</span>
+<span style="font-weight: bold"><span style="color: #005fd7">alias</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">ta</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">attach</span>
+<span style="font-weight: bold"><span style="color: #005fd7">alias</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">tx</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">remote</span>
+<span style="font-weight: bold"><span style="color: #005fd7">alias</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">ts</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">search</span>
+<span style="font-weight: bold"><span style="color: #005fd7">alias</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">tssh</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">cluster_ssh</span>
 </pre>
 <br />
 <span>Note all <span class='inlinecode'>tmux::...</span>; those are custom shell functions doing certain things, and they aren&#39;t part of the Tmux distribution. But let&#39;s run through every alias one by one. </span><br />
@@ -113,23 +113,23 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># Create new session and if already exists attach to it</span></span>
-<span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #38604f">new ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">readonly</span></span><span style="color: #292c29"> </span><span style="color: #292c29">session</span><span style="color: #292c29">=</span><span style="color: #292c29">$1</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">date</span><span style="color: #292c29">=</span><span style="color: #292c29">date</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> where gdate </span><span style="color: #292c29">&amp;&gt;</span><span style="color: #292c29">/dev/null</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">        </span><span style="color: #292c29">date</span><span style="color: #292c29">=</span><span style="color: #292c29">gdate</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># Create new session and if already exists attach to it</span></span>
+<span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #005fd7">new ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">readonly</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">session</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$1</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">date</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">date</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> where gdate </span><span style="color: #1d1f21">&amp;&gt;</span><span style="color: #1d1f21">/dev/null</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">        </span><span style="color: #1d1f21">date</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">gdate</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 
-<span style="color: #292c29">    tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">cleanup_default</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> -z </span><span style="color: #6b5138">"$session"</span><span style="color: #292c29"> </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">        tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">new T</span><span style="color: #292c29">$($date</span><span style="color: #292c29"> </span><span style="color: #292c29">+%</span><span style="color: #292c29">s</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">else</span></span>
-<span style="color: #292c29">        tmux new-session -d -s </span><span style="color: #292c29">$session</span>
-<span style="color: #292c29">        tmux -</span><span style="color: #6b5138">2</span><span style="color: #292c29"> attach-session -t </span><span style="color: #292c29">$session</span><span style="color: #292c29"> </span><span style="color: #292c29">||</span><span style="color: #292c29"> tmux -</span><span style="color: #6b5138">2</span><span style="color: #292c29"> switch-client -t </span><span style="color: #292c29">$session</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
-<span style="color: #292c29">}</span>
-<span style="font-weight: bold"><span style="color: #38604f">alias</span></span><span style="color: #292c29"> </span><span style="color: #292c29">tn</span><span style="color: #292c29">=</span><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">new</span>
+<span style="color: #1d1f21">    tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">cleanup_default</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> -z </span><span style="color: #8a1f1f">"$session"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">        tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">new T</span><span style="color: #1d1f21">$($date</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">+%</span><span style="color: #1d1f21">s</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">else</span></span>
+<span style="color: #1d1f21">        tmux new-session -d -s </span><span style="color: #1d1f21">$session</span>
+<span style="color: #1d1f21">        tmux -</span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21"> attach-session -t </span><span style="color: #1d1f21">$session</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> tmux -</span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21"> switch-client -t </span><span style="color: #1d1f21">$session</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
+<span style="color: #1d1f21">}</span>
+<span style="font-weight: bold"><span style="color: #005fd7">alias</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">tn</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">new</span>
 </pre>
 <br />
 <span>There is a lot going on here. Let&#39;s have a detailed look at what it is doing. As a note, the function relies on GNU Date, so MacOS is looking for the <span class='inlinecode'>gdate</span> commands to be available. Otherwise, it will fall back to <span class='inlinecode'>date</span>. You need to install GNU Date for Mac, as it isn&#39;t installed by default there. As I use Fedora Linux on my personal Laptop and a MacBook for work, I have to make it work for both.</span><br />
@@ -144,14 +144,14 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #38604f">cleanup_default ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> s</span>
-<span style="color: #292c29">    tmux list-sessions </span><span style="color: #292c29">|</span><span style="color: #292c29"> grep </span><span style="color: #6b5138">'^T.*: '</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> grep -F -v attached </span><span style="color: #292c29">|</span>
-<span style="color: #292c29">    cut -d</span><span style="color: #292c29">:</span><span style="color: #292c29"> -f</span><span style="color: #6b5138">1</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">while</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r s</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
-<span style="color: #292c29">        echo </span><span style="color: #6b5138">"Killing $s"</span>
-<span style="color: #292c29">        tmux kill-session -t </span><span style="color: #6b5138">"$s"</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span>
-<span style="color: #292c29">}</span>
+<pre><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #005fd7">cleanup_default ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> s</span>
+<span style="color: #1d1f21">    tmux list-sessions </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> grep </span><span style="color: #8a1f1f">'^T.*: '</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> grep -F -v attached </span><span style="color: #1d1f21">|</span>
+<span style="color: #1d1f21">    cut -d</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> -f</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">while</span></span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">read</span></span><span style="color: #1d1f21"> -r s</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span>
+<span style="color: #1d1f21">        echo </span><span style="color: #8a1f1f">"Killing $s"</span>
+<span style="color: #1d1f21">        tmux kill-session -t </span><span style="color: #8a1f1f">"$s"</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">done</span></span>
+<span style="color: #1d1f21">}</span>
 </pre>
 <br />
 <span>The cleanup function kills all open Tmux sessions that haven&#39;t been renamed properly yet—but only if they aren&#39;t attached (e.g., don&#39;t run in the foreground in any terminal). Cleaning them up automatically keeps my Tmux sessions as neat and tidy as possible. </span><br />
@@ -168,16 +168,16 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #38604f">attach ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">readonly</span></span><span style="color: #292c29"> </span><span style="color: #292c29">session</span><span style="color: #292c29">=</span><span style="color: #292c29">$1</span>
+<pre><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #005fd7">attach ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">readonly</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">session</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$1</span>
 
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> -z </span><span style="color: #6b5138">"$session"</span><span style="color: #292c29"> </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">        tmux attach-session </span><span style="color: #292c29">||</span><span style="color: #292c29"> tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">new</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">else</span></span>
-<span style="color: #292c29">        tmux attach-session -t </span><span style="color: #292c29">$session</span><span style="color: #292c29"> </span><span style="color: #292c29">||</span><span style="color: #292c29"> tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">new </span><span style="color: #292c29">$session</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
-<span style="color: #292c29">}</span>
-<span style="font-weight: bold"><span style="color: #38604f">alias</span></span><span style="color: #292c29"> </span><span style="color: #292c29">ta</span><span style="color: #292c29">=</span><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">attach</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> -z </span><span style="color: #8a1f1f">"$session"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">        tmux attach-session </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">new</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">else</span></span>
+<span style="color: #1d1f21">        tmux attach-session -t </span><span style="color: #1d1f21">$session</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">new </span><span style="color: #1d1f21">$session</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
+<span style="color: #1d1f21">}</span>
+<span style="font-weight: bold"><span style="color: #005fd7">alias</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">ta</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">attach</span>
 </pre>
 <br />
 <span>If no session is specified (as the argument of the function), it will try to attach to the first open session. If no Tmux server is running, it will create a new one with <span class='inlinecode'>tmux::new</span>. Otherwise, with a session name given as the argument, it will attach to it. If unsuccessful (e.g., the session doesn&#39;t exist), it will be created and attached to.</span><br />
@@ -190,12 +190,12 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #38604f">remote ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">readonly</span></span><span style="color: #292c29"> </span><span style="color: #292c29">server</span><span style="color: #292c29">=</span><span style="color: #292c29">$1</span>
-<span style="color: #292c29">    tmux new -s </span><span style="color: #292c29">$server</span><span style="color: #292c29"> </span><span style="color: #6b5138">"ssh -t $server 'tmux attach-session || tmux'"</span><span style="color: #292c29"> </span><span style="color: #292c29">||</span><span style="color: #292c29"> </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">        tmux attach-session -d -t </span><span style="color: #292c29">$server</span>
-<span style="color: #292c29">}</span>
-<span style="font-weight: bold"><span style="color: #38604f">alias</span></span><span style="color: #292c29"> </span><span style="color: #292c29">tr</span><span style="color: #292c29">=</span><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">remote</span>
+<pre><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #005fd7">remote ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">readonly</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">server</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$1</span>
+<span style="color: #1d1f21">    tmux new -s </span><span style="color: #1d1f21">$server</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"ssh -t $server 'tmux attach-session || tmux'"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">        tmux attach-session -d -t </span><span style="color: #1d1f21">$server</span>
+<span style="color: #1d1f21">}</span>
+<span style="font-weight: bold"><span style="color: #005fd7">alias</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">tr</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">remote</span>
 </pre>
 <br />
 <h3 style='display: inline' id='change-of-the-tmux-prefix-for-better-nesting'>Change of the Tmux prefix for better nesting</h3><br />
@@ -218,15 +218,15 @@ set-option -g prefix C-g
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #38604f">search ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -r </span><span style="color: #292c29">session</span><span style="color: #292c29">=</span><span style="color: #292c29">$(</span><span style="color: #292c29">tmux list-sessions </span><span style="color: #292c29">|</span><span style="color: #292c29"> fzf </span><span style="color: #292c29">|</span><span style="color: #292c29"> cut -d</span><span style="color: #292c29">:</span><span style="color: #292c29"> -f</span><span style="color: #6b5138">1</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> -z </span><span style="color: #6b5138">"$TMUX"</span><span style="color: #292c29"> </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">        tmux attach-session -t </span><span style="color: #292c29">$session</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">else</span></span>
-<span style="color: #292c29">        tmux switch -t </span><span style="color: #292c29">$session</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
-<span style="color: #292c29">}</span>
-<span style="font-weight: bold"><span style="color: #38604f">alias</span></span><span style="color: #292c29"> </span><span style="color: #292c29">ts</span><span style="color: #292c29">=</span><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">search</span>
+<pre><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #005fd7">search ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> -r </span><span style="color: #1d1f21">session</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">tmux list-sessions </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> fzf </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> cut -d</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> -f</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> -z </span><span style="color: #8a1f1f">"$TMUX"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">        tmux attach-session -t </span><span style="color: #1d1f21">$session</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">else</span></span>
+<span style="color: #1d1f21">        tmux switch -t </span><span style="color: #1d1f21">$session</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
+<span style="color: #1d1f21">}</span>
+<span style="font-weight: bold"><span style="color: #005fd7">alias</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">ts</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">search</span>
 </pre>
 <br />
 <span>All it does is list all currently open sessions in <span class='inlinecode'>fzf</span>, where one of them can be searched and selected through fuzzy find, and then either switch (if already inside a session) to the other session or attach to the other session (if not yet in Tmux).</span><br />
@@ -253,15 +253,15 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #38604f">cluster_ssh ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> -f </span><span style="color: #6b5138">"$1"</span><span style="color: #292c29"> </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">        tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">tssh_from_file </span><span style="color: #292c29">$1</span>
-<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<pre><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #005fd7">cluster_ssh ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> -f </span><span style="color: #8a1f1f">"$1"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">        tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">tssh_from_file </span><span style="color: #1d1f21">$1</span>
+<span style="color: #1d1f21">        </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 
-<span style="color: #292c29">    tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">tssh_from_argument </span><span style="color: #292c29">$@</span>
-<span style="color: #292c29">}</span>
-<span style="font-weight: bold"><span style="color: #38604f">alias</span></span><span style="color: #292c29"> </span><span style="color: #292c29">tssh</span><span style="color: #292c29">=</span><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">cluster_ssh</span>
+<span style="color: #1d1f21">    tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">tssh_from_argument </span><span style="color: #1d1f21">$@</span>
+<span style="color: #1d1f21">}</span>
+<span style="font-weight: bold"><span style="color: #005fd7">alias</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">tssh</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">cluster_ssh</span>
 </pre>
 <br />
 <span>This function is just a wrapper around the more complex <span class='inlinecode'>tmux::tssh_from_file</span> and <span class='inlinecode'>tmux::tssh_from_argument</span> functions, as you have learned already. Most of the magic happens there.</span><br />
@@ -274,23 +274,23 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #38604f">tssh_from_argument ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -r </span><span style="color: #292c29">session</span><span style="color: #292c29">=</span><span style="color: #292c29">$1</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">shift</span></span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">first_server</span><span style="color: #292c29">=</span><span style="color: #292c29">$1</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">shift</span></span>
+<pre><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #005fd7">tssh_from_argument ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> -r </span><span style="color: #1d1f21">session</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$1</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">shift</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">first_server</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$1</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">shift</span></span>
 
-<span style="color: #292c29">    tmux new-session -d -s </span><span style="color: #292c29">$session</span><span style="color: #292c29"> </span><span style="color: #6b5138">"ssh -t $first_server"</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">!</span><span style="color: #292c29"> tmux list-session </span><span style="color: #292c29">|</span><span style="color: #292c29"> grep </span><span style="color: #6b5138">"^$session:"</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">        echo </span><span style="color: #6b5138">"Could not create session $session"</span>
-<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<span style="color: #1d1f21">    tmux new-session -d -s </span><span style="color: #1d1f21">$session</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"ssh -t $first_server"</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">!</span><span style="color: #1d1f21"> tmux list-session </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> grep </span><span style="color: #8a1f1f">"^$session:"</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">        echo </span><span style="color: #8a1f1f">"Could not create session $session"</span>
+<span style="color: #1d1f21">        </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> server </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">"${@[@]}"</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
-<span style="color: #292c29">        tmux split-window -t </span><span style="color: #292c29">$session</span><span style="color: #292c29"> </span><span style="color: #6b5138">"tmux select-layout tiled; ssh -t $server"</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> server </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"${@[@]}"</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span>
+<span style="color: #1d1f21">        tmux split-window -t </span><span style="color: #1d1f21">$session</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"tmux select-layout tiled; ssh -t $server"</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">done</span></span>
 
-<span style="color: #292c29">    tmux setw -t </span><span style="color: #292c29">$session</span><span style="color: #292c29"> synchronize-panes on</span>
-<span style="color: #292c29">    tmux -</span><span style="color: #6b5138">2</span><span style="color: #292c29"> attach-session -t </span><span style="color: #292c29">$session</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> tmux -</span><span style="color: #6b5138">2</span><span style="color: #292c29"> switch-client -t </span><span style="color: #292c29">$session</span>
-<span style="color: #292c29">}</span>
+<span style="color: #1d1f21">    tmux setw -t </span><span style="color: #1d1f21">$session</span><span style="color: #1d1f21"> synchronize-panes on</span>
+<span style="color: #1d1f21">    tmux -</span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21"> attach-session -t </span><span style="color: #1d1f21">$session</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> tmux -</span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21"> switch-client -t </span><span style="color: #1d1f21">$session</span>
+<span style="color: #1d1f21">}</span>
 </pre>
 <br />
 <span>It expects at least two arguments. The first argument is the session name to create for the clustered SSH session. All other arguments are server hostnames or FQDNs to which to connect. The first one is used to make the initial session. All remaining ones are added to that session with <span class='inlinecode'>tmux split-window -t $session...</span>. At the end, we enable synchronized panes by default, so whenever you type, the commands will be sent to every SSH connection, thus allowing the neat ClusterSSH feature to run commands on multiple servers simultaneously. Once done, we attach (or switch, if already in Tmux) to it.</span><br />
@@ -310,12 +310,12 @@ bind-key P setw synchronize-panes on
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">tmux</span><span style="color: #292c29">::</span><span style="color: #38604f">tssh_from_file ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -r </span><span style="color: #292c29">serverlist</span><span style="color: #292c29">=</span><span style="color: #292c29">$1</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">shift</span></span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -r </span><span style="color: #292c29">session</span><span style="color: #292c29">=</span><span style="color: #292c29">$(</span><span style="color: #292c29">basename </span><span style="color: #292c29">$serverlist</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> cut -d</span><span style="color: #292c29">.</span><span style="color: #292c29"> -f</span><span style="color: #6b5138">1</span><span style="color: #292c29">)</span>
+<pre><span style="color: #1d1f21">tmux</span><span style="color: #1d1f21">::</span><span style="color: #005fd7">tssh_from_file ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> -r </span><span style="color: #1d1f21">serverlist</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$1</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">shift</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> -r </span><span style="color: #1d1f21">session</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">basename </span><span style="color: #1d1f21">$serverlist</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> cut -d</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21"> -f</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">)</span>
 
-<span style="color: #292c29">    tmux</span><span style="color: #292c29">::</span><span style="color: #292c29">tssh_from_argument </span><span style="color: #292c29">$session</span><span style="color: #292c29"> </span><span style="color: #292c29">$(</span><span style="color: #292c29">awk </span><span style="color: #6b5138">'{ print $1} '</span><span style="color: #292c29"> </span><span style="color: #292c29">$serverlist</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> sed </span><span style="color: #6b5138">'s/.lan./.lan/g'</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">}</span>
+<span style="color: #1d1f21">    tmux</span><span style="color: #1d1f21">::</span><span style="color: #1d1f21">tssh_from_argument </span><span style="color: #1d1f21">$session</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">awk </span><span style="color: #8a1f1f">'{ print $1} '</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$serverlist</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> sed </span><span style="color: #8a1f1f">'s/.lan./.lan/g'</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">}</span>
 </pre>
 <br />
 <h3 style='display: inline' id='tssh-examples'><span class='inlinecode'>tssh</span> examples</h3><br />
@@ -449,7 +449,7 @@ bind-key r source-file ~/.config/tmux/tmux.conf \; display-message "tmux.conf re
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

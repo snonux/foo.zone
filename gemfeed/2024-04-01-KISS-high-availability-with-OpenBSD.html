@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='kiss-high-availability-with-openbsd'>KISS high-availability with OpenBSD</h1><br />
 <br />
 <span class='quote'>Published at 2024-03-30T22:12:56+02:00</span><br />
@@ -108,38 +108,38 @@ _____|_:_:_|  (o)-(o)  |_:_:_|--&#39;`-.     ,--. ksh under-water (((\&#39;/
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/bin/ksh</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/bin/ksh</span></span>
 
-<span style="color: #292c29">ZONES_DIR</span><span style="color: #292c29">=</span><span style="color: #292c29">/var/nsd/zones/master</span><span style="color: #292c29">/</span>
-<span style="color: #292c29">DEFAULT_MASTER</span><span style="color: #292c29">=</span><span style="color: #292c29">fishfinger</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org</span>
-<span style="color: #292c29">DEFAULT_STANDBY</span><span style="color: #292c29">=</span><span style="color: #292c29">blowfish</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org</span>
+<span style="color: #1d1f21">ZONES_DIR</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">/var/nsd/zones/master</span><span style="color: #1d1f21">/</span>
+<span style="color: #1d1f21">DEFAULT_MASTER</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">fishfinger</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org</span>
+<span style="color: #1d1f21">DEFAULT_STANDBY</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">blowfish</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org</span>
 
-<span style="color: #38604f">determine_master_and_standby ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">master</span><span style="color: #292c29">=</span><span style="color: #292c29">$DEFAULT_MASTER</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">standby</span><span style="color: #292c29">=</span><span style="color: #292c29">$DEFAULT_STANDBY</span>
+<span style="color: #005fd7">determine_master_and_standby ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">master</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$DEFAULT_MASTER</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">standby</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$DEFAULT_STANDBY</span>
 
-<span style="color: #292c29">    </span><span style="color: #292c29">.</span>
-<span style="color: #292c29">    </span><span style="color: #292c29">.</span>
-<span style="color: #292c29">    </span><span style="color: #292c29">.</span>
-<span style="color: #292c29">    </span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -i </span><span style="color: #292c29">health_ok</span><span style="color: #292c29">=</span><span style="color: #6b5138">1</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">!</span><span style="color: #292c29"> ftp -</span><span style="color: #6b5138">4</span><span style="color: #292c29"> -o - https</span><span style="color: #292c29">://</span><span style="color: #292c29">$master</span><span style="color: #292c29">/index</span><span style="color: #292c29">.</span><span style="color: #292c29">txt </span><span style="color: #292c29">|</span><span style="color: #292c29"> grep -q </span><span style="color: #6b5138">"Welcome to $master"</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">        echo </span><span style="color: #6b5138">"https://$master/index.txt IPv4 health check failed"</span>
-<span style="color: #292c29">        </span><span style="color: #292c29">health_ok</span><span style="color: #292c29">=</span><span style="color: #6b5138">0</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">elif</span></span><span style="color: #292c29"> </span><span style="color: #292c29">!</span><span style="color: #292c29"> ftp -</span><span style="color: #6b5138">6</span><span style="color: #292c29"> -o - https</span><span style="color: #292c29">://</span><span style="color: #292c29">$master</span><span style="color: #292c29">/index</span><span style="color: #292c29">.</span><span style="color: #292c29">txt </span><span style="color: #292c29">|</span><span style="color: #292c29"> grep -q </span><span style="color: #6b5138">"Welcome to $master"</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">        echo </span><span style="color: #6b5138">"https://$master/index.txt IPv6 health check failed"</span>
-<span style="color: #292c29">        </span><span style="color: #292c29">health_ok</span><span style="color: #292c29">=</span><span style="color: #6b5138">0</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> </span><span style="color: #292c29">$health_ok</span><span style="color: #292c29"> -eq </span><span style="color: #6b5138">0</span><span style="color: #292c29"> </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">tmp</span><span style="color: #292c29">=</span><span style="color: #292c29">$master</span>
-<span style="color: #292c29">        </span><span style="color: #292c29">master</span><span style="color: #292c29">=</span><span style="color: #292c29">$standby</span>
-<span style="color: #292c29">        </span><span style="color: #292c29">standby</span><span style="color: #292c29">=</span><span style="color: #292c29">$tmp</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">.</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">.</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">.</span>
+<span style="color: #1d1f21">    </span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> -i </span><span style="color: #1d1f21">health_ok</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">1</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">!</span><span style="color: #1d1f21"> ftp -</span><span style="color: #8a1f1f">4</span><span style="color: #1d1f21"> -o - https</span><span style="color: #1d1f21">://</span><span style="color: #1d1f21">$master</span><span style="color: #1d1f21">/index</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">txt </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> grep -q </span><span style="color: #8a1f1f">"Welcome to $master"</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">        echo </span><span style="color: #8a1f1f">"https://$master/index.txt IPv4 health check failed"</span>
+<span style="color: #1d1f21">        </span><span style="color: #1d1f21">health_ok</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">0</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">elif</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">!</span><span style="color: #1d1f21"> ftp -</span><span style="color: #8a1f1f">6</span><span style="color: #1d1f21"> -o - https</span><span style="color: #1d1f21">://</span><span style="color: #1d1f21">$master</span><span style="color: #1d1f21">/index</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">txt </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> grep -q </span><span style="color: #8a1f1f">"Welcome to $master"</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">        echo </span><span style="color: #8a1f1f">"https://$master/index.txt IPv6 health check failed"</span>
+<span style="color: #1d1f21">        </span><span style="color: #1d1f21">health_ok</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">0</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$health_ok</span><span style="color: #1d1f21"> -eq </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">        </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">tmp</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$master</span>
+<span style="color: #1d1f21">        </span><span style="color: #1d1f21">master</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$standby</span>
+<span style="color: #1d1f21">        </span><span style="color: #1d1f21">standby</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$tmp</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 
-<span style="color: #292c29">    </span><span style="color: #292c29">.</span>
-<span style="color: #292c29">    </span><span style="color: #292c29">.</span>
-<span style="color: #292c29">    </span><span style="color: #292c29">.</span>
-<span style="color: #292c29">}</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">.</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">.</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">.</span>
+<span style="color: #1d1f21">}</span>
 </pre>
 <br />
 <span>The failover scripts looks for the <span class='inlinecode'> ; Enable failover</span> string in the DNS zone files and swaps the <span class='inlinecode'>A</span> and <span class='inlinecode'>AAAA</span> records of the DNS entries accordingly:</span><br />
@@ -148,42 +148,42 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">fishfinger$ grep failover /var/nsd/zones/master/foo</span><span style="color: #292c29">.</span><span style="color: #292c29">zone</span><span style="color: #292c29">.</span><span style="color: #292c29">zone</span>
-<span style="color: #292c29">        </span><span style="color: #6b5138">300</span><span style="color: #292c29"> IN A </span><span style="color: #6b5138">46.23</span><span style="color: #292c29">.</span><span style="color: #6b5138">94.99</span><span style="color: #292c29"> </span><span style="color: #292c29">;</span><span style="color: #292c29"> Enable failover</span>
-<span style="color: #292c29">        </span><span style="color: #6b5138">300</span><span style="color: #292c29"> IN AAAA 2a03</span><span style="color: #292c29">:</span><span style="color: #6b5138">6000</span><span style="color: #292c29">:</span><span style="color: #292c29">6f67</span><span style="color: #292c29">:</span><span style="color: #6b5138">624</span><span style="color: #292c29">::</span><span style="color: #6b5138">99</span><span style="color: #292c29"> </span><span style="color: #292c29">;</span><span style="color: #292c29"> Enable failover</span>
-<span style="color: #292c29">www     </span><span style="color: #6b5138">300</span><span style="color: #292c29"> IN A </span><span style="color: #6b5138">46.23</span><span style="color: #292c29">.</span><span style="color: #6b5138">94.99</span><span style="color: #292c29"> </span><span style="color: #292c29">;</span><span style="color: #292c29"> Enable failover</span>
-<span style="color: #292c29">www     </span><span style="color: #6b5138">300</span><span style="color: #292c29"> IN AAAA 2a03</span><span style="color: #292c29">:</span><span style="color: #6b5138">6000</span><span style="color: #292c29">:</span><span style="color: #292c29">6f67</span><span style="color: #292c29">:</span><span style="color: #6b5138">624</span><span style="color: #292c29">::</span><span style="color: #6b5138">99</span><span style="color: #292c29"> </span><span style="color: #292c29">;</span><span style="color: #292c29"> Enable failover</span>
-<span style="color: #292c29">standby  </span><span style="color: #6b5138">300</span><span style="color: #292c29"> IN A </span><span style="color: #6b5138">23.88</span><span style="color: #292c29">.</span><span style="color: #6b5138">35.144</span><span style="color: #292c29"> </span><span style="color: #292c29">;</span><span style="color: #292c29"> Enable failover</span>
-<span style="color: #292c29">standby  </span><span style="color: #6b5138">300</span><span style="color: #292c29"> IN AAAA 2a01</span><span style="color: #292c29">:</span><span style="color: #292c29">4f8</span><span style="color: #292c29">:</span><span style="color: #292c29">c17</span><span style="color: #292c29">:</span><span style="color: #292c29">20f1</span><span style="color: #292c29">::</span><span style="color: #6b5138">42</span><span style="color: #292c29"> </span><span style="color: #292c29">;</span><span style="color: #292c29"> Enable failover</span>
+<pre><span style="color: #1d1f21">fishfinger$ grep failover /var/nsd/zones/master/foo</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">zone</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">zone</span>
+<span style="color: #1d1f21">        </span><span style="color: #8a1f1f">300</span><span style="color: #1d1f21"> IN A </span><span style="color: #8a1f1f">46.23</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">94.99</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> Enable failover</span>
+<span style="color: #1d1f21">        </span><span style="color: #8a1f1f">300</span><span style="color: #1d1f21"> IN AAAA 2a03</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">6000</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">6f67</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">624</span><span style="color: #1d1f21">::</span><span style="color: #8a1f1f">99</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> Enable failover</span>
+<span style="color: #1d1f21">www     </span><span style="color: #8a1f1f">300</span><span style="color: #1d1f21"> IN A </span><span style="color: #8a1f1f">46.23</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">94.99</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> Enable failover</span>
+<span style="color: #1d1f21">www     </span><span style="color: #8a1f1f">300</span><span style="color: #1d1f21"> IN AAAA 2a03</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">6000</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">6f67</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">624</span><span style="color: #1d1f21">::</span><span style="color: #8a1f1f">99</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> Enable failover</span>
+<span style="color: #1d1f21">standby  </span><span style="color: #8a1f1f">300</span><span style="color: #1d1f21"> IN A </span><span style="color: #8a1f1f">23.88</span><span style="color: #1d1f21">.</span><span style="color: #8a1f1f">35.144</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> Enable failover</span>
+<span style="color: #1d1f21">standby  </span><span style="color: #8a1f1f">300</span><span style="color: #1d1f21"> IN AAAA 2a01</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">4f8</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">c17</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">20f1</span><span style="color: #1d1f21">::</span><span style="color: #8a1f1f">42</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> Enable failover</span>
 </pre>
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #38604f">transform ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">  sed -E </span><span style="color: #6b5138">'</span>
-<span style="color: #6b5138">	/IN A .*; Enable failover/ {</span>
-<span style="color: #6b5138">	    /^standby/! {</span>
-<span style="color: #6b5138">	        s/^(.*) 300 IN A (.*) ; (.*)/</span><span style="color: #292c29">\1</span><span style="color: #6b5138"> 300 IN A '</span><span style="color: #292c29">$(</span><span style="color: #292c29">cat /var/nsd/run/master_a</span><span style="color: #292c29">)</span><span style="color: #6b5138">' ; </span><span style="color: #292c29">\3</span><span style="color: #6b5138">/;</span>
-<span style="color: #6b5138">	    }</span>
-<span style="color: #6b5138">	    /^standby/ {</span>
-<span style="color: #6b5138">	        s/^(.*) 300 IN A (.*) ; (.*)/</span><span style="color: #292c29">\1</span><span style="color: #6b5138"> 300 IN A '</span><span style="color: #292c29">$(</span><span style="color: #292c29">cat /var/nsd/run/standby_a</span><span style="color: #292c29">)</span><span style="color: #6b5138">' ; </span><span style="color: #292c29">\3</span><span style="color: #6b5138">/;</span>
-<span style="color: #6b5138">	    }</span>
-<span style="color: #6b5138">	}</span>
-<span style="color: #6b5138">	/IN AAAA .*; Enable failover/ {</span>
-<span style="color: #6b5138">	    /^standby/! {</span>
-<span style="color: #6b5138">	        s/^(.*) 300 IN AAAA (.*) ; (.*)/</span><span style="color: #292c29">\1</span><span style="color: #6b5138"> 300 IN AAAA '</span><span style="color: #292c29">$(</span><span style="color: #292c29">cat /var/nsd/run/master_aaaa</span><span style="color: #292c29">)</span><span style="color: #6b5138">' ; </span><span style="color: #292c29">\3</span><span style="color: #6b5138">/;</span>
-<span style="color: #6b5138">	    }</span>
-<span style="color: #6b5138">	    /^standby/ {</span>
-<span style="color: #6b5138">	        s/^(.*) 300 IN AAAA (.*) ; (.*)/</span><span style="color: #292c29">\1</span><span style="color: #6b5138"> 300 IN AAAA '</span><span style="color: #292c29">$(</span><span style="color: #292c29">cat /var/nsd/run/standby_aaaa</span><span style="color: #292c29">)</span><span style="color: #6b5138">' ; </span><span style="color: #292c29">\3</span><span style="color: #6b5138">/;</span>
-<span style="color: #6b5138">	    }</span>
-<span style="color: #6b5138">	}</span>
-<span style="color: #6b5138">	/ ; serial/ {</span>
-<span style="color: #6b5138">	    s/^( +) ([0-9]+) .*; (.*)/</span><span style="color: #292c29">\1</span><span style="color: #6b5138"> '</span><span style="color: #292c29">$(</span><span style="color: #292c29">date </span><span style="color: #292c29">+%</span><span style="color: #292c29">s</span><span style="color: #292c29">)</span><span style="color: #6b5138">' ; </span><span style="color: #292c29">\3</span><span style="color: #6b5138">/;</span>
-<span style="color: #6b5138">	}</span>
-<span style="color: #6b5138">  '</span>
-<span style="color: #292c29">}</span>
+<pre><span style="color: #005fd7">transform ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">  sed -E </span><span style="color: #8a1f1f">'</span>
+<span style="color: #8a1f1f">	/IN A .*; Enable failover/ {</span>
+<span style="color: #8a1f1f">	    /^standby/! {</span>
+<span style="color: #8a1f1f">	        s/^(.*) 300 IN A (.*) ; (.*)/</span><span style="color: #1d1f21">\1</span><span style="color: #8a1f1f"> 300 IN A '</span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">cat /var/nsd/run/master_a</span><span style="color: #1d1f21">)</span><span style="color: #8a1f1f">' ; </span><span style="color: #1d1f21">\3</span><span style="color: #8a1f1f">/;</span>
+<span style="color: #8a1f1f">	    }</span>
+<span style="color: #8a1f1f">	    /^standby/ {</span>
+<span style="color: #8a1f1f">	        s/^(.*) 300 IN A (.*) ; (.*)/</span><span style="color: #1d1f21">\1</span><span style="color: #8a1f1f"> 300 IN A '</span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">cat /var/nsd/run/standby_a</span><span style="color: #1d1f21">)</span><span style="color: #8a1f1f">' ; </span><span style="color: #1d1f21">\3</span><span style="color: #8a1f1f">/;</span>
+<span style="color: #8a1f1f">	    }</span>
+<span style="color: #8a1f1f">	}</span>
+<span style="color: #8a1f1f">	/IN AAAA .*; Enable failover/ {</span>
+<span style="color: #8a1f1f">	    /^standby/! {</span>
+<span style="color: #8a1f1f">	        s/^(.*) 300 IN AAAA (.*) ; (.*)/</span><span style="color: #1d1f21">\1</span><span style="color: #8a1f1f"> 300 IN AAAA '</span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">cat /var/nsd/run/master_aaaa</span><span style="color: #1d1f21">)</span><span style="color: #8a1f1f">' ; </span><span style="color: #1d1f21">\3</span><span style="color: #8a1f1f">/;</span>
+<span style="color: #8a1f1f">	    }</span>
+<span style="color: #8a1f1f">	    /^standby/ {</span>
+<span style="color: #8a1f1f">	        s/^(.*) 300 IN AAAA (.*) ; (.*)/</span><span style="color: #1d1f21">\1</span><span style="color: #8a1f1f"> 300 IN AAAA '</span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">cat /var/nsd/run/standby_aaaa</span><span style="color: #1d1f21">)</span><span style="color: #8a1f1f">' ; </span><span style="color: #1d1f21">\3</span><span style="color: #8a1f1f">/;</span>
+<span style="color: #8a1f1f">	    }</span>
+<span style="color: #8a1f1f">	}</span>
+<span style="color: #8a1f1f">	/ ; serial/ {</span>
+<span style="color: #8a1f1f">	    s/^( +) ([0-9]+) .*; (.*)/</span><span style="color: #1d1f21">\1</span><span style="color: #8a1f1f"> '</span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">date </span><span style="color: #1d1f21">+%</span><span style="color: #1d1f21">s</span><span style="color: #1d1f21">)</span><span style="color: #8a1f1f">' ; </span><span style="color: #1d1f21">\3</span><span style="color: #8a1f1f">/;</span>
+<span style="color: #8a1f1f">	}</span>
+<span style="color: #8a1f1f">  '</span>
+<span style="color: #1d1f21">}</span>
 </pre>
 <br />
 <span>After the failover, the script reloads <span class='inlinecode'>nsd</span> and performs a sanity check to see if DNS still works. If not, a rollback will be performed:</span><br />
@@ -192,48 +192,48 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#! Race condition !#</span></span>
-<span style="color: #292c29">   </span>
-<span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> -f </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">bak </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">    mv </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">bak </span><span style="color: #292c29">$zone_file</span>
-<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#! Race condition !#</span></span>
+<span style="color: #1d1f21">   </span>
+<span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> -f </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">bak </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">    mv </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">bak </span><span style="color: #1d1f21">$zone_file</span>
+<span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 
-<span style="color: #292c29">cat </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> transform </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">new</span><span style="color: #292c29">.</span><span style="color: #292c29">tmp </span>
+<span style="color: #1d1f21">cat </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> transform </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">new</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">tmp </span>
 
-<span style="color: #292c29">grep -v </span><span style="color: #6b5138">' ; serial'</span><span style="color: #292c29"> </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">new</span><span style="color: #292c29">.</span><span style="color: #292c29">tmp </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">new</span><span style="color: #292c29">.</span><span style="color: #292c29">noserial</span><span style="color: #292c29">.</span><span style="color: #292c29">tmp</span>
-<span style="color: #292c29">grep -v </span><span style="color: #6b5138">' ; serial'</span><span style="color: #292c29"> </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">old</span><span style="color: #292c29">.</span><span style="color: #292c29">noserial</span><span style="color: #292c29">.</span><span style="color: #292c29">tmp</span>
+<span style="color: #1d1f21">grep -v </span><span style="color: #8a1f1f">' ; serial'</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">new</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">tmp </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">new</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">noserial</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">tmp</span>
+<span style="color: #1d1f21">grep -v </span><span style="color: #8a1f1f">' ; serial'</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">old</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">noserial</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">tmp</span>
 
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"Has zone $zone_file changed?"</span>
-<span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> diff -u </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">old</span><span style="color: #292c29">.</span><span style="color: #292c29">noserial</span><span style="color: #292c29">.</span><span style="color: #292c29">tmp </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">new</span><span style="color: #292c29">.</span><span style="color: #292c29">noserial</span><span style="color: #292c29">.</span><span style="color: #292c29">tmp</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">"The zone $zone_file hasn't changed"</span>
-<span style="color: #292c29">    rm </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.*.</span><span style="color: #292c29">tmp</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span>
-<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"Has zone $zone_file changed?"</span>
+<span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> diff -u </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">old</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">noserial</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">tmp </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">new</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">noserial</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">tmp</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">"The zone $zone_file hasn't changed"</span>
+<span style="color: #1d1f21">    rm </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.*.</span><span style="color: #1d1f21">tmp</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span>
+<span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 
-<span style="color: #292c29">cp </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29"> </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">bak</span>
-<span style="color: #292c29">mv </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">new</span><span style="color: #292c29">.</span><span style="color: #292c29">tmp </span><span style="color: #292c29">$zone_file</span>
-<span style="color: #292c29">rm </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.*.</span><span style="color: #292c29">tmp</span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"Reloading nsd"</span>
-<span style="color: #292c29">nsd-control reload</span>
+<span style="color: #1d1f21">cp </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">bak</span>
+<span style="color: #1d1f21">mv </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">new</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">tmp </span><span style="color: #1d1f21">$zone_file</span>
+<span style="color: #1d1f21">rm </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.*.</span><span style="color: #1d1f21">tmp</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"Reloading nsd"</span>
+<span style="color: #1d1f21">nsd-control reload</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">!</span><span style="color: #292c29"> zone_is_ok </span><span style="color: #292c29">$zone</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Rolling back $zone_file changes"</span>
-<span style="color: #292c29">    cp </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29"> </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">invalid</span>
-<span style="color: #292c29">    mv </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">bak </span><span style="color: #292c29">$zone_file</span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Reloading nsd"</span>
-<span style="color: #292c29">    nsd-control reload</span>
-<span style="color: #292c29">    zone_is_ok </span><span style="color: #292c29">$zone</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">3</span>
-<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">!</span><span style="color: #1d1f21"> zone_is_ok </span><span style="color: #1d1f21">$zone</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">"Rolling back $zone_file changes"</span>
+<span style="color: #1d1f21">    cp </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">invalid</span>
+<span style="color: #1d1f21">    mv </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">bak </span><span style="color: #1d1f21">$zone_file</span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">"Reloading nsd"</span>
+<span style="color: #1d1f21">    nsd-control reload</span>
+<span style="color: #1d1f21">    zone_is_ok </span><span style="color: #1d1f21">$zone</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">3</span>
+<span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 
-<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> cleanup </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> invalid bak</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> -f </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">$cleanup</span><span style="color: #292c29"> </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">        rm </span><span style="color: #292c29">$zone_file</span><span style="color: #292c29">.</span><span style="color: #292c29">$cleanup</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">done</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> cleanup </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21"> invalid bak</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> -f </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">$cleanup</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">        rm </span><span style="color: #1d1f21">$zone_file</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">$cleanup</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">done</span></span>
 
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"Failover of zone $zone to $MASTER completed"</span>
-<span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"Failover of zone $zone to $MASTER completed"</span>
+<span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1</span>
 </pre>
 <br />
 <span>A non-zero return code (here, 3 when a rollback and 1 when a DNS failover was performed) will cause CRON to send an E-Mail with the whole script output.</span><br />
@@ -290,13 +290,13 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># Weekly auto-failover for Let's Encrypt automation</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -i -r </span><span style="color: #292c29">week_of_the_year</span><span style="color: #292c29">=</span><span style="color: #292c29">$(</span><span style="color: #292c29">date </span><span style="color: #292c29">+%</span><span style="color: #292c29">U</span><span style="color: #292c29">)</span>
-<span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> </span><span style="color: #292c29">$(</span><span style="color: #292c29">(</span><span style="color: #292c29"> week_of_the_year </span><span style="color: #292c29">%</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29"> </span><span style="color: #292c29">))</span><span style="color: #292c29"> -eq </span><span style="color: #6b5138">0</span><span style="color: #292c29"> </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">tmp</span><span style="color: #292c29">=</span><span style="color: #292c29">$master</span>
-<span style="color: #292c29">    </span><span style="color: #292c29">master</span><span style="color: #292c29">=</span><span style="color: #292c29">$standby</span>
-<span style="color: #292c29">    </span><span style="color: #292c29">standby</span><span style="color: #292c29">=</span><span style="color: #292c29">$tmp</span>
-<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># Weekly auto-failover for Let's Encrypt automation</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> -i -r </span><span style="color: #1d1f21">week_of_the_year</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">date </span><span style="color: #1d1f21">+%</span><span style="color: #1d1f21">U</span><span style="color: #1d1f21">)</span>
+<span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21"> week_of_the_year </span><span style="color: #1d1f21">%</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">))</span><span style="color: #1d1f21"> -eq </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">tmp</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$master</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">master</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$standby</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">standby</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$tmp</span>
+<span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 </pre>
 <br />
 <span>This way, a DNS failover is performed weekly so that the ACME automation can update the Let&#39;s Encrypt certificates (for master and standby) before they expire on each VM.</span><br />
@@ -366,7 +366,7 @@ http://www.gnu.org/software/src-highlite -->
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

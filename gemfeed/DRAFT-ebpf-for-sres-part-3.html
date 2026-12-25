@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='ebpf-for-sres---part-3-kubernetes-overhead-and-llms'>eBPF for SREs - Part 3: Kubernetes, overhead and LLMs</h1><br />
 <br />
 <span>In part 2 I built a static Go binary with a BPF program inside. This last part uses one where it pays off most for me: tracing a single pod in Kubernetes from a debug container, when the app image has no shell and you can&#39;t install anything on the node. After that it&#39;s about what BPF costs, why you have to expect lost events, and how LLMs change the work of writing these tools and reading their output.</span><br />
@@ -91,8 +91,8 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">kubectl debug -it pod/app-7d9f --target</span><span style="color: #292c29">=</span><span style="color: #292c29">app --profile</span><span style="color: #292c29">=</span><span style="color: #292c29">sysadmin </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">    --image</span><span style="color: #292c29">=</span><span style="color: #292c29">docker</span><span style="color: #292c29">.</span><span style="color: #292c29">io/library/busybox</span><span style="color: #292c29">:</span><span style="color: #292c29">latest --container</span><span style="color: #292c29">=</span><span style="color: #292c29">ebpf-debug -- sh</span>
+<pre><span style="color: #1d1f21">kubectl debug -it pod/app-7d9f --target</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">app --profile</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">sysadmin </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">    --image</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">docker</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">io/library/busybox</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">latest --container</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">ebpf-debug -- sh</span>
 </pre>
 <br />
 <span><span class='inlinecode'>--target</span> puts it into the app container&#39;s PID namespace, so it sees the app&#39;s processes. <span class='inlinecode'>--profile=sysadmin</span> makes it privileged, which loading BPF needs. The image is plain busybox: it runs as root and has a shell and <span class='inlinecode'>tar</span>. The app image has neither.</span><br />
@@ -103,7 +103,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">kubectl cp </span><span style="color: #6b5138">13</span><span style="color: #292c29">-k8s-store-iops/storeiops app-7d9f</span><span style="color: #292c29">:</span><span style="color: #292c29">/tmp/storeiops -c ebpf-debug</span>
+<pre><span style="color: #1d1f21">kubectl cp </span><span style="color: #8a1f1f">13</span><span style="color: #1d1f21">-k8s-store-iops/storeiops app-7d9f</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/tmp/storeiops -c ebpf-debug</span>
 </pre>
 <br />
 <span>Third, in the debug shell, find the app and check that you can see its volume:</span><br />
@@ -112,8 +112,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">ps                              </span><span style="font-style: italic"><span style="color: #636760"># PID 1 is usually the app</span></span>
-<span style="color: #292c29">ls /proc</span><span style="color: #292c29">/</span><span style="color: #6b5138">1</span><span style="color: #292c29">/root/store           </span><span style="font-style: italic"><span style="color: #636760"># the app's /store, seen from the debug container</span></span>
+<pre><span style="color: #1d1f21">ps                              </span><span style="font-style: italic"><span style="color: #666a6d"># PID 1 is usually the app</span></span>
+<span style="color: #1d1f21">ls /proc</span><span style="color: #1d1f21">/</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">/root/store           </span><span style="font-style: italic"><span style="color: #666a6d"># the app's /store, seen from the debug container</span></span>
 </pre>
 <br />
 <span>Fourth, trace:</span><br />
@@ -122,7 +122,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">/tmp/storeiops -pid </span><span style="color: #6b5138">1</span><span style="color: #292c29"> -path /store -bycomm</span>
+<pre><span style="color: #1d1f21">/tmp/storeiops -pid </span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21"> -path /store -bycomm</span>
 </pre>
 <br />
 <span>When you press Ctrl-C and exit, the BPF programs are unloaded with the process. The ephemeral container stays in the pod spec as terminated until the pod is replaced. That&#39;s how Kubernetes works, there&#39;s nothing to delete.</span><br />
@@ -145,8 +145,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">const</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">volatile</span></span><span style="color: #292c29"> </span><span style="color: #292c29">u64</span><span style="color: #292c29"> target_mntns </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span><span style="color: #292c29">   </span><span style="font-style: italic"><span style="color: #636760">// mount namespace inode, 0 = any</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">const</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">volatile</span></span><span style="color: #292c29"> </span><span style="color: #292c29">u32</span><span style="color: #292c29"> target_dev </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span><span style="color: #292c29">     </span><span style="font-style: italic"><span style="color: #636760">// kernel dev_t of the filesystem at -path</span></span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">const</span></span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">volatile</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">u64</span><span style="color: #1d1f21"> target_mntns </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21">   </span><span style="font-style: italic"><span style="color: #666a6d">// mount namespace inode, 0 = any</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">const</span></span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">volatile</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">u32</span><span style="color: #1d1f21"> target_dev </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21">     </span><span style="font-style: italic"><span style="color: #666a6d">// kernel dev_t of the filesystem at -path</span></span>
 </pre>
 <br />
 <span>On every read, write, open, fsync or close, it first checks the mount namespace. All processes of one container share one mount namespace, and every namespace has a unique inode number:</span><br />
@@ -155,10 +155,10 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">static</span></span><span style="color: #292c29"> __always_inline </span><span style="color: #292c29">bool</span><span style="color: #292c29"> </span><span style="color: #38604f">in_target_container</span><span style="color: #292c29">(</span><span style="font-weight: bold"><span style="color: #38604f">struct</span></span><span style="color: #292c29"> </span><span style="color: #292c29">task_struct</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">t</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">{</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #292c29">!</span><span style="color: #292c29">target_mntns </span><span style="color: #292c29">||</span><span style="color: #292c29"> </span><span style="color: #38604f">BPF_CORE_READ</span><span style="color: #292c29">(</span><span style="color: #292c29">t</span><span style="color: #292c29">,</span><span style="color: #292c29"> nsproxy</span><span style="color: #292c29">,</span><span style="color: #292c29"> mnt_ns</span><span style="color: #292c29">,</span><span style="color: #292c29"> ns</span><span style="color: #292c29">.</span><span style="color: #292c29">inum</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="color: #292c29">==</span><span style="color: #292c29"> target_mntns</span><span style="color: #292c29">;</span>
-<span style="color: #292c29">}</span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">static</span></span><span style="color: #1d1f21"> __always_inline </span><span style="color: #1d1f21">bool</span><span style="color: #1d1f21"> </span><span style="color: #005fd7">in_target_container</span><span style="color: #1d1f21">(</span><span style="font-weight: bold"><span style="color: #005fd7">struct</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">task_struct</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">*</span><span style="color: #1d1f21">t</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">!</span><span style="color: #1d1f21">target_mntns </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> </span><span style="color: #005fd7">BPF_CORE_READ</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">t</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> nsproxy</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> mnt_ns</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> ns</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">inum</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">==</span><span style="color: #1d1f21"> target_mntns</span><span style="color: #1d1f21">;</span>
+<span style="color: #1d1f21">}</span>
 </pre>
 <br />
 <span>That throws away everything outside the app container in a few instructions. Then it turns the file descriptor into the file system it lives on. A file descriptor is an index into the process&#39;s table of open files, so the program follows that table to the <span class='inlinecode'>struct file</span>, its inode and the superblock:</span><br />
@@ -167,21 +167,21 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-weight: bold"><span style="color: #38604f">static</span></span><span style="color: #292c29"> __always_inline </span><span style="color: #292c29">u32</span><span style="color: #292c29"> </span><span style="color: #38604f">fd_dev</span><span style="color: #292c29">(</span><span style="font-weight: bold"><span style="color: #38604f">struct</span></span><span style="color: #292c29"> </span><span style="color: #292c29">task_struct</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">t</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #38604f">long</span><span style="color: #292c29"> fd</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">{</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">struct</span></span><span style="color: #292c29"> </span><span style="color: #292c29">fdtable</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">fdt </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #38604f">BPF_CORE_READ</span><span style="color: #292c29">(</span><span style="color: #292c29">t</span><span style="color: #292c29">,</span><span style="color: #292c29"> files</span><span style="color: #292c29">,</span><span style="color: #292c29"> fdt</span><span style="color: #292c29">);</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">struct</span></span><span style="color: #292c29"> </span><span style="color: #292c29">file</span><span style="color: #292c29"> </span><span style="color: #292c29">**</span><span style="color: #292c29">fds</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #292c29">*</span><span style="color: #292c29">f </span><span style="color: #292c29">=</span><span style="color: #292c29"> NULL</span><span style="color: #292c29">;</span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">static</span></span><span style="color: #1d1f21"> __always_inline </span><span style="color: #1d1f21">u32</span><span style="color: #1d1f21"> </span><span style="color: #005fd7">fd_dev</span><span style="color: #1d1f21">(</span><span style="font-weight: bold"><span style="color: #005fd7">struct</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">task_struct</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">*</span><span style="color: #1d1f21">t</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #005fd7">long</span><span style="color: #1d1f21"> fd</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">struct</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">fdtable</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">*</span><span style="color: #1d1f21">fdt </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #005fd7">BPF_CORE_READ</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">t</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> files</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> fdt</span><span style="color: #1d1f21">);</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">struct</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">file</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">**</span><span style="color: #1d1f21">fds</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">*</span><span style="color: #1d1f21">f </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> NULL</span><span style="color: #1d1f21">;</span>
 
-<span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760">// Bounds check before indexing the table, as the kernel itself does.</span></span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">(</span><span style="color: #292c29">fd </span><span style="color: #292c29">&lt;</span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29"> </span><span style="color: #292c29">||</span><span style="color: #292c29"> fd </span><span style="color: #292c29">&gt;=</span><span style="color: #292c29"> </span><span style="color: #38604f">BPF_CORE_READ</span><span style="color: #292c29">(</span><span style="color: #292c29">fdt</span><span style="color: #292c29">,</span><span style="color: #292c29"> max_fds</span><span style="color: #292c29">))</span>
-<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span>
-<span style="color: #292c29">    fds </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="color: #38604f">BPF_CORE_READ</span><span style="color: #292c29">(</span><span style="color: #292c29">fdt</span><span style="color: #292c29">,</span><span style="color: #292c29"> fd</span><span style="color: #292c29">);</span>
-<span style="color: #292c29">    </span><span style="font-style: italic"><span style="color: #636760">// Read one pointer, the fd-th entry of the array, from kernel memory.</span></span>
-<span style="color: #292c29">    </span><span style="color: #38604f">bpf_core_read</span><span style="color: #292c29">(&amp;</span><span style="color: #292c29">f</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">sizeof</span></span><span style="color: #292c29">(</span><span style="color: #292c29">f</span><span style="color: #292c29">),</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;</span><span style="color: #292c29">fds</span><span style="color: #292c29">[</span><span style="color: #292c29">fd</span><span style="color: #292c29">]);</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">(!</span><span style="color: #292c29">f</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">        </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">0</span><span style="color: #292c29">;</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> </span><span style="color: #38604f">BPF_CORE_READ</span><span style="color: #292c29">(</span><span style="color: #292c29">f</span><span style="color: #292c29">,</span><span style="color: #292c29"> f_inode</span><span style="color: #292c29">,</span><span style="color: #292c29"> i_sb</span><span style="color: #292c29">,</span><span style="color: #292c29"> s_dev</span><span style="color: #292c29">);</span>
-<span style="color: #292c29">}</span>
+<span style="color: #1d1f21">    </span><span style="font-style: italic"><span style="color: #666a6d">// Bounds check before indexing the table, as the kernel itself does.</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">fd </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> fd </span><span style="color: #1d1f21">&gt;=</span><span style="color: #1d1f21"> </span><span style="color: #005fd7">BPF_CORE_READ</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">fdt</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> max_fds</span><span style="color: #1d1f21">))</span>
+<span style="color: #1d1f21">        </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">;</span>
+<span style="color: #1d1f21">    fds </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #005fd7">BPF_CORE_READ</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">fdt</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> fd</span><span style="color: #1d1f21">);</span>
+<span style="color: #1d1f21">    </span><span style="font-style: italic"><span style="color: #666a6d">// Read one pointer, the fd-th entry of the array, from kernel memory.</span></span>
+<span style="color: #1d1f21">    </span><span style="color: #005fd7">bpf_core_read</span><span style="color: #1d1f21">(&amp;</span><span style="color: #1d1f21">f</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">sizeof</span></span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">f</span><span style="color: #1d1f21">),</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&amp;</span><span style="color: #1d1f21">fds</span><span style="color: #1d1f21">[</span><span style="color: #1d1f21">fd</span><span style="color: #1d1f21">]);</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">(!</span><span style="color: #1d1f21">f</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">        </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">;</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> </span><span style="color: #005fd7">BPF_CORE_READ</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">f</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> f_inode</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> i_sb</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> s_dev</span><span style="color: #1d1f21">);</span>
+<span style="color: #1d1f21">}</span>
 </pre>
 <br />
 <span>All of these are CO-RE reads (see part 2), so the same binary works on Rocky 9&#39;s 5.14 kernel and on newer ones.</span><br />
@@ -202,12 +202,12 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">m</span><span style="color: #292c29">,</span><span style="color: #292c29"> err </span><span style="color: #292c29">:=</span><span style="color: #292c29"> bpfrun</span><span style="color: #292c29">.</span><span style="color: #38604f">Load</span><span style="color: #292c29">(</span><span style="color: #292c29">bpfObj</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="color: #6b5138">"storeiops.bpf.o"</span><span style="color: #292c29">,</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">func</span></span><span style="color: #292c29">(</span><span style="color: #292c29">m </span><span style="color: #292c29">*</span><span style="color: #292c29">bpf</span><span style="color: #292c29">.</span><span style="color: #292c29">Module</span><span style="color: #292c29">)</span><span style="color: #292c29"> error </span><span style="color: #292c29">{</span>
-<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> err </span><span style="color: #292c29">:=</span><span style="color: #292c29"> m</span><span style="color: #292c29">.</span><span style="color: #38604f">InitGlobalVariable</span><span style="color: #292c29">(</span><span style="color: #6b5138">"target_mntns"</span><span style="color: #292c29">,</span><span style="color: #292c29"> mntns</span><span style="color: #292c29">);</span><span style="color: #292c29"> err </span><span style="color: #292c29">!=</span><span style="color: #292c29"> nil </span><span style="color: #292c29">{</span>
-<span style="color: #292c29">		</span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> err</span>
-<span style="color: #292c29">	</span><span style="color: #292c29">}</span>
-<span style="color: #292c29">	</span><span style="font-weight: bold"><span style="color: #38604f">return</span></span><span style="color: #292c29"> m</span><span style="color: #292c29">.</span><span style="color: #38604f">InitGlobalVariable</span><span style="color: #292c29">(</span><span style="color: #6b5138">"target_dev"</span><span style="color: #292c29">,</span><span style="color: #292c29"> dev</span><span style="color: #292c29">)</span>
-<span style="color: #292c29">}</span><span style="color: #292c29">)</span>
+<pre><span style="color: #1d1f21">m</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> err </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> bpfrun</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">Load</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">bpfObj</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"storeiops.bpf.o"</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">func</span></span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">m </span><span style="color: #1d1f21">*</span><span style="color: #1d1f21">bpf</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">Module</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> error </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">	</span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> err </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> m</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">InitGlobalVariable</span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">"target_mntns"</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> mntns</span><span style="color: #1d1f21">);</span><span style="color: #1d1f21"> err </span><span style="color: #1d1f21">!=</span><span style="color: #1d1f21"> nil </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">		</span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> err</span>
+<span style="color: #1d1f21">	</span><span style="color: #1d1f21">}</span>
+<span style="color: #1d1f21">	</span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> m</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">InitGlobalVariable</span><span style="color: #1d1f21">(</span><span style="color: #8a1f1f">"target_dev"</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> dev</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">}</span><span style="color: #1d1f21">)</span>
 </pre>
 <br />
 <span>After that it reads and clears the stats map once per interval and prints it.</span><br />
@@ -220,16 +220,16 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">cd examples</span><span style="color: #292c29">/</span><span style="color: #6b5138">13</span><span style="color: #292c29">-k8s-store-iops</span>
-<span style="color: #292c29">sudo podman run -d --name app --mount </span><span style="font-weight: bold"><span style="color: #38604f">type</span></span><span style="color: #292c29">=</span><span style="color: #292c29">tmpfs</span><span style="color: #292c29">,</span><span style="color: #292c29">destination</span><span style="color: #292c29">=</span><span style="color: #292c29">/store </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">    registry</span><span style="color: #292c29">.</span><span style="color: #292c29">access</span><span style="color: #292c29">.</span><span style="color: #292c29">redhat</span><span style="color: #292c29">.</span><span style="color: #292c29">com/ubi</span><span style="color: #6b5138">9</span><span style="color: #292c29">/ubi-minimal </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">    sh -c </span><span style="color: #6b5138">'while true; do dd if=/dev/zero of=/store/data bs=4k count=64 conv=fsync status=none; done'</span>
-<span style="color: #292c29">sudo podman run -d --name debug --privileged --pid</span><span style="color: #292c29">=</span><span style="color: #292c29">container</span><span style="color: #292c29">:</span><span style="color: #292c29">app </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">    docker</span><span style="color: #292c29">.</span><span style="color: #292c29">io/library/busybox sleep </span><span style="color: #6b5138">3600</span>
-<span style="color: #292c29">sudo podman cp storeiops debug</span><span style="color: #292c29">:</span><span style="color: #292c29">/tmp/storeiops</span>
-<span style="color: #292c29">sudo podman </span><span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> debug ps</span>
-<span style="color: #292c29">sudo podman </span><span style="font-weight: bold"><span style="color: #38604f">exec</span></span><span style="color: #292c29"> debug /tmp/storeiops -pid </span><span style="color: #6b5138">1</span><span style="color: #292c29"> -path /store -bycomm -duration 15s</span>
-<span style="color: #292c29">sudo podman rm -f -t </span><span style="color: #6b5138">0</span><span style="color: #292c29"> --depend app   </span><span style="font-style: italic"><span style="color: #636760"># removes debug too, it depends on app</span></span>
+<pre><span style="color: #1d1f21">cd examples</span><span style="color: #1d1f21">/</span><span style="color: #8a1f1f">13</span><span style="color: #1d1f21">-k8s-store-iops</span>
+<span style="color: #1d1f21">sudo podman run -d --name app --mount </span><span style="font-weight: bold"><span style="color: #005fd7">type</span></span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmpfs</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">destination</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">/store </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">    registry</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">access</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">redhat</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">com/ubi</span><span style="color: #8a1f1f">9</span><span style="color: #1d1f21">/ubi-minimal </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">    sh -c </span><span style="color: #8a1f1f">'while true; do dd if=/dev/zero of=/store/data bs=4k count=64 conv=fsync status=none; done'</span>
+<span style="color: #1d1f21">sudo podman run -d --name debug --privileged --pid</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">container</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">app </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">    docker</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">io/library/busybox sleep </span><span style="color: #8a1f1f">3600</span>
+<span style="color: #1d1f21">sudo podman cp storeiops debug</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/tmp/storeiops</span>
+<span style="color: #1d1f21">sudo podman </span><span style="font-weight: bold"><span style="color: #005fd7">exec</span></span><span style="color: #1d1f21"> debug ps</span>
+<span style="color: #1d1f21">sudo podman </span><span style="font-weight: bold"><span style="color: #005fd7">exec</span></span><span style="color: #1d1f21"> debug /tmp/storeiops -pid </span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21"> -path /store -bycomm -duration 15s</span>
+<span style="color: #1d1f21">sudo podman rm -f -t </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21"> --depend app   </span><span style="font-style: italic"><span style="color: #666a6d"># removes debug too, it depends on app</span></span>
 </pre>
 <br />
 <span><span class='inlinecode'>ps</span> in the debug container shows only the app&#39;s processes and its own. The trace shows nothing from the host or from other containers, only the app&#39;s I/O on <span class='inlinecode'>/store</span>. <span class='inlinecode'>podman-demo.sh</span> in the same directory runs the same steps.</span><br />
@@ -252,8 +252,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">sudo sysctl kernel</span><span style="color: #292c29">.</span><span style="color: #292c29">bpf_stats_enabled</span><span style="color: #292c29">=</span><span style="color: #6b5138">1</span>
-<span style="color: #292c29">sudo bpftool prog show      </span><span style="font-style: italic"><span style="color: #636760"># look for run_time_ns and run_cnt</span></span>
+<pre><span style="color: #1d1f21">sudo sysctl kernel</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">bpf_stats_enabled</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">1</span>
+<span style="color: #1d1f21">sudo bpftool prog show      </span><span style="font-style: italic"><span style="color: #666a6d"># look for run_time_ns and run_cnt</span></span>
 </pre>
 <br />
 <span><span class='inlinecode'>run_time_ns</span> divided by <span class='inlinecode'>run_cnt</span> is the average cost per run. <span class='inlinecode'>overhead.sh</span> in example 10 does this for you. On the 6.18 kernel I wrote the examples on, a program that counts syscalls by process name cost about 130 nanoseconds per run. Multiply that by the event rate and you know what the program costs you.</span><br />
@@ -300,8 +300,8 @@ received      420   dropped     8338 events/s
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">kubectl debug node</span><span style="color: #292c29">/&lt;</span><span style="color: #292c29">node</span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> -it --profile</span><span style="color: #292c29">=</span><span style="color: #292c29">sysadmin </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">    --image</span><span style="color: #292c29">=</span><span style="color: #292c29">docker</span><span style="color: #292c29">.</span><span style="color: #292c29">io/library/busybox</span><span style="color: #292c29">:</span><span style="color: #292c29">latest -- sh</span>
+<pre><span style="color: #1d1f21">kubectl debug node</span><span style="color: #1d1f21">/&lt;</span><span style="color: #1d1f21">node</span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> -it --profile</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">sysadmin </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">    --image</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">docker</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">io/library/busybox</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">latest -- sh</span>
 </pre>
 <br />
 <span>It prints the name of the debugger pod. Upload the static ior binary from another terminal:</span><br />
@@ -310,7 +310,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">kubectl cp ior </span><span style="color: #292c29">&lt;</span><span style="color: #292c29">debugger-pod</span><span style="color: #292c29">&gt;:</span><span style="color: #292c29">/tmp/ior</span>
+<pre><span style="color: #1d1f21">kubectl cp ior </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21">debugger-pod</span><span style="color: #1d1f21">&gt;:</span><span style="color: #1d1f21">/tmp/ior</span>
 </pre>
 <br />
 <span>Then trace the app for a minute. Unlike storeiops, ior doesn&#39;t mount tracefs for you:</span><br />
@@ -319,9 +319,9 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">mount -t tracefs tracefs /sys/kernel/tracing</span>
-<span style="color: #292c29">ps </span><span style="color: #292c29">|</span><span style="color: #292c29"> grep java                  </span><span style="font-style: italic"><span style="color: #636760"># the app's PID on the node</span></span>
-<span style="color: #292c29">/tmp/ior -pid </span><span style="color: #292c29">&lt;</span><span style="color: #292c29">PID</span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> -path /store</span><span style="color: #292c29">/</span><span style="color: #292c29"> -plain -duration </span><span style="color: #6b5138">60</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /tmp/store</span><span style="color: #292c29">.</span><span style="color: #292c29">csv</span>
+<pre><span style="color: #1d1f21">mount -t tracefs tracefs /sys/kernel/tracing</span>
+<span style="color: #1d1f21">ps </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> grep java                  </span><span style="font-style: italic"><span style="color: #666a6d"># the app's PID on the node</span></span>
+<span style="color: #1d1f21">/tmp/ior -pid </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21">PID</span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> -path /store</span><span style="color: #1d1f21">/</span><span style="color: #1d1f21"> -plain -duration </span><span style="color: #8a1f1f">60</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> /tmp/store</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">csv</span>
 </pre>
 <br />
 <span>And copy the file out. The debugger pod stays around until you delete it:</span><br />
@@ -330,8 +330,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">kubectl cp </span><span style="color: #292c29">&lt;</span><span style="color: #292c29">debugger-pod</span><span style="color: #292c29">&gt;:</span><span style="color: #292c29">/tmp/store</span><span style="color: #292c29">.</span><span style="color: #292c29">csv store</span><span style="color: #292c29">.</span><span style="color: #292c29">csv</span>
-<span style="color: #292c29">kubectl delete pod </span><span style="color: #292c29">&lt;</span><span style="color: #292c29">debugger-pod</span><span style="color: #292c29">&gt;</span>
+<pre><span style="color: #1d1f21">kubectl cp </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21">debugger-pod</span><span style="color: #1d1f21">&gt;:</span><span style="color: #1d1f21">/tmp/store</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">csv store</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">csv</span>
+<span style="color: #1d1f21">kubectl delete pod </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21">debugger-pod</span><span style="color: #1d1f21">&gt;</span>
 </pre>
 <br />
 <span>Every line is one file syscall with its duration in nanoseconds and its file. This is from a small shell loop writing to <span class='inlinecode'>/store</span>:</span><br />
@@ -359,10 +359,10 @@ paths cause the fsync calls, and how would you batch them?
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">sudo bpftool prog show name count_writes         </span><span style="font-style: italic"><span style="color: #636760"># type, load time, maps, who loaded it</span></span>
-<span style="color: #292c29">sudo bpftool map dump name counts                </span><span style="font-style: italic"><span style="color: #636760"># read a map from the outside</span></span>
-<span style="color: #292c29">sudo bpftool perf show                           </span><span style="font-style: italic"><span style="color: #636760"># which process attached to which probe</span></span>
-<span style="color: #292c29">sudo bpftool prog dump xlated name count_writes  </span><span style="font-style: italic"><span style="color: #636760"># the bytecode the verifier accepted</span></span>
+<pre><span style="color: #1d1f21">sudo bpftool prog show name count_writes         </span><span style="font-style: italic"><span style="color: #666a6d"># type, load time, maps, who loaded it</span></span>
+<span style="color: #1d1f21">sudo bpftool map dump name counts                </span><span style="font-style: italic"><span style="color: #666a6d"># read a map from the outside</span></span>
+<span style="color: #1d1f21">sudo bpftool perf show                           </span><span style="font-style: italic"><span style="color: #666a6d"># which process attached to which probe</span></span>
+<span style="color: #1d1f21">sudo bpftool prog dump xlated name count_writes  </span><span style="font-style: italic"><span style="color: #666a6d"># the bytecode the verifier accepted</span></span>
 </pre>
 <br />
 <span>On my Rocky 9.9 test box 12 of the 14 loaded programs were systemd&#39;s own cgroup programs, so filter by name. Monitoring agents and security tools load BPF programs too. Programs disappear when their loader exits, unless they were pinned under <span class='inlinecode'>/sys/fs/bpf</span>. bpftool is one package on Rocky 9, and unlike bpftrace it needs no compiler.</span><br />
@@ -387,9 +387,9 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//github</span><span style="color: #292c29">.</span><span style="color: #292c29">com/snonux/ebpf-for-sres </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> cd ebpf-for-sres/examples</span>
-<span style="color: #292c29">sudo </span><span style="color: #292c29">.</span><span style="color: #292c29">/setup-rocky</span><span style="color: #6b5138">9</span><span style="color: #292c29">.</span><span style="color: #292c29">sh --all</span>
-<span style="color: #292c29">sudo </span><span style="color: #292c29">GO</span><span style="color: #292c29">=</span><span style="color: #6b5138">1</span><span style="color: #292c29"> </span><span style="color: #292c29">.</span><span style="color: #292c29">/run-all</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
+<pre><span style="color: #1d1f21">git clone https</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//github</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">com/snonux/ebpf-for-sres </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> cd ebpf-for-sres/examples</span>
+<span style="color: #1d1f21">sudo </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/setup-rocky</span><span style="color: #8a1f1f">9</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh --all</span>
+<span style="color: #1d1f21">sudo </span><span style="color: #1d1f21">GO</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/run-all</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh</span>
 </pre>
 <br />
 <span>Run them on a staging box and take one apart.</span><br />
@@ -413,7 +413,7 @@ http://www.gnu.org/software/src-highlite -->
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

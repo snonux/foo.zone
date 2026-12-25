@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='sharing-on-social-media-with-gos-v100'>Sharing on Social Media with Gos v1.0.0</h1><br />
 <br />
 <span class='quote'>Published at 2025-03-04T21:22:07+02:00</span><br />
@@ -92,8 +92,8 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">git clone https</span><span style="color: #292c29">:</span><span style="color: #292c29">//git</span><span style="color: #292c29">.</span><span style="color: #292c29">buetow</span><span style="color: #292c29">.</span><span style="color: #292c29">org/gos</span><span style="color: #292c29">.</span><span style="color: #292c29">git</span>
-<span style="color: #292c29">cd gos</span>
+<pre><span style="color: #1d1f21">git clone https</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//git</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">buetow</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">org/gos</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">git</span>
+<span style="color: #1d1f21">cd gos</span>
 </pre>
 <br />
 <span>Build the binaries:</span><br />
@@ -102,10 +102,10 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">go build -o gos </span><span style="color: #292c29">.</span><span style="color: #292c29">/cmd/gos</span>
-<span style="color: #292c29">go build -o gosc </span><span style="color: #292c29">.</span><span style="color: #292c29">/cmd/gosc</span>
-<span style="color: #292c29">sudo mv gos </span><span style="color: #292c29">~</span><span style="color: #292c29">/go/bin</span>
-<span style="color: #292c29">sudo mv gosc </span><span style="color: #292c29">~</span><span style="color: #292c29">/go/bin</span>
+<pre><span style="color: #1d1f21">go build -o gos </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/cmd/gos</span>
+<span style="color: #1d1f21">go build -o gosc </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/cmd/gosc</span>
+<span style="color: #1d1f21">sudo mv gos </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/go/bin</span>
+<span style="color: #1d1f21">sudo mv gosc </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/go/bin</span>
 </pre>
 <br />
 <span>Or, if you want to use the <span class='inlinecode'>Taskfile</span>:</span><br />
@@ -114,7 +114,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">go-task install</span>
+<pre><span style="color: #1d1f21">go-task install</span>
 </pre>
 <br />
 <h2 style='display: inline' id='configuration'>Configuration</h2><br />
@@ -127,13 +127,13 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">{</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">"</span><span style="color: #292c29">MastodonURL</span><span style="color: #292c29">"</span><span style="color: #292c29">:</span><span style="color: #292c29"> "</span><span style="color: #6b5138">https://mastodon.example.com</span><span style="color: #292c29">"</span><span style="color: #292c29">,</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">"</span><span style="color: #292c29">MastodonAccessToken</span><span style="color: #292c29">"</span><span style="color: #292c29">:</span><span style="color: #292c29"> "</span><span style="color: #6b5138">your-mastodon-access-token</span><span style="color: #292c29">"</span><span style="color: #292c29">,</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">"</span><span style="color: #292c29">LinkedInClientID</span><span style="color: #292c29">"</span><span style="color: #292c29">:</span><span style="color: #292c29"> "</span><span style="color: #6b5138">your-linkedin-client-id</span><span style="color: #292c29">"</span><span style="color: #292c29">,</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">"</span><span style="color: #292c29">LinkedInSecret</span><span style="color: #292c29">"</span><span style="color: #292c29">:</span><span style="color: #292c29"> "</span><span style="color: #6b5138">your-linkedin-client-secret</span><span style="color: #292c29">"</span><span style="color: #292c29">,</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">"</span><span style="color: #292c29">LinkedInRedirectURL</span><span style="color: #292c29">"</span><span style="color: #292c29">:</span><span style="color: #292c29"> "</span><span style="color: #6b5138">http://localhost:8080/callback</span><span style="color: #292c29">"</span><span style="color: #292c29">,</span>
-<span style="color: #292c29">}</span>
+<pre><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">MastodonURL</span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> "</span><span style="color: #8a1f1f">https://mastodon.example.com</span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">,</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">MastodonAccessToken</span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> "</span><span style="color: #8a1f1f">your-mastodon-access-token</span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">,</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">LinkedInClientID</span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> "</span><span style="color: #8a1f1f">your-linkedin-client-id</span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">,</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">LinkedInSecret</span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> "</span><span style="color: #8a1f1f">your-linkedin-client-secret</span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">,</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">LinkedInRedirectURL</span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> "</span><span style="color: #8a1f1f">http://localhost:8080/callback</span><span style="color: #1d1f21">"</span><span style="color: #1d1f21">,</span>
+<span style="color: #1d1f21">}</span>
 </pre>
 <br />
 <h3 style='display: inline' id='configuration-fields'>Configuration fields</h3><br />
@@ -187,7 +187,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">.</span><span style="color: #292c29">/gos --dry</span>
+<pre><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/gos --dry</span>
 </pre>
 <br />
 <span>*Normal run*</span><br />
@@ -198,7 +198,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">.</span><span style="color: #292c29">/gos </span>
+<pre><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/gos </span>
 </pre>
 <br />
 <span>:-)</span><br />
@@ -363,7 +363,7 @@ Hello World :-)
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">gos --geminiSummaryFor </span><span style="color: #6b5138">202410</span><span style="color: #292c29">,</span><span style="color: #6b5138">202411</span><span style="color: #292c29">,</span><span style="color: #6b5138">202412</span>
+<pre><span style="color: #1d1f21">gos --geminiSummaryFor </span><span style="color: #8a1f1f">202410</span><span style="color: #1d1f21">,</span><span style="color: #8a1f1f">202411</span><span style="color: #1d1f21">,</span><span style="color: #8a1f1f">202412</span>
 </pre>
 <br />
 <span>This outputs the summary for the three specified months, as shown in the example. The summary includes posts from all social media networks but removes duplicates.</span><br />
@@ -375,7 +375,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">gos --gemtexterEnable --geminiSummaryFor </span><span style="color: #6b5138">202410</span><span style="color: #292c29">,</span><span style="color: #6b5138">202411</span><span style="color: #292c29">,</span><span style="color: #6b5138">202412</span>
+<pre><span style="color: #1d1f21">gos --gemtexterEnable --geminiSummaryFor </span><span style="color: #8a1f1f">202410</span><span style="color: #1d1f21">,</span><span style="color: #8a1f1f">202411</span><span style="color: #1d1f21">,</span><span style="color: #8a1f1f">202412</span>
 </pre>
 <br />
 <a class='textlink' href='https://git.buetow.org/gemtexter'>Gemtexter</a><br />
@@ -386,7 +386,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">gos --gemtexterEnable --geminiSummaryFor </span><span style="color: #6b5138">202410</span><span style="color: #292c29">,</span><span style="color: #6b5138">202411</span><span style="color: #292c29">,</span><span style="color: #6b5138">202412</span><span style="color: #292c29"> --geminiCapsules </span><span style="color: #6b5138">"foo.zone,paul.buetow.org"</span>
+<pre><span style="color: #1d1f21">gos --gemtexterEnable --geminiSummaryFor </span><span style="color: #8a1f1f">202410</span><span style="color: #1d1f21">,</span><span style="color: #8a1f1f">202411</span><span style="color: #1d1f21">,</span><span style="color: #8a1f1f">202412</span><span style="color: #1d1f21"> --geminiCapsules </span><span style="color: #8a1f1f">"foo.zone,paul.buetow.org"</span>
 </pre>
 <br />
 <span>It will then also generate Gemini Gemtext links in the summary page and flag them with <span class='inlinecode'>(Gemini)</span>.</span><br />
@@ -402,7 +402,7 @@ http://www.gnu.org/software/src-highlite -->
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

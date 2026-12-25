@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='bash-golf-part-3'>Bash Golf Part 3</h1><br />
 <br />
 <span class='quote'>Published at 2023-12-10T11:35:54+02:00</span><br />
@@ -64,24 +64,24 @@ jgs^^^^^^^`^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
 
-<span style="color: #38604f">log ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -r </span><span style="color: #292c29">level</span><span style="color: #292c29">=</span><span style="color: #6b5138">"$1"</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">shift</span></span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -r </span><span style="color: #292c29">message</span><span style="color: #292c29">=</span><span style="color: #6b5138">"$1"</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">shift</span></span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -i </span><span style="color: #292c29">pid</span><span style="color: #292c29">=</span><span style="color: #6b5138">"$$"</span>
+<span style="color: #005fd7">log ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> -r </span><span style="color: #1d1f21">level</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"$1"</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">shift</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> -r </span><span style="color: #1d1f21">message</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"$1"</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">shift</span></span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> -i </span><span style="color: #1d1f21">pid</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">"$$"</span>
 
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -r </span><span style="color: #292c29">callee</span><span style="color: #292c29">=</span><span style="color: #292c29">${FUNCNAME[1]}</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> -r </span><span style="color: #292c29">stamp</span><span style="color: #292c29">=</span><span style="color: #292c29">$(</span><span style="color: #292c29">date </span><span style="color: #292c29">+%</span><span style="color: #292c29">Y</span><span style="color: #292c29">%</span><span style="color: #292c29">m</span><span style="color: #292c29">%</span><span style="color: #292c29">d-</span><span style="color: #292c29">%</span><span style="color: #292c29">H</span><span style="color: #292c29">%</span><span style="color: #292c29">M</span><span style="color: #292c29">%</span><span style="color: #292c29">S</span><span style="color: #292c29">)</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> -r </span><span style="color: #1d1f21">callee</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">${FUNCNAME[1]}</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> -r </span><span style="color: #1d1f21">stamp</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">date </span><span style="color: #1d1f21">+%</span><span style="color: #1d1f21">Y</span><span style="color: #1d1f21">%</span><span style="color: #1d1f21">m</span><span style="color: #1d1f21">%</span><span style="color: #1d1f21">d-</span><span style="color: #1d1f21">%</span><span style="color: #1d1f21">H</span><span style="color: #1d1f21">%</span><span style="color: #1d1f21">M</span><span style="color: #1d1f21">%</span><span style="color: #1d1f21">S</span><span style="color: #1d1f21">)</span>
 
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">"$level|$stamp|$pid|$callee|$message"</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">2</span>
-<span style="color: #292c29">}</span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">"$level|$stamp|$pid|$callee|$message"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;&amp;</span><span style="color: #8a1f1f">2</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #38604f">at_home_friday_evening ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    log INFO </span><span style="color: #6b5138">'One Peperoni Pizza, please'</span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">at_home_friday_evening ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    log INFO </span><span style="color: #8a1f1f">'One Peperoni Pizza, please'</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">at_home_friday_evening</span>
+<span style="color: #1d1f21">at_home_friday_evening</span>
 </pre>
 <br />
 <span>The output is as follows:</span><br />
@@ -90,8 +90,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">❯ </span><span style="color: #292c29">.</span><span style="color: #292c29">/logexample</span><span style="color: #292c29">.</span><span style="color: #292c29">sh</span>
-<span style="color: #292c29">INFO</span><span style="color: #292c29">|</span><span style="color: #6b5138">20231210</span><span style="color: #292c29">-</span><span style="color: #6b5138">082732</span><span style="color: #292c29">|</span><span style="color: #6b5138">123002</span><span style="color: #292c29">|</span><span style="color: #292c29">at_home_friday_evening</span><span style="color: #292c29">|</span><span style="color: #292c29">One Peperoni Pizza</span><span style="color: #292c29">,</span><span style="color: #292c29"> please</span>
+<pre><span style="color: #1d1f21">❯ </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">/logexample</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">sh</span>
+<span style="color: #1d1f21">INFO</span><span style="color: #1d1f21">|</span><span style="color: #8a1f1f">20231210</span><span style="color: #1d1f21">-</span><span style="color: #8a1f1f">082732</span><span style="color: #1d1f21">|</span><span style="color: #8a1f1f">123002</span><span style="color: #1d1f21">|</span><span style="color: #1d1f21">at_home_friday_evening</span><span style="color: #1d1f21">|</span><span style="color: #1d1f21">One Peperoni Pizza</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> please</span>
 </pre>
 <br />
 <h2 style='display: inline' id='heading---'><span class='inlinecode'>:(){ :|:&amp; };:</span></h2><br />
@@ -125,18 +125,18 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
 
-<span style="color: #38604f">outer()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">  </span><span style="color: #38604f">inner()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">'Intel inside!'</span>
-<span style="color: #292c29">  }</span>
-<span style="color: #292c29">  inner</span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">outer()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">  </span><span style="color: #005fd7">inner()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">'Intel inside!'</span>
+<span style="color: #1d1f21">  }</span>
+<span style="color: #1d1f21">  inner</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">inner</span>
-<span style="color: #292c29">outer</span>
-<span style="color: #292c29">inner</span>
+<span style="color: #1d1f21">inner</span>
+<span style="color: #1d1f21">outer</span>
+<span style="color: #1d1f21">inner</span>
 </pre>
 <br />
 <span>And let&#39;s execute it:</span><br />
@@ -154,26 +154,26 @@ Intel inside!
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
 
-<span style="color: #38604f">outer1()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">  </span><span style="color: #38604f">inner()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">'Intel inside!'</span>
-<span style="color: #292c29">  }</span>
-<span style="color: #292c29">  inner</span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">outer1()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">  </span><span style="color: #005fd7">inner()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">'Intel inside!'</span>
+<span style="color: #1d1f21">  }</span>
+<span style="color: #1d1f21">  inner</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #38604f">outer2()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">  </span><span style="color: #38604f">inner()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">'Wintel inside!'</span>
-<span style="color: #292c29">  }</span>
-<span style="color: #292c29">  inner</span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">outer2()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">  </span><span style="color: #005fd7">inner()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">'Wintel inside!'</span>
+<span style="color: #1d1f21">  }</span>
+<span style="color: #1d1f21">  inner</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">outer1</span>
-<span style="color: #292c29">inner</span>
-<span style="color: #292c29">outer2</span>
-<span style="color: #292c29">inner</span>
+<span style="color: #1d1f21">outer1</span>
+<span style="color: #1d1f21">inner</span>
+<span style="color: #1d1f21">outer2</span>
+<span style="color: #1d1f21">inner</span>
 </pre>
 <br />
 <span>And let&#39;s run it:</span><br />
@@ -194,14 +194,14 @@ Wintel inside!
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
 
-<span style="color: #38604f">some_expensive_operations()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">  echo </span><span style="color: #6b5138">"Doing expensive operations with '$1' from pid $$"</span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">some_expensive_operations()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">  echo </span><span style="color: #8a1f1f">"Doing expensive operations with '$1' from pid $$"</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> i </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> {</span><span style="color: #6b5138">0</span><span style="color: #292c29">..</span><span style="color: #6b5138">9</span><span style="color: #292c29">}</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span><span style="color: #292c29"> echo </span><span style="color: #292c29">$i</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span><span style="color: #292c29"> </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">|</span><span style="color: #292c29"> xargs -P</span><span style="color: #6b5138">10</span><span style="color: #292c29"> -I{} bash -c </span><span style="color: #6b5138">'some_expensive_operations "{}"'</span>
+<span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> i </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21"> {</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">..</span><span style="color: #8a1f1f">9</span><span style="color: #1d1f21">}</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span><span style="color: #1d1f21"> echo </span><span style="color: #1d1f21">$i</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">done</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> xargs -P</span><span style="color: #8a1f1f">10</span><span style="color: #1d1f21"> -I{} bash -c </span><span style="color: #8a1f1f">'some_expensive_operations "{}"'</span>
 </pre>
 <br />
 <span>We try here to run ten parallel processes; each of them should run the <span class='inlinecode'>some_expensive_operations</span> function with a different argument. The arguments are provided to <span class='inlinecode'>xargs</span> through <span class='inlinecode'>STDIN</span> one per line. When executed, we get this:</span><br />
@@ -226,15 +226,15 @@ bash: line 1: some_expensive_operations: command not found
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
 
-<span style="color: #38604f">some_expensive_operations()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">  echo </span><span style="color: #6b5138">"Doing expensive operations with '$1' from pid $$"</span>
-<span style="color: #292c29">}</span>
-<span style="font-weight: bold"><span style="color: #38604f">export</span></span><span style="color: #292c29"> -f some_expensive_operations</span>
+<span style="color: #005fd7">some_expensive_operations()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">  echo </span><span style="color: #8a1f1f">"Doing expensive operations with '$1' from pid $$"</span>
+<span style="color: #1d1f21">}</span>
+<span style="font-weight: bold"><span style="color: #005fd7">export</span></span><span style="color: #1d1f21"> -f some_expensive_operations</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> i </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> {</span><span style="color: #6b5138">0</span><span style="color: #292c29">..</span><span style="color: #6b5138">9</span><span style="color: #292c29">}</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span><span style="color: #292c29"> echo </span><span style="color: #292c29">$i</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span><span style="color: #292c29"> </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">|</span><span style="color: #292c29"> xargs -P</span><span style="color: #6b5138">10</span><span style="color: #292c29"> -I{} bash -c </span><span style="color: #6b5138">'some_expensive_operations "{}"'</span>
+<span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> i </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21"> {</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">..</span><span style="color: #8a1f1f">9</span><span style="color: #1d1f21">}</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span><span style="color: #1d1f21"> echo </span><span style="color: #1d1f21">$i</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">done</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> xargs -P</span><span style="color: #8a1f1f">10</span><span style="color: #1d1f21"> -I{} bash -c </span><span style="color: #8a1f1f">'some_expensive_operations "{}"'</span>
 </pre>
 <br />
 <span>When we run this now, we get:</span><br />
@@ -259,19 +259,19 @@ Doing expensive operations with &#39;9&#39; from pid 132840
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
 
-<span style="color: #38604f">some_other_function()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">  echo </span><span style="color: #6b5138">"$1"</span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">some_other_function()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">  echo </span><span style="color: #8a1f1f">"$1"</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #38604f">some_expensive_operations()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">  some_other_function </span><span style="color: #6b5138">"Doing expensive operations with '$1' from pid $$"</span>
-<span style="color: #292c29">}</span>
-<span style="font-weight: bold"><span style="color: #38604f">export</span></span><span style="color: #292c29"> -f some_expensive_operations</span>
+<span style="color: #005fd7">some_expensive_operations()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">  some_other_function </span><span style="color: #8a1f1f">"Doing expensive operations with '$1' from pid $$"</span>
+<span style="color: #1d1f21">}</span>
+<span style="font-weight: bold"><span style="color: #005fd7">export</span></span><span style="color: #1d1f21"> -f some_expensive_operations</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">for</span></span><span style="color: #292c29"> i </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> {</span><span style="color: #6b5138">0</span><span style="color: #292c29">..</span><span style="color: #6b5138">9</span><span style="color: #292c29">}</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span><span style="color: #292c29"> echo </span><span style="color: #292c29">$i</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span><span style="color: #292c29"> </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">|</span><span style="color: #292c29"> xargs -P</span><span style="color: #6b5138">10</span><span style="color: #292c29"> -I{} bash -c </span><span style="color: #6b5138">'some_expensive_operations "{}"'</span>
+<span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> i </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21"> {</span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">..</span><span style="color: #8a1f1f">9</span><span style="color: #1d1f21">}</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span><span style="color: #1d1f21"> echo </span><span style="color: #1d1f21">$i</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">done</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> xargs -P</span><span style="color: #8a1f1f">10</span><span style="color: #1d1f21"> -I{} bash -c </span><span style="color: #8a1f1f">'some_expensive_operations "{}"'</span>
 </pre>
 <br />
 <span>... because <span class='inlinecode'>some_other_function</span> isn&#39;t exported! You will also need to add an <span class='inlinecode'>export -f some_other_function</span>!</span><br />
@@ -284,22 +284,22 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
 
-<span style="color: #38604f">foo()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">local</span></span><span style="color: #292c29"> </span><span style="color: #292c29">foo</span><span style="color: #292c29">=</span><span style="color: #292c29">bar </span><span style="font-style: italic"><span style="color: #636760"># Declare local/dynamic variable</span></span>
-<span style="color: #292c29">  bar</span>
-<span style="color: #292c29">  echo </span><span style="color: #6b5138">"$foo"</span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">foo()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">local</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">foo</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">bar </span><span style="font-style: italic"><span style="color: #666a6d"># Declare local/dynamic variable</span></span>
+<span style="color: #1d1f21">  bar</span>
+<span style="color: #1d1f21">  echo </span><span style="color: #8a1f1f">"$foo"</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #38604f">bar()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">  echo </span><span style="color: #6b5138">"$foo"</span>
-<span style="color: #292c29">  </span><span style="color: #292c29">foo</span><span style="color: #292c29">=</span><span style="color: #292c29">baz</span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">bar()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">  echo </span><span style="color: #8a1f1f">"$foo"</span>
+<span style="color: #1d1f21">  </span><span style="color: #1d1f21">foo</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">baz</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">foo</span><span style="color: #292c29">=</span><span style="color: #292c29">foo </span><span style="font-style: italic"><span style="color: #636760"># Declare global variable</span></span>
-<span style="color: #292c29">foo </span><span style="font-style: italic"><span style="color: #636760"># Call function foo</span></span>
-<span style="color: #292c29">echo </span><span style="color: #6b5138">"$foo"</span>
+<span style="color: #1d1f21">foo</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">foo </span><span style="font-style: italic"><span style="color: #666a6d"># Declare global variable</span></span>
+<span style="color: #1d1f21">foo </span><span style="font-style: italic"><span style="color: #666a6d"># Call function foo</span></span>
+<span style="color: #1d1f21">echo </span><span style="color: #8a1f1f">"$foo"</span>
 </pre>
 <br />
 <span>Let&#39;s pause a minute. What do you think the output would be?</span><br />
@@ -324,34 +324,34 @@ foo
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
 
-<span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -r </span><span style="color: #292c29">foo</span><span style="color: #292c29">=</span><span style="color: #292c29">foo</span>
-<span style="font-weight: bold"><span style="color: #38604f">declare</span></span><span style="color: #292c29"> -r </span><span style="color: #292c29">bar</span><span style="color: #292c29">=</span><span style="color: #292c29">bar</span>
+<span style="font-weight: bold"><span style="color: #005fd7">declare</span></span><span style="color: #1d1f21"> -r </span><span style="color: #1d1f21">foo</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">foo</span>
+<span style="font-weight: bold"><span style="color: #005fd7">declare</span></span><span style="color: #1d1f21"> -r </span><span style="color: #1d1f21">bar</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">bar</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$foo"</span><span style="color: #292c29"> </span><span style="color: #292c29">=</span><span style="color: #292c29"> foo </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$bar"</span><span style="color: #292c29"> </span><span style="color: #292c29">=</span><span style="color: #292c29"> bar </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">    echo ok1</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
-<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$foo"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> foo </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$bar"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> bar </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">    echo ok1</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 
-<span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$foo"</span><span style="color: #292c29"> </span><span style="color: #292c29">=</span><span style="color: #292c29"> foo </span><span style="color: #292c29">]</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$bar"</span><span style="color: #292c29"> </span><span style="color: #292c29">==</span><span style="color: #292c29"> bar </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">  echo ok2a</span>
-<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$foo"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> foo </span><span style="color: #1d1f21">]</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$bar"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">==</span><span style="color: #1d1f21"> bar </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">  echo ok2a</span>
+<span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 
-<span style="color: #292c29">[</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$foo"</span><span style="color: #292c29"> </span><span style="color: #292c29">=</span><span style="color: #292c29"> foo </span><span style="color: #292c29">]</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$bar"</span><span style="color: #292c29"> </span><span style="color: #292c29">==</span><span style="color: #292c29"> bar </span><span style="color: #292c29">]</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> echo ok2b</span>
+<span style="color: #1d1f21">[</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$foo"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> foo </span><span style="color: #1d1f21">]</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$bar"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">==</span><span style="color: #1d1f21"> bar </span><span style="color: #1d1f21">]</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> echo ok2b</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[[</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$foo"</span><span style="color: #292c29"> </span><span style="color: #292c29">=</span><span style="color: #292c29"> foo </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$bar"</span><span style="color: #292c29"> </span><span style="color: #292c29">==</span><span style="color: #292c29"> bar </span><span style="color: #292c29">]];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">  echo ok3a</span>
-<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[[</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$foo"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> foo </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$bar"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">==</span><span style="color: #1d1f21"> bar </span><span style="color: #1d1f21">]];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">  echo ok3a</span>
+<span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 
-<span style="color: #292c29"> </span><span style="color: #292c29">[[</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$foo"</span><span style="color: #292c29"> </span><span style="color: #292c29">=</span><span style="color: #292c29"> foo </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> </span><span style="color: #6b5138">"$bar"</span><span style="color: #292c29"> </span><span style="color: #292c29">==</span><span style="color: #292c29"> bar </span><span style="color: #292c29">]]</span><span style="color: #292c29"> </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> echo ok3b</span>
+<span style="color: #1d1f21"> </span><span style="color: #1d1f21">[[</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$foo"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> foo </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$bar"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">==</span><span style="color: #1d1f21"> bar </span><span style="color: #1d1f21">]]</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> echo ok3b</span>
 
-<span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">test</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">"$foo"</span><span style="color: #292c29"> </span><span style="color: #292c29">=</span><span style="color: #292c29"> foo </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">test</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">"$bar"</span><span style="color: #292c29"> </span><span style="color: #292c29">=</span><span style="color: #292c29"> bar</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">  echo ok4a</span>
-<span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">test</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$foo"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> foo </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">test</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$bar"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> bar</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">  echo ok4a</span>
+<span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 
-<span style="font-weight: bold"><span style="color: #38604f">test</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">"$foo"</span><span style="color: #292c29"> </span><span style="color: #292c29">=</span><span style="color: #292c29"> foo </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">test</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">"$bar"</span><span style="color: #292c29"> </span><span style="color: #292c29">=</span><span style="color: #292c29"> bar </span><span style="color: #292c29">&amp;&amp;</span><span style="color: #292c29"> echo ok4b</span>
+<span style="font-weight: bold"><span style="color: #005fd7">test</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$foo"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> foo </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">test</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"$bar"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> bar </span><span style="color: #1d1f21">&amp;&amp;</span><span style="color: #1d1f21"> echo ok4b</span>
 </pre>
 <br />
 <span>The output we get is:</span><br />
@@ -375,18 +375,18 @@ ok4b
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
 
-<span style="font-style: italic"><span style="color: #636760"># Single line comment</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># Single line comment</span></span>
 
-<span style="font-style: italic"><span style="color: #636760"># These are two single line</span></span>
-<span style="font-style: italic"><span style="color: #636760"># comments one after another</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># These are two single line</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># comments one after another</span></span>
 
-<span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #292c29">&lt;&lt;</span><span style="color: #292c29">COMMENT</span>
-<span style="color: #292c29">This is another way a</span>
-<span style="color: #292c29">multi line comment</span>
-<span style="color: #292c29">could be written</span><span style="color: #292c29">!</span>
-<span style="color: #292c29">COMMENT</span>
+<span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&lt;&lt;</span><span style="color: #1d1f21">COMMENT</span>
+<span style="color: #1d1f21">This is another way a</span>
+<span style="color: #1d1f21">multi line comment</span>
+<span style="color: #1d1f21">could be written</span><span style="color: #1d1f21">!</span>
+<span style="color: #1d1f21">COMMENT</span>
 </pre>
 <br />
 <span>I will not demonstrate the execution of this script, as it won&#39;t print anything! It&#39;s obviously not the most pretty way of commenting on your code, but it could sometimes be handy!</span><br />
@@ -399,11 +399,11 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
 
-<span style="color: #292c29">echo foo</span>
-<span style="color: #292c29">echo echo baz </span><span style="color: #292c29">&gt;&gt;</span><span style="color: #292c29"> </span><span style="color: #292c29">$0</span>
-<span style="color: #292c29">echo bar</span>
+<span style="color: #1d1f21">echo foo</span>
+<span style="color: #1d1f21">echo echo baz </span><span style="color: #1d1f21">&gt;&gt;</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$0</span>
+<span style="color: #1d1f21">echo bar</span>
 </pre>
 <br />
 <span>When it is run, it will do:</span><br />
@@ -440,7 +440,7 @@ echo baz
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

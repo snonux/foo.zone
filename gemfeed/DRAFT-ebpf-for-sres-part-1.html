@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='ebpf-for-sres---part-1-what-bpf-is-and-bpftrace'>eBPF for SREs - Part 1: what BPF is, and bpftrace</h1><br />
 <br />
 <span>I put together a 50-minute talk about eBPF for SREs: what it is, why you can run it on production boxes, what it costs, and how to build small tools with it that are ready before the incident starts. This series is the written version. The slides, the speaker notes and 13 runnable examples are all in one repository, and every example is tested on Rocky Linux 9.9.</span><br />
@@ -173,12 +173,12 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">T</span><span style="color: #292c29">=</span><span style="color: #292c29">/sys/kernel/tracing</span>
-<span style="color: #292c29">wc -l </span><span style="color: #292c29">&lt;</span><span style="color: #292c29"> </span><span style="color: #292c29">$T</span><span style="color: #292c29">/available_events                              </span><span style="font-style: italic"><span style="color: #636760"># how many tracepoints</span></span>
-<span style="color: #292c29">cat </span><span style="color: #292c29">$T</span><span style="color: #292c29">/events/syscalls/sys_enter_openat/format           </span><span style="font-style: italic"><span style="color: #636760"># arguments of one tracepoint</span></span>
-<span style="color: #292c29">bpftrace -lv </span><span style="color: #6b5138">'tracepoint:syscalls:sys_enter_openat'</span><span style="color: #292c29">      </span><span style="font-style: italic"><span style="color: #636760"># the same through bpftrace</span></span>
-<span style="color: #292c29">grep -E </span><span style="color: #6b5138">'^vfs_(read|write)</span><span style="color: #292c29">\b</span><span style="color: #6b5138">'</span><span style="color: #292c29"> </span><span style="color: #292c29">$T</span><span style="color: #292c29">/available_filter_functions   </span><span style="font-style: italic"><span style="color: #636760"># functions kprobes can hook</span></span>
-<span style="color: #292c29">ls -l /sys/kernel/btf/vmlinux                            </span><span style="font-style: italic"><span style="color: #636760"># the kernel's type information</span></span>
+<pre><span style="color: #1d1f21">T</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">/sys/kernel/tracing</span>
+<span style="color: #1d1f21">wc -l </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$T</span><span style="color: #1d1f21">/available_events                              </span><span style="font-style: italic"><span style="color: #666a6d"># how many tracepoints</span></span>
+<span style="color: #1d1f21">cat </span><span style="color: #1d1f21">$T</span><span style="color: #1d1f21">/events/syscalls/sys_enter_openat/format           </span><span style="font-style: italic"><span style="color: #666a6d"># arguments of one tracepoint</span></span>
+<span style="color: #1d1f21">bpftrace -lv </span><span style="color: #8a1f1f">'tracepoint:syscalls:sys_enter_openat'</span><span style="color: #1d1f21">      </span><span style="font-style: italic"><span style="color: #666a6d"># the same through bpftrace</span></span>
+<span style="color: #1d1f21">grep -E </span><span style="color: #8a1f1f">'^vfs_(read|write)</span><span style="color: #1d1f21">\b</span><span style="color: #8a1f1f">'</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">$T</span><span style="color: #1d1f21">/available_filter_functions   </span><span style="font-style: italic"><span style="color: #666a6d"># functions kprobes can hook</span></span>
+<span style="color: #1d1f21">ls -l /sys/kernel/btf/vmlinux                            </span><span style="font-style: italic"><span style="color: #666a6d"># the kernel's type information</span></span>
 </pre>
 <br />
 <a class='textlink' href='https://github.com/snonux/ebpf-for-sres/blob/main/examples/08-list-probes/list-probes.sh'>Example 08: where probes come from</a><br />
@@ -212,7 +212,7 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">sudo bpftrace -e </span><span style="color: #6b5138">'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'</span>
+<pre><span style="color: #1d1f21">sudo bpftrace -e </span><span style="color: #8a1f1f">'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'</span>
 </pre>
 <br />
 <span>On a busy box that map gets long. An <span class='inlinecode'>END</span> block with <span class='inlinecode'>print(@, 10)</span> prints only the ten busiest entries:</span><br />
@@ -221,8 +221,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">sudo bpftrace -e </span><span style="color: #6b5138">'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }</span>
-<span style="color: #6b5138">    END { print(@, 10); clear(@); }'</span>
+<pre><span style="color: #1d1f21">sudo bpftrace -e </span><span style="color: #8a1f1f">'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }</span>
+<span style="color: #8a1f1f">    END { print(@, 10); clear(@); }'</span>
 </pre>
 <br />
 <a href='./ebpf-for-sres/gif-01-opens.gif'><img alt='Counting file opens per process name for a few seconds' title='Counting file opens per process name for a few seconds' src='./ebpf-for-sres/gif-01-opens.gif' /></a><br />
@@ -235,8 +235,8 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">sudo bpftrace -e </span><span style="color: #6b5138">'tracepoint:syscalls:sys_enter_openat {</span>
-<span style="color: #6b5138">    printf("%-16s %s</span><span style="color: #292c29">\n</span><span style="color: #6b5138">", comm, str(args.filename)); }'</span>
+<pre><span style="color: #1d1f21">sudo bpftrace -e </span><span style="color: #8a1f1f">'tracepoint:syscalls:sys_enter_openat {</span>
+<span style="color: #8a1f1f">    printf("%-16s %s</span><span style="color: #1d1f21">\n</span><span style="color: #8a1f1f">", comm, str(args.filename)); }'</span>
 </pre>
 <br />
 <span><span class='inlinecode'>comm</span> is the process name, <span class='inlinecode'>args.filename</span> is the syscall argument and <span class='inlinecode'>str()</span> copies the string out safely. (bpftrace before 0.19 writes <span class='inlinecode'>args-&gt;filename</span>.)</span><br />
@@ -302,7 +302,7 @@ END
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">sudo bpftrace -d all -e </span><span style="color: #6b5138">'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'</span><span style="color: #292c29"> </span><span style="color: #6b5138">2</span><span style="color: #292c29">&gt;&amp;</span><span style="color: #6b5138">1</span><span style="color: #292c29"> </span><span style="color: #292c29">|</span><span style="color: #292c29"> less</span>
+<pre><span style="color: #1d1f21">sudo bpftrace -d all -e </span><span style="color: #8a1f1f">'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">&gt;&amp;</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> less</span>
 </pre>
 <br />
 <span>The syntax tree, the resolved types and the LLVM IR scroll by. bpftrace is a complete compiler. It parses the script, resolves types from the running kernel, and then LLVM compiles it to BPF, on the host you&#39;re tracing, every time you start a script.</span><br />
@@ -337,7 +337,7 @@ http://www.gnu.org/software/src-highlite -->
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

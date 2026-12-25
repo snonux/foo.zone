@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='using-supernote-nomad-offline'>Using Supernote Nomad offline</h1><br />
 <br />
 <span class='quote'>Published at 2025-12-31T16:25:30+02:00</span><br />
@@ -87,32 +87,32 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760">#!/usr/bin/env bash</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d">#!/usr/bin/env bash</span></span>
 
-<span style="color: #38604f">convert ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">  find </span><span style="color: #292c29">.</span><span style="color: #292c29"> -name </span><span style="color: #292c29">\*.</span><span style="color: #292c29">note </span><span style="color: #292c29">\</span>
-<span style="color: #292c29">    </span><span style="color: #292c29">|</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">while</span></span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">read</span></span><span style="color: #292c29"> -r note</span><span style="color: #292c29">;</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">do</span></span>
-<span style="color: #292c29">        echo supernote-tool convert -a -t pdf </span><span style="color: #6b5138">"$note"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"${note/.note/.pdf}"</span>
-<span style="color: #292c29">        supernote-tool convert -a -t pdf </span><span style="color: #6b5138">"$note"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"${note/.note/.pdf}.tmp"</span>
-<span style="color: #292c29">        mv </span><span style="color: #6b5138">"${note/.note/.pdf}.tmp"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"${note/.note/.pdf}"</span>
-<span style="color: #292c29">        du -hs </span><span style="color: #6b5138">"$note"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"${note/.note/.pdf}"</span>
-<span style="color: #292c29">        echo</span>
-<span style="color: #292c29">      </span><span style="font-weight: bold"><span style="color: #38604f">done</span></span>
-<span style="color: #292c29">}</span>
+<span style="color: #005fd7">convert ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">  find </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21"> -name </span><span style="color: #1d1f21">\*.</span><span style="color: #1d1f21">note </span><span style="color: #1d1f21">\</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">while</span></span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">read</span></span><span style="color: #1d1f21"> -r note</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">do</span></span>
+<span style="color: #1d1f21">        echo supernote-tool convert -a -t pdf </span><span style="color: #8a1f1f">"$note"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"${note/.note/.pdf}"</span>
+<span style="color: #1d1f21">        supernote-tool convert -a -t pdf </span><span style="color: #8a1f1f">"$note"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"${note/.note/.pdf}.tmp"</span>
+<span style="color: #1d1f21">        mv </span><span style="color: #8a1f1f">"${note/.note/.pdf}.tmp"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"${note/.note/.pdf}"</span>
+<span style="color: #1d1f21">        du -hs </span><span style="color: #8a1f1f">"$note"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"${note/.note/.pdf}"</span>
+<span style="color: #1d1f21">        echo</span>
+<span style="color: #1d1f21">      </span><span style="font-weight: bold"><span style="color: #005fd7">done</span></span>
+<span style="color: #1d1f21">}</span>
 
-<span style="font-style: italic"><span style="color: #636760"># Make the PDFs available on my Phone as well</span></span>
-<span style="color: #38604f">copy ()</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">if</span></span><span style="color: #292c29"> </span><span style="color: #292c29">[</span><span style="color: #292c29"> </span><span style="color: #292c29">!</span><span style="color: #292c29"> -d </span><span style="color: #292c29">~</span><span style="color: #292c29">/Documents/Supernote </span><span style="color: #292c29">];</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">then</span></span>
-<span style="color: #292c29">    echo </span><span style="color: #6b5138">"Directory ~/Documents/Supernote does not exist, skipping"</span>
-<span style="color: #292c29">    </span><span style="font-weight: bold"><span style="color: #38604f">exit</span></span><span style="color: #292c29"> </span><span style="color: #6b5138">1</span>
-<span style="color: #292c29">  </span><span style="font-weight: bold"><span style="color: #38604f">fi</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># Make the PDFs available on my Phone as well</span></span>
+<span style="color: #005fd7">copy ()</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">if</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">[</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">!</span><span style="color: #1d1f21"> -d </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/Documents/Supernote </span><span style="color: #1d1f21">];</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">then</span></span>
+<span style="color: #1d1f21">    echo </span><span style="color: #8a1f1f">"Directory ~/Documents/Supernote does not exist, skipping"</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">exit</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1</span>
+<span style="color: #1d1f21">  </span><span style="font-weight: bold"><span style="color: #005fd7">fi</span></span>
 
-<span style="color: #292c29">  rsync -delete -av --include</span><span style="color: #292c29">=</span><span style="color: #6b5138">'*/'</span><span style="color: #292c29"> --include</span><span style="color: #292c29">=</span><span style="color: #6b5138">'*.pdf'</span><span style="color: #292c29"> --exclude</span><span style="color: #292c29">=</span><span style="color: #6b5138">'*'</span><span style="color: #292c29"> </span><span style="color: #292c29">.</span><span style="color: #292c29"> </span><span style="color: #292c29">~</span><span style="color: #292c29">/Documents/Supernote</span><span style="color: #292c29">/</span>
-<span style="color: #292c29">  echo This was copied from </span><span style="color: #292c29">$(pwd)</span><span style="color: #292c29"> so dont edit manually </span><span style="color: #292c29">&gt;~</span><span style="color: #292c29">/Documents/Supernote/README</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
-<span style="color: #292c29">}</span>
+<span style="color: #1d1f21">  rsync -delete -av --include</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">'*/'</span><span style="color: #1d1f21"> --include</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">'*.pdf'</span><span style="color: #1d1f21"> --exclude</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">'*'</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">.</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">~</span><span style="color: #1d1f21">/Documents/Supernote</span><span style="color: #1d1f21">/</span>
+<span style="color: #1d1f21">  echo This was copied from </span><span style="color: #1d1f21">$(pwd)</span><span style="color: #1d1f21"> so dont edit manually </span><span style="color: #1d1f21">&gt;~</span><span style="color: #1d1f21">/Documents/Supernote/README</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">txt</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">convert</span>
-<span style="color: #292c29">copy</span>
+<span style="color: #1d1f21">convert</span>
+<span style="color: #1d1f21">copy</span>
 </pre>
 <br />
 <h3 style='display: inline' id='syncing-to-my-phone'>Syncing to my Phone</h3><br />
@@ -151,7 +151,7 @@ http://www.gnu.org/software/src-highlite -->
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>

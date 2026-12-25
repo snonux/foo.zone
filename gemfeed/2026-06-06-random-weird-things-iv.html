@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="header">
-<a class="site-name" href="https://foo.zone">foo.zone</a>
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
@@ -18,7 +18,7 @@
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
-<div class="focused-content">
+<div class="content">
 <h1 style='display: inline' id='random-weird-things---part-'>Random Weird Things - Part Ⅳ</h1><br />
 <br />
 <span class='quote'>Published at 2026-06-06T08:54:00+03:00; Updated at 2026-12-13</span><br />
@@ -77,14 +77,14 @@
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">$ dig @ch</span><span style="color: #292c29">.</span><span style="color: #292c29">at </span><span style="color: #6b5138">"what is golang"</span><span style="color: #292c29"> TXT </span><span style="color: #292c29">+</span><span style="color: #292c29">short</span>
-<span style="color: #6b5138">"Golang, or Go, is an open-source programming language developed by Google.</span>
-<span style="color: #6b5138">It was created to simplify the development of reliable and efficient software.</span>
-<span style="color: #6b5138">Go is known for its simplicity, strong concurrency support, and performance</span>
-<span style="color: #6b5138">comparable to C or C++. I"</span><span style="color: #292c29"> </span><span style="color: #6b5138">"t features garbage collection, type safety, and</span>
-<span style="color: #6b5138">built-in support for concurrent programming through goroutines and channels.</span>
-<span style="color: #6b5138">Go is widely used for web servers, cloud services, and distributed systems due</span>
-<span style="color: #6b5138">to its efficiency and ease of deployme..."</span>
+<pre><span style="color: #1d1f21">$ dig @ch</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">at </span><span style="color: #8a1f1f">"what is golang"</span><span style="color: #1d1f21"> TXT </span><span style="color: #1d1f21">+</span><span style="color: #1d1f21">short</span>
+<span style="color: #8a1f1f">"Golang, or Go, is an open-source programming language developed by Google.</span>
+<span style="color: #8a1f1f">It was created to simplify the development of reliable and efficient software.</span>
+<span style="color: #8a1f1f">Go is known for its simplicity, strong concurrency support, and performance</span>
+<span style="color: #8a1f1f">comparable to C or C++. I"</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"t features garbage collection, type safety, and</span>
+<span style="color: #8a1f1f">built-in support for concurrent programming through goroutines and channels.</span>
+<span style="color: #8a1f1f">Go is widely used for web servers, cloud services, and distributed systems due</span>
+<span style="color: #8a1f1f">to its efficiency and ease of deployme..."</span>
 </pre>
 <br />
 <a href='./random-weird-things-iv/llm-via-dns.png'><img alt='ch.at, also available via dig @ch.at "question" TXT' title='ch.at, also available via dig @ch.at "question" TXT' src='./random-weird-things-iv/llm-via-dns.png' /></a><br />
@@ -114,22 +114,22 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="font-style: italic"><span style="color: #636760"># Classic nil safety</span></span>
-<span style="color: #292c29">user </span><span style="color: #292c29">=</span><span style="color: #292c29"> find_user</span><span style="color: #292c29">(</span><span style="color: #292c29">id</span><span style="color: #292c29">:</span><span style="color: #292c29"> </span><span style="color: #6b5138">"nonexistent"</span><span style="color: #292c29">)</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># returns nil</span></span>
-<span style="color: #292c29">puts user</span><span style="color: #292c29">.</span><span style="color: #292c29">email</span>
-<span style="font-style: italic"><span style="color: #636760"># AI: "Analyzing context... user seems to need an email...</span></span>
-<span style="font-style: italic"><span style="color: #636760">#      returning 'no-reply@example.com'"</span></span>
+<pre><span style="font-style: italic"><span style="color: #666a6d"># Classic nil safety</span></span>
+<span style="color: #1d1f21">user </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> find_user</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">id</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">"nonexistent"</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># returns nil</span></span>
+<span style="color: #1d1f21">puts user</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">email</span>
+<span style="font-style: italic"><span style="color: #666a6d"># AI: "Analyzing context... user seems to need an email...</span></span>
+<span style="font-style: italic"><span style="color: #666a6d">#      returning 'no-reply@example.com'"</span></span>
 
-<span style="font-style: italic"><span style="color: #636760"># Shopping cart magic</span></span>
-<span style="color: #292c29">cart </span><span style="color: #292c29">=</span><span style="color: #292c29"> session</span><span style="color: #292c29">[:</span><span style="color: #292c29">cart</span><span style="color: #292c29">]</span><span style="color: #292c29"> </span><span style="font-style: italic"><span style="color: #636760"># nil because session expired</span></span>
-<span style="color: #292c29">total </span><span style="color: #292c29">=</span><span style="color: #292c29"> cart</span><span style="color: #292c29">.</span><span style="color: #292c29">total_price</span>
-<span style="font-style: italic"><span style="color: #636760"># AI: "This looks like e-commerce. Based on similar patterns,</span></span>
-<span style="font-style: italic"><span style="color: #636760">#      I'll return 0.0 to avoid charging $nil"</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># Shopping cart magic</span></span>
+<span style="color: #1d1f21">cart </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> session</span><span style="color: #1d1f21">[:</span><span style="color: #1d1f21">cart</span><span style="color: #1d1f21">]</span><span style="color: #1d1f21"> </span><span style="font-style: italic"><span style="color: #666a6d"># nil because session expired</span></span>
+<span style="color: #1d1f21">total </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> cart</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">total_price</span>
+<span style="font-style: italic"><span style="color: #666a6d"># AI: "This looks like e-commerce. Based on similar patterns,</span></span>
+<span style="font-style: italic"><span style="color: #666a6d">#      I'll return 0.0 to avoid charging $nil"</span></span>
 
-<span style="font-style: italic"><span style="color: #636760"># The existential crisis</span></span>
-<span style="color: #292c29">meaning_of_life </span><span style="color: #292c29">=</span><span style="color: #292c29"> </span><span style="font-weight: bold"><span style="color: #38604f">nil</span></span>
-<span style="color: #292c29">answer </span><span style="color: #292c29">=</span><span style="color: #292c29"> meaning_of_life</span><span style="color: #292c29">.</span><span style="color: #292c29">to_i</span>
-<span style="font-style: italic"><span style="color: #636760"># AI: "Clearly this should be 42. I've read Douglas Adams."</span></span>
+<span style="font-style: italic"><span style="color: #666a6d"># The existential crisis</span></span>
+<span style="color: #1d1f21">meaning_of_life </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">nil</span></span>
+<span style="color: #1d1f21">answer </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> meaning_of_life</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">to_i</span>
+<span style="font-style: italic"><span style="color: #666a6d"># AI: "Clearly this should be 42. I've read Douglas Adams."</span></span>
 </pre>
 <br />
 <a class='textlink' href='https://github.com/barodeur/llm_rescuer'>LLM Rescuer</a><br />
@@ -146,25 +146,25 @@ http://www.gnu.org/software/src-highlite -->
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #292c29">$ echo </span><span style="color: #6b5138">"a nginx config for a reverse proxy to localhost:8080"</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /mnt/llmfs/nginx</span><span style="color: #292c29">.</span><span style="color: #292c29">conf</span>
-<span style="color: #292c29">$ cat /mnt/llmfs/nginx</span><span style="color: #292c29">.</span><span style="color: #292c29">conf</span>
-<span style="color: #292c29">server {</span>
-<span style="color: #292c29">    listen </span><span style="color: #6b5138">80</span><span style="color: #292c29">;</span>
-<span style="color: #292c29">    location </span><span style="color: #292c29">/</span><span style="color: #292c29"> {</span>
-<span style="color: #292c29">        proxy_pass http</span><span style="color: #292c29">:</span><span style="color: #292c29">//localhost</span><span style="color: #292c29">:</span><span style="color: #6b5138">8080</span><span style="color: #292c29">;</span>
-<span style="color: #292c29">    }</span>
-<span style="color: #292c29">}</span>
+<pre><span style="color: #1d1f21">$ echo </span><span style="color: #8a1f1f">"a nginx config for a reverse proxy to localhost:8080"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> /mnt/llmfs/nginx</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">conf</span>
+<span style="color: #1d1f21">$ cat /mnt/llmfs/nginx</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">conf</span>
+<span style="color: #1d1f21">server {</span>
+<span style="color: #1d1f21">    listen </span><span style="color: #8a1f1f">80</span><span style="color: #1d1f21">;</span>
+<span style="color: #1d1f21">    location </span><span style="color: #1d1f21">/</span><span style="color: #1d1f21"> {</span>
+<span style="color: #1d1f21">        proxy_pass http</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">//localhost</span><span style="color: #1d1f21">:</span><span style="color: #8a1f1f">8080</span><span style="color: #1d1f21">;</span>
+<span style="color: #1d1f21">    }</span>
+<span style="color: #1d1f21">}</span>
 
-<span style="color: #292c29">$ echo </span><span style="color: #6b5138">"my todo list for today"</span><span style="color: #292c29"> </span><span style="color: #292c29">&gt;</span><span style="color: #292c29"> /mnt/llmfs/todo</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
-<span style="color: #292c29">$ cat /mnt/llmfs/todo</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
-<span style="color: #292c29">- Write blog post</span>
-<span style="color: #292c29">- Fix that bug </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> prod</span>
-<span style="color: #292c29">- Drink coffee</span>
+<span style="color: #1d1f21">$ echo </span><span style="color: #8a1f1f">"my todo list for today"</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> /mnt/llmfs/todo</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">txt</span>
+<span style="color: #1d1f21">$ cat /mnt/llmfs/todo</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">txt</span>
+<span style="color: #1d1f21">- Write blog post</span>
+<span style="color: #1d1f21">- Fix that bug </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21"> prod</span>
+<span style="color: #1d1f21">- Drink coffee</span>
 
-<span style="color: #292c29">$ cat /mnt/llmfs/todo</span><span style="color: #292c29">.</span><span style="color: #292c29">txt</span>
-<span style="color: #292c29">- Write blog post </span><span style="color: #292c29">(</span><span style="font-weight: bold"><span style="color: #38604f">done</span></span><span style="color: #292c29">?)</span>
-<span style="color: #292c29">- Fix that bug </span><span style="font-weight: bold"><span style="color: #38604f">in</span></span><span style="color: #292c29"> prod</span>
-<span style="color: #292c29">- Drink more coffee</span>
+<span style="color: #1d1f21">$ cat /mnt/llmfs/todo</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">txt</span>
+<span style="color: #1d1f21">- Write blog post </span><span style="color: #1d1f21">(</span><span style="font-weight: bold"><span style="color: #005fd7">done</span></span><span style="color: #1d1f21">?)</span>
+<span style="color: #1d1f21">- Fix that bug </span><span style="font-weight: bold"><span style="color: #005fd7">in</span></span><span style="color: #1d1f21"> prod</span>
+<span style="color: #1d1f21">- Drink more coffee</span>
 </pre>
 <br />
 <span>The LLM hallucinates the file contents every single read. Your todo list literally mutates when you look at it. Want a config file? Just describe it in the filename or write a prompt into it.</span><br />
@@ -215,7 +215,7 @@ int main(void) {
 <div class="footer">
 <p>
 <a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
-Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.1-develop</a>,
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
 served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
 <p class="webring">
 <a href="https://shring.sh/foo.zone/previous">Previous</a>
