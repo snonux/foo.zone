@@ -85,21 +85,21 @@ Ruby will fall back to the default "self" object if you don't specify an object 
 
 ```
 >> self
-[main](main)  
+=> main
 >> self.class
-[Object](Object)  
+=> Object
 >> self.class.included_modules
-[Kernel]]([PP::ObjectMixin,)  
+=> [PP::ObjectMixin, Kernel]
 >> Kernel.class
-[Module](Module)  
+=> Module
 >> Kernel.methods.grep(/puts/)
-[[:puts]]([:puts])  
+=> [:puts]
 >> puts 'Hello Ruby'
 Hello Ruby
-[nil](nil)  
+=> nil
 >> self.puts 'Hello World'
 Hello World
-[nil](nil)  
+=> nil
 ```
 
 Ruby offers a lot of syntactic sugar and seemingly magic, but it all comes back to objects and messages to objects under the hood. As all is hidden in objects, you can unwrap and even change the magic and see what's happening under the hood. Then, suddenly everything makes so much sense.
