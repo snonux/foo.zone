@@ -1,11 +1,155 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <updated>2026-12-25T18:42:41+02:00</updated>
+    <updated>2026-12-28T11:46:50+02:00</updated>
     <title>foo.zone feed</title>
     <subtitle>To be in the .zone!</subtitle>
     <link href="https://foo.zone/gemfeed/atom.xml" rel="self" />
     <link href="https://foo.zone/" />
     <id>https://foo.zone/</id>
+    <entry>
+        <title>&#39;Fluent Forever&#39; book notes</title>
+        <link href="https://foo.zone/gemfeed/2026-12-29-fluent-forever-book-notes.html" />
+        <id>https://foo.zone/gemfeed/2026-12-29-fluent-forever-book-notes.html</id>
+        <updated>2026-12-29T11:44:12+02:00</updated>
+        <author>
+            <name>Paul Buetow aka snonux</name>
+            <email>paul@dev.buetow.org</email>
+        </author>
+        <summary>These are my personal book notes from Gabriel Wyner&#39;s &#39;Fluent Forever: How to Learn Any Language Fast and Never Forget It&#39;. They are for myself, but I hope you find them useful too.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <h1 style='display: inline' id='fluent-forever-book-notes'>"Fluent Forever" book notes</h1><br />
+<br />
+<span class='quote'>Published at 2026-12-29T11:44:12+02:00</span><br />
+<br />
+<span>These are my personal book notes from Gabriel Wyner&#39;s "Fluent Forever: How to Learn Any Language Fast and Never Forget It". They are for myself, but I hope you find them useful too.</span><br />
+<br />
+<h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
+<br />
+<ul>
+<li><a href='#fluent-forever-book-notes'>"Fluent Forever" book notes</a></li>
+<li>⇢ <a href='#introduction-to-language-learning'>Introduction to Language Learning</a></li>
+<li>⇢ <a href='#frequency-dictionary'>Frequency Dictionary</a></li>
+<li>⇢ <a href='#phrase-book'>Phrase Book</a></li>
+<li>⇢ <a href='#learning-methods-and-strategies'>Learning Methods and Strategies</a></li>
+<li>⇢ <a href='#additional-resources'>Additional Resources</a></li>
+<li>⇢ <a href='#memory-and-recall-techniques'>Memory and Recall Techniques</a></li>
+<li>⇢ <a href='#vocabulary-acquisition'>Vocabulary Acquisition</a></li>
+<li>⇢ <a href='#timing-and-efficiency'>Timing and Efficiency</a></li>
+<li>⇢ <a href='#sound-and-pronunciation'>Sound and Pronunciation</a></li>
+<li>⇢ <a href='#comprehensive-input'>Comprehensive Input</a></li>
+<li>⇢ <a href='#writing-and-grammar'>Writing and Grammar</a></li>
+<li>⇢ <a href='#media-and-real-life-exposure'>Media and Real-life Exposure</a></li>
+<li>⇢ <a href='#continuous-practice'>Continuous Practice</a></li>
+<li>⇢ <a href='#summary'>Summary</a></li>
+</ul><br />
+<h2 style='display: inline' id='introduction-to-language-learning'>Introduction to Language Learning</h2><br />
+<br />
+<span>Fluent Forever presents an approach to language learning based on frequent exposure, effective memorization, and playful engagement. These notes collect the ideas I want to remember and apply.</span><br />
+<br />
+<h2 style='display: inline' id='frequency-dictionary'>Frequency Dictionary</h2><br />
+<br />
+<ul>
+<li>Focus on the 2,500 most frequent words in a language.</li>
+<li>Use Anki flashcards to learn the first 100 words effectively.</li>
+</ul><br />
+<h2 style='display: inline' id='phrase-book'>Phrase Book</h2><br />
+<br />
+<ul>
+<li>A phrase book can help you learn useful expressions and sentences, not just individual words.</li>
+</ul><br />
+<h2 style='display: inline' id='learning-methods-and-strategies'>Learning Methods and Strategies</h2><br />
+<br />
+<ul>
+<li>Don&#39;t translate: build direct associations between the target language and its meaning.</li>
+<li>Enjoy the process: playful, rewarding practice makes it easier to keep going.</li>
+<li>Use movies and series in the target language as enjoyable input.</li>
+</ul><br />
+<h2 style='display: inline' id='additional-resources'>Additional Resources</h2><br />
+<br />
+<a class='textlink' href='https://fluentforever.com/languages'>Fluent Forever language resources</a><br />
+<ul>
+<li>Use both bilingual and monolingual dictionaries.</li>
+<li>Consider working with a private tutor.</li>
+</ul><br />
+<h2 style='display: inline' id='memory-and-recall-techniques'>Memory and Recall Techniques</h2><br />
+<br />
+<ul>
+<li>Spaced repetition: prioritize recall over repeated review. The effort of retrieving information strengthens memory.</li>
+<li>Make new words memorable by connecting them with sounds, images, and personal experiences. As the saying goes, "neurons that fire together wire together."</li>
+<li>Connect words with personal experiences and memories.</li>
+<li>Use images to connect new words with memorable visual ideas.</li>
+</ul><br />
+<h2 style='display: inline' id='vocabulary-acquisition'>Vocabulary Acquisition</h2><br />
+<br />
+<ul>
+<li>Start with easier, concrete words and gradually move to more abstract ones.</li>
+<li>Spend most of your study time recalling words just before you forget them.</li>
+</ul><br />
+<h2 style='display: inline' id='timing-and-efficiency'>Timing and Efficiency</h2><br />
+<br />
+<ul>
+<li>Optimize recall: review neither too early, when the word is still fresh, nor too late, when it has already been forgotten.</li>
+<li>Keep practice challenging and interesting.</li>
+<li>Prefer personal flashcards to pre-made ones; they are more relevant and meaningful to you. Images can make them more memorable.</li>
+</ul><br />
+<h2 style='display: inline' id='sound-and-pronunciation'>Sound and Pronunciation</h2><br />
+<br />
+<ul>
+<li>Practice pronunciation early, focusing on minimal pairs to distinguish similar sounds.</li>
+<li>Learn the International Phonetic Alphabet (IPA) so that spelling does not have to be your only guide to pronunciation.</li>
+<li>Use backchaining: practice pronunciation by working backwards from the end of a word to the beginning.</li>
+</ul><br />
+<h2 style='display: inline' id='comprehensive-input'>Comprehensive Input</h2><br />
+<br />
+<ul>
+<li>Language learning requires diverse input: reading, listening, and speaking activities work together.</li>
+<li>Do not rely on only one medium, such as books or television. Include active conversation and real-life interactions.</li>
+</ul><br />
+<h2 style='display: inline' id='writing-and-grammar'>Writing and Grammar</h2><br />
+<br />
+<ul>
+<li>Write regularly and have your writing corrected so you can learn from mistakes.</li>
+<li>Use grammar books and references, but focus on creating your own examples and flashcards.</li>
+</ul><br />
+<h2 style='display: inline' id='media-and-real-life-exposure'>Media and Real-life Exposure</h2><br />
+<br />
+<ul>
+<li>Listen to native speakers and watch shows to immerse yourself in the language.</li>
+<li>As your proficiency grows, try content without subtitles and gradually explore series, films, podcasts, and audiobooks.</li>
+</ul><br />
+<h2 style='display: inline' id='continuous-practice'>Continuous Practice</h2><br />
+<br />
+<ul>
+<li>Regular practice, including the courage to make mistakes, mirrors how children acquire languages.</li>
+<li>Focus on topics and activities that interest you.</li>
+</ul><br />
+<h2 style='display: inline' id='summary'>Summary</h2><br />
+<br />
+<span>Learning a language requires dedication, strategy, and enjoyment. Spaced repetition, personal associations, diverse input, and playful practice can make the process more effective and sustainable.</span><br />
+<br />
+<span>Other book notes of mine are:</span><br />
+<br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-12-29-fluent-forever-book-notes.html'>2026-12-29 &#39;Fluent Forever&#39; book notes (You are currently reading this)</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-08-07-97-things-every-sre-should-know-book-notes.html'>2026-08-07 &#39;97 Things Every SRE Should Know&#39; book notes</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-08-05-eat-that-frog-book-notes.html'>2026-08-05 &#39;Eat That Frog&#39; book notes</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2025-11-02-the-courage-to-be-disliked-book-notes.html'>2025-11-02 &#39;The Courage To Be Disliked&#39; book notes</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2025-06-07-a-monks-guide-to-happiness-book-notes.html'>2025-06-07 &#39;A Monk&#39;s Guide to Happiness&#39; book notes</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2025-04-19-when-book-notes.html'>2025-04-19 &#39;When: The Scientific Secrets of Perfect Timing&#39; book notes</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2024-10-24-staff-engineer-book-notes.html'>2024-10-24 &#39;Staff Engineer&#39; book notes</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2024-07-07-the-stoic-challenge-book-notes.html'>2024-07-07 &#39;The Stoic Challenge&#39; book notes</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2024-05-01-slow-productivity-book-notes.html'>2024-05-01 &#39;Slow Productivity&#39; book notes</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2023-11-11-mind-management-book-notes.html'>2023-11-11 &#39;Mind Management&#39; book notes</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2023-07-17-career-guide-and-soft-skills-book-notes.html'>2023-07-17 &#39;Software Developers Career Guide and Soft Skills&#39; book notes</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2023-05-06-the-obstacle-is-the-way-book-notes.html'>2023-05-06 &#39;The Obstacle is the Way&#39; book notes</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2023-04-01-never-split-the-difference-book-notes.html'>2023-04-01 &#39;Never split the difference&#39; book notes</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2023-03-16-the-pragmatic-programmer-book-notes.html'>2023-03-16 &#39;The Pragmatic Programmer&#39; book notes</a><br />
+<br />
+<span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
+<br />
+            </div>
+        </content>
+    </entry>
     <entry>
         <title>The release of DTail 5.0.0</title>
         <link href="https://foo.zone/gemfeed/2026-12-17-the-release-of-dtail-5-0-0.html" />
@@ -2361,6 +2505,7 @@ not include harmful code (c.f. § 2 (1) 5).
 <br />
 <span>Other book notes of mine are:</span><br />
 <br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-12-29-fluent-forever-book-notes.html'>2026-12-29 &#39;Fluent Forever&#39; book notes</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2026-08-07-97-things-every-sre-should-know-book-notes.html'>2026-08-07 &#39;97 Things Every SRE Should Know&#39; book notes (You are currently reading this)</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2026-08-05-eat-that-frog-book-notes.html'>2026-08-05 &#39;Eat That Frog&#39; book notes</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2025-11-02-the-courage-to-be-disliked-book-notes.html'>2025-11-02 &#39;The Courage To Be Disliked&#39; book notes</a><br />
@@ -2485,6 +2630,7 @@ not include harmful code (c.f. § 2 (1) 5).
 <br />
 <span>Other book notes of mine are:</span><br />
 <br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-12-29-fluent-forever-book-notes.html'>2026-12-29 &#39;Fluent Forever&#39; book notes</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2026-08-07-97-things-every-sre-should-know-book-notes.html'>2026-08-07 &#39;97 Things Every SRE Should Know&#39; book notes</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2026-08-05-eat-that-frog-book-notes.html'>2026-08-05 &#39;Eat That Frog&#39; book notes (You are currently reading this)</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2025-11-02-the-courage-to-be-disliked-book-notes.html'>2025-11-02 &#39;The Courage To Be Disliked&#39; book notes</a><br />
@@ -12049,6 +12195,7 @@ spec:
 <br />
 <span>Other book notes of mine are:</span><br />
 <br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-12-29-fluent-forever-book-notes.html'>2026-12-29 &#39;Fluent Forever&#39; book notes</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2026-08-07-97-things-every-sre-should-know-book-notes.html'>2026-08-07 &#39;97 Things Every SRE Should Know&#39; book notes</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2026-08-05-eat-that-frog-book-notes.html'>2026-08-05 &#39;Eat That Frog&#39; book notes</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2025-11-02-the-courage-to-be-disliked-book-notes.html'>2025-11-02 &#39;The Courage To Be Disliked&#39; book notes (You are currently reading this)</a><br />
@@ -18478,158 +18625,6 @@ http://www.gnu.org/software/src-highlite -->
 <a class='textlink' href='https://foo.zone/gemfeed/2026-07-01-posts-from-january-to-june-2026.html'>2026-07-01 Posts from January to June 2026</a><br />
 <br />
 <span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
-<br />
-            </div>
-        </content>
-    </entry>
-    <entry>
-        <title>Task Samurai: An agentic coding learning experiment</title>
-        <link href="https://foo.zone/gemfeed/2025-06-22-task-samurai.html" />
-        <id>https://foo.zone/gemfeed/2025-06-22-task-samurai.html</id>
-        <updated>2025-06-22T20:00:51+03:00</updated>
-        <author>
-            <name>Paul Buetow aka snonux</name>
-            <email>paul@dev.buetow.org</email>
-        </author>
-        <summary>Task Samurai is a fast terminal interface for Taskwarrior written in Go using the Bubble Tea framework. It displays your tasks in a table and allows you to manage them without leaving your keyboard.</summary>
-        <content type="xhtml">
-            <div xmlns="http://www.w3.org/1999/xhtml">
-                <h1 style='display: inline' id='task-samurai-an-agentic-coding-learning-experiment'>Task Samurai: An agentic coding learning experiment</h1><br />
-<br />
-<span class='quote'>Published at 2025-06-22T20:00:51+03:00</span><br />
-<br />
-<a href='https://foo.zone/gemfeed/task-samurai/logo.png'><img alt='Task Samurai Logo' title='Task Samurai Logo' src='https://foo.zone/gemfeed/task-samurai/logo.png' /></a><br />
-<br />
-<h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
-<br />
-<ul>
-<li><a href='#task-samurai-an-agentic-coding-learning-experiment'>Task Samurai: An agentic coding learning experiment</a></li>
-<li>⇢ <a href='#introduction'>Introduction</a></li>
-<li>⇢ ⇢ <a href='#why-does-this-exist'>Why does this exist?</a></li>
-<li>⇢ ⇢ <a href='#how-it-works'>How it works</a></li>
-<li>⇢ <a href='#where-and-how-to-get-it'>Where and how to get it</a></li>
-<li>⇢ <a href='#lessons-learned-from-building-task-samurai-with-agentic-coding'>Lessons learned from building Task Samurai with agentic coding</a></li>
-<li>⇢ ⇢ <a href='#developer-workflow'>Developer workflow</a></li>
-<li>⇢ ⇢ <a href='#how-it-went'>How it went</a></li>
-<li>⇢ ⇢ <a href='#what-went-wrong'>What went wrong</a></li>
-<li>⇢ ⇢ <a href='#patterns-that-helped'>Patterns that helped</a></li>
-<li>⇢ ⇢ <a href='#what-i-learned-using-agentic-coding'>What I learned using agentic coding</a></li>
-<li>⇢ ⇢ <a href='#how-much-time-did-i-save'>how much time did I save?</a></li>
-<li>⇢ <a href='#conclusion'>Conclusion</a></li>
-</ul><br />
-<h2 style='display: inline' id='introduction'>Introduction</h2><br />
-<br />
-<span>Task Samurai is a fast terminal interface for Taskwarrior written in Go using the Bubble Tea framework. It displays your tasks in a table and allows you to manage them without leaving your keyboard.</span><br />
-<br />
-<a class='textlink' href='https://taskwarrior.org'>https://taskwarrior.org</a><br />
-<a class='textlink' href='https://github.com/charmbracelet/bubbletea'>https://github.com/charmbracelet/bubbletea</a><br />
-<br />
-<h3 style='display: inline' id='why-does-this-exist'>Why does this exist?</h3><br />
-<br />
-<span>I wanted to tinker with agentic coding. This project was implemented entirely using OpenAI Codex. (After this blog post was published, I also used the Claude Code CLI.)</span><br />
-<br />
-<ul>
-<li>I wanted a faster UI for Taskwarrior than other options, like Vit, which is Python-based.</li>
-<li>I wanted something built with Bubble Tea, but I never had time to dive deep into it.</li>
-<li>I wanted to build a toy project (like Task Samurai) first, before tackling the big ones, to get started with agentic coding.</li>
-</ul><br />
-<a class='textlink' href='https://openai.com/codex/'>https://openai.com/codex/</a><br />
-<br />
-<span>I&#39;ve been curious about agentic coding for a while and wanted to see what it&#39;s actually like to build something with it. So I gave it a go (no pun intended).</span><br />
-<br />
-<h3 style='display: inline' id='how-it-works'>How it works</h3><br />
-<br />
-<span>Task Samurai invokes the <span class='inlinecode'>task</span> command (that&#39;s the original Taskwarrior CLI command) to read and modify tasks. The tasks are displayed in a Bubble Tea table, where each row represents a task. Hotkeys trigger Taskwarrior commands such as starting, completing or annotating tasks. The UI refreshes automatically after each action, so the table is always up to date.</span><br />
-<br />
-<a href='https://foo.zone/gemfeed/task-samurai/screenshot.png'><img alt='Task Samurai Screenshot' title='Task Samurai Screenshot' src='https://foo.zone/gemfeed/task-samurai/screenshot.png' /></a><br />
-<br />
-<h2 style='display: inline' id='where-and-how-to-get-it'>Where and how to get it</h2><br />
-<br />
-<span>Go to:</span><br />
-<br />
-<a class='textlink' href='https://git.buetow.org/tasksamurai'>https://git.buetow.org/tasksamurai</a><br />
-<br />
-<span>And follow the <span class='inlinecode'>README.md</span>!</span><br />
-<br />
-<h2 style='display: inline' id='lessons-learned-from-building-task-samurai-with-agentic-coding'>Lessons learned from building Task Samurai with agentic coding</h2><br />
-<br />
-<h3 style='display: inline' id='developer-workflow'>Developer workflow</h3><br />
-<br />
-<span>I was trying out OpenAI Codex because I regularly run out of Claude Code CLI (another agentic coding tool I am currently trying out) credits (it still happens!), but Codex was still available to me. So, I took the opportunity to push agentic coding a bit further with another platform.</span><br />
-<br />
-<span>I didn&#39;t really love the web UI you have to use for Codex, as I usually live in the terminal. But this is all I have for Codex for now, and I thought I&#39;d give it a try regardless. The web UI is simple and pretty straightforward. There&#39;s also a Codex CLI one could use directly in the terminal, but I didn&#39;t get it working. I will try again soon.</span><br />
-<br />
-<span class='quote'>Update: Codex CLI now works for me, after OpenAI released a new version!</span><br />
-<br />
-<span>For every task given to Codex, it spins up its own container. From there, you can drill down and watch what it is doing. At the end, the result (in the form of a code diff) will be presented. From there, you can make suggestions about what else to change in the codebase. What I found inconvenient is that for every additional change, there&#39;s an overhead because Codex has to spin up a container and bootstrap the entire development environment again, which adds extra delay. That could be eliminated by setting up predefined custom containers, but that feature still seems somewhat limited.</span><br />
-<br />
-<span>Once satisfied, you can ask Codex to create a GitHub PR (too bad only GitHub is supported and no other Git hosters); from there, you can merge it and then pull it to your local laptop or workstation to test the changes again. I found myself looping a lot around the Codex UI, GitHub PRs, and local checkouts. </span><br />
-<br />
-<h3 style='display: inline' id='how-it-went'>How it went</h3><br />
-<br />
-<span>Task Samurai came together quickly. The entire Git history spans June 19 to 22, 2025, 179 commits in total:</span><br />
-<br />
-<ul>
-<li>June 19: Scaffolded the Go boilerplate, set up tests, integrated the Bubble Tea UI framework, and got the first table views showing up.</li>
-<li>June 20: The big one (120 commits!). Added hotkeys, colourized tasks, annotation support, undo/redo, and, for fun, fireworks on quit (which never worked and got removed later). Most of the bugs and merges happened here.</li>
-<li>June 21: Refined searching, theming, and column sizing and documented all those hotkeys. Numerous tweaks to make the UI cleaner and more user-friendly.</li>
-<li>June 22: Final touches: screenshots, logo, module paths. Done.</li>
-</ul><br />
-<span>I worked on it in the evenings when I had some free time, as I also had to fit in my regular work and family commitments during the day. So, I didn&#39;t spend full working days on this project.</span><br />
-<br />
-<h3 style='display: inline' id='what-went-wrong'>What went wrong</h3><br />
-<br />
-<span>It wasn&#39;t all smooth:</span><br />
-<br />
-<ul>
-<li>Merge floods: Every minor feature or fix got its own branch, so I was merging constantly. The Git history is full of noise and there was the occasional conflict. This seems to be a Codex thing; I didn&#39;t see it as much with Claude Code CLI (not covered in this blog post).</li>
-<li>Fixes on fixes: Features like "fireworks on exit" had chains of "fix exit," "fix cell selection," etc. Sometimes, new additions introduced bugs that needed rapid patching.</li>
-</ul><br />
-<h3 style='display: inline' id='patterns-that-helped'>Patterns that helped</h3><br />
-<br />
-<span>What helped:</span><br />
-<br />
-<ul>
-<li>Scaffolding first: I started with the basic table UI and command wrappers, then added features on top. Never the other way around.</li>
-<li>Tiny PRs: Small merges meant fast feedback (and fast fixes).</li>
-<li>Tests: A base of unit tests for the task manipulations kept things from breaking completely while experimenting.</li>
-<li>Docs: The README got updated with every hotkey and feature change.</li>
-</ul><br />
-<span>Maybe a better approach would have been to design the whole application from scratch before letting Codix do any of the coding. I will try that with my next toy project.</span><br />
-<br />
-<h3 style='display: inline' id='what-i-learned-using-agentic-coding'>What I learned using agentic coding</h3><br />
-<br />
-<span>Using Codex as my "pair programmer" was a big shift. You have to steer it and check every line, and things move fast. I must admit, I sometimes lost track of what all the generated code was actually doing. But the features seemed to work after a few iterations, so I was satisfied. Which is a bit concerning. Imagine if I approved a PR for a production-grade deployment without fully understanding what it was doing (and not a toy project like in this post).</span><br />
-<br />
-<h3 style='display: inline' id='how-much-time-did-i-save'>how much time did I save?</h3><br />
-<br />
-<span>Did it buy me speed? </span><br />
-<br />
-<ul>
-<li>Say each commit takes Codex 5 minutes to generate, and you need to review/guide 179 commits = about _6 hours of active development_.</li>
-<li>If you coded it all yourself, including all the bug fixes, features, design, and documentation, you might spend _10–20 hours_.</li>
-<li>That&#39;s a couple of days saved, and I am by no means an expert in agentic coding. This was my first completed agentic coding project.</li>
-</ul><br />
-<h2 style='display: inline' id='conclusion'>Conclusion</h2><br />
-<br />
-<span>Building Task Samurai this way was a wild ride: lots of features, lots of quick fixes, and more merge commits than I&#39;d expected. Next time I&#39;ll try the opposite: a complete design first, then let the agent generate code. Still, shipping a terminal UI in days instead of weeks is not bad.</span><br />
-<br />
-<span>Am I an agentic coding expert now? I don&#39;t think so. There&#39;s still a lot to learn, and the tools keep changing.</span><br />
-<br />
-<span>While working on Task Samurai, there were times I missed manual coding and the satisfaction that comes from writing every line yourself, debugging issues manually, and crafting solutions from scratch. However, this is the direction in which the industry seems to be shifting, unfortunately. If applied correctly, AI will boost performance, and if you don&#39;t use AI, your next performance review may be awkward.</span><br />
-<br />
-<span>Personally, I am not sure whether I like where the industry is going with agentic coding. I love "traditional" coding, and with agentic coding you operate at a higher level and don&#39;t interact directly with code as often, which I would miss. I think that in the future, designing, reviewing, and being able to read and understand code will be more important than writing code by hand.</span><br />
-<br />
-<span>Do you have any thoughts on that? I hope, I am partially wrong at least.</span><br />
-<br />
-<span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
-<br />
-<span>Other related posts are:</span><br />
-<br />
-<a class='textlink' href='https://foo.zone/gemfeed/2026-10-07-running-llms-by-myself-part-2.html'>2026-10-07 Running LLMs by myself - Part 2: The pi coding agent</a><br />
-<a class='textlink' href='https://foo.zone/gemfeed/2026-10-06-running-llms-by-myself-part-1.html'>2026-10-06 Running LLMs by myself - Part 1: Hyperstack and vLLM</a><br />
-<a class='textlink' href='https://foo.zone/gemfeed/2025-08-05-local-coding-llm-with-ollama.html'>2025-08-05 Local LLM for Coding with Ollama on macOS</a><br />
-<a class='textlink' href='https://foo.zone/gemfeed/2025-06-22-task-samurai.html'>2025-06-22 Task Samurai: An agentic coding learning experiment (You are currently reading this)</a><br />
 <br />
             </div>
         </content>
