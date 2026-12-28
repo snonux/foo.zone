@@ -296,6 +296,7 @@ SRE courses at universities would be a big step for the field.
 
 Other book notes of mine are:
 
+[2026-12-29 'Fluent Forever' book notes](./fluent-forever.md)  
 [2026-08-07 '97 Things Every SRE Should Know' book notes (You are currently reading this)](./97-things-every-sre-should-know.md)  
 [2026-08-05 'Eat That Frog' book notes](./eat-that-frog.md)  
 [2025-11-02 'The Courage To Be Disliked' book notes](./the-courage-to-be-disliked.md)  

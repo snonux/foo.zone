@@ -86,6 +86,7 @@ The "Salami Slice" or "Swiss Cheese" method: slice daunting projects into smalle
 
 Other book notes of mine are:
 
+[2026-12-29 'Fluent Forever' book notes](./2026-12-29-fluent-forever-book-notes.md)  
 [2026-08-07 '97 Things Every SRE Should Know' book notes](./2026-08-07-97-things-every-sre-should-know-book-notes.md)  
 [2026-08-05 'Eat That Frog' book notes (You are currently reading this)](./2026-08-05-eat-that-frog-book-notes.md)  
 [2025-11-02 'The Courage To Be Disliked' book notes](./2025-11-02-the-courage-to-be-disliked-book-notes.md)  
