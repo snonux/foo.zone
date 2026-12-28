@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human-Coded – Top K Frequent Elements</title>
+<link rel="shortcut icon" type="image/gif" href="/favicon.ico" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<div class="header">
+<span class="prompt">paul@<a class="site-name" href="https://foo.zone">foo.zone</a> <b>~</b>&gt;</span> <span class="cmd">cd</span>
+<div class="navigation">
+<a href="https://foo.zone">Home</a>
+<a href="https://foo.zone/about/index.html">About</a>
+<a href="https://git.buetow.org/foo.zone/blob/content-md/gemfeed/DRAFT-human-coded-top-k-frequent-elements.md">Markdown</a>
+<a href="gemini://foo.zone/gemfeed/DRAFT-human-coded-top-k-frequent-elements.gmi">Gemini</a>
+<a href="https://snonux.foo">snonux.foo</a>
+</div>
+</div>
+<div class="content">
+<h1 style='display: inline' id='human-coded--top-k-frequent-elements'>Human-Coded – Top K Frequent Elements</h1><br />
+<br />
+<span>Here I’m collecting occasional Human-Coded exercises: NeetCode or LeetCode problems I work through by hand as quick brain teasers. They’re a way to keep my algorithms sharp and to remember the approaches I tried, not just the final answer.</span><br />
+<br />
+<span>I wanted to turn the Top K Frequent Elements exercise into a comparison of approaches instead of stopping at the first solution that passes the tests. The repository currently has the counting-and-sorting version. The heap, bucket, and quickselect approaches below are conceptual notes, not implementations yet.</span><br />
+<br />
+<a class='textlink' href='https://neetcode.io/problems/top-k-frequent-elements'>NeetCode: Top K Frequent Elements</a><br />
+<br />
+<h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
+<br />
+<ul>
+<li><a href='#human-coded--top-k-frequent-elements'>Human-Coded – Top K Frequent Elements</a></li>
+<li>⇢ <a href='#the-problem'>The problem</a></li>
+<li>⇢ <a href='#first-attempt-count-and-sort'>First attempt: count and sort</a></li>
+<li>⇢ <a href='#second-attempt-keep-only-k-candidates'>Second attempt: keep only k candidates</a></li>
+<li>⇢ <a href='#third-attempt-bucket-by-frequency'>Third attempt: bucket by frequency</a></li>
+<li>⇢ <a href='#a-quickselect-detour'>A quickselect detour</a></li>
+<li>⇢ <a href='#complexity-and-memory'>Complexity and memory</a></li>
+<li>⇢ <a href='#tests-and-edge-cases'>Tests and edge cases</a></li>
+<li>⇢ <a href='#which-one-should-i-keep'>Which one should I keep?</a></li>
+</ul><br />
+<h2 style='display: inline' id='the-problem'>The problem</h2><br />
+<br />
+<span>Given an array of integers and a number <span class='inlinecode'>k</span>, return the <span class='inlinecode'>k</span> elements with the highest frequencies. For <span class='inlinecode'>[1,1,1,2,2,3]</span> and <span class='inlinecode'>k=2</span>, the answer is <span class='inlinecode'>[1,2]</span>. The order of the returned elements does not matter.</span><br />
+<br />
+<span>Let <span class='inlinecode'>n</span> be the length of the input and <span class='inlinecode'>u</span> the number of unique elements. Every approach below starts by counting frequencies in a map. That takes O(n) time and O(u) space. The interesting part is what happens next.</span><br />
+<br />
+<h2 style='display: inline' id='first-attempt-count-and-sort'>First attempt: count and sort</h2><br />
+<br />
+<span>The current Go implementation counts the numbers, puts the unique values and their frequencies into a slice, sorts that slice, and takes the first <span class='inlinecode'>k</span> entries:</span><br />
+<br />
+<!-- Generator: GNU source-highlight 3.1.9
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><span style="font-weight: bold"><span style="color: #005fd7">func</span></span><span style="color: #1d1f21"> </span><span style="color: #005fd7">topKFrequent</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">nums </span><span style="color: #1d1f21">[]</span><span style="color: #1d1f21">int</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> k int</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">ret </span><span style="color: #1d1f21">[]</span><span style="color: #1d1f21">int</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">    m </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> </span><span style="color: #005fd7">make</span><span style="color: #1d1f21">(</span><span style="font-weight: bold"><span style="color: #005fd7">map</span></span><span style="color: #1d1f21">[</span><span style="color: #1d1f21">int</span><span style="color: #1d1f21">]</span><span style="color: #1d1f21">int</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> _</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> n </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">range</span></span><span style="color: #1d1f21"> nums </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">        m</span><span style="color: #1d1f21">[</span><span style="color: #1d1f21">n</span><span style="color: #1d1f21">]++</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">}</span>
+
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">type</span></span><span style="color: #1d1f21"> pair </span><span style="font-weight: bold"><span style="color: #005fd7">struct</span></span><span style="color: #1d1f21">{</span><span style="color: #1d1f21"> num</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> freq int </span><span style="color: #1d1f21">}</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">var</span></span><span style="color: #1d1f21"> freqs </span><span style="color: #1d1f21">[]</span><span style="color: #1d1f21">pair</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> num</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> freq </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">range</span></span><span style="color: #1d1f21"> m </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">        freqs </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #005fd7">append</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">freqs</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> pair</span><span style="color: #1d1f21">{</span><span style="color: #1d1f21">num</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> freq</span><span style="color: #1d1f21">}</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">}</span>
+
+<span style="color: #1d1f21">    slices</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">SortFunc</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">freqs</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">func</span></span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">a</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> b pair</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> int </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">        </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> cmp</span><span style="color: #1d1f21">.</span><span style="color: #005fd7">Compare</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">b</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">freq</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> a</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">freq</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">}</span><span style="color: #1d1f21">)</span>
+
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">for</span></span><span style="color: #1d1f21"> i </span><span style="color: #1d1f21">:=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> i </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21"> k</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21"> i</span><span style="color: #1d1f21">++</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">{</span>
+<span style="color: #1d1f21">        ret </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #005fd7">append</span><span style="color: #1d1f21">(</span><span style="color: #1d1f21">ret</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21"> freqs</span><span style="color: #1d1f21">[</span><span style="color: #1d1f21">i</span><span style="color: #1d1f21">].</span><span style="color: #1d1f21">num</span><span style="color: #1d1f21">)</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">}</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">return</span></span><span style="color: #1d1f21"> ret</span>
+<span style="color: #1d1f21">}</span>
+</pre>
+<br />
+<span>This is the most readable version. It does not make any assumptions about the values in <span class='inlinecode'>nums</span>, and it does not modify the input slice.</span><br />
+<br />
+<span>The drawback is that it sorts all unique values even when <span class='inlinecode'>k</span> is small. If there are a million unique numbers and I only want the top two, sorting the whole slice feels like doing much more work than necessary.</span><br />
+<br />
+<h2 style='display: inline' id='second-attempt-keep-only-k-candidates'>Second attempt: keep only k candidates</h2><br />
+<br />
+<span>A min-heap can keep just the best <span class='inlinecode'>k</span> candidates seen so far. The heap is ordered by frequency, so its root is the weakest candidate currently in the result.</span><br />
+<br />
+<span>I don’t have a hand-written heap implementation to include here. The important detail is the comparison with the heap root: a new value only replaces something when its frequency is strictly greater. Equal frequencies can stay in any order, because any valid choice among ties is acceptable.</span><br />
+<br />
+<span>This is a useful improvement when <span class='inlinecode'>k</span> is much smaller than <span class='inlinecode'>u</span>, because the heap never needs to hold all unique values.</span><br />
+<br />
+<span>The <span class='inlinecode'>main.go</span> file already has a comment about using a rebalanced binary search tree for the second solution. A heap is a simpler way to get the same bounded candidate set in Go; it avoids implementing tree rotations.</span><br />
+<br />
+<h2 style='display: inline' id='third-attempt-bucket-by-frequency'>Third attempt: bucket by frequency</h2><br />
+<br />
+<span>There is another way to avoid comparison sorting. A frequency cannot be greater than <span class='inlinecode'>n</span>, so I can put each unique number into a bucket indexed by its frequency. Then I scan the buckets from <span class='inlinecode'>n</span> down to <span class='inlinecode'>1</span> and collect numbers until I have <span class='inlinecode'>k</span> of them.</span><br />
+<br />
+<span>I don’t have a hand-written bucket implementation to include here. The approach is still useful as a conceptual comparison.</span><br />
+<br />
+<span>The buckets are indexed by frequency, not by the input numbers. That means negative numbers are fine too. The scan can stop early once <span class='inlinecode'>k</span> values have been collected.</span><br />
+<br />
+<span>This is the approach I’d reach for when the goal is explicitly linear time and the extra memory is acceptable. The heap is usually the better choice when <span class='inlinecode'>k</span> is small and allocating an <span class='inlinecode'>n</span>-sized bucket array feels wasteful.</span><br />
+<br />
+<h2 style='display: inline' id='a-quickselect-detour'>A quickselect detour</h2><br />
+<br />
+<span>Quickselect is another option after counting. Instead of sorting all <span class='inlinecode'>u</span> pairs, select the <span class='inlinecode'>k</span>th largest frequency and take the <span class='inlinecode'>k</span> pairs on the high-frequency side. A tie-aware final pass may be needed to make the selection exactly <span class='inlinecode'>k</span> elements.</span><br />
+<br />
+<span>Quickselect needs a pair slice and careful partition code. I would not choose it for the first implementation; it is more interesting as a comparison than as the readable baseline.</span><br />
+<br />
+<h2 style='display: inline' id='complexity-and-memory'>Complexity and memory</h2><br />
+<br />
+<span>The counting pass is common to every approach: O(n) time and O(u) space. The following estimates include that map, but exclude the input and the returned result. <span class='inlinecode'>n</span> is the input length, <span class='inlinecode'>u</span> is the number of unique values, and <span class='inlinecode'>k</span> is the number requested.</span><br />
+<br />
+<a href='./human-coded-top-k-frequent-elements/complexity.svg'><img alt='Schematic comparison of time and extra memory for the four approaches' title='Schematic comparison of time and extra memory for the four approaches' src='./human-coded-top-k-frequent-elements/complexity.svg' /></a><br />
+<br />
+<ul>
+<li>Count and sort: O(n + u log u) time. O(u) additional space for the frequency map and pair slice; sorting is in-place, apart from implementation-dependent stack space.</li>
+<li>Count and heap: O(n + u log k) time. O(u + k) additional space: the frequency map plus a heap containing at most <span class='inlinecode'>k</span> candidates.</li>
+<li>Count and buckets: O(n) time. O(n + u) additional space in the worst case: the frequency map plus a bucket array with up to <span class='inlinecode'>n + 1</span> entries.</li>
+<li>Count and quickselect: O(n + u) average time and O(n + u²) worst-case time. O(u) additional space for the frequency map and pair slice, plus partition working space; the original input is not rearranged.</li>
+</ul><br />
+<span>The heap is the best choice when <span class='inlinecode'>k</span> is small. Bucket sort trades more memory for linear time. Quickselect avoids sorting but has a worse worst case, so the average-case label matters.</span><br />
+<br />
+<h2 style='display: inline' id='tests-and-edge-cases'>Tests and edge cases</h2><br />
+<br />
+<span>The existing tests in <span class='inlinecode'>main_test.go</span> cover a basic example, a single element, <span class='inlinecode'>k</span> equal to the number of unique elements, equal frequencies, negative numbers, and several values with the same frequency. They check the frequency ordering rather than requiring one particular order when there are ties. That matters because Go map iteration order is not stable.</span><br />
+<br />
+<span>The current implementation assumes that <span class='inlinecode'>k</span> is valid for the problem constraints. Empty input, <span class='inlinecode'>k=0</span>, and <span class='inlinecode'>k</span> greater than the number of unique elements would need explicit behavior if this were a general-purpose function rather than an exercise solution.</span><br />
+<br />
+<h2 style='display: inline' id='which-one-should-i-keep'>Which one should I keep?</h2><br />
+<br />
+<span>For a first solution, I’d keep counting and sorting: it is short, correct, and easy to explain. For the next improvement, I’d try the size-<span class='inlinecode'>k</span> heap. Bucket sort is the interesting step when linear time matters more than memory. Quickselect is worth knowing about, but it adds complexity without a worst-case guarantee that makes it an obvious winner here.</span><br />
+<br />
+<span>Draft status: only the existing repository sorting implementation is included as code. The other approaches are conceptual notes; no new implementations or benchmark numbers are included.</span><br />
+<br />
+<span>Other similar blog posts:</span><br />
+<br />
+<br />
+<span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
+<br />
+<a class='textlink' href='../'>Back to the main site</a><br />
+</div>
+<div class="footer">
+<p>
+<a href="https://foo.zone/site-mirrors.html">Mirrors</a> |
+Made with <a href="https://git.buetow.org/gemtexter">Gemtexter 3.0.2-stable</a>,
+served by <a href="https://www.OpenBSD.org">OpenBSD</a>/<a href="https://man.openbsd.org/relayd.8">relayd(8)</a>+<a href="https://man.openbsd.org/httpd.8">httpd(8)</a></p>
+<p class="webring">
+<a href="https://shring.sh/foo.zone/previous">Previous</a>
+<a href="https://shring.sh">shring</a>
+<a href="https://shring.sh/foo.zone/next">Next</a>
+</p>
+</div>
+</body>
+</html>
