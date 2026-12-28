@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">Top K Frequent Elements: time and additional memory</title>
+  <desc id="desc">Schematic comparison of counting and sorting, counting and a heap, counting and buckets, and counting and quickselect. All approaches count frequencies in O(n) time and O(u) space. Sorting takes O(n + u log u) time and O(u) additional space. A heap takes O(n + u log k) time and O(u + k) additional space. Buckets take O(n) time and O(n + u) additional space. Quickselect takes O(n + u) time on average and O(n + u squared) in the worst case, with O(u) additional space.</desc>
+  <style>
+    .bg{fill:#fcfcfb}.card{fill:#f0efec;stroke:#c3c2b7}.banner{fill:#e4e3df;stroke:#c3c2b7}
+    .t1{fill:#0b0b0b}.t2{fill:#52514e}.mu{fill:#898781}.ln{stroke:#d9d8d4}
+    .sort{fill:#2a78d6}.heap{fill:#eb6834}.bucket{fill:#1baf7a}.quick{fill:#8b5fbf}
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1a1a19}.card{fill:#262625;stroke:#52514e}.banner{fill:#303030;stroke:#52514e}
+      .t1{fill:#ffffff}.t2{fill:#c3c2b7}.mu{fill:#a3a19b}.ln{stroke:#383835}
+      .sort{fill:#3987e5}.heap{fill:#d95926}.bucket{fill:#199e70}.quick{fill:#a67ac7}
+    }
+  </style>
+  <rect class="bg" width="1200" height="720" rx="8"/>
+  <text class="t1" x="60" y="45" font-size="28" font-weight="600">Top K Frequent Elements: complexity at a glance</text>
+  <text class="t2" x="60" y="75" font-size="15">n = input length · u = unique values · k = requested results</text>
+
+  <rect class="banner" x="60" y="105" width="1080" height="70" rx="8"/>
+  <text class="t1" x="600" y="132" font-size="18" text-anchor="middle" font-weight="600">All approaches start with the same counting pass</text>
+  <text class="t2" x="600" y="157" font-size="15" text-anchor="middle">O(n) time · O(u) space for the frequency map</text>
+
+  <rect class="card" x="60" y="205" width="510" height="180" rx="8"/>
+  <rect class="sort" x="60" y="205" width="8" height="180" rx="4"/>
+  <text class="t1" x="90" y="237" font-size="20" font-weight="600">Count + sort</text>
+  <text class="mu" x="90" y="267" font-size="12" font-weight="600">TOTAL TIME</text>
+  <text class="t1" x="90" y="292" font-size="18">O(n + u log u)</text>
+  <text class="mu" x="90" y="322" font-size="12" font-weight="600">ADDITIONAL SPACE</text>
+  <text class="t1" x="90" y="347" font-size="18">O(u)</text>
+  <text class="t2" x="90" y="372" font-size="12">frequency map + pair slice</text>
+
+  <rect class="card" x="630" y="205" width="510" height="180" rx="8"/>
+  <rect class="heap" x="630" y="205" width="8" height="180" rx="4"/>
+  <text class="t1" x="660" y="237" font-size="20" font-weight="600">Count + heap</text>
+  <text class="mu" x="660" y="267" font-size="12" font-weight="600">TOTAL TIME</text>
+  <text class="t1" x="660" y="292" font-size="18">O(n + u log k)</text>
+  <text class="mu" x="660" y="322" font-size="12" font-weight="600">ADDITIONAL SPACE</text>
+  <text class="t1" x="660" y="347" font-size="18">O(u + k)</text>
+  <text class="t2" x="660" y="372" font-size="12">frequency map + at most k heap entries</text>
+
+  <rect class="card" x="60" y="415" width="510" height="190" rx="8"/>
+  <rect class="bucket" x="60" y="415" width="8" height="190" rx="4"/>
+  <text class="t1" x="90" y="447" font-size="20" font-weight="600">Count + buckets</text>
+  <text class="mu" x="90" y="477" font-size="12" font-weight="600">TOTAL TIME</text>
+  <text class="t1" x="90" y="502" font-size="18">O(n)</text>
+  <text class="mu" x="90" y="532" font-size="12" font-weight="600">ADDITIONAL SPACE</text>
+  <text class="t1" x="90" y="557" font-size="18">O(n + u)</text>
+  <text class="t2" x="90" y="582" font-size="12">bucket array can have n + 1 entries</text>
+
+  <rect class="card" x="630" y="415" width="510" height="190" rx="8"/>
+  <rect class="quick" x="630" y="415" width="8" height="190" rx="4"/>
+  <text class="t1" x="660" y="447" font-size="20" font-weight="600">Count + quickselect</text>
+  <text class="mu" x="660" y="477" font-size="12" font-weight="600">TOTAL TIME</text>
+  <text class="t1" x="660" y="502" font-size="17">avg O(n + u) · worst O(n + u²)</text>
+  <text class="mu" x="660" y="532" font-size="12" font-weight="600">ADDITIONAL SPACE</text>
+  <text class="t1" x="660" y="557" font-size="18">O(u)</text>
+  <text class="t2" x="660" y="582" font-size="12">map + pair slice + partition working space</text>
+
+  <text class="t2" x="60" y="650" font-size="13">Additional space includes the frequency map; input and returned result are excluded.</text>
+  <text class="mu" x="60" y="678" font-size="13">Schematic only: no benchmark measurements. Quickselect’s average case depends on pivot choice.</text>
+</svg>
