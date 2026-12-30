@@ -1,27 +1,15 @@
 # eBPF for SREs - Part 2: CO-RE and static Go binaries
 
+> Published at 2027-01-01T00:00:00+02:00
+
 Part 1 ended with a catch: bpftrace runs a compiler on the host you're debugging, every time. This part is about the alternative I want to steer you towards: small tools as one static Go binary with the BPF program embedded, compiled once and running on any kernel that describes its own types. You build and test it ahead of time, and on the production host there's nothing to install.
 
-
-=> ./DRAFT-ebpf-for-sres-part-1.gmi Part 1: what BPF is, and bpftrace (draft)
-=> ./DRAFT-ebpf-for-sres-part-3.gmi Part 3: Kubernetes, overhead and LLMs (draft)
+<< template::inline::index ebpf-for-sres-part
 
 => ./ebpf-for-sres/01-cover.jpg The cover slide of the talk
-
 => https://github.com/snonux/ebpf-for-sres Slides, speaker notes and examples
 
-## Table of Contents
-
-* ⇢ eBPF for SREs - Part 2: CO-RE and static Go binaries
-* ⇢ ⇢ Every host runs a different kernel
-* ⇢ ⇢ BTF: the kernel describes its own types
-* ⇢ ⇢ CO-RE: one binary, two kernels, both correct
-* ⇢ ⇢ ⇢ What it looks like in the code
-* ⇢ ⇢ The anatomy of a tool: BPF C in the kernel, Go in user space
-* ⇢ ⇢ Three ways the two halves talk
-* ⇢ ⇢ Streaming events: DNS latency of any program
-* ⇢ ⇢ The other examples
-* ⇢ ⇢ One static binary, built ahead of time
+<< template::inline::toc
 
 ## Every host runs a different kernel
 
@@ -163,7 +151,7 @@ The same directory also has a short C program that loads the same object with pl
 
 ## Three ways the two halves talk
 
-Every BPF tool is two programs that never call each other. The kernel half runs on every event. The user half runs whenever it likes. They meet in kernel memory that both sides can reach:
+Every BPF tool is two programs that never call each other. The kernel half runs on every event. The user half runs whenever it likes. They meet in kernel memory that both sides can reach (we mentioned most of those already in the first part of this blog post series):
 
 * A map. The BPF side bumps a counter, user space reads the totals every few seconds or at the end. The cheapest channel, because only the summary crosses.
 * A ring buffer. The BPF side writes one record per event, user space receives it. It costs more and can drop events when the reader is slow.
@@ -242,7 +230,6 @@ mage static               # fully static binary
 The first `mage` run clones libbpfgo (pinned to the version ior uses), builds a static libbpf from it and dumps `vmlinux.h` from the kernel's BTF. Then clang compiles the BPF C, and `go build` embeds the object:
 
 => ./ebpf-for-sres/build-steps.svg From the BPF C file to one Go binary
-
 => https://magefile.org/ Mage
 
 For a fully static binary you need static versions of libelf and zstd, and Rocky 9 doesn't package them. So there's a Containerfile that builds both from source:
@@ -266,19 +253,11 @@ Part 3 uses exactly such a binary in a Kubernetes debug container.
 
 Read the next post of this series:
 
-=> ./DRAFT-ebpf-for-sres-part-3.gmi eBPF for SREs - Part 3: Kubernetes, overhead and LLMs (draft)
-
-Read the previous post of this series:
-
-=> ./DRAFT-ebpf-for-sres-part-1.gmi eBPF for SREs - Part 1: what BPF is, and bpftrace (draft)
+=> ./2027-01-03-ebpf-for-sres-part-3.gmi eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
 
 Other related posts:
 
-=> ./2026-12-02-ior-ng-1.3.1-beyond-file-io.gmi 2026-12-02 I/O Riot NG 1.3.1: beyond file I/O
-=> ./2026-05-17-unveiling-ior-ng-part-3.gmi 2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood
-=> ./2026-05-11-unveiling-ior-ng-part-2.gmi 2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere
-=> ./2026-05-08-unveiling-ior-ng-part-1.gmi 2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour
-=> ./2018-06-01-realistic-load-testing-with-ioriot-for-linux.gmi 2018-06-01 Realistic load testing with I/O Riot for Linux
+<< template::inline::rindex ior ioriot bpf
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
 

@@ -1,32 +1,15 @@
 # eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
 
+> Published at 2027-01-03T00:00:00+02:00
+
 In part 2 I built a static Go binary with a BPF program inside. This last part uses one where it pays off most for me: tracing a single pod in Kubernetes from a debug container, when the app image has no shell and you can't install anything on the node. After that it's about what BPF costs, why you have to expect lost events, and how LLMs change the work of writing these tools and reading their output.
 
-
-=> ./DRAFT-ebpf-for-sres-part-1.gmi Part 1: what BPF is, and bpftrace (draft)
-=> ./DRAFT-ebpf-for-sres-part-2.gmi Part 2: CO-RE and static Go binaries (draft)
+<< template::inline::index ebpf-for-sres-part
 
 => ./ebpf-for-sres/01-cover.jpg The cover slide of the talk
-
 => https://github.com/snonux/ebpf-for-sres Slides, speaker notes and examples
 
-## Table of Contents
-
-* ⇢ eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
-* ⇢ ⇢ One kernel, many namespaces
-* ⇢ ⇢ The question: how slow is /store for this pod?
-* ⇢ ⇢ The workflow: debug container plus static binary
-* ⇢ ⇢ ⇢ Gotchas
-* ⇢ ⇢ How storeiops filters
-* ⇢ ⇢ ⇢ The user side
-* ⇢ ⇢ Rehearsing it with podman
-* ⇢ ⇢ Measure the cost, and expect losses
-* ⇢ ⇢ ⇢ Cost
-* ⇢ ⇢ ⇢ Drops
-* ⇢ ⇢ BPF + SRE + LLM
-* ⇢ ⇢ ⇢ From /store syscalls to the line of code
-* ⇢ ⇢ What is loaded on this box?
-* ⇢ ⇢ Where to go from here
+<< template::inline::toc
 
 ## One kernel, many namespaces
 
@@ -60,7 +43,6 @@ Here `fsync` and `close` are the slow operations. That's what you'd expect on NF
 You need Kubernetes 1.25 or newer (for ephemeral containers), kubectl 1.30 or newer (for `--profile=sysadmin`), a namespace whose Pod Security level allows privileged containers, and node kernels with BTF.
 
 => https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/ Debug running pods (Kubernetes documentation)
-
 => ./ebpf-for-sres/24-k8s-workflow.jpg The whole workflow on one slide
 
 First, attach a debug container to the running pod:
@@ -323,15 +305,11 @@ Run them on a staging box and take one apart.
 
 Read the previous post of this series:
 
-=> ./DRAFT-ebpf-for-sres-part-2.gmi eBPF for SREs - Part 2: CO-RE and static Go binaries (draft)
+=> ./2027-01-01-ebpf-for-sres-part-2.gmi eBPF for SREs - Part 2: CO-RE and static Go binaries
 
 Other related posts:
 
-=> ./2026-12-02-ior-ng-1.3.1-beyond-file-io.gmi 2026-12-02 I/O Riot NG 1.3.1: beyond file I/O
-=> ./2026-05-17-unveiling-ior-ng-part-3.gmi 2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood
-=> ./2026-05-11-unveiling-ior-ng-part-2.gmi 2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere
-=> ./2026-05-08-unveiling-ior-ng-part-1.gmi 2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour
-=> ./2018-06-01-realistic-load-testing-with-ioriot-for-linux.gmi 2018-06-01 Realistic load testing with I/O Riot for Linux
+<< template::inline::rindex ior ioriot bpf
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
 

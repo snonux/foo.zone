@@ -1,13 +1,12 @@
 # eBPF for SREs - Part 1: what BPF is, and bpftrace
 
+> Published at 2026-12-31T00:00:00+02:00
+
 I put together a 50-minute talk about eBPF for SREs: what it is, why you can run it on production boxes, what it costs, and how to build small tools with it that are ready before the incident starts. This series is the written version. The slides, the speaker notes and 13 runnable examples are all in one repository, and every example is tested on Rocky Linux 9.9.
 
 This first part covers the basics: what BPF is, what the verifier does and doesn't protect you from, where you can attach a program, and just enough bpftrace to read a one-liner. It ends with the catch that the other two parts are about.
 
 << template::inline::index ebpf-for-sres-part
-
-=> ./DRAFT-ebpf-for-sres-part-2.gmi Part 2: CO-RE and static Go binaries (draft)
-=> ./DRAFT-ebpf-for-sres-part-3.gmi Part 3: Kubernetes, overhead and LLMs (draft)
 
 => ./ebpf-for-sres/01-cover.jpg The cover slide of the talk
 
@@ -18,11 +17,9 @@ This first part covers the basics: what BPF is, what the verifier does and doesn
 
 ## The question
 
-"What is this process doing right now, and why is it slow?" is what I ask myself on most on-call shifts. I reach for `iostat`, `vmstat` and `top` first, and so should you: they're cheap and installed everywhere. But they read counters and print averages for the whole box or the whole device. They tell you that the disk is slow or the run queue is long. They don't tell you which process, which file or which request, and an average hides exactly the outliers that cause the timeouts.
+"What is this process doing right now, and why is it slow?" is what I ask myself on several occasions. I reach for `iostat`, `vmstat` and `top` first, and so should you: they're cheap and installed everywhere. But they read counters and print averages for the whole box or the whole device. They tell you that the disk is slow or the run queue is long. They don't tell you which process, which file or which request, and an average hides exactly the outliers that cause the timeouts.
 
-`strace` does show individual syscalls, but it works through ptrace, which stops the target on every syscall and can slow it down many times over. I'm careful with it on a busy production process. `perf` is great when something is busy on the CPU and weaker when it's waiting on something.
-
-BPF answers the follow-up question at the event level. You get distributions instead of averages, with the process, the file and the arguments attached, and you don't restart anything.
+BPF answers the question at the event level. You get distributions instead of averages, with the process, the file and the arguments attached.
 
 => ./ebpf-for-sres/02-why-bpf.jpg What the classic tools tell you, what they can't, and the BPF counterpart
 
@@ -58,6 +55,7 @@ Go is not an option for the kernel side, there's no Go-to-BPF compiler. Librarie
 
 => https://github.com/aquasecurity/libbpfgo libbpfgo
 => https://aya-rs.dev/ Aya
+=> https://git.buetow.org/ior ior
 
 ## What the verifier checks, and what it doesn't
 
@@ -136,6 +134,20 @@ grep -E '^vfs_(read|write)\b' $T/available_filter_functions   # functions kprobe
 ls -l /sys/kernel/btf/vmlinux                            # the kernel's type information
 ```
 
+Here's what `bpftrace -lv` lists on Rocky 9.9. We'll use `filename` in a minute.
+
+```
+tracepoint:syscalls:sys_enter_openat
+    int __syscall_nr
+    int dfd
+    const char * filename
+    int flags
+    umode_t mode
+    .
+    .
+    .
+```
+
 => https://github.com/snonux/ebpf-for-sres/blob/main/examples/08-list-probes/list-probes.sh Example 08: where probes come from
 
 ### uprobes and USDT
@@ -148,7 +160,13 @@ There's one trap with Go: don't use uretprobes on Go binaries. The return probe 
 
 => https://github.com/golang/go/issues/22008 runtime: ebpf uretprobe support (Go issue 22008)
 
-For JIT-compiled and interpreted languages a uprobe has nothing stable to attach to, because the code is generated at run time. So the runtimes ship USDT probes, static markers that are compiled in (the same ones DTrace uses). HotSpot has probes for GC, class loading, threads and compilation. CPython has function entry, function return and GC markers if it was built with `--with-dtrace`. The function ones broke in Python 3.11, though, and only work again since 3.15. `bpftrace -l` lists what a binary offers.
+For JIT-compiled and interpreted languages a uprobe has nothing stable to attach to, because the code is generated at run time. So the runtimes ship USDT probes, static markers that are compiled in (the same ones DTrace uses).
+
+DTrace is a dynamic tracing framework originally written for Solaris, whereas on Linux you can use BPF to trace programs, filter packets and enforce security policies.
+
+=> https://blogs.oracle.com/linux/dtrace-powerful-tracing-made-easy How DTrace uses eBPF on Linux
+
+HotSpot has probes for GC, class loading, threads and compilation. CPython has function entry, function return and GC markers if it was built with `--with-dtrace`. The function ones broke in Python 3.11, though, and only work again since 3.15. `bpftrace -l` lists what a binary offers.
 
 => https://docs.python.org/3/howto/instrumentation.html Instrumenting CPython with DTrace and SystemTap
 => https://github.com/python/cpython/issues/98894 Some DTrace probes are broken in 3.11 (CPython issue 98894)
@@ -157,7 +175,7 @@ And remember the cost: each uprobe hit is a trap into the kernel, which takes mi
 
 ## bpftrace: one line, one question
 
-bpftrace is a scripting language inspired by awk. You name an event, optionally filter it, and say what to do. On Rocky 9.9 it's one `dnf install bpftrace` away.
+bpftrace is a scripting language inspired by AWK. You name an event, optionally filter it, and say what to do. On Rocky 9.9 it's one `dnf install bpftrace` away.
 
 => https://bpftrace.org/docs The bpftrace documentation
 
@@ -167,11 +185,39 @@ Every bpftrace program is a probe, an optional filter and an action. This one co
 sudo bpftrace -e 'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'
 ```
 
+Here are the first few lines from the Rocky 9.9 test run with `workload.sh` running in the background.
+
+```
+@[sshd]: 1
+@[locale]: 2
+@[tr]: 4
+@[sed]: 6
+@[irqbalance]: 6
+...
+```
+
+=> https://github.com/snonux/ebpf-for-sres/blob/main/examples/results/rocky-9.9-run.log Full output of the Rocky 9.9 test run
+
 On a busy box that map gets long. An `END` block with `print(@, 10)` prints only the ten busiest entries:
 
 ```sh
 sudo bpftrace -e 'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }
     END { print(@, 10); clear(@); }'
+```
+
+These are the last ten entries from the same run. `cat` alone made 7175 calls to `openat()`.
+
+```
+@[systemd-journal]: 68
+@[systemd]: 79
+@[ps]: 352
+@[sshd-session]: 370
+@[bash]: 557
+@[sleep]: 690
+@[ls]: 1288
+@[head]: 4292
+@[getent]: 4522
+@[cat]: 7175
 ```
 
 => ./ebpf-for-sres/gif-01-opens.gif Counting file opens per process name for a few seconds
@@ -183,6 +229,15 @@ This one prints a line per event. It's `opensnoop` in one line:
 ```sh
 sudo bpftrace -e 'tracepoint:syscalls:sys_enter_openat {
     printf("%-16s %s\n", comm, str(args.filename)); }'
+```
+
+So what was `getent` opening? Here's a snippet from the log.
+
+```
+getent           /etc/nsswitch.conf
+getent           /etc/host.conf
+getent           /etc/resolv.conf
+getent           /etc/hosts
 ```
 
 `comm` is the process name, `args.filename` is the syscall argument and `str()` copies the string out safely. (bpftrace before 0.19 writes `args->filename`.)
@@ -201,6 +256,28 @@ tracepoint:syscalls:sys_exit_read
 {
     @bytes = hist(args.ret);
 }
+```
+
+Here's the histogram after Ctrl-C. The `[512, 1K)` line means 996 reads returned between 512 and 1023 bytes each.
+
+```
+@bytes:
+[2, 4)                 2 |                                                    |
+[4, 8)                 0 |                                                    |
+[8, 16)              125 |@@@@@@                                              |
+[16, 32)               3 |                                                    |
+[32, 64)             144 |@@@@@@@                                             |
+[64, 128)             24 |@                                                   |
+[128, 256)           119 |@@@@@@                                              |
+[256, 512)             4 |                                                    |
+[512, 1K)            996 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1K, 2K)              43 |@@                                                  |
+[2K, 4K)             665 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                  |
+[4K, 8K)               0 |                                                    |
+[8K, 16K)            944 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@   |
+[16K, 32K)             0 |                                                    |
+[32K, 64K)             0 |                                                    |
+[64K, 128K)          118 |@@@@@@                                              |
 ```
 
 ### Latency: pair the entry with the exit
@@ -226,6 +303,23 @@ END
 }
 ```
 
+Most reads took less than 128 microseconds. Have a look at the last line, though. Two took at least 4096 microseconds (just over 4 ms).
+
+```
+@usecs:
+[4, 8)               109 |@@@                                                 |
+[8, 16)              572 |@@@@@@@@@@@@@@@@@@@@                                |
+[16, 32)             740 |@@@@@@@@@@@@@@@@@@@@@@@@@@                          |
+[32, 64)            1455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[64, 128)            967 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                  |
+[128, 256)           329 |@@@@@@@@@@@                                         |
+[256, 512)           104 |@@@                                                 |
+[512, 1K)            106 |@@@                                                 |
+[1K, 2K)              14 |                                                    |
+[2K, 4K)               4 |                                                    |
+[4K, 8K)               2 |                                                    |
+```
+
 => ./ebpf-for-sres/gif-05-readlat.gif The read() latency histogram in microseconds
 
 Example 06 is the same script with `kprobe:vfs_read` and `kretprobe:vfs_read` in place of the two tracepoints. It measures inside the kernel, on a function that may be renamed in the next kernel version.
@@ -248,6 +342,28 @@ Run the first one-liner again with `-d all` and page through the output:
 sudo bpftrace -d all -e 'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }' 2>&1 | less
 ```
 
+See how `comm` turns up again in the LLVM IR? Here's a snippet from bpftrace 0.26.
+
+```
+AST after: parse
+-------------------
+tracepoint:syscalls:sys_enter_openat
+{
+  @[comm] = count();
+}
+...
+LLVM IR before optimization
+---------------------------
+...
+  %__builtin_comm = alloca [16 x i8], align 1
+  call void @llvm.lifetime.start.p0(ptr %__builtin_comm)
+  ...
+  %get_comm = call i64 inttoptr (i64 16 to ptr)(ptr %__builtin_comm, i64 16)
+  %1 = trunc i64 %get_comm to i32
+  %2 = icmp sge i32 %1, 0
+  br i1 %2, label %helper_merge, label %helper_failure
+```
+
 The syntax tree, the resolved types and the LLVM IR scroll by. bpftrace is a complete compiler. It parses the script, resolves types from the running kernel, and then LLVM compiles it to BPF, on the host you're tracing, every time you start a script.
 
 => ./ebpf-for-sres/14-bpftrace-inside.jpg What bpftrace does on every start
@@ -262,7 +378,7 @@ bpftrace stays the right tool for exploring on a box where it's already installe
 
 Read the next post of this series:
 
-=> ./DRAFT-ebpf-for-sres-part-2.gmi eBPF for SREs - Part 2: CO-RE and static Go binaries (draft)
+=> ./2027-01-01-ebpf-for-sres-part-2.gmi eBPF for SREs - Part 2: CO-RE and static Go binaries
 
 Other related posts:
 
