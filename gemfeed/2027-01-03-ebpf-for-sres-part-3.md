@@ -1,13 +1,14 @@
 # eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
 
+> Published at 2027-01-03T00:00:00+02:00
+
 In part 2 I built a static Go binary with a BPF program inside. This last part uses one where it pays off most for me: tracing a single pod in Kubernetes from a debug container, when the app image has no shell and you can't install anything on the node. After that it's about what BPF costs, why you have to expect lost events, and how LLMs change the work of writing these tools and reading their output.
 
-
-[Part 1: what BPF is, and bpftrace (draft)](./DRAFT-ebpf-for-sres-part-1.md)  
-[Part 2: CO-RE and static Go binaries (draft)](./DRAFT-ebpf-for-sres-part-2.md)  
+[2026-12-31 eBPF for SREs - Part 1: what BPF is, and bpftrace](./2026-12-31-ebpf-for-sres-part-1.md)  
+[2027-01-01 eBPF for SREs - Part 2: CO-RE and static Go binaries](./2027-01-01-ebpf-for-sres-part-2.md)  
+[2027-01-03 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs (You are currently reading this)](./2027-01-03-ebpf-for-sres-part-3.md)  
 
 [![The cover slide of the talk](./ebpf-for-sres/01-cover.jpg "The cover slide of the talk")](./ebpf-for-sres/01-cover.jpg)  
-
 [Slides, speaker notes and examples](https://github.com/snonux/ebpf-for-sres)  
 
 ## Table of Contents
@@ -60,7 +61,6 @@ Here `fsync` and `close` are the slow operations. That's what you'd expect on NF
 You need Kubernetes 1.25 or newer (for ephemeral containers), kubectl 1.30 or newer (for `--profile=sysadmin`), a namespace whose Pod Security level allows privileged containers, and node kernels with BTF.
 
 [Debug running pods (Kubernetes documentation)](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)  
-
 [![The whole workflow on one slide](./ebpf-for-sres/24-k8s-workflow.jpg "The whole workflow on one slide")](./ebpf-for-sres/24-k8s-workflow.jpg)  
 
 First, attach a debug container to the running pod:
@@ -323,10 +323,13 @@ Run them on a staging box and take one apart.
 
 Read the previous post of this series:
 
-[eBPF for SREs - Part 2: CO-RE and static Go binaries (draft)](./DRAFT-ebpf-for-sres-part-2.md)  
+[eBPF for SREs - Part 2: CO-RE and static Go binaries](./2027-01-01-ebpf-for-sres-part-2.md)  
 
 Other related posts:
 
+[2027-01-03 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs (You are currently reading this)](./2027-01-03-ebpf-for-sres-part-3.md)  
+[2027-01-01 eBPF for SREs - Part 2: CO-RE and static Go binaries](./2027-01-01-ebpf-for-sres-part-2.md)  
+[2026-12-31 eBPF for SREs - Part 1: what BPF is, and bpftrace](./2026-12-31-ebpf-for-sres-part-1.md)  
 [2026-12-02 I/O Riot NG 1.3.1: beyond file I/O](./2026-12-02-ior-ng-1.3.1-beyond-file-io.md)  
 [2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood](./2026-05-17-unveiling-ior-ng-part-3.md)  
 [2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere](./2026-05-11-unveiling-ior-ng-part-2.md)  
