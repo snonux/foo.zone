@@ -13,21 +13,23 @@
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
-<a href="https://git.buetow.org/foo.zone/blob/content-md/gemfeed/DRAFT-ebpf-for-sres-part-1.md">Markdown</a>
-<a href="gemini://foo.zone/gemfeed/DRAFT-ebpf-for-sres-part-1.gmi">Gemini</a>
+<a href="https://git.buetow.org/foo.zone/blob/content-md/gemfeed/2026-12-31-ebpf-for-sres-part-1.md">Markdown</a>
+<a href="gemini://foo.zone/gemfeed/2026-12-31-ebpf-for-sres-part-1.gmi">Gemini</a>
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
 <div class="content">
 <h1 style='display: inline' id='ebpf-for-sres---part-1-what-bpf-is-and-bpftrace'>eBPF for SREs - Part 1: what BPF is, and bpftrace</h1><br />
 <br />
+<span class='quote'>Published at 2026-12-31T00:00:00+02:00</span><br />
+<br />
 <span>I put together a 50-minute talk about eBPF for SREs: what it is, why you can run it on production boxes, what it costs, and how to build small tools with it that are ready before the incident starts. This series is the written version. The slides, the speaker notes and 13 runnable examples are all in one repository, and every example is tested on Rocky Linux 9.9.</span><br />
 <br />
 <span>This first part covers the basics: what BPF is, what the verifier does and doesn&#39;t protect you from, where you can attach a program, and just enough bpftrace to read a one-liner. It ends with the catch that the other two parts are about.</span><br />
 <br />
-<br />
-<a class='textlink' href='./DRAFT-ebpf-for-sres-part-2.html'>Part 2: CO-RE and static Go binaries (draft)</a><br />
-<a class='textlink' href='./DRAFT-ebpf-for-sres-part-3.html'>Part 3: Kubernetes, overhead and LLMs (draft)</a><br />
+<a class='textlink' href='./2026-12-31-ebpf-for-sres-part-1.html'>2026-12-31 eBPF for SREs - Part 1: what BPF is, and bpftrace (You are currently reading this)</a><br />
+<a class='textlink' href='./2027-01-01-ebpf-for-sres-part-2.html'>2027-01-01 eBPF for SREs - Part 2: CO-RE and static Go binaries</a><br />
+<a class='textlink' href='./2027-01-03-ebpf-for-sres-part-3.html'>2027-01-03 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs</a><br />
 <br />
 <a href='./ebpf-for-sres/01-cover.jpg'><img alt='The cover slide of the talk' title='The cover slide of the talk' src='./ebpf-for-sres/01-cover.jpg' /></a><br />
 <br />
@@ -56,11 +58,9 @@
 </ul><br />
 <h2 style='display: inline' id='the-question'>The question</h2><br />
 <br />
-<span>"What is this process doing right now, and why is it slow?" is what I ask myself on most on-call shifts. I reach for <span class='inlinecode'>iostat</span>, <span class='inlinecode'>vmstat</span> and <span class='inlinecode'>top</span> first, and so should you: they&#39;re cheap and installed everywhere. But they read counters and print averages for the whole box or the whole device. They tell you that the disk is slow or the run queue is long. They don&#39;t tell you which process, which file or which request, and an average hides exactly the outliers that cause the timeouts.</span><br />
+<span>"What is this process doing right now, and why is it slow?" is what I ask myself on several occasions. I reach for <span class='inlinecode'>iostat</span>, <span class='inlinecode'>vmstat</span> and <span class='inlinecode'>top</span> first, and so should you: they&#39;re cheap and installed everywhere. But they read counters and print averages for the whole box or the whole device. They tell you that the disk is slow or the run queue is long. They don&#39;t tell you which process, which file or which request, and an average hides exactly the outliers that cause the timeouts.</span><br />
 <br />
-<span><span class='inlinecode'>strace</span> does show individual syscalls, but it works through ptrace, which stops the target on every syscall and can slow it down many times over. I&#39;m careful with it on a busy production process. <span class='inlinecode'>perf</span> is great when something is busy on the CPU and weaker when it&#39;s waiting on something.</span><br />
-<br />
-<span>BPF answers the follow-up question at the event level. You get distributions instead of averages, with the process, the file and the arguments attached, and you don&#39;t restart anything.</span><br />
+<span>BPF answers the question at the event level. You get distributions instead of averages, with the process, the file and the arguments attached.</span><br />
 <br />
 <a href='./ebpf-for-sres/02-why-bpf.jpg'><img alt='What the classic tools tell you, what they can&#39;t, and the BPF counterpart' title='What the classic tools tell you, what they can&#39;t, and the BPF counterpart' src='./ebpf-for-sres/02-why-bpf.jpg' /></a><br />
 <br />
@@ -96,6 +96,7 @@
 <br />
 <a class='textlink' href='https://github.com/aquasecurity/libbpfgo'>libbpfgo</a><br />
 <a class='textlink' href='https://aya-rs.dev/'>Aya</a><br />
+<a class='textlink' href='https://git.buetow.org/ior'>ior</a><br />
 <br />
 <h2 style='display: inline' id='what-the-verifier-checks-and-what-it-doesn-t'>What the verifier checks, and what it doesn&#39;t</h2><br />
 <br />
@@ -181,6 +182,20 @@ http://www.gnu.org/software/src-highlite -->
 <span style="color: #1d1f21">ls -l /sys/kernel/btf/vmlinux                            </span><span style="font-style: italic"><span style="color: #666a6d"># the kernel's type information</span></span>
 </pre>
 <br />
+<span>Here&#39;s what <span class='inlinecode'>bpftrace -lv</span> lists on Rocky 9.9. We&#39;ll use <span class='inlinecode'>filename</span> in a minute.</span><br />
+<br />
+<pre>
+tracepoint:syscalls:sys_enter_openat
+    int __syscall_nr
+    int dfd
+    const char * filename
+    int flags
+    umode_t mode
+    .
+    .
+    .
+</pre>
+<br />
 <a class='textlink' href='https://github.com/snonux/ebpf-for-sres/blob/main/examples/08-list-probes/list-probes.sh'>Example 08: where probes come from</a><br />
 <br />
 <h3 style='display: inline' id='uprobes-and-usdt'>uprobes and USDT</h3><br />
@@ -193,7 +208,13 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <a class='textlink' href='https://github.com/golang/go/issues/22008'>runtime: ebpf uretprobe support (Go issue 22008)</a><br />
 <br />
-<span>For JIT-compiled and interpreted languages a uprobe has nothing stable to attach to, because the code is generated at run time. So the runtimes ship USDT probes, static markers that are compiled in (the same ones DTrace uses). HotSpot has probes for GC, class loading, threads and compilation. CPython has function entry, function return and GC markers if it was built with <span class='inlinecode'>--with-dtrace</span>. The function ones broke in Python 3.11, though, and only work again since 3.15. <span class='inlinecode'>bpftrace -l</span> lists what a binary offers.</span><br />
+<span>For JIT-compiled and interpreted languages a uprobe has nothing stable to attach to, because the code is generated at run time. So the runtimes ship USDT probes, static markers that are compiled in (the same ones DTrace uses).</span><br />
+<br />
+<span>DTrace is a dynamic tracing framework originally written for Solaris, whereas on Linux you can use BPF to trace programs, filter packets and enforce security policies.</span><br />
+<br />
+<a class='textlink' href='https://blogs.oracle.com/linux/dtrace-powerful-tracing-made-easy'>How DTrace uses eBPF on Linux</a><br />
+<br />
+<span>HotSpot has probes for GC, class loading, threads and compilation. CPython has function entry, function return and GC markers if it was built with <span class='inlinecode'>--with-dtrace</span>. The function ones broke in Python 3.11, though, and only work again since 3.15. <span class='inlinecode'>bpftrace -l</span> lists what a binary offers.</span><br />
 <br />
 <a class='textlink' href='https://docs.python.org/3/howto/instrumentation.html'>Instrumenting CPython with DTrace and SystemTap</a><br />
 <a class='textlink' href='https://github.com/python/cpython/issues/98894'>Some DTrace probes are broken in 3.11 (CPython issue 98894)</a><br />
@@ -202,7 +223,7 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <h2 style='display: inline' id='bpftrace-one-line-one-question'>bpftrace: one line, one question</h2><br />
 <br />
-<span>bpftrace is a scripting language inspired by awk. You name an event, optionally filter it, and say what to do. On Rocky 9.9 it&#39;s one <span class='inlinecode'>dnf install bpftrace</span> away.</span><br />
+<span>bpftrace is a scripting language inspired by AWK. You name an event, optionally filter it, and say what to do. On Rocky 9.9 it&#39;s one <span class='inlinecode'>dnf install bpftrace</span> away.</span><br />
 <br />
 <a class='textlink' href='https://bpftrace.org/docs'>The bpftrace documentation</a><br />
 <br />
@@ -215,6 +236,19 @@ http://www.gnu.org/software/src-highlite -->
 <pre><span style="color: #1d1f21">sudo bpftrace -e </span><span style="color: #8a1f1f">'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'</span>
 </pre>
 <br />
+<span>Here are the first few lines from the Rocky 9.9 test run with <span class='inlinecode'>workload.sh</span> running in the background.</span><br />
+<br />
+<pre>
+@[sshd]: 1
+@[locale]: 2
+@[tr]: 4
+@[sed]: 6
+@[irqbalance]: 6
+...
+</pre>
+<br />
+<a class='textlink' href='https://github.com/snonux/ebpf-for-sres/blob/main/examples/results/rocky-9.9-run.log'>Full output of the Rocky 9.9 test run</a><br />
+<br />
 <span>On a busy box that map gets long. An <span class='inlinecode'>END</span> block with <span class='inlinecode'>print(@, 10)</span> prints only the ten busiest entries:</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
@@ -223,6 +257,21 @@ http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
 <pre><span style="color: #1d1f21">sudo bpftrace -e </span><span style="color: #8a1f1f">'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }</span>
 <span style="color: #8a1f1f">    END { print(@, 10); clear(@); }'</span>
+</pre>
+<br />
+<span>These are the last ten entries from the same run. <span class='inlinecode'>cat</span> alone made 7175 calls to <span class='inlinecode'>openat()</span>.</span><br />
+<br />
+<pre>
+@[systemd-journal]: 68
+@[systemd]: 79
+@[ps]: 352
+@[sshd-session]: 370
+@[bash]: 557
+@[sleep]: 690
+@[ls]: 1288
+@[head]: 4292
+@[getent]: 4522
+@[cat]: 7175
 </pre>
 <br />
 <a href='./ebpf-for-sres/gif-01-opens.gif'><img alt='Counting file opens per process name for a few seconds' title='Counting file opens per process name for a few seconds' src='./ebpf-for-sres/gif-01-opens.gif' /></a><br />
@@ -237,6 +286,15 @@ http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
 <pre><span style="color: #1d1f21">sudo bpftrace -e </span><span style="color: #8a1f1f">'tracepoint:syscalls:sys_enter_openat {</span>
 <span style="color: #8a1f1f">    printf("%-16s %s</span><span style="color: #1d1f21">\n</span><span style="color: #8a1f1f">", comm, str(args.filename)); }'</span>
+</pre>
+<br />
+<span>So what was <span class='inlinecode'>getent</span> opening? Here&#39;s a snippet from the log.</span><br />
+<br />
+<pre>
+getent           /etc/nsswitch.conf
+getent           /etc/host.conf
+getent           /etc/resolv.conf
+getent           /etc/hosts
 </pre>
 <br />
 <span><span class='inlinecode'>comm</span> is the process name, <span class='inlinecode'>args.filename</span> is the syscall argument and <span class='inlinecode'>str()</span> copies the string out safely. (bpftrace before 0.19 writes <span class='inlinecode'>args-&gt;filename</span>.)</span><br />
@@ -255,6 +313,28 @@ tracepoint:syscalls:sys_exit_read
 {
     @bytes = hist(args.ret);
 }
+</pre>
+<br />
+<span>Here&#39;s the histogram after Ctrl-C. The <span class='inlinecode'>[512, 1K)</span> line means 996 reads returned between 512 and 1023 bytes each.</span><br />
+<br />
+<pre>
+@bytes:
+[2, 4)                 2 |                                                    |
+[4, 8)                 0 |                                                    |
+[8, 16)              125 |@@@@@@                                              |
+[16, 32)               3 |                                                    |
+[32, 64)             144 |@@@@@@@                                             |
+[64, 128)             24 |@                                                   |
+[128, 256)           119 |@@@@@@                                              |
+[256, 512)             4 |                                                    |
+[512, 1K)            996 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1K, 2K)              43 |@@                                                  |
+[2K, 4K)             665 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                  |
+[4K, 8K)               0 |                                                    |
+[8K, 16K)            944 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@   |
+[16K, 32K)             0 |                                                    |
+[32K, 64K)             0 |                                                    |
+[64K, 128K)          118 |@@@@@@                                              |
 </pre>
 <br />
 <h3 style='display: inline' id='latency-pair-the-entry-with-the-exit'>Latency: pair the entry with the exit</h3><br />
@@ -278,6 +358,23 @@ END
 {
     clear(@start);
 }
+</pre>
+<br />
+<span>Most reads took less than 128 microseconds. Have a look at the last line, though. Two took at least 4096 microseconds (just over 4 ms).</span><br />
+<br />
+<pre>
+@usecs:
+[4, 8)               109 |@@@                                                 |
+[8, 16)              572 |@@@@@@@@@@@@@@@@@@@@                                |
+[16, 32)             740 |@@@@@@@@@@@@@@@@@@@@@@@@@@                          |
+[32, 64)            1455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[64, 128)            967 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                  |
+[128, 256)           329 |@@@@@@@@@@@                                         |
+[256, 512)           104 |@@@                                                 |
+[512, 1K)            106 |@@@                                                 |
+[1K, 2K)              14 |                                                    |
+[2K, 4K)               4 |                                                    |
+[4K, 8K)               2 |                                                    |
 </pre>
 <br />
 <a href='./ebpf-for-sres/gif-05-readlat.gif'><img alt='The read() latency histogram in microseconds' title='The read() latency histogram in microseconds' src='./ebpf-for-sres/gif-05-readlat.gif' /></a><br />
@@ -305,6 +402,28 @@ http://www.gnu.org/software/src-highlite -->
 <pre><span style="color: #1d1f21">sudo bpftrace -d all -e </span><span style="color: #8a1f1f">'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">2</span><span style="color: #1d1f21">&gt;&amp;</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> less</span>
 </pre>
 <br />
+<span>See how <span class='inlinecode'>comm</span> turns up again in the LLVM IR? Here&#39;s a snippet from bpftrace 0.26.</span><br />
+<br />
+<pre>
+AST after: parse
+-------------------
+tracepoint:syscalls:sys_enter_openat
+{
+  @[comm] = count();
+}
+...
+LLVM IR before optimization
+---------------------------
+...
+  %__builtin_comm = alloca [16 x i8], align 1
+  call void @llvm.lifetime.start.p0(ptr %__builtin_comm)
+  ...
+  %get_comm = call i64 inttoptr (i64 16 to ptr)(ptr %__builtin_comm, i64 16)
+  %1 = trunc i64 %get_comm to i32
+  %2 = icmp sge i32 %1, 0
+  br i1 %2, label %helper_merge, label %helper_failure
+</pre>
+<br />
 <span>The syntax tree, the resolved types and the LLVM IR scroll by. bpftrace is a complete compiler. It parses the script, resolves types from the running kernel, and then LLVM compiles it to BPF, on the host you&#39;re tracing, every time you start a script.</span><br />
 <br />
 <a href='./ebpf-for-sres/14-bpftrace-inside.jpg'><img alt='What bpftrace does on every start' title='What bpftrace does on every start' src='./ebpf-for-sres/14-bpftrace-inside.jpg' /></a><br />
@@ -320,10 +439,13 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>Read the next post of this series:</span><br />
 <br />
-<a class='textlink' href='./DRAFT-ebpf-for-sres-part-2.html'>eBPF for SREs - Part 2: CO-RE and static Go binaries (draft)</a><br />
+<a class='textlink' href='./2027-01-01-ebpf-for-sres-part-2.html'>eBPF for SREs - Part 2: CO-RE and static Go binaries</a><br />
 <br />
 <span>Other related posts:</span><br />
 <br />
+<a class='textlink' href='./2027-01-03-ebpf-for-sres-part-3.html'>2027-01-03 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs</a><br />
+<a class='textlink' href='./2027-01-01-ebpf-for-sres-part-2.html'>2027-01-01 eBPF for SREs - Part 2: CO-RE and static Go binaries</a><br />
+<a class='textlink' href='./2026-12-31-ebpf-for-sres-part-1.html'>2026-12-31 eBPF for SREs - Part 1: what BPF is, and bpftrace (You are currently reading this)</a><br />
 <a class='textlink' href='./2026-12-02-ior-ng-1.3.1-beyond-file-io.html'>2026-12-02 I/O Riot NG 1.3.1: beyond file I/O</a><br />
 <a class='textlink' href='./2026-05-17-unveiling-ior-ng-part-3.html'>2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood</a><br />
 <a class='textlink' href='./2026-05-11-unveiling-ior-ng-part-2.html'>2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere</a><br />

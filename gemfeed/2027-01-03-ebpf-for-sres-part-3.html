@@ -13,22 +13,23 @@
 <div class="navigation">
 <a href="https://foo.zone">Home</a>
 <a href="https://foo.zone/about/index.html">About</a>
-<a href="https://git.buetow.org/foo.zone/blob/content-md/gemfeed/DRAFT-ebpf-for-sres-part-3.md">Markdown</a>
-<a href="gemini://foo.zone/gemfeed/DRAFT-ebpf-for-sres-part-3.gmi">Gemini</a>
+<a href="https://git.buetow.org/foo.zone/blob/content-md/gemfeed/2027-01-03-ebpf-for-sres-part-3.md">Markdown</a>
+<a href="gemini://foo.zone/gemfeed/2027-01-03-ebpf-for-sres-part-3.gmi">Gemini</a>
 <a href="https://snonux.foo">snonux.foo</a>
 </div>
 </div>
 <div class="content">
 <h1 style='display: inline' id='ebpf-for-sres---part-3-kubernetes-overhead-and-llms'>eBPF for SREs - Part 3: Kubernetes, overhead and LLMs</h1><br />
 <br />
+<span class='quote'>Published at 2027-01-03T00:00:00+02:00</span><br />
+<br />
 <span>In part 2 I built a static Go binary with a BPF program inside. This last part uses one where it pays off most for me: tracing a single pod in Kubernetes from a debug container, when the app image has no shell and you can&#39;t install anything on the node. After that it&#39;s about what BPF costs, why you have to expect lost events, and how LLMs change the work of writing these tools and reading their output.</span><br />
 <br />
-<br />
-<a class='textlink' href='./DRAFT-ebpf-for-sres-part-1.html'>Part 1: what BPF is, and bpftrace (draft)</a><br />
-<a class='textlink' href='./DRAFT-ebpf-for-sres-part-2.html'>Part 2: CO-RE and static Go binaries (draft)</a><br />
+<a class='textlink' href='./2026-12-31-ebpf-for-sres-part-1.html'>2026-12-31 eBPF for SREs - Part 1: what BPF is, and bpftrace</a><br />
+<a class='textlink' href='./2027-01-01-ebpf-for-sres-part-2.html'>2027-01-01 eBPF for SREs - Part 2: CO-RE and static Go binaries</a><br />
+<a class='textlink' href='./2027-01-03-ebpf-for-sres-part-3.html'>2027-01-03 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs (You are currently reading this)</a><br />
 <br />
 <a href='./ebpf-for-sres/01-cover.jpg'><img alt='The cover slide of the talk' title='The cover slide of the talk' src='./ebpf-for-sres/01-cover.jpg' /></a><br />
-<br />
 <a class='textlink' href='https://github.com/snonux/ebpf-for-sres'>Slides, speaker notes and examples</a><br />
 <br />
 <h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
@@ -82,7 +83,6 @@
 <span>You need Kubernetes 1.25 or newer (for ephemeral containers), kubectl 1.30 or newer (for <span class='inlinecode'>--profile=sysadmin</span>), a namespace whose Pod Security level allows privileged containers, and node kernels with BTF.</span><br />
 <br />
 <a class='textlink' href='https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/'>Debug running pods (Kubernetes documentation)</a><br />
-<br />
 <a href='./ebpf-for-sres/24-k8s-workflow.jpg'><img alt='The whole workflow on one slide' title='The whole workflow on one slide' src='./ebpf-for-sres/24-k8s-workflow.jpg' /></a><br />
 <br />
 <span>First, attach a debug container to the running pod:</span><br />
@@ -396,10 +396,13 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>Read the previous post of this series:</span><br />
 <br />
-<a class='textlink' href='./DRAFT-ebpf-for-sres-part-2.html'>eBPF for SREs - Part 2: CO-RE and static Go binaries (draft)</a><br />
+<a class='textlink' href='./2027-01-01-ebpf-for-sres-part-2.html'>eBPF for SREs - Part 2: CO-RE and static Go binaries</a><br />
 <br />
 <span>Other related posts:</span><br />
 <br />
+<a class='textlink' href='./2027-01-03-ebpf-for-sres-part-3.html'>2027-01-03 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs (You are currently reading this)</a><br />
+<a class='textlink' href='./2027-01-01-ebpf-for-sres-part-2.html'>2027-01-01 eBPF for SREs - Part 2: CO-RE and static Go binaries</a><br />
+<a class='textlink' href='./2026-12-31-ebpf-for-sres-part-1.html'>2026-12-31 eBPF for SREs - Part 1: what BPF is, and bpftrace</a><br />
 <a class='textlink' href='./2026-12-02-ior-ng-1.3.1-beyond-file-io.html'>2026-12-02 I/O Riot NG 1.3.1: beyond file I/O</a><br />
 <a class='textlink' href='./2026-05-17-unveiling-ior-ng-part-3.html'>2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood</a><br />
 <a class='textlink' href='./2026-05-11-unveiling-ior-ng-part-2.html'>2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere</a><br />
