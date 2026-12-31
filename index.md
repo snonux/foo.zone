@@ -1,6 +1,6 @@
 # Hello!
 
-> This site was generated at 2026-12-30T21:59:22+02:00 by `Gemtexter`
+> This site was generated at 2026-12-31T12:40:19+02:00 by `Gemtexter`
 
 Welcome to the foo.zone!
 
@@ -20,6 +20,9 @@ Everything you read on this site is my personal opinion and experience. You can 
 
 ### Posts
 
+[2026-12-31 - eBPF for SREs - Part 3: Kubernetes, overhead and LLMs](./gemfeed/2026-12-31-ebpf-for-sres-part-3.md)  
+[2026-12-31 - eBPF for SREs - Part 2: CO-RE and static Go binaries](./gemfeed/2026-12-31-ebpf-for-sres-part-2.md)  
+[2026-12-31 - eBPF for SREs - Part 1: what BPF is, and bpftrace](./gemfeed/2026-12-31-ebpf-for-sres-part-1.md)  
 [2026-12-29 - 'Fluent Forever' book notes](./gemfeed/2026-12-29-fluent-forever-book-notes.md)  
 [2026-12-17 - The release of DTail 5.0.0](./gemfeed/2026-12-17-the-release-of-dtail-5-0-0.md)  
 [2026-12-13 - Random Weird Things - Part Ⅴ](./gemfeed/2026-12-13-random-weird-things-v.md)  

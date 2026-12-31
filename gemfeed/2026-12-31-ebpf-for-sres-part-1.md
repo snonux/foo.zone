@@ -1,5 +1,7 @@
 # eBPF for SREs - Part 1: what BPF is, and bpftrace
 
+> Published at 2026-12-31T12:40:18+02:00
+
 I recently gave a 50-minute talk on eBPF for SREs and got good feedback on it. So I thought I'd write it up here as well. You can find the slides, my speaker notes and all 13 examples in the same repository. I tested them on Rocky Linux 9.9.
 
 I'll start with what the kernel lets you do and how it checks your programs. Then we'll have a look at bpftrace, a command-line tool that turns short scripts into eBPF programs. A single line is enough to count how often each program tries to open a file.
@@ -12,6 +14,9 @@ Say one request in a thousand times out. I suspect the service occasionally spen
 
 That's the bit I like as an SRE. I can add the observability I'm missing while the problem is still there, without changing a line of application code, recompiling or restarting the service.
 
+[2026-12-31 eBPF for SREs - Part 1: what BPF is, and bpftrace (You are currently reading this)](./2026-12-31-ebpf-for-sres-part-1.md)  
+[2026-12-31 eBPF for SREs - Part 2: CO-RE and static Go binaries](./2026-12-31-ebpf-for-sres-part-2.md)  
+[2026-12-31 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs](./2026-12-31-ebpf-for-sres-part-3.md)  
 
 [![The cover slide of the talk](./ebpf-for-sres/01-cover.jpg "The cover slide of the talk")](./ebpf-for-sres/01-cover.jpg)  
 
@@ -396,7 +401,7 @@ If bpftrace is already installed I'll happily use it to try out an idea. For a t
 
 Read the next post of this series:
 
-[eBPF for SREs - Part 2: CO-RE and static Go binaries (draft)](./DRAFT-ebpf-for-sres-part-2.md)  
+[eBPF for SREs - Part 2: CO-RE and static Go binaries](./2026-12-31-ebpf-for-sres-part-2.md)  
 
 Other related posts:
 
