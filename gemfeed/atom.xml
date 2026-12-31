@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <updated>2026-12-31T12:49:07+02:00</updated>
+    <updated>2026-12-31T22:19:36+02:00</updated>
     <title>foo.zone feed</title>
     <subtitle>To be in the .zone!</subtitle>
     <link href="gemini://foo.zone/gemfeed/atom.xml" rel="self" />
@@ -418,6 +418,703 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
 <br />
+            </div>
+        </content>
+    </entry>
+    <entry>
+        <title>Posts from July to December 2026</title>
+        <link href="gemini://foo.zone/gemfeed/2027-01-01-posts-from-october-to-december-2026.gmi" />
+        <id>gemini://foo.zone/gemfeed/2027-01-01-posts-from-october-to-december-2026.gmi</id>
+        <updated>2026-12-31T22:17:32+02:00</updated>
+        <author>
+            <name>Paul Buetow aka snonux</name>
+            <email>paul@dev.buetow.org</email>
+        </author>
+        <summary>These are my social media posts from the last six months. I keep them here to reflect on them and also to not lose them. Social media networks come and go and are not under my control, but my domain is here to stay. </summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <h1 style='display: inline' id='posts-from-july-to-december-2026'>Posts from July to December 2026</h1><br />
+<br />
+<span class='quote'>Published at 2026-12-31T22:17:32+02:00</span><br />
+<br />
+<span>These are my social media posts from the last six months. I keep them here to reflect on them and also to not lose them. Social media networks come and go and are not under my control, but my domain is here to stay. </span><br />
+<br />
+<span>These are from Mastodon and LinkedIn. Have a look at my about page for my social media profiles. This list is generated with Gos, my social media platform sharing tool.</span><br />
+<br />
+<a class='textlink' href='https://foo.zone/about/index.html'>My about page</a><br />
+<a class='textlink' href='https://git.buetow.org/gos'>https://git.buetow.org/gos</a><br />
+<br />
+<h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
+<br />
+<ul>
+<li><a href='#posts-from-july-to-december-2026'>Posts from July to December 2026</a></li>
+<li>⇢ <a href='#july-2026'>July 2026</a></li>
+<li>⇢ ⇢ <a href='#filerise-is-a-neat-little-self-hostable-file-'>FileRise is a neat little self-hostable file ...</a></li>
+<li>⇢ ⇢ <a href='#this-is-one-of-the-reasons-why-i-like-'>This is one of the reasons why I like ...</a></li>
+<li>⇢ ⇢ <a href='#some-neat-go-tricks-golang-'>Some neat Go tricks: <span class='inlinecode'>#golang</span> ...</a></li>
+<li>⇢ ⇢ <a href='#smls-small-language-models-are-the-future-to-'>SMLs (Small Language models) are the future? To ...</a></li>
+<li>⇢ ⇢ <a href='#unveiling-hexai-my-ai-companion-set-of-'>Unveiling Hexai, my <span class='inlinecode'>#AI</span> companion set of ...</a></li>
+<li>⇢ ⇢ <a href='#i-would-love-such-a-device-but-campaign-seems-'>I would love such a device, but campaign seems ...</a></li>
+<li>⇢ ⇢ <a href='#great-explanation-and-some-prometheus-'>Great explanation and some <span class='inlinecode'>#Prometheus</span> ...</a></li>
+<li>⇢ ⇢ <a href='#wayland-isn-t-the-answer-linux-bsd-'><span class='inlinecode'>#Wayland</span> isn&#39;t the answer! <span class='inlinecode'>#linux</span> <span class='inlinecode'>#bsd</span> ...</a></li>
+<li>⇢ ⇢ <a href='#this-totally-makes-sense-to-me-software-'>This totally makes sense to me <span class='inlinecode'>#software</span> ...</a></li>
+<li>⇢ ⇢ <a href='#i-must-admit-that-partly-i-see-myself-there-'>I must admit that partly I see myself there ...</a></li>
+<li>⇢ ⇢ <a href='#kpi-vs-sli-sre-'><span class='inlinecode'>#KPI</span> vs <span class='inlinecode'>#SLI</span> <span class='inlinecode'>#SRE</span> ...</a></li>
+<li>⇢ ⇢ <a href='#heading-100-go-mistakes-and-how-to-avoid-them-is-one-'>"100 Go Mistakes and How to Avoid Them" is one ...</a></li>
+<li>⇢ ⇢ <a href='#there-are-still-reasons-to-learn-c-today-c-'>There are still reasons to learn C today: <span class='inlinecode'>#C</span> ...</a></li>
+<li>⇢ ⇢ <a href='#personally-one-of-the-main-benefits-of-using-'>Personally one of the main benefits of using ...</a></li>
+<li>⇢ ⇢ <a href='#indeed-'>Indeed ...</a></li>
+<li>⇢ <a href='#august-2026'>August 2026</a></li>
+<li>⇢ ⇢ <a href='#markor-is-a-great-open-source-pure-offline-'>Markor is a great open-source, pure offline ...</a></li>
+<li>⇢ ⇢ <a href='#great-read-understanding-storage-performance-'>Great read: Understanding Storage Performance ...</a></li>
+<li>⇢ ⇢ <a href='#my-eat-that-frog-book-notes-i-highly-'>My "Eat That Frog" book notes! I highly ...</a></li>
+<li>⇢ ⇢ <a href='#a-great-ride-into-sessions-process-groups-and-'>A great ride into sessions, process groups, and ...</a></li>
+<li>⇢ ⇢ <a href='#heading-97-things-every-sre-should-know-is-an-'>97 Things every <span class='inlinecode'>#SRE</span> should know is an ...</a></li>
+<li>⇢ ⇢ <a href='#good-best-practices-golang-'>Good best practices: <span class='inlinecode'>#golang</span> ...</a></li>
+<li>⇢ ⇢ <a href='#having-fips-in-go-available-out-of-the-box-'>Having <span class='inlinecode'>#FIPS</span> in Go available out of the box ...</a></li>
+<li>⇢ ⇢ <a href='#for-backups-i-am-thinking-burning-100gb-bluray-'>For backups I am thinking burning 100GB BluRay ...</a></li>
+<li>⇢ ⇢ <a href='#too-many-open-files-linux-'>Too many open files <span class='inlinecode'>#linux</span> ...</a></li>
+<li>⇢ ⇢ <a href='#exactly-this-incident-incidents-retro-'>Exactly this: <span class='inlinecode'>#incident</span> <span class='inlinecode'>#incidents</span> <span class='inlinecode'>#retro</span> ...</a></li>
+<li>⇢ ⇢ <a href='#in-my-own-experience-discovery-coding-works-'>In my own experience: Discovery Coding works ...</a></li>
+<li>⇢ ⇢ <a href='#the-magic-switch-which-could-crash-the-pdp-10-'>The magic switch which could crash the PDP-10, ...</a></li>
+<li>⇢ ⇢ <a href='#weak-pointers-in-go-and-the-proposal-was-'>Weak pointers in Go and the proposal was ...</a></li>
+<li>⇢ ⇢ <a href='#maybe-i-should-try-it-productivity-'>Maybe I should try it? <span class='inlinecode'>#productivity</span> ...</a></li>
+<li>⇢ <a href='#september-2026'>September 2026</a></li>
+<li>⇢ ⇢ <a href='#it-ll-be-done-when-it-s-done-isn-t-a-reasonable-'>it&#39;ll be done when it&#39;s done isn&#39;t a reasonable ...</a></li>
+<li>⇢ ⇢ <a href='#bsd-misconceptions-freebsd-netbsd-'><span class='inlinecode'>#BSD</span> misconceptions <span class='inlinecode'>#FreeBSD</span> <span class='inlinecode'>#NetBSD</span> ...</a></li>
+<li>⇢ ⇢ <a href='#makes-me-think-of-good-old-times-where-i-'>Makes me think of good old times, where I ...</a></li>
+<li>⇢ ⇢ <a href='#i-didn-t-know-that-it-can-escape-to-the-heap-'>I didn&#39;t know that it can escape to the heap ...</a></li>
+<li>⇢ ⇢ <a href='#fun-read-how-about-using-the-character-'>Fun read. How about using the character ...</a></li>
+<li>⇢ ⇢ <a href='#i-agree-you-build-it-you-run-it-'>I agree: you build it, you run it ...</a></li>
+<li>⇢ ⇢ <a href='#interesting-blog-post-abiut-the-odin-'>Interesting blog post abiut the <span class='inlinecode'>#Odin</span> ...</a></li>
+<li>⇢ ⇢ <a href='#feeling-sad-about-ai-i-used-to-love-heads-'>Feeling sad about <span class='inlinecode'>#AI</span>? I used to love "heads ...</a></li>
+<li>⇢ ⇢ <a href='#a-bit-of-fun-for-the-selfhosters-selfhosting-'>A bit of fun for the selfhosters <span class='inlinecode'>#selfhosting</span> ...</a></li>
+<li>⇢ ⇢ <a href='#i-enjoyed-this-talk-some-recipes-i-knew-'>I enjoyed this talk, some recipes I knew ...</a></li>
+<li>⇢ ⇢ <a href='#it-s-about-energy-management-productivity-'>It&#39;s about energy management. <span class='inlinecode'>#productivity</span> ...</a></li>
+<li>⇢ ⇢ <a href='#always-good-to-revisitremember-graceful-'>Always good to revisit/remember Graceful ...</a></li>
+<li>⇢ ⇢ <a href='#interesting-read-about-context-switching-i-'>Interesting read about context switching. I ...</a></li>
+<li>⇢ <a href='#october-2026'>October 2026</a></li>
+<li>⇢ ⇢ <a href='#a-gist-of-channels-in-golang-always-worth-'>A gist of channels in <span class='inlinecode'>#Golang</span>, always worth ...</a></li>
+<li>⇢ ⇢ <a href='#a-better-find-fd-linhx-unix-cli-'>A better find fd <span class='inlinecode'>#linhx</span> <span class='inlinecode'>#unix</span> <span class='inlinecode'>#cli</span> ...</a></li>
+<li>⇢ ⇢ <a href='#great-post-showing-how-etcd-works-and-how-'>Great post showing how <span class='inlinecode'>#etcd</span> works and how ...</a></li>
+<li>⇢ ⇢ <a href='#there-is-still-the-case-that-when-cloning-a-'>There is still the case that when cloning a ...</a></li>
+<li>⇢ ⇢ <a href='#very-important-eventually-consistency-in-'>Very important: Eventually consistency in ...</a></li>
+<li>⇢ ⇢ <a href='#this-is-a-nifty-tool-to-see-how-much-space-your-'>This is a nifty tool to see how much space your ...</a></li>
+<li>⇢ ⇢ <a href='#i-think-there-is-a-balance-everyone-needs-to-'>I think there is a balance everyone needs to ...</a></li>
+<li>⇢ ⇢ <a href='#linux-memory-management-dive-unique-set-size-'>Linux memory management dive Unique set size ...</a></li>
+<li>⇢ ⇢ <a href='#i-wonder-what-i-would-do-after-retirement--'>I wonder what I would do after <span class='inlinecode'>#retirement</span> ? ...</a></li>
+<li>⇢ ⇢ <a href='#great-guide-to-time-in-golang-as-time-is-'>Great guide to time in <span class='inlinecode'>#Golang</span> as time is ...</a></li>
+<li>⇢ ⇢ <a href='#exactly-which-home-software-did-you-cook-ai-'>Exactly! Which home software did you cook? AI ...</a></li>
+<li>⇢ ⇢ <a href='#i-can-think-of-a-handful-cases-where-things-'>I can think of a handful cases where things ...</a></li>
+<li>⇢ ⇢ <a href='#neat-trick-to-make-find-faster-linux-'>Neat trick to make find faster <span class='inlinecode'>#linux</span> ...</a></li>
+<li>⇢ ⇢ <a href='#wise-words-best-practices-are-not-rules-they-'>Wise words Best practices are not rules. They ...</a></li>
+<li>⇢ ⇢ <a href='#with-some-discipline-one-can-also-develop-'>with some discipline, one can also develop ...</a></li>
+<li>⇢ <a href='#november-2026'>November 2026</a></li>
+<li>⇢ ⇢ <a href='#a-great-and-quick-summary-of-the-probe-types-'>A great and quick summary of the probe types ...</a></li>
+<li>⇢ ⇢ <a href='#nifty-shortcuts-for-the-terminal-scripts-i-'>Nifty shortcuts for the <span class='inlinecode'>#terminal</span> Scripts I ...</a></li>
+<li>⇢ ⇢ <a href='#why-do-go-programs-start-slower-than-c-'>Why do Go programs start slower than C ...</a></li>
+<li>⇢ ⇢ <a href='#great-post-about-dirty-pages-page-cache-and-'>Great post about dirty pages Page Cache and ...</a></li>
+<li>⇢ ⇢ <a href='#one-small-step-for-menkindwomenkind-one-huge-'>One small step for menkind/womenkind, one huge ...</a></li>
+<li>⇢ ⇢ <a href='#for-those-command-line-and-kubernetes-k8s-'>For those command line and <span class='inlinecode'>#kubernetes</span> <span class='inlinecode'>#k8s</span> ...</a></li>
+<li>⇢ ⇢ <a href='#shells-of-the-eaely-unices-didnt-understand-'>Shells of the eaely unices didnt understand ...</a></li>
+<li>⇢ ⇢ <a href='#the-reverse-red-herring-in-incident-'>The reverse red herring in incident ...</a></li>
+<li>⇢ ⇢ <a href='#for-me-that-s-all-normal-couldn-t-imagine-a-'>For me, that&#39;s all normal. Couldn&#39;t imagine a ...</a></li>
+<li>⇢ ⇢ <a href='#advanced-concurrency-patterns-with-golang-'>Advanced Concurrency Patterns with <span class='inlinecode'>#Golang</span> ...</a></li>
+<li>⇢ ⇢ <a href='#perl-my-old-love-still-putting-on-new-'><span class='inlinecode'>#Perl</span>, my old love, still putting on new ...</a></li>
+<li>⇢ ⇢ <a href='#the-pipe-unix-pipe-pipes-history-'>The Pipe! <span class='inlinecode'>#unix</span> <span class='inlinecode'>#pipe</span> <span class='inlinecode'>#pipes</span> <span class='inlinecode'>#history</span> ...</a></li>
+<li>⇢ <a href='#december-2026'>December 2026</a></li>
+<li>⇢ ⇢ <a href='#in-golang-don-t-just-return-a-plain-err-'>In <span class='inlinecode'>#golang</span>, don&#39;t just return a plain <span class='inlinecode'>err</span>; ...</a></li>
+<li>⇢ ⇢ <a href='#we-programmers-all-use-them-i-hope-'>We (programmers) all use them (I hope): ...</a></li>
+<li>⇢ ⇢ <a href='#openoffice-does-not-print-on-tuesdays--'>OpenOffice does not print on Tuesdays ― ...</a></li>
+<li>⇢ ⇢ <a href='#putting-a-opencanary-in-your-network-is-a-great-'>Putting a OpenCanary in your network is a great ...</a></li>
+<li>⇢ ⇢ <a href='#not-that-you-might-bother-i-am-also-at-'>Not that you might bother, I am also at ...</a></li>
+<li>⇢ ⇢ <a href='#a-toggle-in-the-code-editor-for-different-'>A toggle in the code editor for different ...</a></li>
+<li>⇢ ⇢ <a href='#this-is-yet-another-i-enjoyed-listening-to-'>This is yet another (I enjoyed listening to ...</a></li>
+<li>⇢ ⇢ <a href='#i-like-this-quote-for-example-deploying-a-new-'>I like this Quote "For example, deploying a new ...</a></li>
+<li>⇢ ⇢ <a href='#a-fun-story-tron-running-into-unprotected-'>A <span class='inlinecode'>#fun</span> story, Tron running into unprotected ...</a></li>
+<li>⇢ ⇢ <a href='#at-work-everybody-is-replacable-some-with-a-'>At work, everybody is replacable. Some with a ...</a></li>
+<li>⇢ ⇢ <a href='#how-to-store-data-forever-storage-'>How to store data forever? <span class='inlinecode'>#storage</span> ...</a></li>
+<li>⇢ ⇢ <a href='#be-aware-of-the-power-of-ldpreload-linux-'>Be aware of the power of LD_PRELOAD! <span class='inlinecode'>#linux</span> ...</a></li>
+<li>⇢ ⇢ <a href='#i-blogged-random-weird-things-part-5-have-a-'>I blogged Random Weird Things part 5! Have a ...</a></li>
+<li>⇢ ⇢ <a href='#after-having-invested-a-lot-of-my-personal-'>After having invested a lot of my personal ...</a></li>
+<li>⇢ ⇢ <a href='#great-visually-animated-guide-how-raft-'>Great visually animated guide how <span class='inlinecode'>#raft</span> ...</a></li>
+<li>⇢ ⇢ <a href='#me-personally-i-don-t-purchase-any-device-'>Me personally, I don&#39;t purchase any device ...</a></li>
+<li>⇢ ⇢ <a href='#being-relatively-new-to-bpf-and-ebpf-i-'>Being relatively new to <span class='inlinecode'>#BPF</span> and <span class='inlinecode'>#eBPF</span> (I ...</a></li>
+<li>⇢ ⇢ <a href='#neat-description-with-interactive-diagrams-and-'>Neat description with interactive diagrams and ...</a></li>
+<li>⇢ ⇢ <a href='#c-is-not-a-programming-language-anymore-c-'>C is not a programming language anymore. <span class='inlinecode'>#C</span> ...</a></li>
+<li>⇢ ⇢ <a href='#there-can-be-many-things-which-can-go-wrong-'>There can be many things which can go wrong, ...</a></li>
+<li>⇢ ⇢ <a href='#simple-systems-are-the-best-systems-agreed-'>Simple systems are the best systems! Agreed! ...</a></li>
+<li>⇢ ⇢ <a href='#writeup-of-a-talk-i-recently-gave-about-ebpf-'>Writeup of a talk I recently gave about <span class='inlinecode'>#eBPF</span> ...</a></li>
+</ul><br />
+<h2 style='display: inline' id='july-2026'>July 2026</h2><br />
+<br />
+<h3 style='display: inline' id='filerise-is-a-neat-little-self-hostable-file-'>FileRise is a neat little self-hostable file ...</h3><br />
+<br />
+<span>FileRise is a neat little self-hostable file sharing and management tool. I just installed it into my home k3s setup! <span class='inlinecode'>#file</span> <span class='inlinecode'>#filesharing</span> <span class='inlinecode'>#selfhosted</span> <span class='inlinecode'>#k3s</span> <span class='inlinecode'>#FileRise</span></span><br />
+<br />
+<a class='textlink' href='https://github.com/error311/FileRise'>github.com/error311/FileRise</a><br />
+<br />
+<h3 style='display: inline' id='this-is-one-of-the-reasons-why-i-like-'>This is one of the reasons why I like ...</h3><br />
+<br />
+<span>This is one of the reasons why I like terminal-based applications so much—they are usually more lightweight than GUI-based ones (and also more flexible).</span><br />
+<br />
+<a class='textlink' href='https://www.arp242.net/stupid-light.html'>www.arp242.net/stupid-light.html</a><br />
+<br />
+<h3 style='display: inline' id='some-neat-go-tricks-golang-'>Some neat Go tricks: <span class='inlinecode'>#golang</span> ...</h3><br />
+<br />
+<span>Some neat Go tricks: <span class='inlinecode'>#golang</span></span><br />
+<br />
+<a class='textlink' href='https://harrisoncramer.me/15-go-sublteties-you-may-not-already-know/'>harrisoncramer.me/15-go-sublteties-you-may-not-already-know/</a><br />
+<br />
+<h3 style='display: inline' id='smls-small-language-models-are-the-future-to-'>SMLs (Small Language models) are the future? To ...</h3><br />
+<br />
+<span>SMLs (Small Language models) are the future? To some degree! The solution is not always a larger model, but a more fine-tuned one! <span class='inlinecode'>#llm</span> <span class='inlinecode'>#slm</span></span><br />
+<br />
+<a class='textlink' href='https://www.kdnuggets.com/5-ways-small-language-models-are-powering-next-gen-agents'>www.kdnuggets.com/5-ways-small-language-models-are-powering-next-gen-agents</a><br />
+<br />
+<h3 style='display: inline' id='unveiling-hexai-my-ai-companion-set-of-'>Unveiling Hexai, my <span class='inlinecode'>#AI</span> companion set of ...</h3><br />
+<br />
+<span>Unveiling Hexai, my <span class='inlinecode'>#AI</span> companion set of tools for the <span class='inlinecode'>#HelixEditor</span> and the terminal in general. <span class='inlinecode'>#llm</span></span><br />
+<br />
+<a class='textlink' href='gemini://foo.zone/gemfeed/2026-07-09-unveiling-hexai.gmi'>foo.zone/gemfeed/2026-07-09-unveiling-hexai.gmi (Gemini)</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-07-09-unveiling-hexai.html'>foo.zone/gemfeed/2026-07-09-unveiling-hexai.html</a><br />
+<br />
+<h3 style='display: inline' id='i-would-love-such-a-device-but-campaign-seems-'>I would love such a device, but campaign seems ...</h3><br />
+<br />
+<span>I would love such a device, but campaign seems closed with unmet founding? <span class='inlinecode'>#linux</span> <span class='inlinecode'>#smartphone</span></span><br />
+<br />
+<a class='textlink' href='https://www.osnews.com/story/142605/liberux-nexx-a-linux-smartphone-built-in-europe/'>www.osnews.com/story/142605/liberux-nexx-a-linux-smartphone-built-in-europe/</a><br />
+<br />
+<h3 style='display: inline' id='great-explanation-and-some-prometheus-'>Great explanation and some <span class='inlinecode'>#Prometheus</span> ...</h3><br />
+<br />
+<span>Great explanation and some <span class='inlinecode'>#Prometheus</span> metrics to calculated how much CPU was throttled: <span class='inlinecode'>#observability</span> <span class='inlinecode'>#kubernetes</span> <span class='inlinecode'>#k8s</span></span><br />
+<br />
+<a class='textlink' href='https://medium.com/@vladimir.prus/kubernetes-cpu-limits-scylla-and-charybdis-6a9aa3a8c6ca'>medium.com/@vladimir.prus/kubernetes-c..-..mits-scylla-and-charybdis-6a9aa3a8c6ca</a><br />
+<br />
+<h3 style='display: inline' id='wayland-isn-t-the-answer-linux-bsd-'><span class='inlinecode'>#Wayland</span> isn&#39;t the answer! <span class='inlinecode'>#linux</span> <span class='inlinecode'>#bsd</span> ...</h3><br />
+<br />
+<span><span class='inlinecode'>#Wayland</span> isn&#39;t the answer! <span class='inlinecode'>#linux</span> <span class='inlinecode'>#bsd</span> <span class='inlinecode'>#desktop</span></span><br />
+<br />
+<a class='textlink' href='https://dudemanguy.github.io/blog/posts/2022-06-10-wayland-xorg/wayland-xorg.html'>dudemanguy.github.io/blog/posts/2022-06-10-wayland-xorg/wayland-xorg.html</a><br />
+<br />
+<h3 style='display: inline' id='this-totally-makes-sense-to-me-software-'>This totally makes sense to me <span class='inlinecode'>#software</span> ...</h3><br />
+<br />
+<span>This totally makes sense to me <span class='inlinecode'>#software</span> <span class='inlinecode'>#maintenance</span></span><br />
+<br />
+<a class='textlink' href='https://www.construct.net/en/blogs/ashleys-blog-2/reality-long-term-software-1892'>www.construct.net/en/blogs/ashleys-blog-2/reality-long-term-software-1892</a><br />
+<br />
+<h3 style='display: inline' id='i-must-admit-that-partly-i-see-myself-there-'>I must admit that partly I see myself there ...</h3><br />
+<br />
+<span>I must admit that partly I see myself there (sometimes). But it is fun :-) <span class='inlinecode'>#tools</span> <span class='inlinecode'>#happy</span></span><br />
+<br />
+<a class='textlink' href='https://borretti.me/article/you-can-choose-tools-that-make-you-happy'>borretti.me/article/you-can-choose-tools-that-make-you-happy</a><br />
+<br />
+<h3 style='display: inline' id='kpi-vs-sli-sre-'><span class='inlinecode'>#KPI</span> vs <span class='inlinecode'>#SLI</span> <span class='inlinecode'>#SRE</span> ...</h3><br />
+<br />
+<span><span class='inlinecode'>#KPI</span> vs <span class='inlinecode'>#SLI</span> <span class='inlinecode'>#SRE</span></span><br />
+<br />
+<a class='textlink' href='https://blog.alexewerlof.com/p/sli-vs-kpi'>blog.alexewerlof.com/p/sli-vs-kpi</a><br />
+<br />
+<h3 style='display: inline' id='heading-100-go-mistakes-and-how-to-avoid-them-is-one-'>"100 Go Mistakes and How to Avoid Them" is one ...</h3><br />
+<br />
+<span>"100 Go Mistakes and How to Avoid Them" is one of my favorite <span class='inlinecode'>#Golang</span> books. Julia Evans also stumbled across some issues she&#39;d learned from this book. The book itself is an absolute must for every Gopher (or someone who wants to become one!)</span><br />
+<br />
+<a class='textlink' href='https://jvns.ca/blog/2024/08/06/go-structs-copied-on-assignment/'>jvns.ca/blog/2024/08/06/go-structs-copied-on-assignment/</a><br />
+<br />
+<h3 style='display: inline' id='there-are-still-reasons-to-learn-c-today-c-'>There are still reasons to learn C today: <span class='inlinecode'>#C</span> ...</h3><br />
+<br />
+<span>There are still reasons to learn C today: <span class='inlinecode'>#C</span> <span class='inlinecode'>#C</span> <span class='inlinecode'>#coding</span> <span class='inlinecode'>#programming</span></span><br />
+<br />
+<a class='textlink' href='https://drewdevault.com/2017/01/30/Lessons-to-learn-from-C.html'>drewdevault.com/2017/01/30/Lessons-to-learn-from-C.html</a><br />
+<br />
+<h3 style='display: inline' id='personally-one-of-the-main-benefits-of-using-'>Personally one of the main benefits of using ...</h3><br />
+<br />
+<span>Personally one of the main benefits of using <span class='inlinecode'>#tmux</span> over other solutions is, that I can use the same setup on my personal devices (Linux and BSD) and for work (<span class='inlinecode'>#macOS</span>): you might not need tmux</span><br />
+<br />
+<a class='textlink' href='https://bower.sh/you-might-not-need-tmux'>bower.sh/you-might-not-need-tmux</a><br />
+<br />
+<h3 style='display: inline' id='indeed-'>Indeed ...</h3><br />
+<br />
+<span>Indeed</span><br />
+<br />
+<a class='textlink' href='https://monospacementor.com/2024/10/taking-time-off-is-part-of-the-job/'>monospacementor.com/2024/10/taking-time-off-is-part-of-the-job/</a><br />
+<br />
+<h2 style='display: inline' id='august-2026'>August 2026</h2><br />
+<br />
+<h3 style='display: inline' id='markor-is-a-great-open-source-pure-offline-'>Markor is a great open-source, pure offline ...</h3><br />
+<br />
+<span>Markor is a great open-source, pure offline note-taking app. It has now replaced the proprietary Obsidian on my phone. Syncthronization works with Syncthing. <span class='inlinecode'>#markor</span> <span class='inlinecode'>#markdown</span> <span class='inlinecode'>#syncthing</span> <span class='inlinecode'>#android</span></span><br />
+<br />
+<a class='textlink' href='https://github.com/gsantner/markor'>github.com/gsantner/markor</a><br />
+<br />
+<h3 style='display: inline' id='great-read-understanding-storage-performance-'>Great read: Understanding Storage Performance ...</h3><br />
+<br />
+<span>Great read: Understanding Storage Performance Metrics - Klara Systems <span class='inlinecode'>#observability</span> <span class='inlinecode'>#metrics</span> <span class='inlinecode'>#storage</span></span><br />
+<br />
+<a class='textlink' href='https://klarasystems.com/articles/understanding-storage-performance-metrics/'>klarasystems.com/articles/understanding-storage-performance-metrics/</a><br />
+<br />
+<h3 style='display: inline' id='my-eat-that-frog-book-notes-i-highly-'>My "Eat That Frog" book notes! I highly ...</h3><br />
+<br />
+<span>My "Eat That Frog" book notes! I highly recommend to read this book for both, work and personal productivity! <span class='inlinecode'>#book</span> <span class='inlinecode'>#notes</span> <span class='inlinecode'>#productivity</span></span><br />
+<br />
+<a class='textlink' href='gemini://foo.zone/gemfeed/2026-08-05-eat-that-frog-book-notes.gmi'>foo.zone/gemfeed/2026-08-05-eat-that-frog-book-notes.gmi (Gemini)</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-08-05-eat-that-frog-book-notes.html'>foo.zone/gemfeed/2026-08-05-eat-that-frog-book-notes.html</a><br />
+<br />
+<h3 style='display: inline' id='a-great-ride-into-sessions-process-groups-and-'>A great ride into sessions, process groups, and ...</h3><br />
+<br />
+<span>A great ride into sessions, process groups, and more! <span class='inlinecode'>#linux</span></span><br />
+<br />
+<a class='textlink' href='https://biriukov.dev/docs/fd-pipe-session-terminal/3-process-groups-jobs-and-sessions/'>biriukov.dev/docs/fd-pipe-session-terminal/3-process-groups-jobs-and-sessions/</a><br />
+<br />
+<h3 style='display: inline' id='heading-97-things-every-sre-should-know-is-an-'>97 Things every <span class='inlinecode'>#SRE</span> should know is an ...</h3><br />
+<br />
+<span>97 Things every <span class='inlinecode'>#SRE</span> should know is an excellent book. Every SRE should read it! Here are my <span class='inlinecode'>#book</span> <span class='inlinecode'>#notes</span>:</span><br />
+<br />
+<a class='textlink' href='gemini://foo.zone/gemfeed/2026-08-07-97-things-every-sre-should-know-book-notes.gmi'>foo.zone/gemfeed/2026-08-07-97-things-every-sre-should-know-book-notes.gmi (Gemini)</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-08-07-97-things-every-sre-should-know-book-notes.html'>foo.zone/gemfeed/2026-08-07-97-things-every-sre-should-know-book-notes.html</a><br />
+<br />
+<h3 style='display: inline' id='good-best-practices-golang-'>Good best practices: <span class='inlinecode'>#golang</span> ...</h3><br />
+<br />
+<span>Good best practices: <span class='inlinecode'>#golang</span></span><br />
+<br />
+<a class='textlink' href='https://blog.jetbrains.com/go/2025/10/16/the-10x-commandments-of-highly-effective-go/'>blog.jetbrains.com/go/2025/10/16/the-10x-commandments-of-highly-effective-go/</a><br />
+<br />
+<h3 style='display: inline' id='having-fips-in-go-available-out-of-the-box-'>Having <span class='inlinecode'>#FIPS</span> in Go available out of the box ...</h3><br />
+<br />
+<span>Having <span class='inlinecode'>#FIPS</span> in Go available out of the box is really a great thing. This will help pushing government compliant code more easily. <span class='inlinecode'>#golang</span></span><br />
+<br />
+<a class='textlink' href='https://cupogo.dev/episodes/the-fips-episode-including-an-interview-with-alex-scheel'>cupogo.dev/episodes/the-fips-episode-including-an-interview-with-alex-scheel</a><br />
+<br />
+<h3 style='display: inline' id='for-backups-i-am-thinking-burning-100gb-bluray-'>For backups I am thinking burning 100GB BluRay ...</h3><br />
+<br />
+<span>For backups I am thinking burning 100GB BluRay discs. I&#39;ve less than 2tb of total data worth to be backed up. And I could keep in a big CD bag a revision history of all the back ups. Thinking, since my backup drives started failing (luckily: no data loss, due to redundancy), and I think BD is a better medium here. Also, my encrypted cloud backup is a bit complex so that it could be a hustle to restore from it even if it is tested regularly. How do you backup your data? <span class='inlinecode'>#backup</span> <span class='inlinecode'>#homelab</span></span><br />
+<br />
+<h3 style='display: inline' id='too-many-open-files-linux-'>Too many open files <span class='inlinecode'>#linux</span> ...</h3><br />
+<br />
+<span>Too many open files <span class='inlinecode'>#linux</span></span><br />
+<br />
+<a class='textlink' href='https://mattrighetti.com/2025/06/04/too-many-files-open.html'>mattrighetti.com/2025/06/04/too-many-files-open.html</a><br />
+<br />
+<h3 style='display: inline' id='exactly-this-incident-incidents-retro-'>Exactly this: <span class='inlinecode'>#incident</span> <span class='inlinecode'>#incidents</span> <span class='inlinecode'>#retro</span> ...</h3><br />
+<br />
+<span>Exactly this: <span class='inlinecode'>#incident</span> <span class='inlinecode'>#incidents</span> <span class='inlinecode'>#retro</span> <span class='inlinecode'>#sre</span></span><br />
+<br />
+<a class='textlink' href='https://incident.io/blog/why-post-mortem-action-items-die'>incident.io/blog/why-post-mortem-action-items-die</a><br />
+<br />
+<h3 style='display: inline' id='in-my-own-experience-discovery-coding-works-'>In my own experience: Discovery Coding works ...</h3><br />
+<br />
+<span>In my own experience: Discovery Coding works great for small to medium sized projects and scripts. Discovery Coding <span class='inlinecode'>#coding</span> <span class='inlinecode'>#programming</span> <span class='inlinecode'>#software</span></span><br />
+<br />
+<a class='textlink' href='http://jimmyhmiller.com/discovery-coding'>jimmyhmiller.com/discovery-coding</a><br />
+<br />
+<h3 style='display: inline' id='the-magic-switch-which-could-crash-the-pdp-10-'>The magic switch which could crash the PDP-10, ...</h3><br />
+<br />
+<span>The magic switch which could crash the PDP-10, <span class='inlinecode'>#fun</span> story :-) More Magic ― Andreas Zwinkau via @wallabagapp</span><br />
+<br />
+<a class='textlink' href='https://beza1e1.tuxen.de/lore/more_magic.html'>beza1e1.tuxen.de/lore/more_magic.html</a><br />
+<br />
+<h3 style='display: inline' id='weak-pointers-in-go-and-the-proposal-was-'>Weak pointers in Go and the proposal was ...</h3><br />
+<br />
+<span>Weak pointers in Go and the proposal was accepted <span class='inlinecode'>#golang</span></span><br />
+<br />
+<a class='textlink' href='https://victoriametrics.com/blog/go-weak-pointer/'>victoriametrics.com/blog/go-weak-pointer/</a><br />
+<br />
+<h3 style='display: inline' id='maybe-i-should-try-it-productivity-'>Maybe I should try it? <span class='inlinecode'>#productivity</span> ...</h3><br />
+<br />
+<span>Maybe I should try it? <span class='inlinecode'>#productivity</span></span><br />
+<br />
+<a class='textlink' href='https://www.alexselimov.com/posts/men_who_stare_at_walls/'>www.alexselimov.com/posts/men_who_stare_at_walls/</a><br />
+<br />
+<h2 style='display: inline' id='september-2026'>September 2026</h2><br />
+<br />
+<h3 style='display: inline' id='it-ll-be-done-when-it-s-done-isn-t-a-reasonable-'>it&#39;ll be done when it&#39;s done isn&#39;t a reasonable ...</h3><br />
+<br />
+<span>it&#39;ll be done when it&#39;s done isn&#39;t a reasonable answer, unfortunaly. Humans are bad estimaters, though. If time based or point based, there will always be some room for discussions and maybe disagreements. <span class='inlinecode'>#estimations</span></span><br />
+<br />
+<a class='textlink' href='https://ntietz.com/blog/estimate-in-time/'>ntietz.com/blog/estimate-in-time/</a><br />
+<br />
+<h3 style='display: inline' id='bsd-misconceptions-freebsd-netbsd-'><span class='inlinecode'>#BSD</span> misconceptions <span class='inlinecode'>#FreeBSD</span> <span class='inlinecode'>#NetBSD</span> ...</h3><br />
+<br />
+<span><span class='inlinecode'>#BSD</span> misconceptions <span class='inlinecode'>#FreeBSD</span> <span class='inlinecode'>#NetBSD</span> <span class='inlinecode'>#OpenBSD</span></span><br />
+<br />
+<a class='textlink' href='https://izder456.tumblr.com/post/759376596551483392/bsd-misconceptions'>izder456.tumblr.com/post/759376596551483392/bsd-misconceptions</a><br />
+<br />
+<h3 style='display: inline' id='makes-me-think-of-good-old-times-where-i-'>Makes me think of good old times, where I ...</h3><br />
+<br />
+<span>Makes me think of good old times, where I shipped 5 times as fast.: What happens when code reviews aren’t mandatory? via @wallabagapp <span class='inlinecode'>#productivity</span> <span class='inlinecode'>#code</span></span><br />
+<br />
+<a class='textlink' href='https://testdouble.com/insights/when-code-reviews-arent-mandatory'>testdouble.com/insights/when-code-reviews-arent-mandatory</a><br />
+<br />
+<h3 style='display: inline' id='i-didn-t-know-that-it-can-escape-to-the-heap-'>I didn&#39;t know that it can escape to the heap ...</h3><br />
+<br />
+<span>I didn&#39;t know that it can escape to the heap when using interfaces: <span class='inlinecode'>#golang</span> <span class='inlinecode'>#programming</span> <span class='inlinecode'>#performance</span></span><br />
+<br />
+<a class='textlink' href='https://goperf.dev/01-common-patterns/stack-alloc/'>goperf.dev/01-common-patterns/stack-alloc/</a><br />
+<br />
+<h3 style='display: inline' id='fun-read-how-about-using-the-character-'>Fun read. How about using the character ...</h3><br />
+<br />
+<span>Fun read. How about using the character sequence :-) as a statement separator in a programming language?</span><br />
+<br />
+<a class='textlink' href='https://ntietz.com/blog/researching-why-we-use-semicolons-as-statement-terminators/'>ntietz.com/blog/researching-why-we-use-semicolons-as-statement-terminators/</a><br />
+<br />
+<h3 style='display: inline' id='i-agree-you-build-it-you-run-it-'>I agree: you build it, you run it ...</h3><br />
+<br />
+<span>I agree: you build it, you run it</span><br />
+<br />
+<a class='textlink' href='https://certomodo.substack.com/p/hot-take-you-build-it-you-run-it'>certomodo.substack.com/p/hot-take-you-build-it-you-run-it</a><br />
+<br />
+<h3 style='display: inline' id='interesting-blog-post-abiut-the-odin-'>Interesting blog post abiut the <span class='inlinecode'>#Odin</span> ...</h3><br />
+<br />
+<span>Interesting blog post abiut the <span class='inlinecode'>#Odin</span> programming language from the point of view of along-time <span class='inlinecode'>#Golang</span> developer, and its with a lot of code examples!</span><br />
+<br />
+<a class='textlink' href='https://rm4n0s.github.io/posts/2-go-devs-should-learn-odin/'>rm4n0s.github.io/posts/2-go-devs-should-learn-odin/</a><br />
+<br />
+<h3 style='display: inline' id='feeling-sad-about-ai-i-used-to-love-heads-'>Feeling sad about <span class='inlinecode'>#AI</span>? I used to love "heads ...</h3><br />
+<br />
+<span>Feeling sad about <span class='inlinecode'>#AI</span>? I used to love "heads down coding". Just sitting there for hours with headphones on and to code on my pet-projects. However, I am now seeing what greater things I can now build.</span><br />
+<br />
+<a class='textlink' href='https://simonwillison.net/2026/Sep/11/feeling-sad-about-ai/,'>simonwillison.net/2026/Sep/11/feeling-sad-about-ai/,</a><br />
+<br />
+<h3 style='display: inline' id='a-bit-of-fun-for-the-selfhosters-selfhosting-'>A bit of fun for the selfhosters <span class='inlinecode'>#selfhosting</span> ...</h3><br />
+<br />
+<span>A bit of fun for the selfhosters <span class='inlinecode'>#selfhosting</span> :-)</span><br />
+<br />
+<a class='textlink' href='https://selfh.st/sick-freaks/'>selfh.st/sick-freaks/</a><br />
+<br />
+<h3 style='display: inline' id='i-enjoyed-this-talk-some-recipes-i-knew-'>I enjoyed this talk, some recipes I knew ...</h3><br />
+<br />
+<span>I enjoyed this talk, some recipes I knew already, others were new to me. The "line of sight" is my favourite, which I always tend to follow. I also liked the example where the speaker simplified a "complex" nested functions into two not-nested-if-statements. <span class='inlinecode'>#golang</span></span><br />
+<br />
+<a class='textlink' href='https://www.youtube.com/watch?v=zdKHq9Xo4OY&amp;list=WL&amp;index=5'>www.youtube.com/watch?v=zdKHq9Xo4OY&amp;list=WL&amp;index=5</a><br />
+<br />
+<h3 style='display: inline' id='it-s-about-energy-management-productivity-'>It&#39;s about energy management. <span class='inlinecode'>#productivity</span> ...</h3><br />
+<br />
+<span>It&#39;s about energy management. <span class='inlinecode'>#productivity</span></span><br />
+<br />
+<a class='textlink' href='https://josvisser.substack.com/p/overcoming-a-slump?publication_id=238960&amp;utm_campaign=email-post-title&amp;r=5i52hu&amp;utm_medium=email'>josvisser.substack.com/p/overcoming-a-..-..l-post-title&amp;r=5i52hu&amp;utm_medium=email</a><br />
+<br />
+<h3 style='display: inline' id='always-good-to-revisitremember-graceful-'>Always good to revisit/remember Graceful ...</h3><br />
+<br />
+<span>Always good to revisit/remember Graceful shutdown in Kubernetes via @wallabagapp <span class='inlinecode'>#kubernetes</span> <span class='inlinecode'>#k8s</span></span><br />
+<br />
+<a class='textlink' href='https://learnkube.com/graceful-shutdown'>learnkube.com/graceful-shutdown</a><br />
+<br />
+<h3 style='display: inline' id='interesting-read-about-context-switching-i-'>Interesting read about context switching. I ...</h3><br />
+<br />
+<span>Interesting read about context switching. I hadn&#39;t thought about the indirect costs of context switching, such as getting back to the working memory. In the end, <span class='inlinecode'>#golang</span> got featured as well—as the language that maps multiple Goroutines onto a few threads :-)</span><br />
+<br />
+<a class='textlink' href='https://blog.codingconfessions.com/p/context-switching-and-performance'>blog.codingconfessions.com/p/context-switching-and-performance</a><br />
+<br />
+<h2 style='display: inline' id='october-2026'>October 2026</h2><br />
+<br />
+<h3 style='display: inline' id='a-gist-of-channels-in-golang-always-worth-'>A gist of channels in <span class='inlinecode'>#Golang</span>, always worth ...</h3><br />
+<br />
+<span>A gist of channels in <span class='inlinecode'>#Golang</span>, always worth to glance over it as a reminder</span><br />
+<br />
+<a class='textlink' href='https://antonz.org/go-concurrency/channels/'>antonz.org/go-concurrency/channels/</a><br />
+<br />
+<h3 style='display: inline' id='a-better-find-fd-linhx-unix-cli-'>A better find fd <span class='inlinecode'>#linhx</span> <span class='inlinecode'>#unix</span> <span class='inlinecode'>#cli</span> ...</h3><br />
+<br />
+<span>A better find fd <span class='inlinecode'>#linhx</span> <span class='inlinecode'>#unix</span> <span class='inlinecode'>#cli</span></span><br />
+<br />
+<a class='textlink' href='https://github.com/sharkdp/fd'>github.com/sharkdp/fd</a><br />
+<br />
+<h3 style='display: inline' id='great-post-showing-how-etcd-works-and-how-'>Great post showing how <span class='inlinecode'>#etcd</span> works and how ...</h3><br />
+<br />
+<span>Great post showing how <span class='inlinecode'>#etcd</span> works and how <span class='inlinecode'>#kubernetes</span> uses it</span><br />
+<br />
+<a class='textlink' href='https://learnkube.com/etcd-kubernetes'>learnkube.com/etcd-kubernetes</a><br />
+<br />
+<h3 style='display: inline' id='there-is-still-the-case-that-when-cloning-a-'>There is still the case that when cloning a ...</h3><br />
+<br />
+<span>There is still the case that when cloning a repository and running it, you would have the complete source code locally and could audit the code after it runs. In contrast, curling and executing a script directly from the internet doesn&#39;t guarantee that the script hasn&#39;t changed when you are curling it from another server! <span class='inlinecode'>#security</span> <span class='inlinecode'>#bash</span> <span class='inlinecode'>#curl</span></span><br />
+<br />
+<a class='textlink' href='https://www.arp242.net/curl-to-sh.html'>www.arp242.net/curl-to-sh.html</a><br />
+<br />
+<h3 style='display: inline' id='very-important-eventually-consistency-in-'>Very important: Eventually consistency in ...</h3><br />
+<br />
+<span>Very important: Eventually consistency in German is different than in English! A note about eventual consistency - Part 1 <span class='inlinecode'>#systems</span> <span class='inlinecode'>#distributed</span> <span class='inlinecode'>#design</span> <span class='inlinecode'>#storage</span></span><br />
+<br />
+<a class='textlink' href='https://www.ufried.com/blog/eventual_consistency_1/'>www.ufried.com/blog/eventual_consistency_1/</a><br />
+<br />
+<h3 style='display: inline' id='this-is-a-nifty-tool-to-see-how-much-space-your-'>This is a nifty tool to see how much space your ...</h3><br />
+<br />
+<span>This is a nifty tool to see how much space your directories consume! I like it! <span class='inlinecode'>#dust</span> <span class='inlinecode'>#du</span> <span class='inlinecode'>#rust</span> <span class='inlinecode'>#cli</span> <span class='inlinecode'>#terminal</span></span><br />
+<br />
+<a class='textlink' href='https://github.com/bootandy/dust'>github.com/bootandy/dust</a><br />
+<br />
+<h3 style='display: inline' id='i-think-there-is-a-balance-everyone-needs-to-'>I think there is a balance everyone needs to ...</h3><br />
+<br />
+<span>I think there is a balance everyone needs to decide for himself: <span class='inlinecode'>#ai</span> <span class='inlinecode'>#llm</span> <span class='inlinecode'>#brainfry</span> .. I have some agents doing stuff and I am only orchestrating without deep thinking about the problems they sovle, but also I take the time for a deep dive where I think it matters.</span><br />
+<br />
+<a class='textlink' href='https://afterburnout.co/p/breaking-out-of-the-brain-fry-spiral'>afterburnout.co/p/breaking-out-of-the-brain-fry-spiral</a><br />
+<br />
+<h3 style='display: inline' id='linux-memory-management-dive-unique-set-size-'>Linux memory management dive Unique set size ...</h3><br />
+<br />
+<span>Linux memory management dive Unique set size and working set size <span class='inlinecode'>#linux</span></span><br />
+<br />
+<a class='textlink' href='https://biriukov.dev/docs/page-cache/7-how-much-memory-my-program-uses-or-the-tale-of-working-set-size/'>biriukov.dev/docs/page-cache/7-how-muc..-..-uses-or-the-tale-of-working-set-size/</a><br />
+<br />
+<h3 style='display: inline' id='i-wonder-what-i-would-do-after-retirement--'>I wonder what I would do after <span class='inlinecode'>#retirement</span> ? ...</h3><br />
+<br />
+<span>I wonder what I would do after <span class='inlinecode'>#retirement</span> ?</span><br />
+<br />
+<a class='textlink' href='https://www.engineersneedart.com/blog/samestop/samestop.html'>www.engineersneedart.com/blog/samestop/samestop.html</a><br />
+<br />
+<h3 style='display: inline' id='great-guide-to-time-in-golang-as-time-is-'>Great guide to time in <span class='inlinecode'>#Golang</span> as time is ...</h3><br />
+<br />
+<span>Great guide to time in <span class='inlinecode'>#Golang</span> as time is handled there a bit diferently compared to other languages.</span><br />
+<br />
+<a class='textlink' href='https://www.tural.pro/blogs/how-to-format-time-in-go-golang,'>www.tural.pro/blogs/how-to-format-time-in-go-golang,</a><br />
+<br />
+<h3 style='display: inline' id='exactly-which-home-software-did-you-cook-ai-'>Exactly! Which home software did you cook? AI ...</h3><br />
+<br />
+<span>Exactly! Which home software did you cook? AI and Home-Cooked Software <span class='inlinecode'>#ai</span> <span class='inlinecode'>#software</span></span><br />
+<br />
+<a class='textlink' href='https://mrkaran.dev/posts/ai-home-cooked-software/'>mrkaran.dev/posts/ai-home-cooked-software/</a><br />
+<br />
+<h3 style='display: inline' id='i-can-think-of-a-handful-cases-where-things-'>I can think of a handful cases where things ...</h3><br />
+<br />
+<span>I can think of a handful cases where things just would break if error messages were changed just like that. Not just Go related.</span><br />
+<br />
+<a class='textlink' href='https://abenezer.org/blog/hyrum-law-in-golang'>abenezer.org/blog/hyrum-law-in-golang</a><br />
+<br />
+<h3 style='display: inline' id='neat-trick-to-make-find-faster-linux-'>Neat trick to make find faster <span class='inlinecode'>#linux</span> ...</h3><br />
+<br />
+<span>Neat trick to make find faster <span class='inlinecode'>#linux</span> <span class='inlinecode'>#findutils</span> <span class='inlinecode'>#gnu</span></span><br />
+<br />
+<a class='textlink' href='https://www.arp242.net/make-find-exec-faster.html'>www.arp242.net/make-find-exec-faster.html</a><br />
+<br />
+<h3 style='display: inline' id='wise-words-best-practices-are-not-rules-they-'>Wise words Best practices are not rules. They ...</h3><br />
+<br />
+<span>Wise words Best practices are not rules. They are guidelines that help you make better decisions. They are not absolute truths, but rather suggestions based on experience and common sense. You should always use your own judgment and adapt them to your specific situation.</span><br />
+<br />
+<a class='textlink' href='https://www.arp242.net/best-practices.html'>www.arp242.net/best-practices.html</a><br />
+<br />
+<h3 style='display: inline' id='with-some-discipline-one-can-also-develop-'>with some discipline, one can also develop ...</h3><br />
+<br />
+<span>with some discipline, one can also develop clean and maintainable large shell scripts. But agreed, <span class='inlinecode'>#Ruby</span>, <span class='inlinecode'>#Perl</span>, <span class='inlinecode'>#Python</span> would be the next step up. Or <span class='inlinecode'>#awk</span> as an intermediate step. The <span class='inlinecode'>#shell</span> script trap: <span class='inlinecode'>#bash</span> <span class='inlinecode'>#zsh</span> <span class='inlinecode'>#shell</span></span><br />
+<br />
+<a class='textlink' href='https://www.arp242.net/shell-scripting-trap.html'>www.arp242.net/shell-scripting-trap.html</a><br />
+<br />
+<h2 style='display: inline' id='november-2026'>November 2026</h2><br />
+<br />
+<h3 style='display: inline' id='a-great-and-quick-summary-of-the-probe-types-'>A great and quick summary of the probe types ...</h3><br />
+<br />
+<span>A great and quick summary of the probe types available in Kubernetes and when to use them, including some practical examples: <span class='inlinecode'>#k8s</span> <span class='inlinecode'>#kubernetes</span> <span class='inlinecode'>#devops</span> <span class='inlinecode'>#healthchecks</span></span><br />
+<br />
+<a class='textlink' href='https://faun.pub/how-kubernetes-health-checks-keep-your-apps-running-159d762a4ea3?gi=58b581775f2a'>faun.pub/how-kubernetes-health-checks-..-..s-running-159d762a4ea3?gi=58b581775f2a</a><br />
+<br />
+<h3 style='display: inline' id='nifty-shortcuts-for-the-terminal-scripts-i-'>Nifty shortcuts for the <span class='inlinecode'>#terminal</span> Scripts I ...</h3><br />
+<br />
+<span>Nifty shortcuts for the <span class='inlinecode'>#terminal</span> Scripts I wrote that I use all the time</span><br />
+<br />
+<a class='textlink' href='https://evanhahn.com/scripts-i-wrote-that-i-use-all-the-time/'>evanhahn.com/scripts-i-wrote-that-i-use-all-the-time/</a><br />
+<br />
+<h3 style='display: inline' id='why-do-go-programs-start-slower-than-c-'>Why do Go programs start slower than C ...</h3><br />
+<br />
+<span>Why do Go programs start slower than C programs? <span class='inlinecode'>#Golang</span> comes with a runtime. This talk gives a great overview over what is initialized when your Go program starts up.</span><br />
+<br />
+<a class='textlink' href='https://www.youtube.com/watch?v=arH3jp_x8yQ'>www.youtube.com/watch?v=arH3jp_x8yQ</a><br />
+<br />
+<h3 style='display: inline' id='great-post-about-dirty-pages-page-cache-and-'>Great post about dirty pages Page Cache and ...</h3><br />
+<br />
+<span>Great post about dirty pages Page Cache and basic file operations <span class='inlinecode'>#fs</span> <span class='inlinecode'>#linux</span></span><br />
+<br />
+<a class='textlink' href='https://biriukov.dev/docs/page-cache/3-page-cache-and-basic-file-operations/'>biriukov.dev/docs/page-cache/3-page-cache-and-basic-file-operations/</a><br />
+<br />
+<h3 style='display: inline' id='one-small-step-for-menkindwomenkind-one-huge-'>One small step for menkind/womenkind, one huge ...</h3><br />
+<br />
+<span>One small step for menkind/womenkind, one huge for <span class='inlinecode'>#OpenBSD</span> (???)</span><br />
+<br />
+<a class='textlink' href='https://www.osnews.com/story/140586/no-unmodified-files-remain-from-original-import-of-openbsd/'>www.osnews.com/story/140586/no-unmodif..-..emain-from-original-import-of-openbsd/</a><br />
+<br />
+<h3 style='display: inline' id='for-those-command-line-and-kubernetes-k8s-'>For those command line and <span class='inlinecode'>#kubernetes</span> <span class='inlinecode'>#k8s</span> ...</h3><br />
+<br />
+<span>For those command line and <span class='inlinecode'>#kubernetes</span> <span class='inlinecode'>#k8s</span> users out there, <span class='inlinecode'>#k9s</span> is a tool for the terminal which you should not miss! - highly recommend!</span><br />
+<br />
+<a class='textlink' href='https://k9scli.io/'>k9scli.io/</a><br />
+<br />
+<h3 style='display: inline' id='shells-of-the-eaely-unices-didnt-understand-'>Shells of the eaely unices didnt understand ...</h3><br />
+<br />
+<span>Shells of the eaely unices didnt understand file globbing, that was done by the external glob command! <span class='inlinecode'>#unix</span> <span class='inlinecode'>#history</span> <span class='inlinecode'>#shell</span></span><br />
+<br />
+<a class='textlink' href='https://utcc.utoronto.ca/%7Ecks/space/blog/unix/EtcGlobHistory'>utcc.utoronto.ca/%7Ecks/space/blog/unix/EtcGlobHistory</a><br />
+<br />
+<h3 style='display: inline' id='the-reverse-red-herring-in-incident-'>The reverse red herring in incident ...</h3><br />
+<br />
+<span>The reverse red herring in incident troubleshooting, a somewhat funny story about a company DDoSing themselves accidentally! <span class='inlinecode'>#sre</span></span><br />
+<br />
+<a class='textlink' href='https://www.blameless.com/blog/the-reverse-red-herring'>www.blameless.com/blog/the-reverse-red-herring</a><br />
+<br />
+<h3 style='display: inline' id='for-me-that-s-all-normal-couldn-t-imagine-a-'>For me, that&#39;s all normal. Couldn&#39;t imagine a ...</h3><br />
+<br />
+<span>For me, that&#39;s all normal. Couldn&#39;t imagine a simpler job. <span class='inlinecode'>#software</span></span><br />
+<br />
+<a class='textlink' href='https://0x1.pt/2025/04/06/the-insanity-of-being-a-software-engineer/'>0x1.pt/2025/04/06/the-insanity-of-being-a-software-engineer/</a><br />
+<br />
+<h3 style='display: inline' id='advanced-concurrency-patterns-with-golang-'>Advanced Concurrency Patterns with <span class='inlinecode'>#Golang</span> ...</h3><br />
+<br />
+<span>Advanced Concurrency Patterns with <span class='inlinecode'>#Golang</span></span><br />
+<br />
+<a class='textlink' href='https://blogtitle.github.io/go-advanced-concurrency-patterns-part-1/'>blogtitle.github.io/go-advanced-concurrency-patterns-part-1/</a><br />
+<br />
+<h3 style='display: inline' id='perl-my-old-love-still-putting-on-new-'><span class='inlinecode'>#Perl</span>, my old love, still putting on new ...</h3><br />
+<br />
+<span><span class='inlinecode'>#Perl</span>, my old love, still putting on new tricks. Iteraring over multiple values at the same time:</span><br />
+<br />
+<a class='textlink' href='https://www.effectiveperlprogramming.com/2024/06/iterate-over-multiple-elements-at-the-same-time/'>www.effectiveperlprogramming.com/2024/..-..er-multiple-elements-at-the-same-time/</a><br />
+<br />
+<h3 style='display: inline' id='the-pipe-unix-pipe-pipes-history-'>The Pipe! <span class='inlinecode'>#unix</span> <span class='inlinecode'>#pipe</span> <span class='inlinecode'>#pipes</span> <span class='inlinecode'>#history</span> ...</h3><br />
+<br />
+<span>The Pipe! <span class='inlinecode'>#unix</span> <span class='inlinecode'>#pipe</span> <span class='inlinecode'>#pipes</span> <span class='inlinecode'>#history</span> <span class='inlinecode'>#unixhistory</span></span><br />
+<br />
+<a class='textlink' href='https://vivianvoss.net/blog/the-pipe'>vivianvoss.net/blog/the-pipe</a><br />
+<br />
+<h2 style='display: inline' id='december-2026'>December 2026</h2><br />
+<br />
+<h3 style='display: inline' id='in-golang-don-t-just-return-a-plain-err-'>In <span class='inlinecode'>#golang</span>, don&#39;t just return a plain <span class='inlinecode'>err</span>; ...</h3><br />
+<br />
+<span>In <span class='inlinecode'>#golang</span>, don&#39;t just return a plain <span class='inlinecode'>err</span>; try to enrich the message and return a new error instead, or so the author suggests. I think it really depends.</span><br />
+<br />
+<a class='textlink' href='https://akavel.com/go-errors'>akavel.com/go-errors</a><br />
+<br />
+<h3 style='display: inline' id='we-programmers-all-use-them-i-hope-'>We (programmers) all use them (I hope): ...</h3><br />
+<br />
+<span>We (programmers) all use them (I hope): language servers. LSP stands for Language Server Protocol, which standardizes communication between coding editors or IDEs and language servers, facilitating features like autocompletion, refactoring, linting, error-checking, etc.... It&#39;s interesting to look under the hood a little bit to see how your code editor actually communicates with a language server. <span class='inlinecode'>#LSP</span> <span class='inlinecode'>#coding</span> <span class='inlinecode'>#programming</span></span><br />
+<br />
+<a class='textlink' href='https://packagemain.tech/p/understanding-the-language-server-protocol'>packagemain.tech/p/understanding-the-language-server-protocol</a><br />
+<br />
+<h3 style='display: inline' id='openoffice-does-not-print-on-tuesdays--'>OpenOffice does not print on Tuesdays ― ...</h3><br />
+<br />
+<span>OpenOffice does not print on Tuesdays ― Andreas Zwinkau via @wallabagapp <span class='inlinecode'>#fun</span> :-)</span><br />
+<br />
+<a class='textlink' href='https://beza1e1.tuxen.de/lore/print_on_tuesday.html'>beza1e1.tuxen.de/lore/print_on_tuesday.html</a><br />
+<br />
+<h3 style='display: inline' id='putting-a-opencanary-in-your-network-is-a-great-'>Putting a OpenCanary in your network is a great ...</h3><br />
+<br />
+<span>Putting a OpenCanary in your network is a great tool to determine whether your network is compromised or not. It&#39;s a honey pot (full free and open source) speaking multiple protocols! <span class='inlinecode'>#security</span> <span class='inlinecode'>#opencanary</span> <span class='inlinecode'>#honeypot</span></span><br />
+<br />
+<a class='textlink' href='https://github.com/thinkst/opencanary'>github.com/thinkst/opencanary</a><br />
+<br />
+<h3 style='display: inline' id='not-that-you-might-bother-i-am-also-at-'>Not that you might bother, I am also at ...</h3><br />
+<br />
+<span>Not that you might bother, I am also at <span class='inlinecode'>#Bluesky</span> now and my handle is @buetow.org With the AT Protocol, your account isn&#39;t a row in some company&#39;s private database — it&#39;s a did:plc decentralized identifier that you control, backed by a secure data log (the AT Protocol&#39;s "personal server") that stores your profile, posts, and follows in an open, append-only format synced across a network of independent relays. Because the identity lives in the protocol rather than in the app, "Bluesky" is really just a client: you can switch to any other app that speaks AT, bring your followers and graph with you, and even migrate your entire account (handle, data, identity) to a different hosting provider or run a full server in your own infrastructure, all without losing your identity or rebuilding your graph.</span><br />
+<br />
+<a class='textlink' href='https://bsky.app/profile/buetow.org!'>bsky.app/profile/buetow.org!</a><br />
+<br />
+<h3 style='display: inline' id='a-toggle-in-the-code-editor-for-different-'>A toggle in the code editor for different ...</h3><br />
+<br />
+<span>A toggle in the code editor for different semantics would be great. <span class='inlinecode'>#coding</span> <span class='inlinecode'>#programming</span> <span class='inlinecode'>#editor</span></span><br />
+<br />
+<a class='textlink' href='https://buttondown.com/hillelwayne/archive/syntax-highlighting-is-a-waste-of-an-information/'>buttondown.com/hillelwayne/archive/syn..-..lighting-is-a-waste-of-an-information/</a><br />
+<br />
+<h3 style='display: inline' id='this-is-yet-another-i-enjoyed-listening-to-'>This is yet another (I enjoyed listening to ...</h3><br />
+<br />
+<span>This is yet another (I enjoyed listening to this Podcast) <span class='inlinecode'>#Golang</span> vs <span class='inlinecode'>#Rust</span> debate. Both languages are great and share the same values, but their approaches to reaching them differ completely.</span><br />
+<br />
+<a class='textlink' href='https://gopodcast.dev/episodes/046-lets-talk-about-rust-with-john-arundel'>gopodcast.dev/episodes/046-lets-talk-about-rust-with-john-arundel</a><br />
+<br />
+<h3 style='display: inline' id='i-like-this-quote-for-example-deploying-a-new-'>I like this Quote "For example, deploying a new ...</h3><br />
+<br />
+<span>I like this Quote "For example, deploying a new version of a system might introduce a subtle issue that only appears days or even weeks later. This delay complicates debugging since identifying the root cause becomes much harder compared to immediate impacts." <span class='inlinecode'>#sre</span></span><br />
+<br />
+<a class='textlink' href='https://www.thecoder.cafe/p/complex-systems'>www.thecoder.cafe/p/complex-systems</a><br />
+<br />
+<h3 style='display: inline' id='a-fun-story-tron-running-into-unprotected-'>A <span class='inlinecode'>#fun</span> story, Tron running into unprotected ...</h3><br />
+<br />
+<span>A <span class='inlinecode'>#fun</span> story, Tron running into unprotected memory and ransomly crashingthe system.</span><br />
+<br />
+<a class='textlink' href='https://beza1e1.tuxen.de/lore/real_life_tron.html'>beza1e1.tuxen.de/lore/real_life_tron.html</a><br />
+<br />
+<h3 style='display: inline' id='at-work-everybody-is-replacable-some-with-a-'>At work, everybody is replacable. Some with a ...</h3><br />
+<br />
+<span>At work, everybody is replacable. Some with a hic-up, others with none. There will always someone to step up after you leave.</span><br />
+<br />
+<a class='textlink' href='https://adamstacoviak.com/im-a-cog/'>adamstacoviak.com/im-a-cog/</a><br />
+<br />
+<h3 style='display: inline' id='how-to-store-data-forever-storage-'>How to store data forever? <span class='inlinecode'>#storage</span> ...</h3><br />
+<br />
+<span>How to store data forever? <span class='inlinecode'>#storage</span> <span class='inlinecode'>#archiving</span></span><br />
+<br />
+<a class='textlink' href='https://drewdevault.com/2020/04/22/How-to-store-data-forever.html'>drewdevault.com/2020/04/22/How-to-store-data-forever.html</a><br />
+<br />
+<h3 style='display: inline' id='be-aware-of-the-power-of-ldpreload-linux-'>Be aware of the power of LD_PRELOAD! <span class='inlinecode'>#linux</span> ...</h3><br />
+<br />
+<span>Be aware of the power of LD_PRELOAD! <span class='inlinecode'>#linux</span></span><br />
+<br />
+<a class='textlink' href='https://blog.jessfraz.com/post/ld_preload/'>blog.jessfraz.com/post/ld_preload/</a><br />
+<br />
+<h3 style='display: inline' id='i-blogged-random-weird-things-part-5-have-a-'>I blogged Random Weird Things part 5! Have a ...</h3><br />
+<br />
+<span>I blogged Random Weird Things part 5! Have a lot of fun :-) <span class='inlinecode'>#blog</span> <span class='inlinecode'>#fun</span> <span class='inlinecode'>#weird</span></span><br />
+<br />
+<a class='textlink' href='gemini://foo.zone/gemfeed/2026-12-13-random-weird-things-v.gmi'>foo.zone/gemfeed/2026-12-13-random-weird-things-v.gmi (Gemini)</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-12-13-random-weird-things-v.html'>foo.zone/gemfeed/2026-12-13-random-weird-things-v.html</a><br />
+<br />
+<h3 style='display: inline' id='after-having-invested-a-lot-of-my-personal-'>After having invested a lot of my personal ...</h3><br />
+<br />
+<span>After having invested a lot of my personal time, I have released <span class='inlinecode'>#dtail</span> v5.0.0! A tool for remote log file (and more) ad-hoc analysis! <span class='inlinecode'>#sre</span> <span class='inlinecode'>#devops</span> <span class='inlinecode'>#log</span> <span class='inlinecode'>#logmanagement</span> <span class='inlinecode'>#tool</span> <span class='inlinecode'>#golang</span> <span class='inlinecode'>#mapreduce</span> <span class='inlinecode'>#adhoc</span> <span class='inlinecode'>#distributed</span> <span class='inlinecode'>#logs</span></span><br />
+<br />
+<a class='textlink' href='gemini://foo.zone/gemfeed/2026-12-17-the-release-of-dtail-5-0-0.gmi'>foo.zone/gemfeed/2026-12-17-the-release-of-dtail-5-0-0.gmi (Gemini)</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-12-17-the-release-of-dtail-5-0-0.html'>foo.zone/gemfeed/2026-12-17-the-release-of-dtail-5-0-0.html</a><br />
+<br />
+<h3 style='display: inline' id='great-visually-animated-guide-how-raft-'>Great visually animated guide how <span class='inlinecode'>#raft</span> ...</h3><br />
+<br />
+<span>Great visually animated guide how <span class='inlinecode'>#raft</span> <span class='inlinecode'>#consensus</span> works</span><br />
+<br />
+<a class='textlink' href='http://thesecretlivesofdata.com/raft/'>thesecretlivesofdata.com/raft/</a><br />
+<br />
+<h3 style='display: inline' id='me-personally-i-don-t-purchase-any-device-'>Me personally, I don&#39;t purchase any device ...</h3><br />
+<br />
+<span>Me personally, I don&#39;t purchase any device where I can&#39;t be root unless they can be operated purely offline. The only exception is currently my TV :-( Right to root access – OSnews</span><br />
+<br />
+<a class='textlink' href='https://www.osnews.com/story/141588/right-to-root-access/'>www.osnews.com/story/141588/right-to-root-access/</a><br />
+<br />
+<h3 style='display: inline' id='being-relatively-new-to-bpf-and-ebpf-i-'>Being relatively new to <span class='inlinecode'>#BPF</span> and <span class='inlinecode'>#eBPF</span> (I ...</h3><br />
+<br />
+<span>Being relatively new to <span class='inlinecode'>#BPF</span> and <span class='inlinecode'>#eBPF</span> (I started diving into this at the beginning of the year of 2024), I found it to be a very interesting read. Having played around with <span class='inlinecode'>#libbpf</span> a bit already, the biggest benefit I recognize is that it runs on multiple kernels and that tools using CO-RE can be compiled once and run everywhere. Pretty neat. <span class='inlinecode'>#Linux</span></span><br />
+<br />
+<a class='textlink' href='https://dzone.com/articles/why-we-switched-from-bcc-tools-to-libbpf-tools-for'>dzone.com/articles/why-we-switched-from-bcc-tools-to-libbpf-tools-for</a><br />
+<br />
+<h3 style='display: inline' id='neat-description-with-interactive-diagrams-and-'>Neat description with interactive diagrams and ...</h3><br />
+<br />
+<span>Neat description with interactive diagrams and graphs explaining the big-O notation! <span class='inlinecode'>#algorithms</span></span><br />
+<br />
+<a class='textlink' href='https://samwho.dev/big-o/'>samwho.dev/big-o/</a><br />
+<br />
+<h3 style='display: inline' id='c-is-not-a-programming-language-anymore-c-'>C is not a programming language anymore. <span class='inlinecode'>#C</span> ...</h3><br />
+<br />
+<span>C is not a programming language anymore. <span class='inlinecode'>#C</span></span><br />
+<br />
+<a class='textlink' href='https://faultlore.com/blah/c-isnt-a-language/'>faultlore.com/blah/c-isnt-a-language/</a><br />
+<br />
+<h3 style='display: inline' id='there-can-be-many-things-which-can-go-wrong-'>There can be many things which can go wrong, ...</h3><br />
+<br />
+<span>There can be many things which can go wrong, more than mentioned here: <span class='inlinecode'>#linux</span></span><br />
+<br />
+<a class='textlink' href='https://notes.eatonphil.com/2025-03-27-things-that-go-wrong-with-disk-io.html'>notes.eatonphil.com/2025-03-27-things-that-go-wrong-with-disk-io.html</a><br />
+<br />
+<h3 style='display: inline' id='simple-systems-are-the-best-systems-agreed-'>Simple systems are the best systems! Agreed! ...</h3><br />
+<br />
+<span>Simple systems are the best systems! Agreed!</span><br />
+<br />
+<a class='textlink' href='https://jerodsanto.net/2026/05/simple-systems-are-the-best/'>jerodsanto.net/2026/05/simple-systems-are-the-best/</a><br />
+<br />
+<h3 style='display: inline' id='writeup-of-a-talk-i-recently-gave-about-ebpf-'>Writeup of a talk I recently gave about <span class='inlinecode'>#eBPF</span> ...</h3><br />
+<br />
+<span>Writeup of a talk I recently gave about <span class='inlinecode'>#eBPF</span> for SREs, you may find it interesting as well! It comes also with many examples and source code to try on your own! <span class='inlinecode'>#SRE</span> <span class='inlinecode'>#BPF</span> <span class='inlinecode'>#golang</span> <span class='inlinecode'>#C</span> <span class='inlinecode'>#bpftrace</span> <span class='inlinecode'>#libbpf</span> <span class='inlinecode'>#libbpfgo</span></span><br />
+<br />
+<a class='textlink' href='gemini://foo.zone/gemfeed/2026-12-31-ebpf-for-sres-part-1.gmi'>foo.zone/gemfeed/2026-12-31-ebpf-for-sres-part-1.gmi (Gemini)</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-12-31-ebpf-for-sres-part-1.html'>foo.zone/gemfeed/2026-12-31-ebpf-for-sres-part-1.html</a><br />
+<br />
+<span>Other related posts:</span><br />
+<br />
+<a class='textlink' href='https://foo.zone/gemfeed/2025-01-01-posts-from-october-to-december-2024.html'>2025-01-01 Posts from October to December 2024</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2025-07-01-posts-from-january-to-june-2025.html'>2025-07-01 Posts from January to June 2025</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-01-01-posts-from-july-to-december-2025.html'>2026-01-01 Posts from July to December 2025</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2026-07-01-posts-from-january-to-june-2026.html'>2026-07-01 Posts from January to June 2026</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2027-01-01-posts-from-october-to-december-2026.html'>2027-01-01 Posts from July to December 2026 (You are currently reading this)</a><br />
             </div>
         </content>
     </entry>
@@ -5143,6 +5840,7 @@ Reads a file and echoes each line. Returns early on open errors.
 <a class='textlink' href='https://foo.zone/gemfeed/2025-07-01-posts-from-january-to-june-2025.html'>2025-07-01 Posts from January to June 2025</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2026-01-01-posts-from-july-to-december-2025.html'>2026-01-01 Posts from July to December 2025</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2026-07-01-posts-from-january-to-june-2026.html'>2026-07-01 Posts from January to June 2026 (You are currently reading this)</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2027-01-01-posts-from-october-to-december-2026.html'>2027-01-01 Posts from July to December 2026</a><br />
             </div>
         </content>
     </entry>
@@ -10606,6 +11304,7 @@ http://www.gnu.org/software/src-highlite -->
 <a class='textlink' href='https://foo.zone/gemfeed/2025-07-01-posts-from-january-to-june-2025.html'>2025-07-01 Posts from January to June 2025</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2026-01-01-posts-from-july-to-december-2025.html'>2026-01-01 Posts from July to December 2025 (You are currently reading this)</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2026-07-01-posts-from-january-to-june-2026.html'>2026-07-01 Posts from January to June 2026</a><br />
+<a class='textlink' href='https://foo.zone/gemfeed/2027-01-01-posts-from-october-to-december-2026.html'>2027-01-01 Posts from July to December 2026</a><br />
 <br />
 <span>E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
 <br />
@@ -16295,157 +16994,6 @@ http://www.gnu.org/software/src-highlite -->
 <a class='textlink' href='https://foo.zone/gemfeed/2021-11-29-bash-golf-part-1.html'>2021-11-29 Bash Golf Part 1</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2021-06-05-gemtexter-one-bash-script-to-rule-it-all.html'>2021-06-05 Gemtexter - One Bash script to rule it all</a><br />
 <a class='textlink' href='https://foo.zone/gemfeed/2021-05-16-personal-bash-coding-style-guide.html'>2021-05-16 Personal Bash coding style guide</a><br />
-<br />
-            </div>
-        </content>
-    </entry>
-    <entry>
-        <title>Random Weird Things - Part Ⅲ</title>
-        <link href="gemini://foo.zone/gemfeed/2025-08-15-random-weird-things-iii.gmi" />
-        <id>gemini://foo.zone/gemfeed/2025-08-15-random-weird-things-iii.gmi</id>
-        <updated>2025-08-14T23:21:32+03:00</updated>
-        <author>
-            <name>Paul Buetow aka snonux</name>
-            <email>paul@dev.buetow.org</email>
-        </author>
-        <summary>Every so often, I come across random, weird, and unexpected things on the internet. It would be neat to share them here from time to time. This is the third run.</summary>
-        <content type="xhtml">
-            <div xmlns="http://www.w3.org/1999/xhtml">
-                <h1 style='display: inline' id='random-weird-things---part-'>Random Weird Things - Part Ⅲ</h1><br />
-<br />
-<span class='quote'>Published at 2025-08-14T23:21:32+03:00; Updated at 2026-12-13</span><br />
-<br />
-<span>Every so often, I come across random, weird, and unexpected things on the internet. It would be neat to share them here from time to time. This is the third run.</span><br />
-<br />
-<a class='textlink' href='https://foo.zone/gemfeed/2024-07-05-random-weird-things.html'>2024-07-05 Random Weird Things - Part Ⅰ</a><br />
-<a class='textlink' href='https://foo.zone/gemfeed/2025-02-08-random-weird-things-ii.html'>2025-02-08 Random Weird Things - Part Ⅱ</a><br />
-<a class='textlink' href='https://foo.zone/gemfeed/2025-08-15-random-weird-things-iii.html'>2025-08-15 Random Weird Things - Part Ⅲ (You are currently reading this)</a><br />
-<a class='textlink' href='https://foo.zone/gemfeed/2026-06-06-random-weird-things-iv.html'>2026-06-06 Random Weird Things - Part Ⅳ</a><br />
-<a class='textlink' href='https://foo.zone/gemfeed/2026-12-13-random-weird-things-v.html'>2026-12-13 Random Weird Things - Part Ⅴ</a><br />
-<br />
-<pre>
- /\_/\        /\_/\        /\_/\
-( o.o ) WHOA!( o.o ) WHOA!( o.o )
- &gt; ^ &lt;        &gt; ^ &lt;        &gt; ^ &lt;
- /   \  MEOW! /   \  MOEEW!/   \
-/_____\      /_____\      /_____\
-</pre>
-<br />
-<h2 style='display: inline' id='table-of-contents'>Table of Contents</h2><br />
-<br />
-<ul>
-<li><a href='#random-weird-things---part-'>Random Weird Things - Part Ⅲ</a></li>
-<li>⇢ <a href='#heading-21-doom-in-typescript-s-type-system'>21. Doom in TypeScript&#39;s type system</a></li>
-<li>⇢ <a href='#run-it-in-a-pdf'>Run it in a PDF</a></li>
-<li>⇢ ⇢ <a href='#heading-22-doom-inside-a-pdf'>22. Doom inside a PDF</a></li>
-<li>⇢ ⇢ <a href='#heading-23-linux-inside-a-pdf'>23. Linux inside a PDF</a></li>
-<li>⇢ <a href='#heading-24-sqlite-loves-tcl'>24. SQLite loves Tcl</a></li>
-<li>⇢ <a href='#heading-25-fossil-e-and-a-tcltk-chat'>25. Fossil, "e", and a Tcl/Tk chat</a></li>
-<li>⇢ <a href='#heading-26-kubernetes-from-an-excel-spreadsheet'>26. Kubernetes from an Excel spreadsheet</a></li>
-<li>⇢ <a href='#heading-27-sre-means-sorry'>27. SRE means "Sorry…"</a></li>
-<li>⇢ <a href='#heading-28-touch-grass-the-app'>28. Touch Grass, the app</a></li>
-<li>⇢ <a href='#heading-29-blogging-with-the-c-preprocessor'>29. Blogging with the C preprocessor</a></li>
-<li>⇢ <a href='#heading-30-accidentally-turing-complete'>30. Accidentally Turing-complete</a></li>
-</ul><br />
-<h2 style='display: inline' id='heading-21-doom-in-typescript-s-type-system'>21. Doom in TypeScript&#39;s type system</h2><br />
-<br />
-<span>Yes, really. Someone has implemented Doom to run within the TypeScript type system—compile-time madness, but fun to watch.</span><br />
-<br />
-<a class='textlink' href='https://www.youtube.com/watch?v=0mCsluv5FXA'>Doom in the TS type system</a><br />
-<br />
-<span>The type checker is expressive enough (conditional types, recursion, template literal types) to run a tiny ray-caster. Completely impractical, but it shows how quickly a type system becomes Turing complete.</span><br />
-<br />
-<a href='https://foo.zone/gemfeed/random-weird-things-iii/doom-typescript-types.jpg'><img alt='Doom in TypeScript types (video thumbnail)' title='Doom in TypeScript types (video thumbnail)' src='https://foo.zone/gemfeed/random-weird-things-iii/doom-typescript-types.jpg' /></a><br />
-<br />
-<h2 style='display: inline' id='run-it-in-a-pdf'>Run it in a PDF</h2><br />
-<br />
-<h3 style='display: inline' id='heading-22-doom-inside-a-pdf'>22. Doom inside a PDF</h3><br />
-<br />
-<span>Running Doom embedded in a PDF file. No separate binary—just a cursed document.</span><br />
-<br />
-<a class='textlink' href='https://github.com/ading2210/doompdf'>doompdf</a><br />
-<br />
-<span>It needs a PDF viewer with JavaScript enabled, and most disable that nowadays. So it may or may not work for you.</span><br />
-<br />
-<a href='https://foo.zone/gemfeed/random-weird-things-iii/doompdf.png'><img alt='Doom running inside doom.pdf (frame from the project demo video)' title='Doom running inside doom.pdf (frame from the project demo video)' src='https://foo.zone/gemfeed/random-weird-things-iii/doompdf.png' /></a><br />
-<br />
-<h3 style='display: inline' id='heading-23-linux-inside-a-pdf'>23. Linux inside a PDF</h3><br />
-<br />
-<span>Boot a tiny Linux inside a PDF. This rabbit hole goes deep.</span><br />
-<br />
-<a class='textlink' href='https://github.com/ading2210/linuxpdf'>linuxpdf</a><br />
-<br />
-<span>Same trick as the Doom one. A PDF is a platform now, apparently.</span><br />
-<br />
-<a href='https://foo.zone/gemfeed/random-weird-things-iii/linuxpdf.png'><img alt='uname -a inside linux.pdf (frame from the project demo video)' title='uname -a inside linux.pdf (frame from the project demo video)' src='https://foo.zone/gemfeed/random-weird-things-iii/linuxpdf.png' /></a><br />
-<br />
-<h2 style='display: inline' id='heading-24-sqlite-loves-tcl'>24. SQLite loves Tcl</h2><br />
-<br />
-<span>SQLite was initially designed as a Tcl extension and still relies heavily on Tcl today: the amalgamated C source is generated by <span class='inlinecode'>mksqlite3c.tcl</span>, tests are written in Tcl, and even the documentation is built with it.</span><br />
-<br />
-<a class='textlink' href='https://www.tcl-lang.org/community/tcl2017/assets/talk93/Paper.html'>Tcl 2017 paper</a><br />
-<br />
-<span>The famous single-file <span class='inlinecode'>sqlite3.c</span> isn&#39;t hand-edited; Tcl scripts generate it from the real sources. Nobody says a serious project has to use the popular build stack.</span><br />
-<br />
-<a href='https://foo.zone/gemfeed/random-weird-things-iii/sqlite-tcl-paper.png'><img alt='D. Richard Hipp&#39;s paper: SQLite&#39;s Use Of Tcl' title='D. Richard Hipp&#39;s paper: SQLite&#39;s Use Of Tcl' src='https://foo.zone/gemfeed/random-weird-things-iii/sqlite-tcl-paper.png' /></a><br />
-<br />
-<h2 style='display: inline' id='heading-25-fossil-e-and-a-tcltk-chat'>25. Fossil, "e", and a Tcl/Tk chat</h2><br />
-<br />
-<span>The SQLite folks use a custom Tcl/Tk editor called "e", a homegrown VCS (Fossil), and even a Tcl/Tk chat room for development—peak bespoke tooling.</span><br />
-<br />
-<a class='textlink' href='https://www.tcl-lang.org/community/tcl2017/assets/talk93/Paper.html'>More details in the paper</a><br />
-<br />
-<span>Fossil is source control, tickets, wiki and web UI in one binary. Boring tech, and it produced one of the most reliable databases around.</span><br />
-<br />
-<a href='https://foo.zone/gemfeed/random-weird-things-iii/fossil-chat.png'><img alt='The Fossil chat documentation' title='The Fossil chat documentation' src='https://foo.zone/gemfeed/random-weird-things-iii/fossil-chat.png' /></a><br />
-<br />
-<h2 style='display: inline' id='heading-26-kubernetes-from-an-excel-spreadsheet'>26. Kubernetes from an Excel spreadsheet</h2><br />
-<br />
-<span>Drive <span class='inlinecode'>kubectl</span> from an <span class='inlinecode'>.xlsx</span> file because clusters belong in spreadsheets, apparently.</span><br />
-<br />
-<a class='textlink' href='https://github.com/learnk8s/xlskubectl'>xlskubectl</a><br />
-<br />
-<span>Resources are rows, columns are fields, the tool renders the YAML and applies it. Please don&#39;t point this at production.</span><br />
-<br />
-<a href='https://foo.zone/gemfeed/random-weird-things-iii/xlskubectl.png'><img alt='Scaling Kubernetes deployments from a Google Sheet with xlskubectl' title='Scaling Kubernetes deployments from a Google Sheet with xlskubectl' src='https://foo.zone/gemfeed/random-weird-things-iii/xlskubectl.png' /></a><br />
-<br />
-<h2 style='display: inline' id='heading-27-sre-means-sorry'>27. SRE means "Sorry…"</h2><br />
-<br />
-<span>An industry joke (or truth?) that SRE (short for Site Reliability Engineer) stands for "Sorry…".</span><br />
-<br />
-<a href='https://foo.zone/gemfeed/random-weird-things-iii/sre-sorry.png'><img alt='SRE, the real meaning' title='SRE, the real meaning' src='https://foo.zone/gemfeed/random-weird-things-iii/sre-sorry.png' /></a><br />
-<br />
-<h2 style='display: inline' id='heading-28-touch-grass-the-app'>28. Touch Grass, the app</h2><br />
-<br />
-<span>When screens consume too much, this site/app nudges you to go outside.</span><br />
-<br />
-<a class='textlink' href='https://touchgrass.now/'>Touch grass</a><br />
-<br />
-<a href='https://foo.zone/gemfeed/random-weird-things-iii/touch-grass.png'><img alt='Touch Grass app website' title='Touch Grass app website' src='https://foo.zone/gemfeed/random-weird-things-iii/touch-grass.png' /></a><br />
-<br />
-<h2 style='display: inline' id='heading-29-blogging-with-the-c-preprocessor'>29. Blogging with the C preprocessor</h2><br />
-<br />
-<span>Use the C preprocessor to assemble a blog. It shouldn&#39;t work this well—and yet.</span><br />
-<br />
-<a class='textlink' href='https://wheybags.com/blog/macroblog.html'>Macroblog with cpp</a><br />
-<br />
-<span>Posts are stitched together with <span class='inlinecode'>#include</span> and macros. Hacky, but it works, and I kind of like it.</span><br />
-<br />
-<a href='https://foo.zone/gemfeed/random-weird-things-iii/macroblog.png'><img alt='A blog built with C preprocessor macros' title='A blog built with C preprocessor macros' src='https://foo.zone/gemfeed/random-weird-things-iii/macroblog.png' /></a><br />
-<br />
-<h2 style='display: inline' id='heading-30-accidentally-turing-complete'>30. Accidentally Turing-complete</h2><br />
-<br />
-<span>A delightful catalogue of systems that unintentionally become Turing-complete.</span><br />
-<br />
-<a class='textlink' href='https://beza1e1.tuxen.de/articles/accidentally_turing_complete.html'>Accidentally Turing-complete</a><br />
-<br />
-<span>CSS, some regex dialects, card games... Once a thing has conditionals and state, it tends to become a computer whether you wanted it or not.</span><br />
-<br />
-<a href='https://foo.zone/gemfeed/random-weird-things-iii/accidentally-turing-complete.png'><img alt='Accidentally Turing-Complete' title='Accidentally Turing-Complete' src='https://foo.zone/gemfeed/random-weird-things-iii/accidentally-turing-complete.png' /></a><br />
-<br />
-<span>I hope you had some fun. E-Mail your comments to <span class='inlinecode'>paul@nospam.buetow.org</span> :-)</span><br />
-<br />
-<a class='textlink' href='https://foo.zone/gemfeed/2026-06-06-random-weird-things-iv.html'>Next: Random Weird Things - Part Ⅳ</a><br />
 <br />
             </div>
         </content>
