@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <updated>2026-12-31T12:47:16+02:00</updated>
+    <updated>2026-12-31T12:49:07+02:00</updated>
     <title>foo.zone feed</title>
     <subtitle>To be in the .zone!</subtitle>
     <link href="https://foo.zone/gemfeed/atom.xml" rel="self" />
@@ -10,7 +10,7 @@
         <title>eBPF for SREs - Part 3: Kubernetes, overhead and LLMs</title>
         <link href="https://foo.zone/gemfeed/2027-01-02-ebpf-for-sres-part-3.html" />
         <id>https://foo.zone/gemfeed/2027-01-02-ebpf-for-sres-part-3.html</id>
-        <updated>2027-01-02T12:40:18+02:00</updated>
+        <updated>2027-01-02T20:00:00+02:00</updated>
         <author>
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
@@ -20,7 +20,7 @@
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='ebpf-for-sres---part-3-kubernetes-overhead-and-llms'>eBPF for SREs - Part 3: Kubernetes, overhead and LLMs</h1><br />
 <br />
-<span class='quote'>Published at 2027-01-02T12:40:18+02:00</span><br />
+<span class='quote'>Published at 2027-01-02T20:00:00+02:00</span><br />
 <br />
 <span>The application is running in Kubernetes, <span class='inlinecode'>/store</span> is slow and the container image doesn&#39;t even have a shell. Now what? This is where the static binary from part 2 comes in handy. I&#39;ll copy it into a debug container, have a look at the application&#39;s I/O and leave the application running.</span><br />
 <br />
@@ -425,7 +425,7 @@ http://www.gnu.org/software/src-highlite -->
         <title>eBPF for SREs - Part 2: CO-RE and static Go binaries</title>
         <link href="https://foo.zone/gemfeed/2027-01-01-ebpf-for-sres-part-2.html" />
         <id>https://foo.zone/gemfeed/2027-01-01-ebpf-for-sres-part-2.html</id>
-        <updated>2027-01-01T12:40:18+02:00</updated>
+        <updated>2027-01-01T20:00:00+02:00</updated>
         <author>
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
@@ -435,7 +435,7 @@ http://www.gnu.org/software/src-highlite -->
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='ebpf-for-sres---part-2-co-re-and-static-go-binaries'>eBPF for SREs - Part 2: CO-RE and static Go binaries</h1><br />
 <br />
-<span class='quote'>Published at 2027-01-01T12:40:18+02:00</span><br />
+<span class='quote'>Published at 2027-01-01T20:00:00+02:00</span><br />
 <br />
 <span>I don&#39;t fancy installing a compiler on a busy production machine during an incident. I&#39;d much rather copy a single binary across and run it. That&#39;s what I do with my I/O tracer <span class='inlinecode'>ior</span>. There&#39;s a snag, though. I hardly ever build it on the machine I&#39;m going to trace.</span><br />
 <br />
@@ -759,7 +759,7 @@ http://www.gnu.org/software/src-highlite -->
         <title>eBPF for SREs - Part 1: what BPF is, and bpftrace</title>
         <link href="https://foo.zone/gemfeed/2026-12-31-ebpf-for-sres-part-1.html" />
         <id>https://foo.zone/gemfeed/2026-12-31-ebpf-for-sres-part-1.html</id>
-        <updated>2026-12-31T12:40:18+02:00</updated>
+        <updated>2026-12-31T20:00:00+02:00</updated>
         <author>
             <name>Paul Buetow aka snonux</name>
             <email>paul@dev.buetow.org</email>
@@ -769,7 +769,7 @@ http://www.gnu.org/software/src-highlite -->
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <h1 style='display: inline' id='ebpf-for-sres---part-1-what-bpf-is-and-bpftrace'>eBPF for SREs - Part 1: what BPF is, and bpftrace</h1><br />
 <br />
-<span class='quote'>Published at 2026-12-31T12:40:18+02:00</span><br />
+<span class='quote'>Published at 2026-12-31T20:00:00+02:00</span><br />
 <br />
 <span>I recently gave a 50-minute talk on eBPF for SREs and got good feedback on it. So I thought I&#39;d write it up here as well. You can find the slides, my speaker notes and all 13 examples in the same repository. I tested them on Rocky Linux 9.9.</span><br />
 <br />
