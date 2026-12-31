@@ -1,6 +1,6 @@
 # eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
 
-> Published at 2027-01-02T12:40:18+02:00
+> Published at 2027-01-02T20:00:00+02:00
 
 The application is running in Kubernetes, `/store` is slow and the container image doesn't even have a shell. Now what? This is where the static binary from part 2 comes in handy. I'll copy it into a debug container, have a look at the application's I/O and leave the application running.
 

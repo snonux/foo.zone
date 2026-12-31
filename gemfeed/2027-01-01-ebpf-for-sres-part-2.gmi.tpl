@@ -1,6 +1,6 @@
 # eBPF for SREs - Part 2: CO-RE and static Go binaries
 
-> Published at 2027-01-01T12:40:18+02:00
+> Published at 2027-01-01T20:00:00+02:00
 
 I don't fancy installing a compiler on a busy production machine during an incident. I'd much rather copy a single binary across and run it. That's what I do with my I/O tracer `ior`. There's a snag, though. I hardly ever build it on the machine I'm going to trace.
 

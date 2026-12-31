@@ -1,6 +1,6 @@
 # eBPF for SREs - Part 1: what BPF is, and bpftrace
 
-> Published at 2026-12-31T12:40:18+02:00
+> Published at 2026-12-31T20:00:00+02:00
 
 I recently gave a 50-minute talk on eBPF for SREs and got good feedback on it. So I thought I'd write it up here as well. You can find the slides, my speaker notes and all 13 examples in the same repository. I tested them on Rocky Linux 9.9.
 
