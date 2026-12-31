@@ -1,8 +1,16 @@
 # eBPF for SREs - Part 1: what BPF is, and bpftrace
 
-I put together a 50-minute talk about eBPF for SREs: what it is, why you can run it on production boxes, what it costs, and how to build small tools with it that are ready before the incident starts. This series is the written version. The slides, the speaker notes and 13 runnable examples are all in one repository, and every example is tested on Rocky Linux 9.9.
+I recently gave a 50-minute talk on eBPF for SREs and got good feedback on it. So I thought I'd write it up here as well. You can find the slides, my speaker notes and all 13 examples in the same repository. I tested them on Rocky Linux 9.9.
 
-This first part covers the basics: what BPF is, what the verifier does and doesn't protect you from, where you can attach a program, and just enough bpftrace to read a one-liner. It ends with the catch that the other two parts are about.
+I'll start with what the kernel lets you do and how it checks your programs. Then we'll have a look at bpftrace, a command-line tool that turns short scripts into eBPF programs. A single line is enough to count how often each program tries to open a file.
+
+## What is eBPF and why should an SRE care?
+
+Think of eBPF as a small virtual machine (VM) inside the Linux kernel. You can attach little programs to events, e.g. when a process enters and leaves the `read()` system call. Take a timestamp on the way in and another one on the way out and you know how long that particular read took.
+
+Say one request in a thousand times out. I suspect the service occasionally spends ages reading a file, but there's nothing in the logs or metrics about file reads. With eBPF I can trace the running process, count how many reads take longer than 100 ms and, with a bit more work, find out which files are involved.
+
+That's the bit I like as an SRE. I can add the observability I'm missing while the problem is still there, without changing a line of application code, recompiling or restarting the service.
 
 
 => ./ebpf-for-sres/01-cover.jpg The cover slide of the talk
@@ -13,7 +21,8 @@ This first part covers the basics: what BPF is, what the verifier does and doesn
 ## Table of Contents
 
 * ⇢ eBPF for SREs - Part 1: what BPF is, and bpftrace
-* ⇢ ⇢ The question
+* ⇢ ⇢ What is eBPF and why should an SRE care?
+* ⇢ ⇢ What about top, vmstat and iostat?
 * ⇢ ⇢ Small programs the kernel runs when something happens
 * ⇢ ⇢ ⇢ BPF or eBPF?
 * ⇢ ⇢ ⇢ The VM
@@ -29,77 +38,78 @@ This first part covers the basics: what BPF is, what the verifier does and doesn
 * ⇢ ⇢ ⇢ Latency: pair the entry with the exit
 * ⇢ ⇢ The catch: bpftrace compiles on the host you're debugging
 
-## The question
+## What about top, vmstat and iostat?
 
-"What is this process doing right now, and why is it slow?" is what I ask myself on several occasions. I reach for `iostat`, `vmstat` and `top` first, and so should you: they're cheap and installed everywhere. But they read counters and print averages for the whole box or the whole device. They tell you that the disk is slow or the run queue is long. They don't tell you which process, which file or which request, and an average hides exactly the outliers that cause the timeouts.
+I still reach for `top`, `vmstat` and `iostat` first. `top` tells me which process is busy and `iostat` gives me an average for the whole device. But which file did the process have open when the request timed out? And how much time did it spend in `read()`?
 
-BPF answers the question at the event level. You get distributions instead of averages, with the process, the file and the arguments attached.
+Have a look at the histogram further down. Most reads took less than 128 microseconds. Two took over 4 milliseconds. I'd have missed those two looking at an average.
 
 => ./ebpf-for-sres/02-why-bpf.jpg What the classic tools tell you, what they can't, and the BPF counterpart
 
 ## Small programs the kernel runs when something happens
 
-Think of it as JavaScript for the kernel. Instead of patching the kernel, loading a module or rebooting, you attach a small sandboxed program to an event.
+To trace a system call I don't have to patch the kernel, load a kernel module or reboot. I can attach my program to a tracepoint that's already there.
 
-The program only runs when its event fires. Before it runs for the first time, the verifier checks it, so it can't crash or hang the kernel. And a JIT (just-in-time compiler) turns it into native machine code, so it's fast. That's why you can use it on production machines.
+The kernel checks the program before it'll let me load it. Once attached, the program runs whenever that tracepoint fires. On a busy box that can be quite often!
 
 => https://ebpf.io/ ebpf.io
 
 ### BPF or eBPF?
 
-BPF was invented at Berkeley Lab in 1992 to filter packets cheaply, and `tcpdump` still compiles its filters to classic BPF. In 2014 Alexei Starovoitov's extended BPF landed in Linux 3.18 and turned it into a general-purpose VM inside the kernel. Nobody writes classic BPF any more, so BPF and eBPF mean the same thing today. I use both names in this series. Windows has a port in progress with different hooks, so everything here is Linux.
+The original Berkeley Packet Filter (BPF) was used to filter packets. `tcpdump` still compiles its filters to classic BPF. BPF has grown quite a bit since then, hence the 'e' in eBPF. Whenever I write BPF in this series I mean eBPF on Linux.
 
 ### The VM
 
-The loader in user space hands bytecode to the kernel with the `bpf()` syscall. Inside the kernel it lands in a small virtual machine. The verifier checks the program first, and only then does the JIT turn it into machine code.
+A loader in user space passes the bytecode to the kernel via the `bpf()` system call. The verifier checks it and, on the machines I use, a just-in-time compiler (JIT) turns it into native machine code.
 
 => ./ebpf-for-sres/04-vm.jpg The loader, the BPF virtual machine, hooks, helpers and maps
 
-The program touches the outside world in two ways. It can call helpers, a fixed list of kernel functions it's allowed to use. And it can read and write maps, memory it shares with user space.
+I can ask the kernel for the current process ID by calling a helper. To keep data between calls and share it with user space I use a map.
 
 Maps hold totals and state, like counters and histograms. One special map type, the ring buffer, streams one record per event. That's how you get file names or request details out, and not only numbers. Global variables go the other way: user space sets them (a PID to filter on, for example) and the program reads them.
 
-I find it easiest to think of it in two phases. Once, at load time: compile, load, verify, JIT, attach. Then every time the event fires: the program runs, writes into a map or the ring buffer, and your tool reads it.
+I compile the program once, load it and attach it. From then on the little bit of code that runs for each event can be as simple as incrementing a counter.
 
 ### What you write it in
 
-Whatever you write, it ends up as the same BPF bytecode. On the kernel side that's C with a lot of restrictions: no standard library, a tiny stack, no unbounded loops, and the verifier has to be able to prove that every memory access is safe. The one real alternative for the kernel side is Rust, through Aya. bpftrace has its own little language and generates the bytecode for you.
+I write the kernel part in C. There's no libc, the stack is tiny and the verifier has to be able to work out that the program terminates. You can also use Rust with Aya. With bpftrace I get away with a few lines of its own scripting language.
 
-Go is not an option for the kernel side, there's no Go-to-BPF compiler. Libraries like libbpfgo and cilium/ebpf load a program that was written in C and compiled with clang. On the user side any language that can make the `bpf()` syscall works. libbpf in C is the reference, and libbpfgo wraps it for Go. That's what I use in ior and in the examples of this series.
+Where does Go come in? I use it for the user space part. Clang compiles the C code to BPF bytecode. The Go program loads it and reads the results. You can use cilium/ebpf for this or, as I do in `ior` and in these examples, libbpfgo, a Go wrapper around libbpf.
 
+=> ./2026-05-08-unveiling-ior-ng-part-1.gmi Unveiling I/O Riot NG — Part 1: a guided tour
 => https://github.com/aquasecurity/libbpfgo libbpfgo
 => https://aya-rs.dev/ Aya
 => https://git.buetow.org/ior ior
 
 ## What the verifier checks, and what it doesn't
 
-The verifier is the reason BPF is safe enough for production, so it's worth knowing what it does. It simulates the program on every path. That's why loops must be bounded, and why big programs fail with a complexity error. It checks every memory access and forces you to handle a failed map lookup.
+Say I look up a counter in a hash map. What happens if this is the first time I've seen the process and there's no counter yet? The lookup can return NULL. If I go ahead and increment the counter through that pointer, the verifier refuses to load my program. We'll see the C code in part 2.
 
-What it proves is that your program can't crash the kernel or hang it. It doesn't stop a correct program from being expensive. All of this is allowed:
+The verifier tracks what values registers can hold and which memory accesses are valid along the paths it explores. What it can't tell me is whether I can afford to run the program on a busy database server. These all cost me something.
 
-* Attaching to a very hot event.
+* Attaching a probe to a frequently called function.
 * Allocating a map with millions of entries.
 * Making all CPUs fight over one lock or one shared counter.
-
-Those are the ways BPF tools hurt production boxes in practice.
 
 => ./ebpf-for-sres/06-verifier.jpg What the verifier checks before a program runs, and what isn't its job
 
 ### The limits
 
-The sandbox is small on purpose. Hitting one of these limits is the most common surprise when you start writing your own programs:
+I keep a few limits in mind when writing these tools.
 
-* Program size was 4096 instructions originally. Since kernel 5.2 the verifier analyses up to one million instructions across all paths and then rejects the program as too complex. Without root it's still 4096.
+* The 4096-instruction limit applies to unprivileged programs where those are allowed. For privileged programs the verifier can process up to a million instructions during analysis. It may visit the same instruction many times.
 * No loops at first, bounded loops since 5.3, and a `bpf_loop` helper since 5.17 for longer ones.
-* The stack is 512 bytes, so larger buffers live in maps. Function calls nest 8 deep. The newest kernels raised both.
-* Tail calls (jumping from one BPF program into another) chain 33 times.
-* The ring buffer arrived in 5.8. You choose its size, and when it's full, events are dropped. The traced process is never blocked.
+* I stick to a 512-byte stack budget for portability and put larger buffers in maps. Some newer JITs allow up to 2 KiB.
+* Tail calls let one BPF program jump to another. The kernel limits how many times you can do that in a row.
+* Ring buffers arrived in Linux 5.8. If there's no space for my event, reserving a record fails. It's up to me to count the loss.
 
-Every kernel generation raises the limits. Rocky 9 has a 5.14 kernel and Red Hat backports newer features into it, so test rather than assume. My rule stays the same anyway: keep the kernel half small, filter and count there, and do everything else in user space.
+=> https://docs.kernel.org/bpf/bpf_design_QA.html Kernel BPF design questions and answers
+
+Rocky 9 has a 5.14 kernel with lots of backports. I try the feature on the actual kernel. Anyway, I prefer to keep the kernel half small, filter and count there, and do the rest in user space.
 
 ### Helpers
 
-A BPF program can't call arbitrary kernel functions, only helpers, and each program type gets its own subset. There are more than two hundred (`man bpf-helpers` lists them all). New kernels don't add helpers any more but kfuncs, kernel functions that are explicitly opened up for BPF, without a promise to stay stable. I don't use any in this series.
+Which helpers you can call depends on the BPF program type. See `man bpf-helpers` for the details. The kernel also exposes selected functions to BPF as kfuncs. Their interfaces can change between kernels. I don't use any in these examples.
 
 => https://docs.kernel.org/bpf/kfuncs.html The kernel documentation about kfuncs
 
@@ -107,18 +117,16 @@ A typical I/O tracer uses a handful of helpers:
 
 * `bpf_get_current_pid_tgid`: which process and thread is running.
 * `bpf_ktime_get_ns`: a timestamp, for latencies.
-* `bpf_get_current_comm`: the process name.
+* `bpf_get_current_comm` gives me the current thread's short name, often the name of the program.
 * `bpf_probe_read_user_str`: safely copy a string (a file name) out of the process.
 * The map helpers: store a value when a syscall starts, look it up when it returns, delete it again.
 * `bpf_ringbuf_reserve` and `bpf_ringbuf_submit`: send one event to user space.
 
-BPF is not read-only by nature, though. Networking programs rewrite and redirect packets, that's how Cilium works. `bpf_override_return` makes a kernel function return an error without running it (only functions the kernel has marked for that). `bpf_probe_write_user` writes into a process's memory, and its documentation warns that it can crash the system and running programs. A program can never write arbitrary kernel memory, but with these helpers a verified program can still break a service. Everything in this series only observes.
-
-=> https://cilium.io/ Cilium
+By the way, BPF programs can do more than observe. Cilium, for example, uses BPF to rewrite and redirect network packets. Some tracing helpers can even change the behaviour of the program you're debugging. For example, `bpf_override_return` can make a kernel function marked for error injection return an error without running it. Passing the verifier tells you very little about whether you'd want to run somebody else's tool on a production box. The examples here only observe.
 
 ## Where you can attach a program
 
-For observability you mostly deal with tracepoints (events the kernel developers placed in the code on purpose), kprobes (nearly any kernel function, but tied to kernel internals), and uprobes and USDT (functions and markers in user-space binaries and libraries).
+For tracing I mostly use tracepoints and kprobes in the kernel, and uprobes and USDT probes in user space.
 
 BPF isn't only for tracing. XDP and tc programs handle packets, and LSM and cgroup programs enforce security policy. I leave those out here.
 
@@ -126,25 +134,25 @@ BPF isn't only for tracing. XDP and tc programs handle packets, and LSM and cgro
 
 ### Tracepoints
 
-A tracepoint is a call that kernel developers put in the code deliberately, like `trace_block_rq_issue` when a block request goes to the device. They avoid changing its name and arguments (that's a convention, not a guarantee), and when nobody is attached the call is patched out and costs essentially nothing. There are a few thousand (2979 on my laptop) for syscalls, the scheduler, block I/O, network and the file systems.
+A tracepoint is a hook kernel developers put in the code deliberately, e.g. `trace_block_rq_issue` when a block request goes to the device. They try to keep the names and arguments stable. There are a few thousand events on my laptop, covering system calls, the scheduler, block I/O, networking and file systems.
 
-If tracepoints cover your question, use them. If not, go down this ladder:
+Here's the order in which I look for a place to attach.
 
 * Look for a nearby tracepoint.
-* `fentry` and `fexit`: entry or return of any kernel function that isn't inlined. Cheap, and it works on Rocky 9.
-* The classic `kprobe` and `kretprobe` on the same functions.
+* `fentry` and `fexit` for the entry and return of kernel functions that support them. These need type information for the function.
+* A `kprobe` or `kretprobe` if the function can be probed that way.
 * A kprobe at an offset inside a function. Precise, but valid for one kernel build only.
 
 The further down you go, the more your tool depends on kernel internals.
 
-All the kernel probes that `bpftrace -l` lists are backed by files in tracefs and sysfs, which you can read without any BPF tool. Example 08 in the repository walks through them. Here is the short version:
+Where does bpftrace get the argument names from? Example 08 compares the tracepoint format in tracefs with what bpftrace prints. Run these commands in a root shell.
 
 ```sh
 T=/sys/kernel/tracing
 wc -l < $T/available_events                              # how many tracepoints
 cat $T/events/syscalls/sys_enter_openat/format           # arguments of one tracepoint
 bpftrace -lv 'tracepoint:syscalls:sys_enter_openat'      # the same through bpftrace
-grep -E '^vfs_(read|write)\b' $T/available_filter_functions   # functions kprobes can hook
+grep -E '^vfs_(read|write)\b' $T/available_filter_functions   # ftrace functions
 ls -l /sys/kernel/btf/vmlinux                            # the kernel's type information
 ```
 
@@ -157,43 +165,40 @@ tracepoint:syscalls:sys_enter_openat
     const char * filename
     int flags
     umode_t mode
-    .
-    .
-    .
 ```
 
 => https://github.com/snonux/ebpf-for-sres/blob/main/examples/08-list-probes/list-probes.sh Example 08: where probes come from
 
 ### uprobes and USDT
 
-uprobes do the same for user space. You put a probe on any function in a binary or a shared library, with no code change and no restart. For compiled languages (C, C++, Rust, Go) that works on any function symbol, as long as the binary isn't stripped.
+For user space I can put a uprobe on an instruction in an executable or a shared library. With symbols I can look up a function by name. If the compiler inlined it, there may be no separate call left to trace.
 
-Shared libraries are the best place for them. One probe on `getaddrinfo` in libc covers every program on the box that uses this libc file (that's example 07, in part 2). Containers bring their own copy of libc, so they need their own probe. A probe on `SSL_write` in OpenSSL shows data before it's encrypted.
+One probe on `getaddrinfo` in libc can catch calls from many different programs. They all have to use that same libc file. A container with its own copy needs a separate probe. I'll come back to this in part 2.
 
-There's one trap with Go: don't use uretprobes on Go binaries. The return probe rewrites the return address on the stack. When Go grows and moves a goroutine stack, the runtime finds that address and kills the process with "unknown caller pc". The Go issue for it has been open since 2017. Put uprobes on the function's RET instructions instead.
+One trap with Go is that a uretprobe can crash the very program you're trying to debug. The probe changes the return address on the stack. When the Go runtime walks or moves a goroutine's stack it can stumble over that address and abort with "unknown caller pc". I avoid uretprobes on Go functions.
 
 => https://github.com/golang/go/issues/22008 runtime: ebpf uretprobe support (Go issue 22008)
 
-For JIT-compiled and interpreted languages a uprobe has nothing stable to attach to, because the code is generated at run time. So the runtimes ship USDT probes, static markers that are compiled in (the same ones DTrace uses).
+With a JIT the machine code for the method I'm interested in may only exist at run time. I can still trace the runtime itself. Some runtimes even have markers compiled in for this purpose, called USDT (User Statically Defined Tracing) probes.
 
-DTrace is a dynamic tracing framework originally written for Solaris, whereas on Linux you can use BPF to trace programs, filter packets and enforce security policies.
+If you've used DTrace on Solaris you may already be familiar with them. Incidentally, Oracle's current DTrace implementation on Linux uses eBPF itself.
 
-=> https://blogs.oracle.com/linux/dtrace-powerful-tracing-made-easy How DTrace uses eBPF on Linux
+=> https://docs.oracle.com/en/operating-systems/oracle-linux/dtrace-relnotes/about.html DTrace on Oracle Linux
 
-HotSpot has probes for GC, class loading, threads and compilation. CPython has function entry, function return and GC markers if it was built with `--with-dtrace`. The function ones broke in Python 3.11, though, and only work again since 3.15. `bpftrace -l` lists what a binary offers.
+HotSpot has probes for garbage collection, class loading, threads and compilation. CPython can include probes when built with `--with-dtrace`. The function probes broke in Python 3.11, so check the build you have. `bpftrace -l` lists the probes in a binary.
 
 => https://docs.python.org/3/howto/instrumentation.html Instrumenting CPython with DTrace and SystemTap
 => https://github.com/python/cpython/issues/98894 Some DTrace probes are broken in 3.11 (CPython issue 98894)
 
-And remember the cost: each uprobe hit is a trap into the kernel, which takes microseconds. So not on `malloc`.
+A uprobe hit involves a trap into the kernel. I'd think twice before putting one on `malloc()` in a busy process.
 
 ## bpftrace: one line, one question
 
-bpftrace is a scripting language inspired by AWK. You name an event, optionally filter it, and say what to do. On Rocky 9.9 it's one `dnf install bpftrace` away.
+If you've used AWK, the little scripts below will look familiar. On my Rocky 9.9 box I installed bpftrace with `dnf install bpftrace`.
 
 => https://bpftrace.org/docs The bpftrace documentation
 
-Every bpftrace program is a probe, an optional filter and an action. This one counts file opens per process name, and prints the map when you press Ctrl-C:
+Pick a probe, optionally add a filter and say what to do when it fires. Here I count calls to `openat()` by `comm`. This includes failed attempts and groups threads with the same name together. Press Ctrl-C to see the counts.
 
 ```sh
 sudo bpftrace -e 'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'
@@ -238,7 +243,7 @@ These are the last ten entries from the same run. `cat` alone made 7175 calls to
 
 The terminal recordings in this series are from my Fedora laptop (kernel 7.3, bpftrace 0.26) with the repository's `workload.sh` running in the background, not from the Rocky VM.
 
-This one prints a line per event. It's `opensnoop` in one line:
+What files were they trying to open? I can print the pathname passed to `openat()` instead of counting calls.
 
 ```sh
 sudo bpftrace -e 'tracepoint:syscalls:sys_enter_openat {
@@ -254,7 +259,7 @@ getent           /etc/resolv.conf
 getent           /etc/hosts
 ```
 
-`comm` is the process name, `args.filename` is the syscall argument and `str()` copies the string out safely. (bpftrace before 0.19 writes `args->filename`.)
+`args.filename` is the pointer passed by the caller. `str()` copies the string from user space, up to bpftrace's string length limit.
 
 => ./ebpf-for-sres/gif-02-opensnoop.gif The same one-liner with a filter on the process name cat
 
@@ -262,7 +267,7 @@ Those are the two patterns everything else builds on: aggregate in the kernel, o
 
 ### Filters and histograms
 
-A filter goes between slashes. This is example 04, a histogram of the bytes that successful `read()` calls return:
+A filter goes between slashes. In example 04 I only count `read()` calls that returned at least one byte. A read at end of file returns zero.
 
 ```
 tracepoint:syscalls:sys_exit_read
@@ -336,13 +341,13 @@ Most reads took less than 128 microseconds. Have a look at the last line, though
 
 => ./ebpf-for-sres/gif-05-readlat.gif The read() latency histogram in microseconds
 
-Example 06 is the same script with `kprobe:vfs_read` and `kretprobe:vfs_read` in place of the two tracepoints. It measures inside the kernel, on a function that may be renamed in the next kernel version.
+Example 06 uses the same idea with `kprobe:vfs_read` and `kretprobe:vfs_read` in place of the two tracepoints. It measures inside the kernel, on a function that may be renamed in the next kernel version.
 
 The repository has all of these as `.bt` files, and `run-all.sh` runs every example under a small workload and prints PASS, FAIL or SKIP.
 
 => https://github.com/snonux/ebpf-for-sres/tree/main/examples All 13 examples
 
-One note for Rocky 9.9: it ships bpftrace 0.26, which warns on every start that kernel 5.14 is older than its minimum of 5.15. Everything works, and `--no-warnings` hides it.
+The Rocky 9.9 VM had bpftrace 0.26. It warned that the 5.14 kernel was older than the supported minimum of 5.15. The examples passed on that VM. I'd still read the warnings before reaching for `--no-warnings`.
 
 If you don't want to write anything yourself: the bcc-tools package has ready-made tools like `execsnoop`, `opensnoop`, `biolatency` and `runqlat`. On Rocky they live in `/usr/share/bcc/tools`, which is not in `$PATH`. Example 09 runs a few of them.
 
@@ -350,10 +355,10 @@ If you don't want to write anything yourself: the bcc-tools package has ready-ma
 
 ## The catch: bpftrace compiles on the host you're debugging
 
-Run the first one-liner again with `-d all` and page through the output:
+Run the first one-liner with `-d all` and page through the output. On bpftrace 0.26 I add `--dry-run` so it exits as soon as the probes have attached.
 
 ```sh
-sudo bpftrace -d all -e 'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }' 2>&1 | less
+sudo bpftrace --dry-run -d all -e 'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }' 2>&1 | less
 ```
 
 See how `comm` turns up again in the LLVM IR? Here's a snippet from bpftrace 0.26.
@@ -378,17 +383,16 @@ LLVM IR before optimization
   br i1 %2, label %helper_merge, label %helper_failure
 ```
 
-The syntax tree, the resolved types and the LLVM IR scroll by. bpftrace is a complete compiler. It parses the script, resolves types from the running kernel, and then LLVM compiles it to BPF, on the host you're tracing, every time you start a script.
+I only asked it to count calls and here I am looking at LLVM's intermediate representation (IR). Each time I start a script like this, bpftrace parses it, works out the types and compiles it on the machine I'm debugging.
 
 => ./ebpf-for-sres/14-bpftrace-inside.jpg What bpftrace does on every start
 
-I don't like that on production hosts:
+Most of the time that's very convenient. There are a couple of things I don't like about it on production hosts, though.
 
-* Every host needs the toolchain. On Rocky 9.9 bpftrace pulls in about 250 MB of LLVM and Clang libraries, and the one-liner peaks at about 160 MB of memory.
+* On my Rocky 9.9 setup bpftrace pulled in about 250 MB of LLVM and Clang libraries. The one-liner peaked at about 160 MB of memory.
 * In an incident I don't want to start by installing packages and compiling on the box that's in trouble. In a distroless container (an image without a shell and a package manager) I can't.
-* A compiler on a production host is more to patch and a gift to an attacker. Many hardening baselines forbid it.
 
-bpftrace stays the right tool for exploring on a box where it's already installed. But what I need during an incident should be one binary that's built and tested ahead of time and runs everywhere. Part 2 is about what stands in the way of that, and how CO-RE removes it.
+If bpftrace is already installed I'll happily use it to try out an idea. For a tool I keep coming back to, I'd prefer to compile it once and take a single binary along. Which brings me to part 2. What happens if the machine I compiled it on runs a different kernel?
 
 Read the next post of this series:
 

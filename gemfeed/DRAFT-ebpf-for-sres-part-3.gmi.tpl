@@ -1,6 +1,6 @@
 # eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
 
-In part 2 I built a static Go binary with a BPF program inside. This last part uses one where it pays off most for me: tracing a single pod in Kubernetes from a debug container, when the app image has no shell and you can't install anything on the node. After that it's about what BPF costs, why you have to expect lost events, and how LLMs change the work of writing these tools and reading their output.
+The application is running in Kubernetes, `/store` is slow and the container image doesn't even have a shell. Now what? This is where the static binary from part 2 comes in handy. I'll copy it into a debug container, have a look at the application's I/O and leave the application running.
 
 << template::inline::index ebpf-for-sres-part
 
@@ -11,61 +11,63 @@ In part 2 I built a static Go binary with a BPF program inside. This last part u
 
 ## One kernel, many namespaces
 
-BPF runs in the node's kernel and has no idea what a container is. A probe sees every process on the node. To trace one container you filter on what a container is made of: its mount namespace, its PID namespace or its cgroup.
+Where would you attach a tracepoint for a particular pod? All the containers on a Linux node share its kernel. If I attach a program to the entry of `write()`, it'll run for writes from the other pods on that node as well. I have to filter them out myself.
 
-Running a BPF tool inside a container needs privileges, plus access to the kernel's BTF and to tracefs, and both are often missing in a container's view of `/sys`. On top of that, modern app images are distroless: no shell, no package manager, nothing to work with.
+In this example I use the mount namespace of the application container. I also need permission to load the programs, access to the kernel's BTF and, for the syscall tracepoints, tracefs. A normal application container usually doesn't have all of that.
 
 => ./ebpf-for-sres/23-containers.jpg What changes when the target is a container
 
-## The question: how slow is /store for this pod?
+## How slow is /store for the application?
 
-The example I use is a pod with an EFS volume (NFS, managed by AWS) mounted at `/store` that feels slow. I want to know how many IOPS, how much throughput and what latency this one pod sees on that volume. Without restarting the pod, and without installing anything on the node.
+Say I have an EFS volume (AWS's managed NFS service) mounted at `/store`. How long does the application spend in `write()`? What about `fsync()` and `close()`? And how much data does it get through in a second?
 
-`storeiops` (example 13) answers that. It's one static binary with the BPF object embedded, and its output looks like this (illustrative numbers):
+I wrote `storeiops` (example 13) to find out. Here's an example of its output with `-bycomm`. The numbers are illustrative.
 
 ```
 16:02:11     PID COMM             OP         IOPS     MiB/s    AVG_us    MAX_us   ERR
                - java             write      1840      7.19      21.4    2210.9     0
+               - java             read        310      1.21     812.3    9120.4     0
                - java             fsync        92      0.00    8410.2   41022.7     0
                - java             close        88      0.00    5120.6   30219.0     0
-               - java             read        310      1.21     812.3    9120.4     0
          total 2330 IOPS
 ```
 
-Here `fsync` and `close` are the slow operations. That's what you'd expect on NFS, because that's when dirty data goes to the server. The `write()` calls themselves only fill the page cache.
+I'd look at `fsync()` first. It's taking over 8 ms on average, whereas a `write()` takes about 21 microseconds. A buffered write can finish as soon as the kernel has copied the data into the page cache. On NFS you can then spend quite some time waiting for the data to be flushed on `fsync()` or `close()`.
+
+By IOPS I mean the system calls the tool counted per second. That includes `close()`. A read may come entirely out of the page cache. I wouldn't compare that total directly with the EFS metrics.
 
 => https://github.com/snonux/ebpf-for-sres/tree/main/examples/13-k8s-store-iops Example 13: storeiops
 
 ## The workflow: debug container plus static binary
 
-You need Kubernetes 1.25 or newer (for ephemeral containers), kubectl 1.30 or newer (for `--profile=sysadmin`), a namespace whose Pod Security level allows privileged containers, and node kernels with BTF.
+I use ephemeral containers (stable since Kubernetes 1.25) and a `kubectl` with the `sysadmin` debug profile. The container runtime has to support `--target` and I need permission to add a privileged debug container. I also check that the node has `/sys/kernel/btf/vmlinux`.
 
 => https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/ Debug running pods (Kubernetes documentation)
 => ./ebpf-for-sres/24-k8s-workflow.jpg The whole workflow on one slide
 
-First, attach a debug container to the running pod:
+My pod is called `app-7d9f` and the container is called `app`. I've set the current kubectl namespace to the one the pod is running in.
 
 ```sh
 kubectl debug -it pod/app-7d9f --target=app --profile=sysadmin \
     --image=docker.io/library/busybox:latest --container=ebpf-debug -- sh
 ```
 
-`--target` puts it into the app container's PID namespace, so it sees the app's processes. `--profile=sysadmin` makes it privileged, which loading BPF needs. The image is plain busybox: it runs as root and has a shell and `tar`. The app image has neither.
+`--target` asks the runtime to put the debug container in the app container's PID namespace. `--profile=sysadmin` makes the debug container privileged. I use BusyBox because it has a shell and `tar`, which `kubectl cp` needs.
 
-Second, copy the binary in from another terminal:
+I leave that shell open. In a second terminal, from the `examples` directory of the repository, I copy the binary across.
 
 ```sh
 kubectl cp 13-k8s-store-iops/storeiops app-7d9f:/tmp/storeiops -c ebpf-debug
 ```
 
-Third, in the debug shell, find the app and check that you can see its volume:
+Back in the debug shell I check which PID belongs to the application. In this example it's 1. If the pod shares a PID namespace, PID 1 could be the pod's infrastructure process. In that case substitute the application's PID in both commands below.
 
 ```sh
-ps                              # PID 1 is usually the app
+ps
 ls /proc/1/root/store           # the app's /store, seen from the debug container
 ```
 
-Fourth, trace:
+If I can see the right files, I start the trace.
 
 ```sh
 /tmp/storeiops -pid 1 -path /store -bycomm
@@ -75,12 +77,12 @@ When you press Ctrl-C and exit, the BPF programs are unloaded with the process. 
 
 ### Gotchas
 
-* The debug image must run as root. `--profile=sysadmin` keeps the image's user, and a non-root user has no capabilities even in a privileged container. Chainguard's busybox runs as `nonroot`, for example. `--custom` with a `runAsUser: 0` security context fixes it (kubectl 1.31 or newer).
-* Containers don't have tracefs mounted, and libbpf needs it to attach tracepoints. storeiops mounts it when it's missing.
-* Namespaces with the `baseline` or `restricted` Pod Security level reject privileged ephemeral containers. With node access, `kubectl debug node/<node> -it --profile=sysadmin` is the alternative. Then you pass the app's host PID.
+* Check `id` in the debug shell. I use an image that runs as root. The privileged profile alone doesn't change the user specified in the image.
+* If tracefs is missing, `storeiops` tries to mount it so libbpf can look up the tracepoint IDs.
+* A namespace enforcing the `baseline` or `restricted` Pod Security Standard rejects privileged debug containers. The node debugging example further down needs separate permissions.
 * arm64 nodes (Graviton and friends) need an arm64 binary.
 
-storeiops doesn't see all I/O. `sendfile`, `splice` and metadata calls like `stat` are missing, but each of them would only be one more pair of tracepoints in the BPF file. I/O through `mmap` and `io_uring` is harder, because there's no syscall per read or write to hook.
+I count `read()`, `pread64()` and `readv()` as reads, and the corresponding writes as writes. The other rows cover `openat()`, `fsync()`, `fdatasync()` and `close()`. That leaves out quite a bit, e.g. `stat()`, `sendfile()` and `splice()`. With `mmap()` and `io_uring()` there may be no corresponding system call for an individual I/O at all.
 
 ## How storeiops filters
 
@@ -91,7 +93,7 @@ const volatile u64 target_mntns = 0;   // mount namespace inode, 0 = any
 const volatile u32 target_dev = 0;     // kernel dev_t of the filesystem at -path
 ```
 
-On every read, write, open, fsync or close, it first checks the mount namespace. All processes of one container share one mount namespace, and every namespace has a unique inode number:
+The first filter checks the inode number of the current task's mount namespace. That usually picks out the application container. A sidecar in the same pod can have a different mount namespace.
 
 ```c
 static __always_inline bool in_target_container(struct task_struct *t)
@@ -100,7 +102,7 @@ static __always_inline bool in_target_container(struct task_struct *t)
 }
 ```
 
-That throws away everything outside the app container in a few instructions. Then it turns the file descriptor into the file system it lives on. A file descriptor is an index into the process's table of open files, so the program follows that table to the `struct file`, its inode and the superblock:
+Next I need to know which file system a file descriptor belongs to. A file descriptor is an index into the process's table of open files. I follow it to the `struct file`, its inode and finally the superblock.
 
 ```c
 static __always_inline u32 fd_dev(struct task_struct *t, long fd)
@@ -120,13 +122,13 @@ static __always_inline u32 fd_dev(struct task_struct *t, long fd)
 }
 ```
 
-All of these are CO-RE reads (see part 2), so the same binary works on Rocky 9's 5.14 kernel and on newer ones.
+There's a catch here. `-path /store` selects the whole file system containing `/store`. If you forgot to mount the volume, you may end up counting I/O on the container's root file system! A bind mount of another directory on the same file system can match too.
 
-Only if both filters match does the entry handler record a start time. (An `open` has no file descriptor yet, so its file system is checked on return.) The exit handler computes the latency and adds it to a stats entry per PID and operation in a hash map. There's no ring buffer, so a slow reader can't cause drops, and the cost stays low even for a busy app.
+For a `read()` I check both filters on entry and save a timestamp under the thread ID. On return I add the elapsed time to the totals for that PID and operation. With `openat()` I only have a file descriptor on return, so that's when I check the file system. Failed opens don't show up, even in the `ERR` column.
 
 ### The user side
 
-The Go half is mostly plumbing. Because the debug container shares the app's PID namespace, `/proc/1` is the app:
+So why pass `-pid 1` if I'm tracing a whole mount namespace? The Go program uses that PID to look up two things in `/proc`.
 
 * `stat` of `/proc/1/ns/mnt` gives the inode number of the mount namespace.
 * `stat` of `/proc/1/root/store` gives the device of the app's `/store` mount, even though the debug container has no such mount itself.
@@ -142,17 +144,17 @@ m, err := bpfrun.Load(bpfObj, "storeiops.bpf.o", func(m *bpf.Module) error {
 })
 ```
 
-After that it reads and clears the stats map once per interval and prints it.
+Once per interval the Go program reads and deletes the entries in the stats map. With `-bycomm` it groups the rows by name and operation before printing them. The program can miss updates while it's draining the map, and two threads can race when updating the maximum. I treat the numbers as a guide.
 
 ## Rehearsing it with podman
 
-You don't need a cluster to try this. Once you have the static binary from part 2, these commands reproduce the setup on one Rocky 9 box: an app container writing to a `/store` volume, a privileged debug container in the app's PID namespace, a copy of the binary, and then the trace.
+For a rehearsal I use a tmpfs and two local containers. That's enough to check the filters. I wouldn't draw any conclusions about NFS latency from a tmpfs, of course. Start in the root of the repository with the static binary from part 2.
 
 ```sh
 cd examples/13-k8s-store-iops
 sudo podman run -d --name app --mount type=tmpfs,destination=/store \
     registry.access.redhat.com/ubi9/ubi-minimal \
-    sh -c 'while true; do dd if=/dev/zero of=/store/data bs=4k count=64 conv=fsync status=none; done'
+    sh -c 'while true; do dd if=/dev/zero of=/store/data bs=4k count=64 conv=fsync status=none; cat /store/data >/dev/null; cat /etc/os-release >/dev/null; sleep 0.1; done'
 sudo podman run -d --name debug --privileged --pid=container:app \
     docker.io/library/busybox sleep 3600
 sudo podman cp storeiops debug:/tmp/storeiops
@@ -161,7 +163,7 @@ sudo podman exec debug /tmp/storeiops -pid 1 -path /store -bycomm -duration 15s
 sudo podman rm -f -t 0 --depend app   # removes debug too, it depends on app
 ```
 
-`ps` in the debug container shows only the app's processes and its own. The trace shows nothing from the host or from other containers, only the app's I/O on `/store`. `podman-demo.sh` in the same directory runs the same steps.
+Both `cat` commands run in the same container. Only the one reading `/store/data` should contribute to the read count. Have a look at `podman-demo.sh` in the same directory if you want to run the whole thing in one go.
 
 => ./ebpf-for-sres/gif-13-storeiops.gif podman-demo.sh: the app container, the debug container, and storeiops tracing only /store
 
@@ -175,20 +177,25 @@ Two questions come up every time: what does this cost, and can I trust the numbe
 
 ### Cost
 
-The kernel can count runs and nanoseconds per BPF program once you enable `bpf_stats`:
+How much time does the CPU spend running my BPF program? Linux can collect statistics for this. The setting is system-wide, so I save the old value and put it back afterwards.
 
 ```sh
-sudo sysctl kernel.bpf_stats_enabled=1
-sudo bpftool prog show      # look for run_time_ns and run_cnt
+(
+    old=$(sysctl -n kernel.bpf_stats_enabled) || exit 1
+    trap 'sudo sysctl -q "kernel.bpf_stats_enabled=$old"' EXIT
+    sudo sysctl -q kernel.bpf_stats_enabled=1 || exit 1
+    sleep 5
+    sudo bpftool prog show      # look for run_time_ns and run_cnt
+)
 ```
 
-`run_time_ns` divided by `run_cnt` is the average cost per run. `overhead.sh` in example 10 does this for you. On the 6.18 kernel I wrote the examples on, a program that counts syscalls by process name cost about 130 nanoseconds per run. Multiply that by the event rate and you know what the program costs you.
+`overhead.sh` in example 10 runs a small workload and divides `run_time_ns` by `run_cnt` for programs with a non-zero count. If you're comparing two snapshots, divide the differences. On the 6.18 kernel my counting program took about 130 ns per run. At a million calls a second that's 0.13 seconds of CPU time every second.
 
-That's the lower limit, though, because the kernel only measures the program itself and not the way into it. The way in is the most expensive for uprobes. Each hit traps into the kernel, and that takes much longer than a small program like this one. If you need the real number, measure the traced application with and without the probe.
+That leaves out the cost of getting to the program in the first place. A uprobe, for example, involves a trap into the kernel. To find out what the application pays, run the same workload with and without the probe.
 
 ### Drops
 
-BPF never blocks the traced process. If user space doesn't read fast enough, events are dropped. The Go program in example 10 makes that visible: it reads the ring buffer slowly on purpose and counts the failed reservations. This is from the test run on the Rocky 9.9 VM:
+What happens if I send an event for every system call and then take my time reading them? Example 10 has a `-slow` option for just that purpose. When the ring buffer fills up, the BPF program counts the failed reservations and carries on. It doesn't wait for the reader. Here are three seconds from the Rocky 9.9 VM.
 
 ```
 received      385   dropped     7294 events/s
@@ -196,59 +203,63 @@ received      433   dropped     8385 events/s
 received      420   dropped     8338 events/s
 ```
 
-On real hardware the gap is much bigger. This is the same program on my laptop:
+On my laptop I managed to lose quite a few more!
 
 => ./ebpf-for-sres/gif-10-drops.gif A slow reader: 700 to 900 events received per second, 150,000 to 290,000 dropped
 
-bpftrace prints "Lost N events" in the same situation. A tool that streams every event must report its drops, and I look at them before I trust a latency percentile. That's also why I aggregate in the kernel wherever I can: a counter in a map can't be dropped.
+I'd be very suspicious of a 99th percentile calculated from those few hundred events that made it through. What if most of the missing ones were from the busiest second? If I only need a histogram, I keep it in a map in the kernel. That saves me streaming every event. I still have to check for failed map updates, e.g. when a hash map fills up.
 
 => https://github.com/snonux/ebpf-for-sres/tree/main/examples/10-overhead-drops Example 10: overhead and drops
 
-Apart from that: loading BPF needs root, or `CAP_BPF` plus `CAP_PERFMON`. So treat it like any other root tool, and run it on staging first.
+I try these tools on a staging box first. For tracing I'll usually need root or capabilities such as `CAP_BPF` and `CAP_PERFMON`. Mounting tracefs and accessing another process's files have their own permission checks.
 
-## BPF + SRE + LLM
+## Where I use an LLM
 
-BPF used to have a steep learning curve: the verifier, CO-RE, and all the build and deployment glue. LLMs flatten it. They write the BPF C and the loader from a plain description, they know the verifier's rules and can fix its error messages, and they handle the build plumbing that usually eats my afternoon.
+I used an LLM to write the examples. It saved me quite a bit of typing, especially for the Go loader and the build scripts. What I find particularly useful is giving it the verifier log together with the C code.
 
-All examples in the repository were written that way and then tested on a real kernel, including the fix for the RHEL 9 tracepoint quirk from part 2. I'm still the one responsible for what runs on production, of course.
+Of course, I still had to run the examples on the kernels I was interested in. Just compiling the code wouldn't have told me about the problem with the syscall tracepoints on Rocky 9 from part 2.
 
-The other half is analysis. An LLM that gets both a syscall trace and the source code can tell you which code path produces the pattern you see.
+What about going in the other direction? Given a trace and the source code, where would I start looking?
 
-### From /store syscalls to the line of code
+### Where did that fsync come from?
 
-ior, my I/O syscall tracer, is built on the same ideas as the examples in this series: libbpfgo, syscall tracepoints, CO-RE and a static binary built on Rocky 9. So it runs in a debug container, too.
+My I/O tracer `ior` uses libbpfgo, syscall tracepoints and CO-RE as well. I build a static binary on Rocky 9, so I can copy it into a debug container just like `storeiops`.
+
+=> ./2026-05-08-unveiling-ior-ng-part-1.gmi Unveiling I/O Riot NG — Part 1: a guided tour
 
 => https://git.buetow.org/ior I/O Riot NG
 
-There's one difference to storeiops. ior filters by PID and not by mount namespace, and BPF sees the PID on the node, not the one inside the pod. With `-pid 1` in the pod's debug container, ior would wait for events from the node's PID 1 and record nothing from the app. So use a debug container on the node instead, which sees the node's PIDs:
+Be careful with `-pid` here. `storeiops` looks the PID up in the debug container's `/proc`. The PID filter in ior uses the PID as seen on the node. If I pass `-pid 1` to ior I could be tracing the node's init process! I use a node debug pod for this example and check the PID there. First I set `NODE` to the name of the node running the app.
 
 ```sh
-kubectl debug node/<node> -it --profile=sysadmin \
+kubectl debug "node/$NODE" -it --profile=sysadmin \
     --image=docker.io/library/busybox:latest -- sh
 ```
 
-It prints the name of the debugger pod. Upload the static ior binary from another terminal:
+`kubectl` prints the name of the new debugger pod. In the second terminal I set `DEBUG_POD` to that name and copy my static ior binary across.
 
 ```sh
-kubectl cp ior <debugger-pod>:/tmp/ior
+kubectl cp ior "$DEBUG_POD:/tmp/ior"
 ```
 
-Then trace the app for a minute. Unlike storeiops, ior doesn't mount tracefs for you:
+In the debug shell I check whether tracefs is already mounted and find the Java process. There may be several. Check the command line and `/proc/PID/cgroup` against the pod you're interested in before using the node PID. Here I'll use 48213 as an example.
 
 ```sh
-mount -t tracefs tracefs /sys/kernel/tracing
-ps | grep java                  # the app's PID on the node
-/tmp/ior -pid <PID> -path /store/ -plain -duration 60 > /tmp/store.csv
+test -d /sys/kernel/tracing/events || mount -t tracefs tracefs /sys/kernel/tracing
+ps | grep java
+PID=48213
+cat "/proc/$PID/cgroup"
+/tmp/ior -pid "$PID" -path /store/ -plain -duration 60 > /tmp/store.csv
 ```
 
-And copy the file out. The debugger pod stays around until you delete it:
+I keep the debug shell open until I've copied the file out from the second terminal. Then I delete the debug pod.
 
 ```sh
-kubectl cp <debugger-pod>:/tmp/store.csv store.csv
-kubectl delete pod <debugger-pod>
+kubectl cp "$DEBUG_POD:/tmp/store.csv" store.csv
+kubectl delete pod "$DEBUG_POD"
 ```
 
-Every line is one file syscall with its duration in nanoseconds and its file. This is from a small shell loop writing to `/store`:
+Here are the first two events from a small shell loop writing to `/store`. The durations are in nanoseconds. The `-path` filter depends on the paths ior can associate with the calls, so it can give different results from the device filter in `storeiops`.
 
 ```
 durationToPrevNs,durationNs,comm,pid.tid,name,ret,file
@@ -256,27 +267,27 @@ durationToPrevNs,durationNs,comm,pid.tid,name,ret,file
 00006252,00008235,sh,1367274.1367274,write,2,"/store/data%(1,O_WRONLY|O_CREAT|O_TRUNC)"
 ```
 
-Then I hand `store.csv` and the application's source tree to an LLM with a prompt like this:
+Now suppose I see lots of `fsync()` calls in the full trace. With a local model I can give it the relevant source files and a sanitised excerpt from `store.csv` and ask something like this.
 
 ```
-Here is 60 s of file I/O on /store and the app's source tree. Which code
-paths cause the fsync calls, and how would you batch them?
+Which code paths could account for these fsync calls? Show me the
+call sites and suggest how I could check which one it was.
 ```
 
-There's an alternative to matching the trace against the source afterwards. A more complex program could attach uprobes to the application's own functions, remember which function a thread is in, and tag every syscall with it. Then the trace itself names the code path. That's more work to build and it needs the app's symbols, so for a quick incident the LLM route is the cheaper first step.
+A system call and a timestamp don't give me a source line. I take the suggestions as places to look. If there are two likely callers, I can put a uprobe on each one and check which one runs when the calls occur.
 
 ## What is loaded on this box?
 
-Sooner or later you want to know what BPF is running on a machine, yours or somebody else's. bpftool asks the kernel:
+While example 11 is running, try this in a second terminal.
 
 ```sh
-sudo bpftool prog show name count_writes         # type, load time, maps, who loaded it
+sudo bpftool prog show name count_writes         # program ID, type and maps
 sudo bpftool map dump name counts                # read a map from the outside
-sudo bpftool perf show                           # which process attached to which probe
+sudo bpftool perf show                           # perf event attachments
 sudo bpftool prog dump xlated name count_writes  # the bytecode the verifier accepted
 ```
 
-On my Rocky 9.9 test box 12 of the 14 loaded programs were systemd's own cgroup programs, so filter by name. Monitoring agents and security tools load BPF programs too. Programs disappear when their loader exits, unless they were pinned under `/sys/fs/bpf`. bpftool is one package on Rocky 9, and unlike bpftrace it needs no compiler.
+On my Rocky 9.9 test box 12 of the 14 loaded programs were systemd's own cgroup programs. That's why I filter by name. With these examples the loader closes its links when it exits. In general a program stays loaded as long as something holds a reference to it, e.g. a link, an open file descriptor or a pin in `/sys/fs/bpf`.
 
 ## Where to go from here
 
