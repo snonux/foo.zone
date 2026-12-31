@@ -1,30 +1,17 @@
 # eBPF for SREs - Part 2: CO-RE and static Go binaries
 
-> Published at 2026-12-31T12:40:18+02:00
+> Published at 2027-01-01T12:40:18+02:00
 
 I don't fancy installing a compiler on a busy production machine during an incident. I'd much rather copy a single binary across and run it. That's what I do with my I/O tracer `ior`. There's a snag, though. I hardly ever build it on the machine I'm going to trace.
 
 => ./2026-05-08-unveiling-ior-ng-part-1.gmi Unveiling I/O Riot NG — Part 1: a guided tour
 
-=> ./2026-12-31-ebpf-for-sres-part-1.gmi 2026-12-31 eBPF for SREs - Part 1: what BPF is, and bpftrace
-=> ./2026-12-31-ebpf-for-sres-part-2.gmi 2026-12-31 eBPF for SREs - Part 2: CO-RE and static Go binaries (You are currently reading this)
-=> ./2026-12-31-ebpf-for-sres-part-3.gmi 2026-12-31 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
+<< template::inline::index ebpf-for-sres-part
 
 => ./ebpf-for-sres/01-cover.jpg The cover slide of the talk
 => https://github.com/snonux/ebpf-for-sres Slides, speaker notes and examples
 
-## Table of Contents
-
-* ⇢ eBPF for SREs - Part 2: CO-RE and static Go binaries
-* ⇢ ⇢ What if the kernel is different?
-* ⇢ ⇢ BTF: the kernel describes its own types
-* ⇢ ⇢ How CO-RE finds the right field
-* ⇢ ⇢ ⇢ What it looks like in the code
-* ⇢ ⇢ The anatomy of a tool: BPF C in the kernel, Go in user space
-* ⇢ ⇢ Three ways the two halves talk
-* ⇢ ⇢ How long does a name lookup take?
-* ⇢ ⇢ The other examples
-* ⇢ ⇢ One static binary, built ahead of time
+<< template::inline::toc
 
 ## What if the kernel is different?
 
@@ -276,7 +263,7 @@ Part 3 uses exactly such a binary in a Kubernetes debug container.
 
 Read the next post of this series:
 
-=> ./2026-12-31-ebpf-for-sres-part-3.gmi eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
+=> ./2027-01-02-ebpf-for-sres-part-3.gmi eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
 
 Read the previous post of this series:
 
@@ -284,11 +271,7 @@ Read the previous post of this series:
 
 Other related posts:
 
-=> ./2026-12-02-ior-ng-1.3.1-beyond-file-io.gmi 2026-12-02 I/O Riot NG 1.3.1: beyond file I/O
-=> ./2026-05-17-unveiling-ior-ng-part-3.gmi 2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood
-=> ./2026-05-11-unveiling-ior-ng-part-2.gmi 2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere
-=> ./2026-05-08-unveiling-ior-ng-part-1.gmi 2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour
-=> ./2018-06-01-realistic-load-testing-with-ioriot-for-linux.gmi 2018-06-01 Realistic load testing with I/O Riot for Linux
+<< template::inline::rindex ior ioriot
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
 

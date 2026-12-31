@@ -381,7 +381,7 @@ If bpftrace is already installed I'll happily use it to try out an idea. For a t
 
 Read the next post of this series:
 
-=> ./2026-12-31-ebpf-for-sres-part-2.gmi eBPF for SREs - Part 2: CO-RE and static Go binaries
+=> ./2027-01-01-ebpf-for-sres-part-2.gmi eBPF for SREs - Part 2: CO-RE and static Go binaries
 
 Other related posts:
 

@@ -1,33 +1,15 @@
 # eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
 
-> Published at 2026-12-31T12:40:18+02:00
+> Published at 2027-01-02T12:40:18+02:00
 
 The application is running in Kubernetes, `/store` is slow and the container image doesn't even have a shell. Now what? This is where the static binary from part 2 comes in handy. I'll copy it into a debug container, have a look at the application's I/O and leave the application running.
 
-=> ./2026-12-31-ebpf-for-sres-part-1.gmi 2026-12-31 eBPF for SREs - Part 1: what BPF is, and bpftrace
-=> ./2026-12-31-ebpf-for-sres-part-2.gmi 2026-12-31 eBPF for SREs - Part 2: CO-RE and static Go binaries
-=> ./2026-12-31-ebpf-for-sres-part-3.gmi 2026-12-31 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs (You are currently reading this)
+<< template::inline::index ebpf-for-sres-part
 
 => ./ebpf-for-sres/01-cover.jpg The cover slide of the talk
 => https://github.com/snonux/ebpf-for-sres Slides, speaker notes and examples
 
-## Table of Contents
-
-* ⇢ eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
-* ⇢ ⇢ One kernel, many namespaces
-* ⇢ ⇢ How slow is /store for the application?
-* ⇢ ⇢ The workflow: debug container plus static binary
-* ⇢ ⇢ ⇢ Gotchas
-* ⇢ ⇢ How storeiops filters
-* ⇢ ⇢ ⇢ The user side
-* ⇢ ⇢ Rehearsing it with podman
-* ⇢ ⇢ Measure the cost, and expect losses
-* ⇢ ⇢ ⇢ Cost
-* ⇢ ⇢ ⇢ Drops
-* ⇢ ⇢ Where I use an LLM
-* ⇢ ⇢ ⇢ Where did that fsync come from?
-* ⇢ ⇢ What is loaded on this box?
-* ⇢ ⇢ Where to go from here
+<< template::inline::toc
 
 ## One kernel, many namespaces
 
@@ -334,15 +316,11 @@ Run them on a staging box and take one apart.
 
 Read the previous post of this series:
 
-=> ./2026-12-31-ebpf-for-sres-part-2.gmi eBPF for SREs - Part 2: CO-RE and static Go binaries
+=> ./2027-01-01-ebpf-for-sres-part-2.gmi eBPF for SREs - Part 2: CO-RE and static Go binaries
 
 Other related posts:
 
-=> ./2026-12-02-ior-ng-1.3.1-beyond-file-io.gmi 2026-12-02 I/O Riot NG 1.3.1: beyond file I/O
-=> ./2026-05-17-unveiling-ior-ng-part-3.gmi 2026-05-17 Unveiling I/O Riot NG — Part 3: under the hood
-=> ./2026-05-11-unveiling-ior-ng-part-2.gmi 2026-05-11 Unveiling I/O Riot NG — Part 2: install and compile once, run everywhere
-=> ./2026-05-08-unveiling-ior-ng-part-1.gmi 2026-05-08 Unveiling I/O Riot NG — Part 1: a guided tour
-=> ./2018-06-01-realistic-load-testing-with-ioriot-for-linux.gmi 2018-06-01 Realistic load testing with I/O Riot for Linux
+<< template::inline::rindex ior ioriot
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
 
