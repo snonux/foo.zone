@@ -15,8 +15,8 @@ Say one request in a thousand times out. I suspect the service occasionally spen
 That's the bit I like as an SRE. I can add the observability I'm missing while the problem is still there, without changing a line of application code, recompiling or restarting the service.
 
 [2026-12-31 eBPF for SREs - Part 1: what BPF is, and bpftrace (You are currently reading this)](./2026-12-31-ebpf-for-sres-part-1.md)  
-[2026-12-31 eBPF for SREs - Part 2: CO-RE and static Go binaries](./2026-12-31-ebpf-for-sres-part-2.md)  
-[2026-12-31 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs](./2026-12-31-ebpf-for-sres-part-3.md)  
+[2027-01-01 eBPF for SREs - Part 2: CO-RE and static Go binaries](./2027-01-01-ebpf-for-sres-part-2.md)  
+[2027-01-02 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs](./2027-01-02-ebpf-for-sres-part-3.md)  
 
 [![The cover slide of the talk](./ebpf-for-sres/01-cover.jpg "The cover slide of the talk")](./ebpf-for-sres/01-cover.jpg)  
 
@@ -401,7 +401,7 @@ If bpftrace is already installed I'll happily use it to try out an idea. For a t
 
 Read the next post of this series:
 
-[eBPF for SREs - Part 2: CO-RE and static Go binaries](./2026-12-31-ebpf-for-sres-part-2.md)  
+[eBPF for SREs - Part 2: CO-RE and static Go binaries](./2027-01-01-ebpf-for-sres-part-2.md)  
 
 Other related posts:
 

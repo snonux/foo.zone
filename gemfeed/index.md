@@ -2,8 +2,8 @@
 
 ## To be in the .zone!
 
-[2026-12-31 - eBPF for SREs - Part 3: Kubernetes, overhead and LLMs](./2026-12-31-ebpf-for-sres-part-3.md)  
-[2026-12-31 - eBPF for SREs - Part 2: CO-RE and static Go binaries](./2026-12-31-ebpf-for-sres-part-2.md)  
+[2027-01-02 - eBPF for SREs - Part 3: Kubernetes, overhead and LLMs](./2027-01-02-ebpf-for-sres-part-3.md)  
+[2027-01-01 - eBPF for SREs - Part 2: CO-RE and static Go binaries](./2027-01-01-ebpf-for-sres-part-2.md)  
 [2026-12-31 - eBPF for SREs - Part 1: what BPF is, and bpftrace](./2026-12-31-ebpf-for-sres-part-1.md)  
 [2026-12-29 - 'Fluent Forever' book notes](./2026-12-29-fluent-forever-book-notes.md)  
 [2026-12-17 - The release of DTail 5.0.0](./2026-12-17-the-release-of-dtail-5-0-0.md)  

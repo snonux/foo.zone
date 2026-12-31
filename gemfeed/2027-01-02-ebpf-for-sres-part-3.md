@@ -1,12 +1,12 @@
 # eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
 
-> Published at 2026-12-31T12:40:18+02:00
+> Published at 2027-01-02T12:40:18+02:00
 
 The application is running in Kubernetes, `/store` is slow and the container image doesn't even have a shell. Now what? This is where the static binary from part 2 comes in handy. I'll copy it into a debug container, have a look at the application's I/O and leave the application running.
 
 [2026-12-31 eBPF for SREs - Part 1: what BPF is, and bpftrace](./2026-12-31-ebpf-for-sres-part-1.md)  
-[2026-12-31 eBPF for SREs - Part 2: CO-RE and static Go binaries](./2026-12-31-ebpf-for-sres-part-2.md)  
-[2026-12-31 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs (You are currently reading this)](./2026-12-31-ebpf-for-sres-part-3.md)  
+[2027-01-01 eBPF for SREs - Part 2: CO-RE and static Go binaries](./2027-01-01-ebpf-for-sres-part-2.md)  
+[2027-01-02 eBPF for SREs - Part 3: Kubernetes, overhead and LLMs (You are currently reading this)](./2027-01-02-ebpf-for-sres-part-3.md)  
 
 [![The cover slide of the talk](./ebpf-for-sres/01-cover.jpg "The cover slide of the talk")](./ebpf-for-sres/01-cover.jpg)  
 [Slides, speaker notes and examples](https://github.com/snonux/ebpf-for-sres)  
@@ -334,7 +334,7 @@ Run them on a staging box and take one apart.
 
 Read the previous post of this series:
 
-[eBPF for SREs - Part 2: CO-RE and static Go binaries](./2026-12-31-ebpf-for-sres-part-2.md)  
+[eBPF for SREs - Part 2: CO-RE and static Go binaries](./2027-01-01-ebpf-for-sres-part-2.md)  
 
 Other related posts:
 
