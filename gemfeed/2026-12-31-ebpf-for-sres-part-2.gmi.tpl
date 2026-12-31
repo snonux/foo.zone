@@ -1,5 +1,7 @@
 # eBPF for SREs - Part 2: CO-RE and static Go binaries
 
+> Published at 2026-12-31T12:40:18+02:00
+
 I don't fancy installing a compiler on a busy production machine during an incident. I'd much rather copy a single binary across and run it. That's what I do with my I/O tracer `ior`. There's a snag, though. I hardly ever build it on the machine I'm going to trace.
 
 => ./2026-05-08-unveiling-ior-ng-part-1.gmi Unveiling I/O Riot NG — Part 1: a guided tour
@@ -261,15 +263,15 @@ Part 3 uses exactly such a binary in a Kubernetes debug container.
 
 Read the next post of this series:
 
-=> ./DRAFT-ebpf-for-sres-part-3.gmi eBPF for SREs - Part 3: Kubernetes, overhead and LLMs (draft)
+=> ./2026-12-31-ebpf-for-sres-part-3.gmi eBPF for SREs - Part 3: Kubernetes, overhead and LLMs
 
 Read the previous post of this series:
 
-=> ./DRAFT-ebpf-for-sres-part-1.gmi eBPF for SREs - Part 1: what BPF is, and bpftrace (draft)
+=> ./2026-12-31-ebpf-for-sres-part-1.gmi eBPF for SREs - Part 1: what BPF is, and bpftrace
 
 Other related posts:
 
-<< template::inline::rindex ior ioriot bpf
+<< template::inline::rindex ior ioriot
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
 

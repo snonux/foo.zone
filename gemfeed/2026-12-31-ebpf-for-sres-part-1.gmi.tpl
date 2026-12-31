@@ -1,5 +1,7 @@
 # eBPF for SREs - Part 1: what BPF is, and bpftrace
 
+> Published at 2026-12-31T12:40:18+02:00
+
 I recently gave a 50-minute talk on eBPF for SREs and got good feedback on it. So I thought I'd write it up here as well. You can find the slides, my speaker notes and all 13 examples in the same repository. I tested them on Rocky Linux 9.9.
 
 I'll start with what the kernel lets you do and how it checks your programs. Then we'll have a look at bpftrace, a command-line tool that turns short scripts into eBPF programs. A single line is enough to count how often each program tries to open a file.
@@ -379,11 +381,11 @@ If bpftrace is already installed I'll happily use it to try out an idea. For a t
 
 Read the next post of this series:
 
-=> ./DRAFT-ebpf-for-sres-part-2.gmi eBPF for SREs - Part 2: CO-RE and static Go binaries (draft)
+=> ./2026-12-31-ebpf-for-sres-part-2.gmi eBPF for SREs - Part 2: CO-RE and static Go binaries
 
 Other related posts:
 
-<< template::inline::rindex ior ioriot bpf
+<< template::inline::rindex ior ioriot
 
 E-Mail your comments to `paul@nospam.buetow.org` :-)
 
