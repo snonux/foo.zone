@@ -21,7 +21,7 @@
 <div class="content">
 <h1 style='display: inline' id='ebpf-for-sres---part-3-kubernetes-overhead-and-llms'>eBPF for SREs - Part 3: Kubernetes, overhead and LLMs</h1><br />
 <br />
-<span>In part 2 I built a static Go binary with a BPF program inside. This last part uses one where it pays off most for me: tracing a single pod in Kubernetes from a debug container, when the app image has no shell and you can&#39;t install anything on the node. After that it&#39;s about what BPF costs, why you have to expect lost events, and how LLMs change the work of writing these tools and reading their output.</span><br />
+<span>The application is running in Kubernetes, <span class='inlinecode'>/store</span> is slow and the container image doesn&#39;t even have a shell. Now what? This is where the static binary from part 2 comes in handy. I&#39;ll copy it into a debug container, have a look at the application&#39;s I/O and leave the application running.</span><br />
 <br />
 <br />
 <a href='./ebpf-for-sres/01-cover.jpg'><img alt='The cover slide of the talk' title='The cover slide of the talk' src='./ebpf-for-sres/01-cover.jpg' /></a><br />
@@ -32,7 +32,7 @@
 <ul>
 <li><a href='#ebpf-for-sres---part-3-kubernetes-overhead-and-llms'>eBPF for SREs - Part 3: Kubernetes, overhead and LLMs</a></li>
 <li>⇢ <a href='#one-kernel-many-namespaces'>One kernel, many namespaces</a></li>
-<li>⇢ <a href='#the-question-how-slow-is-store-for-this-pod'>The question: how slow is /store for this pod?</a></li>
+<li>⇢ <a href='#how-slow-is-store-for-the-application'>How slow is /store for the application?</a></li>
 <li>⇢ <a href='#the-workflow-debug-container-plus-static-binary'>The workflow: debug container plus static binary</a></li>
 <li>⇢ ⇢ <a href='#gotchas'>Gotchas</a></li>
 <li>⇢ <a href='#how-storeiops-filters'>How storeiops filters</a></li>
@@ -41,46 +41,48 @@
 <li>⇢ <a href='#measure-the-cost-and-expect-losses'>Measure the cost, and expect losses</a></li>
 <li>⇢ ⇢ <a href='#cost'>Cost</a></li>
 <li>⇢ ⇢ <a href='#drops'>Drops</a></li>
-<li>⇢ <a href='#bpf--sre--llm'>BPF + SRE + LLM</a></li>
-<li>⇢ ⇢ <a href='#from-store-syscalls-to-the-line-of-code'>From /store syscalls to the line of code</a></li>
+<li>⇢ <a href='#where-i-use-an-llm'>Where I use an LLM</a></li>
+<li>⇢ ⇢ <a href='#where-did-that-fsync-come-from'>Where did that fsync come from?</a></li>
 <li>⇢ <a href='#what-is-loaded-on-this-box'>What is loaded on this box?</a></li>
 <li>⇢ <a href='#where-to-go-from-here'>Where to go from here</a></li>
 </ul><br />
 <h2 style='display: inline' id='one-kernel-many-namespaces'>One kernel, many namespaces</h2><br />
 <br />
-<span>BPF runs in the node&#39;s kernel and has no idea what a container is. A probe sees every process on the node. To trace one container you filter on what a container is made of: its mount namespace, its PID namespace or its cgroup.</span><br />
+<span>Where would you attach a tracepoint for a particular pod? All the containers on a Linux node share its kernel. If I attach a program to the entry of <span class='inlinecode'>write()</span>, it&#39;ll run for writes from the other pods on that node as well. I have to filter them out myself.</span><br />
 <br />
-<span>Running a BPF tool inside a container needs privileges, plus access to the kernel&#39;s BTF and to tracefs, and both are often missing in a container&#39;s view of <span class='inlinecode'>/sys</span>. On top of that, modern app images are distroless: no shell, no package manager, nothing to work with.</span><br />
+<span>In this example I use the mount namespace of the application container. I also need permission to load the programs, access to the kernel&#39;s BTF and, for the syscall tracepoints, tracefs. A normal application container usually doesn&#39;t have all of that.</span><br />
 <br />
 <a href='./ebpf-for-sres/23-containers.jpg'><img alt='What changes when the target is a container' title='What changes when the target is a container' src='./ebpf-for-sres/23-containers.jpg' /></a><br />
 <br />
-<h2 style='display: inline' id='the-question-how-slow-is-store-for-this-pod'>The question: how slow is /store for this pod?</h2><br />
+<h2 style='display: inline' id='how-slow-is-store-for-the-application'>How slow is /store for the application?</h2><br />
 <br />
-<span>The example I use is a pod with an EFS volume (NFS, managed by AWS) mounted at <span class='inlinecode'>/store</span> that feels slow. I want to know how many IOPS, how much throughput and what latency this one pod sees on that volume. Without restarting the pod, and without installing anything on the node.</span><br />
+<span>Say I have an EFS volume (AWS&#39;s managed NFS service) mounted at <span class='inlinecode'>/store</span>. How long does the application spend in <span class='inlinecode'>write()</span>? What about <span class='inlinecode'>fsync()</span> and <span class='inlinecode'>close()</span>? And how much data does it get through in a second?</span><br />
 <br />
-<span><span class='inlinecode'>storeiops</span> (example 13) answers that. It&#39;s one static binary with the BPF object embedded, and its output looks like this (illustrative numbers):</span><br />
+<span>I wrote <span class='inlinecode'>storeiops</span> (example 13) to find out. Here&#39;s an example of its output with <span class='inlinecode'>-bycomm</span>. The numbers are illustrative.</span><br />
 <br />
 <pre>
 16:02:11     PID COMM             OP         IOPS     MiB/s    AVG_us    MAX_us   ERR
                - java             write      1840      7.19      21.4    2210.9     0
+               - java             read        310      1.21     812.3    9120.4     0
                - java             fsync        92      0.00    8410.2   41022.7     0
                - java             close        88      0.00    5120.6   30219.0     0
-               - java             read        310      1.21     812.3    9120.4     0
          total 2330 IOPS
 </pre>
 <br />
-<span>Here <span class='inlinecode'>fsync</span> and <span class='inlinecode'>close</span> are the slow operations. That&#39;s what you&#39;d expect on NFS, because that&#39;s when dirty data goes to the server. The <span class='inlinecode'>write()</span> calls themselves only fill the page cache.</span><br />
+<span>I&#39;d look at <span class='inlinecode'>fsync()</span> first. It&#39;s taking over 8 ms on average, whereas a <span class='inlinecode'>write()</span> takes about 21 microseconds. A buffered write can finish as soon as the kernel has copied the data into the page cache. On NFS you can then spend quite some time waiting for the data to be flushed on <span class='inlinecode'>fsync()</span> or <span class='inlinecode'>close()</span>.</span><br />
+<br />
+<span>By IOPS I mean the system calls the tool counted per second. That includes <span class='inlinecode'>close()</span>. A read may come entirely out of the page cache. I wouldn&#39;t compare that total directly with the EFS metrics.</span><br />
 <br />
 <a class='textlink' href='https://github.com/snonux/ebpf-for-sres/tree/main/examples/13-k8s-store-iops'>Example 13: storeiops</a><br />
 <br />
 <h2 style='display: inline' id='the-workflow-debug-container-plus-static-binary'>The workflow: debug container plus static binary</h2><br />
 <br />
-<span>You need Kubernetes 1.25 or newer (for ephemeral containers), kubectl 1.30 or newer (for <span class='inlinecode'>--profile=sysadmin</span>), a namespace whose Pod Security level allows privileged containers, and node kernels with BTF.</span><br />
+<span>I use ephemeral containers (stable since Kubernetes 1.25) and a <span class='inlinecode'>kubectl</span> with the <span class='inlinecode'>sysadmin</span> debug profile. The container runtime has to support <span class='inlinecode'>--target</span> and I need permission to add a privileged debug container. I also check that the node has <span class='inlinecode'>/sys/kernel/btf/vmlinux</span>.</span><br />
 <br />
 <a class='textlink' href='https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/'>Debug running pods (Kubernetes documentation)</a><br />
 <a href='./ebpf-for-sres/24-k8s-workflow.jpg'><img alt='The whole workflow on one slide' title='The whole workflow on one slide' src='./ebpf-for-sres/24-k8s-workflow.jpg' /></a><br />
 <br />
-<span>First, attach a debug container to the running pod:</span><br />
+<span>My pod is called <span class='inlinecode'>app-7d9f</span> and the container is called <span class='inlinecode'>app</span>. I&#39;ve set the current kubectl namespace to the one the pod is running in.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -90,9 +92,9 @@ http://www.gnu.org/software/src-highlite -->
 <span style="color: #1d1f21">    --image</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">docker</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">io/library/busybox</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">latest --container</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">ebpf-debug -- sh</span>
 </pre>
 <br />
-<span><span class='inlinecode'>--target</span> puts it into the app container&#39;s PID namespace, so it sees the app&#39;s processes. <span class='inlinecode'>--profile=sysadmin</span> makes it privileged, which loading BPF needs. The image is plain busybox: it runs as root and has a shell and <span class='inlinecode'>tar</span>. The app image has neither.</span><br />
+<span><span class='inlinecode'>--target</span> asks the runtime to put the debug container in the app container&#39;s PID namespace. <span class='inlinecode'>--profile=sysadmin</span> makes the debug container privileged. I use BusyBox because it has a shell and <span class='inlinecode'>tar</span>, which <span class='inlinecode'>kubectl cp</span> needs.</span><br />
 <br />
-<span>Second, copy the binary in from another terminal:</span><br />
+<span>I leave that shell open. In a second terminal, from the <span class='inlinecode'>examples</span> directory of the repository, I copy the binary across.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -101,17 +103,17 @@ http://www.gnu.org/software/src-highlite -->
 <pre><span style="color: #1d1f21">kubectl cp </span><span style="color: #8a1f1f">13</span><span style="color: #1d1f21">-k8s-store-iops/storeiops app-7d9f</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/tmp/storeiops -c ebpf-debug</span>
 </pre>
 <br />
-<span>Third, in the debug shell, find the app and check that you can see its volume:</span><br />
+<span>Back in the debug shell I check which PID belongs to the application. In this example it&#39;s 1. If the pod shares a PID namespace, PID 1 could be the pod&#39;s infrastructure process. In that case substitute the application&#39;s PID in both commands below.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #1d1f21">ps                              </span><span style="font-style: italic"><span style="color: #666a6d"># PID 1 is usually the app</span></span>
+<pre><span style="color: #1d1f21">ps</span>
 <span style="color: #1d1f21">ls /proc</span><span style="color: #1d1f21">/</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21">/root/store           </span><span style="font-style: italic"><span style="color: #666a6d"># the app's /store, seen from the debug container</span></span>
 </pre>
 <br />
-<span>Fourth, trace:</span><br />
+<span>If I can see the right files, I start the trace.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -125,12 +127,12 @@ http://www.gnu.org/software/src-highlite -->
 <h3 style='display: inline' id='gotchas'>Gotchas</h3><br />
 <br />
 <ul>
-<li>The debug image must run as root. <span class='inlinecode'>--profile=sysadmin</span> keeps the image&#39;s user, and a non-root user has no capabilities even in a privileged container. Chainguard&#39;s busybox runs as <span class='inlinecode'>nonroot</span>, for example. <span class='inlinecode'>--custom</span> with a <span class='inlinecode'>runAsUser: 0</span> security context fixes it (kubectl 1.31 or newer).</li>
-<li>Containers don&#39;t have tracefs mounted, and libbpf needs it to attach tracepoints. storeiops mounts it when it&#39;s missing.</li>
-<li>Namespaces with the <span class='inlinecode'>baseline</span> or <span class='inlinecode'>restricted</span> Pod Security level reject privileged ephemeral containers. With node access, <span class='inlinecode'>kubectl debug node/&lt;node&gt; -it --profile=sysadmin</span> is the alternative. Then you pass the app&#39;s host PID.</li>
+<li>Check <span class='inlinecode'>id</span> in the debug shell. I use an image that runs as root. The privileged profile alone doesn&#39;t change the user specified in the image.</li>
+<li>If tracefs is missing, <span class='inlinecode'>storeiops</span> tries to mount it so libbpf can look up the tracepoint IDs.</li>
+<li>A namespace enforcing the <span class='inlinecode'>baseline</span> or <span class='inlinecode'>restricted</span> Pod Security Standard rejects privileged debug containers. The node debugging example further down needs separate permissions.</li>
 <li>arm64 nodes (Graviton and friends) need an arm64 binary.</li>
 </ul><br />
-<span>storeiops doesn&#39;t see all I/O. <span class='inlinecode'>sendfile</span>, <span class='inlinecode'>splice</span> and metadata calls like <span class='inlinecode'>stat</span> are missing, but each of them would only be one more pair of tracepoints in the BPF file. I/O through <span class='inlinecode'>mmap</span> and <span class='inlinecode'>io_uring</span> is harder, because there&#39;s no syscall per read or write to hook.</span><br />
+<span>I count <span class='inlinecode'>read()</span>, <span class='inlinecode'>pread64()</span> and <span class='inlinecode'>readv()</span> as reads, and the corresponding writes as writes. The other rows cover <span class='inlinecode'>openat()</span>, <span class='inlinecode'>fsync()</span>, <span class='inlinecode'>fdatasync()</span> and <span class='inlinecode'>close()</span>. That leaves out quite a bit, e.g. <span class='inlinecode'>stat()</span>, <span class='inlinecode'>sendfile()</span> and <span class='inlinecode'>splice()</span>. With <span class='inlinecode'>mmap()</span> and <span class='inlinecode'>io_uring()</span> there may be no corresponding system call for an individual I/O at all.</span><br />
 <br />
 <h2 style='display: inline' id='how-storeiops-filters'>How storeiops filters</h2><br />
 <br />
@@ -144,7 +146,7 @@ http://www.gnu.org/software/src-highlite -->
 <span style="font-weight: bold"><span style="color: #005fd7">const</span></span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">volatile</span></span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">u32</span><span style="color: #1d1f21"> target_dev </span><span style="color: #1d1f21">=</span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21">;</span><span style="color: #1d1f21">     </span><span style="font-style: italic"><span style="color: #666a6d">// kernel dev_t of the filesystem at -path</span></span>
 </pre>
 <br />
-<span>On every read, write, open, fsync or close, it first checks the mount namespace. All processes of one container share one mount namespace, and every namespace has a unique inode number:</span><br />
+<span>The first filter checks the inode number of the current task&#39;s mount namespace. That usually picks out the application container. A sidecar in the same pod can have a different mount namespace.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -156,7 +158,7 @@ http://www.gnu.org/software/src-highlite -->
 <span style="color: #1d1f21">}</span>
 </pre>
 <br />
-<span>That throws away everything outside the app container in a few instructions. Then it turns the file descriptor into the file system it lives on. A file descriptor is an index into the process&#39;s table of open files, so the program follows that table to the <span class='inlinecode'>struct file</span>, its inode and the superblock:</span><br />
+<span>Next I need to know which file system a file descriptor belongs to. A file descriptor is an index into the process&#39;s table of open files. I follow it to the <span class='inlinecode'>struct file</span>, its inode and finally the superblock.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -179,13 +181,13 @@ http://www.gnu.org/software/src-highlite -->
 <span style="color: #1d1f21">}</span>
 </pre>
 <br />
-<span>All of these are CO-RE reads (see part 2), so the same binary works on Rocky 9&#39;s 5.14 kernel and on newer ones.</span><br />
+<span>There&#39;s a catch here. <span class='inlinecode'>-path /store</span> selects the whole file system containing <span class='inlinecode'>/store</span>. If you forgot to mount the volume, you may end up counting I/O on the container&#39;s root file system! A bind mount of another directory on the same file system can match too.</span><br />
 <br />
-<span>Only if both filters match does the entry handler record a start time. (An <span class='inlinecode'>open</span> has no file descriptor yet, so its file system is checked on return.) The exit handler computes the latency and adds it to a stats entry per PID and operation in a hash map. There&#39;s no ring buffer, so a slow reader can&#39;t cause drops, and the cost stays low even for a busy app.</span><br />
+<span>For a <span class='inlinecode'>read()</span> I check both filters on entry and save a timestamp under the thread ID. On return I add the elapsed time to the totals for that PID and operation. With <span class='inlinecode'>openat()</span> I only have a file descriptor on return, so that&#39;s when I check the file system. Failed opens don&#39;t show up, even in the <span class='inlinecode'>ERR</span> column.</span><br />
 <br />
 <h3 style='display: inline' id='the-user-side'>The user side</h3><br />
 <br />
-<span>The Go half is mostly plumbing. Because the debug container shares the app&#39;s PID namespace, <span class='inlinecode'>/proc/1</span> is the app:</span><br />
+<span>So why pass <span class='inlinecode'>-pid 1</span> if I&#39;m tracing a whole mount namespace? The Go program uses that PID to look up two things in <span class='inlinecode'>/proc</span>.</span><br />
 <br />
 <ul>
 <li><span class='inlinecode'>stat</span> of <span class='inlinecode'>/proc/1/ns/mnt</span> gives the inode number of the mount namespace.</li>
@@ -205,11 +207,11 @@ http://www.gnu.org/software/src-highlite -->
 <span style="color: #1d1f21">}</span><span style="color: #1d1f21">)</span>
 </pre>
 <br />
-<span>After that it reads and clears the stats map once per interval and prints it.</span><br />
+<span>Once per interval the Go program reads and deletes the entries in the stats map. With <span class='inlinecode'>-bycomm</span> it groups the rows by name and operation before printing them. The program can miss updates while it&#39;s draining the map, and two threads can race when updating the maximum. I treat the numbers as a guide.</span><br />
 <br />
 <h2 style='display: inline' id='rehearsing-it-with-podman'>Rehearsing it with podman</h2><br />
 <br />
-<span>You don&#39;t need a cluster to try this. Once you have the static binary from part 2, these commands reproduce the setup on one Rocky 9 box: an app container writing to a <span class='inlinecode'>/store</span> volume, a privileged debug container in the app&#39;s PID namespace, a copy of the binary, and then the trace.</span><br />
+<span>For a rehearsal I use a tmpfs and two local containers. That&#39;s enough to check the filters. I wouldn&#39;t draw any conclusions about NFS latency from a tmpfs, of course. Start in the root of the repository with the static binary from part 2.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
@@ -218,7 +220,7 @@ http://www.gnu.org/software/src-highlite -->
 <pre><span style="color: #1d1f21">cd examples</span><span style="color: #1d1f21">/</span><span style="color: #8a1f1f">13</span><span style="color: #1d1f21">-k8s-store-iops</span>
 <span style="color: #1d1f21">sudo podman run -d --name app --mount </span><span style="font-weight: bold"><span style="color: #005fd7">type</span></span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">tmpfs</span><span style="color: #1d1f21">,</span><span style="color: #1d1f21">destination</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">/store </span><span style="color: #1d1f21">\</span>
 <span style="color: #1d1f21">    registry</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">access</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">redhat</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">com/ubi</span><span style="color: #8a1f1f">9</span><span style="color: #1d1f21">/ubi-minimal </span><span style="color: #1d1f21">\</span>
-<span style="color: #1d1f21">    sh -c </span><span style="color: #8a1f1f">'while true; do dd if=/dev/zero of=/store/data bs=4k count=64 conv=fsync status=none; done'</span>
+<span style="color: #1d1f21">    sh -c </span><span style="color: #8a1f1f">'while true; do dd if=/dev/zero of=/store/data bs=4k count=64 conv=fsync status=none; cat /store/data &gt;/dev/null; cat /etc/os-release &gt;/dev/null; sleep 0.1; done'</span>
 <span style="color: #1d1f21">sudo podman run -d --name debug --privileged --pid</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">container</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">app </span><span style="color: #1d1f21">\</span>
 <span style="color: #1d1f21">    docker</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">io/library/busybox sleep </span><span style="color: #8a1f1f">3600</span>
 <span style="color: #1d1f21">sudo podman cp storeiops debug</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">/tmp/storeiops</span>
@@ -227,7 +229,7 @@ http://www.gnu.org/software/src-highlite -->
 <span style="color: #1d1f21">sudo podman rm -f -t </span><span style="color: #8a1f1f">0</span><span style="color: #1d1f21"> --depend app   </span><span style="font-style: italic"><span style="color: #666a6d"># removes debug too, it depends on app</span></span>
 </pre>
 <br />
-<span><span class='inlinecode'>ps</span> in the debug container shows only the app&#39;s processes and its own. The trace shows nothing from the host or from other containers, only the app&#39;s I/O on <span class='inlinecode'>/store</span>. <span class='inlinecode'>podman-demo.sh</span> in the same directory runs the same steps.</span><br />
+<span>Both <span class='inlinecode'>cat</span> commands run in the same container. Only the one reading <span class='inlinecode'>/store/data</span> should contribute to the read count. Have a look at <span class='inlinecode'>podman-demo.sh</span> in the same directory if you want to run the whole thing in one go.</span><br />
 <br />
 <a href='./ebpf-for-sres/gif-13-storeiops.gif'><img alt='podman-demo.sh: the app container, the debug container, and storeiops tracing only /store' title='podman-demo.sh: the app container, the debug container, and storeiops tracing only /store' src='./ebpf-for-sres/gif-13-storeiops.gif' /></a><br />
 <br />
@@ -241,23 +243,28 @@ http://www.gnu.org/software/src-highlite -->
 <br />
 <h3 style='display: inline' id='cost'>Cost</h3><br />
 <br />
-<span>The kernel can count runs and nanoseconds per BPF program once you enable <span class='inlinecode'>bpf_stats</span>:</span><br />
+<span>How much time does the CPU spend running my BPF program? Linux can collect statistics for this. The setting is system-wide, so I save the old value and put it back afterwards.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #1d1f21">sudo sysctl kernel</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">bpf_stats_enabled</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">1</span>
-<span style="color: #1d1f21">sudo bpftool prog show      </span><span style="font-style: italic"><span style="color: #666a6d"># look for run_time_ns and run_cnt</span></span>
+<pre><span style="color: #1d1f21">(</span>
+<span style="color: #1d1f21">    </span><span style="color: #1d1f21">old</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">$(</span><span style="color: #1d1f21">sysctl -n kernel</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">bpf_stats_enabled</span><span style="color: #1d1f21">)</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">exit</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1</span>
+<span style="color: #1d1f21">    </span><span style="font-weight: bold"><span style="color: #005fd7">trap</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">'sudo sysctl -q "kernel.bpf_stats_enabled=$old"'</span><span style="color: #1d1f21"> EXIT</span>
+<span style="color: #1d1f21">    sudo sysctl -q kernel</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">bpf_stats_enabled</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">1</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> </span><span style="font-weight: bold"><span style="color: #005fd7">exit</span></span><span style="color: #1d1f21"> </span><span style="color: #8a1f1f">1</span>
+<span style="color: #1d1f21">    sleep </span><span style="color: #8a1f1f">5</span>
+<span style="color: #1d1f21">    sudo bpftool prog show      </span><span style="font-style: italic"><span style="color: #666a6d"># look for run_time_ns and run_cnt</span></span>
+<span style="color: #1d1f21">)</span>
 </pre>
 <br />
-<span><span class='inlinecode'>run_time_ns</span> divided by <span class='inlinecode'>run_cnt</span> is the average cost per run. <span class='inlinecode'>overhead.sh</span> in example 10 does this for you. On the 6.18 kernel I wrote the examples on, a program that counts syscalls by process name cost about 130 nanoseconds per run. Multiply that by the event rate and you know what the program costs you.</span><br />
+<span><span class='inlinecode'>overhead.sh</span> in example 10 runs a small workload and divides <span class='inlinecode'>run_time_ns</span> by <span class='inlinecode'>run_cnt</span> for programs with a non-zero count. If you&#39;re comparing two snapshots, divide the differences. On the 6.18 kernel my counting program took about 130 ns per run. At a million calls a second that&#39;s 0.13 seconds of CPU time every second.</span><br />
 <br />
-<span>That&#39;s the lower limit, though, because the kernel only measures the program itself and not the way into it. The way in is the most expensive for uprobes. Each hit traps into the kernel, and that takes much longer than a small program like this one. If you need the real number, measure the traced application with and without the probe.</span><br />
+<span>That leaves out the cost of getting to the program in the first place. A uprobe, for example, involves a trap into the kernel. To find out what the application pays, run the same workload with and without the probe.</span><br />
 <br />
 <h3 style='display: inline' id='drops'>Drops</h3><br />
 <br />
-<span>BPF never blocks the traced process. If user space doesn&#39;t read fast enough, events are dropped. The Go program in example 10 makes that visible: it reads the ring buffer slowly on purpose and counts the failed reservations. This is from the test run on the Rocky 9.9 VM:</span><br />
+<span>What happens if I send an event for every system call and then take my time reading them? Example 10 has a <span class='inlinecode'>-slow</span> option for just that purpose. When the ring buffer fills up, the BPF program counts the failed reservations and carries on. It doesn&#39;t wait for the reader. Here are three seconds from the Rocky 9.9 VM.</span><br />
 <br />
 <pre>
 received      385   dropped     7294 events/s
@@ -265,71 +272,75 @@ received      433   dropped     8385 events/s
 received      420   dropped     8338 events/s
 </pre>
 <br />
-<span>On real hardware the gap is much bigger. This is the same program on my laptop:</span><br />
+<span>On my laptop I managed to lose quite a few more!</span><br />
 <br />
 <a href='./ebpf-for-sres/gif-10-drops.gif'><img alt='A slow reader: 700 to 900 events received per second, 150,000 to 290,000 dropped' title='A slow reader: 700 to 900 events received per second, 150,000 to 290,000 dropped' src='./ebpf-for-sres/gif-10-drops.gif' /></a><br />
 <br />
-<span>bpftrace prints "Lost N events" in the same situation. A tool that streams every event must report its drops, and I look at them before I trust a latency percentile. That&#39;s also why I aggregate in the kernel wherever I can: a counter in a map can&#39;t be dropped.</span><br />
+<span>I&#39;d be very suspicious of a 99th percentile calculated from those few hundred events that made it through. What if most of the missing ones were from the busiest second? If I only need a histogram, I keep it in a map in the kernel. That saves me streaming every event. I still have to check for failed map updates, e.g. when a hash map fills up.</span><br />
 <br />
 <a class='textlink' href='https://github.com/snonux/ebpf-for-sres/tree/main/examples/10-overhead-drops'>Example 10: overhead and drops</a><br />
 <br />
-<span>Apart from that: loading BPF needs root, or <span class='inlinecode'>CAP_BPF</span> plus <span class='inlinecode'>CAP_PERFMON</span>. So treat it like any other root tool, and run it on staging first.</span><br />
+<span>I try these tools on a staging box first. For tracing I&#39;ll usually need root or capabilities such as <span class='inlinecode'>CAP_BPF</span> and <span class='inlinecode'>CAP_PERFMON</span>. Mounting tracefs and accessing another process&#39;s files have their own permission checks.</span><br />
 <br />
-<h2 style='display: inline' id='bpf--sre--llm'>BPF + SRE + LLM</h2><br />
+<h2 style='display: inline' id='where-i-use-an-llm'>Where I use an LLM</h2><br />
 <br />
-<span>BPF used to have a steep learning curve: the verifier, CO-RE, and all the build and deployment glue. LLMs flatten it. They write the BPF C and the loader from a plain description, they know the verifier&#39;s rules and can fix its error messages, and they handle the build plumbing that usually eats my afternoon.</span><br />
+<span>I used an LLM to write the examples. It saved me quite a bit of typing, especially for the Go loader and the build scripts. What I find particularly useful is giving it the verifier log together with the C code.</span><br />
 <br />
-<span>All examples in the repository were written that way and then tested on a real kernel, including the fix for the RHEL 9 tracepoint quirk from part 2. I&#39;m still the one responsible for what runs on production, of course.</span><br />
+<span>Of course, I still had to run the examples on the kernels I was interested in. Just compiling the code wouldn&#39;t have told me about the problem with the syscall tracepoints on Rocky 9 from part 2.</span><br />
 <br />
-<span>The other half is analysis. An LLM that gets both a syscall trace and the source code can tell you which code path produces the pattern you see.</span><br />
+<span>What about going in the other direction? Given a trace and the source code, where would I start looking?</span><br />
 <br />
-<h3 style='display: inline' id='from-store-syscalls-to-the-line-of-code'>From /store syscalls to the line of code</h3><br />
+<h3 style='display: inline' id='where-did-that-fsync-come-from'>Where did that fsync come from?</h3><br />
 <br />
-<span>ior, my I/O syscall tracer, is built on the same ideas as the examples in this series: libbpfgo, syscall tracepoints, CO-RE and a static binary built on Rocky 9. So it runs in a debug container, too.</span><br />
+<span>My I/O tracer <span class='inlinecode'>ior</span> uses libbpfgo, syscall tracepoints and CO-RE as well. I build a static binary on Rocky 9, so I can copy it into a debug container just like <span class='inlinecode'>storeiops</span>.</span><br />
+<br />
+<a class='textlink' href='./2026-05-08-unveiling-ior-ng-part-1.html'>Unveiling I/O Riot NG — Part 1: a guided tour</a><br />
 <br />
 <a class='textlink' href='https://git.buetow.org/ior'>I/O Riot NG</a><br />
 <br />
-<span>There&#39;s one difference to storeiops. ior filters by PID and not by mount namespace, and BPF sees the PID on the node, not the one inside the pod. With <span class='inlinecode'>-pid 1</span> in the pod&#39;s debug container, ior would wait for events from the node&#39;s PID 1 and record nothing from the app. So use a debug container on the node instead, which sees the node&#39;s PIDs:</span><br />
+<span>Be careful with <span class='inlinecode'>-pid</span> here. <span class='inlinecode'>storeiops</span> looks the PID up in the debug container&#39;s <span class='inlinecode'>/proc</span>. The PID filter in ior uses the PID as seen on the node. If I pass <span class='inlinecode'>-pid 1</span> to ior I could be tracing the node&#39;s init process! I use a node debug pod for this example and check the PID there. First I set <span class='inlinecode'>NODE</span> to the name of the node running the app.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #1d1f21">kubectl debug node</span><span style="color: #1d1f21">/&lt;</span><span style="color: #1d1f21">node</span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> -it --profile</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">sysadmin </span><span style="color: #1d1f21">\</span>
+<pre><span style="color: #1d1f21">kubectl debug </span><span style="color: #8a1f1f">"node/$NODE"</span><span style="color: #1d1f21"> -it --profile</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">sysadmin </span><span style="color: #1d1f21">\</span>
 <span style="color: #1d1f21">    --image</span><span style="color: #1d1f21">=</span><span style="color: #1d1f21">docker</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">io/library/busybox</span><span style="color: #1d1f21">:</span><span style="color: #1d1f21">latest -- sh</span>
 </pre>
 <br />
-<span>It prints the name of the debugger pod. Upload the static ior binary from another terminal:</span><br />
+<span><span class='inlinecode'>kubectl</span> prints the name of the new debugger pod. In the second terminal I set <span class='inlinecode'>DEBUG_POD</span> to that name and copy my static ior binary across.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #1d1f21">kubectl cp ior </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21">debugger-pod</span><span style="color: #1d1f21">&gt;:</span><span style="color: #1d1f21">/tmp/ior</span>
+<pre><span style="color: #1d1f21">kubectl cp ior </span><span style="color: #8a1f1f">"$DEBUG_POD:/tmp/ior"</span>
 </pre>
 <br />
-<span>Then trace the app for a minute. Unlike storeiops, ior doesn&#39;t mount tracefs for you:</span><br />
+<span>In the debug shell I check whether tracefs is already mounted and find the Java process. There may be several. Check the command line and <span class='inlinecode'>/proc/PID/cgroup</span> against the pod you&#39;re interested in before using the node PID. Here I&#39;ll use 48213 as an example.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #1d1f21">mount -t tracefs tracefs /sys/kernel/tracing</span>
-<span style="color: #1d1f21">ps </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> grep java                  </span><span style="font-style: italic"><span style="color: #666a6d"># the app's PID on the node</span></span>
-<span style="color: #1d1f21">/tmp/ior -pid </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21">PID</span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> -path /store</span><span style="color: #1d1f21">/</span><span style="color: #1d1f21"> -plain -duration </span><span style="color: #8a1f1f">60</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> /tmp/store</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">csv</span>
+<pre><span style="font-weight: bold"><span style="color: #005fd7">test</span></span><span style="color: #1d1f21"> -d /sys/kernel/tracing/events </span><span style="color: #1d1f21">||</span><span style="color: #1d1f21"> mount -t tracefs tracefs /sys/kernel/tracing</span>
+<span style="color: #1d1f21">ps </span><span style="color: #1d1f21">|</span><span style="color: #1d1f21"> grep java</span>
+<span style="color: #1d1f21">PID</span><span style="color: #1d1f21">=</span><span style="color: #8a1f1f">48213</span>
+<span style="color: #1d1f21">cat </span><span style="color: #8a1f1f">"/proc/$PID/cgroup"</span>
+<span style="color: #1d1f21">/tmp/ior -pid </span><span style="color: #8a1f1f">"$PID"</span><span style="color: #1d1f21"> -path /store</span><span style="color: #1d1f21">/</span><span style="color: #1d1f21"> -plain -duration </span><span style="color: #8a1f1f">60</span><span style="color: #1d1f21"> </span><span style="color: #1d1f21">&gt;</span><span style="color: #1d1f21"> /tmp/store</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">csv</span>
 </pre>
 <br />
-<span>And copy the file out. The debugger pod stays around until you delete it:</span><br />
+<span>I keep the debug shell open until I&#39;ve copied the file out from the second terminal. Then I delete the debug pod.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #1d1f21">kubectl cp </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21">debugger-pod</span><span style="color: #1d1f21">&gt;:</span><span style="color: #1d1f21">/tmp/store</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">csv store</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">csv</span>
-<span style="color: #1d1f21">kubectl delete pod </span><span style="color: #1d1f21">&lt;</span><span style="color: #1d1f21">debugger-pod</span><span style="color: #1d1f21">&gt;</span>
+<pre><span style="color: #1d1f21">kubectl cp </span><span style="color: #8a1f1f">"$DEBUG_POD:/tmp/store.csv"</span><span style="color: #1d1f21"> store</span><span style="color: #1d1f21">.</span><span style="color: #1d1f21">csv</span>
+<span style="color: #1d1f21">kubectl delete pod </span><span style="color: #8a1f1f">"$DEBUG_POD"</span>
 </pre>
 <br />
-<span>Every line is one file syscall with its duration in nanoseconds and its file. This is from a small shell loop writing to <span class='inlinecode'>/store</span>:</span><br />
+<span>Here are the first two events from a small shell loop writing to <span class='inlinecode'>/store</span>. The durations are in nanoseconds. The <span class='inlinecode'>-path</span> filter depends on the paths ior can associate with the calls, so it can give different results from the device filter in <span class='inlinecode'>storeiops</span>.</span><br />
 <br />
 <pre>
 durationToPrevNs,durationNs,comm,pid.tid,name,ret,file
@@ -337,30 +348,30 @@ durationToPrevNs,durationNs,comm,pid.tid,name,ret,file
 00006252,00008235,sh,1367274.1367274,write,2,"/store/data%(1,O_WRONLY|O_CREAT|O_TRUNC)"
 </pre>
 <br />
-<span>Then I hand <span class='inlinecode'>store.csv</span> and the application&#39;s source tree to an LLM with a prompt like this:</span><br />
+<span>Now suppose I see lots of <span class='inlinecode'>fsync()</span> calls in the full trace. With a local model I can give it the relevant source files and a sanitised excerpt from <span class='inlinecode'>store.csv</span> and ask something like this.</span><br />
 <br />
 <pre>
-Here is 60 s of file I/O on /store and the app&#39;s source tree. Which code
-paths cause the fsync calls, and how would you batch them?
+Which code paths could account for these fsync calls? Show me the
+call sites and suggest how I could check which one it was.
 </pre>
 <br />
-<span>There&#39;s an alternative to matching the trace against the source afterwards. A more complex program could attach uprobes to the application&#39;s own functions, remember which function a thread is in, and tag every syscall with it. Then the trace itself names the code path. That&#39;s more work to build and it needs the app&#39;s symbols, so for a quick incident the LLM route is the cheaper first step.</span><br />
+<span>A system call and a timestamp don&#39;t give me a source line. I take the suggestions as places to look. If there are two likely callers, I can put a uprobe on each one and check which one runs when the calls occur.</span><br />
 <br />
 <h2 style='display: inline' id='what-is-loaded-on-this-box'>What is loaded on this box?</h2><br />
 <br />
-<span>Sooner or later you want to know what BPF is running on a machine, yours or somebody else&#39;s. bpftool asks the kernel:</span><br />
+<span>While example 11 is running, try this in a second terminal.</span><br />
 <br />
 <!-- Generator: GNU source-highlight 3.1.9
 by Lorenzo Bettini
 http://www.lorenzobettini.it
 http://www.gnu.org/software/src-highlite -->
-<pre><span style="color: #1d1f21">sudo bpftool prog show name count_writes         </span><span style="font-style: italic"><span style="color: #666a6d"># type, load time, maps, who loaded it</span></span>
+<pre><span style="color: #1d1f21">sudo bpftool prog show name count_writes         </span><span style="font-style: italic"><span style="color: #666a6d"># program ID, type and maps</span></span>
 <span style="color: #1d1f21">sudo bpftool map dump name counts                </span><span style="font-style: italic"><span style="color: #666a6d"># read a map from the outside</span></span>
-<span style="color: #1d1f21">sudo bpftool perf show                           </span><span style="font-style: italic"><span style="color: #666a6d"># which process attached to which probe</span></span>
+<span style="color: #1d1f21">sudo bpftool perf show                           </span><span style="font-style: italic"><span style="color: #666a6d"># perf event attachments</span></span>
 <span style="color: #1d1f21">sudo bpftool prog dump xlated name count_writes  </span><span style="font-style: italic"><span style="color: #666a6d"># the bytecode the verifier accepted</span></span>
 </pre>
 <br />
-<span>On my Rocky 9.9 test box 12 of the 14 loaded programs were systemd&#39;s own cgroup programs, so filter by name. Monitoring agents and security tools load BPF programs too. Programs disappear when their loader exits, unless they were pinned under <span class='inlinecode'>/sys/fs/bpf</span>. bpftool is one package on Rocky 9, and unlike bpftrace it needs no compiler.</span><br />
+<span>On my Rocky 9.9 test box 12 of the 14 loaded programs were systemd&#39;s own cgroup programs. That&#39;s why I filter by name. With these examples the loader closes its links when it exits. In general a program stays loaded as long as something holds a reference to it, e.g. a link, an open file descriptor or a pin in <span class='inlinecode'>/sys/fs/bpf</span>.</span><br />
 <br />
 <h2 style='display: inline' id='where-to-go-from-here'>Where to go from here</h2><br />
 <br />
